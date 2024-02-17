@@ -1,6 +1,6 @@
 .navbar {
     width: 100%;
-    padding: 1.5 rem 0px;
+    padding: 1.5rem 0px;
     max-height: 12vh;
     display: flex;
     justify-content: space-around;
@@ -8,6 +8,7 @@
     box-shadow: rgba(50, 50, 93, 0.026) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
     position: sticky;
     top: 0px;
+    background-color: #fff;
 }
 .navbar-logo{
     height: 10vh;
@@ -28,9 +29,14 @@
 }
 .tapbar {
     display: none;
+    background-color: #fff;
+    
 }
 .top-bar {
     display: none;
+    position: sticky;
+    top: 0px;
+    background-color: #fff;
 }
 .askMe-logo {
     padding: 0px 5px;
@@ -47,7 +53,6 @@
 
 @media (min-width: 768px) and (max-width: 1024px) {
     .navbar {
-        width: 100%;
         display: none;
     }
 
@@ -88,10 +93,7 @@
 
 @media (max-width: 767px)  {
     .navbar {
-        width: 100%;
-        height: 10vh;
         display: none;
-
     }
 
     .tapbar {
@@ -100,7 +102,6 @@
         position: fixed;
         bottom: 0px;
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-
     }
 
     .tapbar-icons {
