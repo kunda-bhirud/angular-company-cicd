@@ -11,6 +11,9 @@ import { AddBusinessComponent } from './shared/components/add-business/add-busin
 import { UserProfileComponent } from './shared/components/user-profile/user-profile.component';
 import { NewsComponent } from './shared/components/news/news.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
+import { SearchComponent } from './shared/components/search/search.component';
+import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
+import { HomeComponent } from './shared/components/home/home.component';
 
 
 @NgModule({
@@ -23,6 +26,9 @@ import { NotificationsComponent } from './shared/components/notifications/notifi
     UserProfileComponent,
     NewsComponent,
     NotificationsComponent,
+    SearchComponent,
+    AdvertisementComponent,
+    HomeComponent,
   ],
   imports: [
     BrowserModule,

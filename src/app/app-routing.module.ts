@@ -5,6 +5,7 @@ import { AddBusinessComponent } from './shared/components/add-business/add-busin
 import { UserProfileComponent } from './shared/components/user-profile/user-profile.component'
 import { NewsComponent } from './shared/components/news/news.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
+import { HomeComponent } from './shared/components/home/home.component';
 
 const routes: Routes = [
   {
@@ -30,6 +31,10 @@ const routes: Routes = [
   {
     path:'notifications',
     component: NotificationsComponent
+  },
+  {
+    path:'',
+    component: HomeComponent
   }
 ];
 

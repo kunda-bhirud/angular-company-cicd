@@ -1,21 +1,40 @@
 .navbar {
     width: 100%;
-    height: 10vh;
-    background-color: purple;
+    padding: 1.5 rem 0px;
+    max-height: 12vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: rgba(50, 50, 93, 0.026) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    position: sticky;
+    top: 0px;
 }
-
+.navbar-logo{
+    height: 10vh;
+    display: flex;
+    align-items: center;
+}
+.navbar-logo a{
+    text-decoration: none;
+}
+.nav-links a{
+    text-decoration: none;
+    color: #001;
+}
+.nav-links ul li{
+    display: inline-block;
+    padding: 0px 2rem;
+    
+}
 .tapbar {
     display: none;
 }
-
 .top-bar {
     display: none;
 }
-
 .askMe-logo {
     padding: 0px 5px;
 }
-
 .add-business-button {
     padding: 0px 5px;
 }
@@ -26,7 +45,7 @@
     text-decoration: none;
 }
 
-@media only screen and (min-width: 768px) and (max-width: 1024px) {
+@media (min-width: 768px) and (max-width: 1024px) {
     .navbar {
         width: 100%;
         display: none;
@@ -67,51 +86,7 @@
     }
 }
 
-@media only screen and (min-width: 480px) and (max-width: 767px) {
-    .navbar {
-        width: 100%;
-        height: 10vh;
-        display: none;
-        display: block;
-
-    }
-
-    .tapbar {
-        display: block;
-        width: 100%;
-        position: fixed;
-        bottom: 0px;
-        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-
-    }
-
-    .tapbar-icons {
-        width: 100%;
-        margin: 0px auto;
-        padding: 1rem 2rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-around;
-    }
-
-    .tapbar i {
-        font-size: 1.5rem;
-        color: #6ab6f1;
-    }
-
-    .top-bar {
-        height: 10vh;
-        width: 100%;
-        display: block;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-    }
-
-}
-
-@media only screen and (max-width: 480px) {
+@media (max-width: 767px)  {
     .navbar {
         width: 100%;
         height: 10vh;
@@ -150,9 +125,5 @@
         align-items: center;
         justify-content: space-between;
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-    }
-    .top-bar span{
-        float: right;
-        text-align: right;
     }
 }
