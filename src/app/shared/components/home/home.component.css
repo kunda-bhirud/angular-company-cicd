@@ -11,22 +11,31 @@
     height: 20vh;
     border: 1px solid #000;
     border-radius: 5px;
+    text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
 }
 .all-modules a{
     text-decoration: none;
+}
+.all-modules img{
+    width: 50%;
+    display: inline-block;
 }
 @media (min-width: 768px) and (max-width: 1024px) {
     .all-modules {
         grid-template-columns: repeat(4, 1fr);
         gap: 20px;
     }
+    .feature-item{
+        height: 15vh;
+    }
 }
 @media (max-width: 767px)  {
     .feature-item{
-        height: 13vh;
+        min-height: 13vh;
     }
     .all-modules {
         grid-template-columns: repeat(3, 1fr);

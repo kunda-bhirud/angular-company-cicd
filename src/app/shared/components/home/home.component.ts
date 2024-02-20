@@ -10,7 +10,7 @@ import { Subscription } from 'rxjs';
 export class HomeComponent implements OnInit, OnDestroy {
   @Output() currentUrlEmitter: EventEmitter<string> = new EventEmitter<string>();
   
-  navbarTitle: string = '';
+  navbartle: string = '';
   isMobile: boolean = false;
   private mobileQuerySubscription: Subscription;
 
@@ -40,13 +40,13 @@ export class HomeComponent implements OnInit, OnDestroy {
     console.log(currentUrl)
     switch (currentUrl) {
       case '/doctors':
-        this.navbarTitle = 'Doctors';
+        this.navbartle = 'Doctors';
         break;
       case '/restaurant':
-        this.navbarTitle = 'Restaurant';
+        this.navbartle = 'Restaurant';
         break;
       default:
-        this.navbarTitle = 'Home'; 
+        this.navbartle = ''; 
         break;
     }
   }

@@ -50,7 +50,12 @@
 .add-business-button a{
     text-decoration: none;
 }
-
+.tapbar i{
+    color: #6ab6f1;
+}
+.active i{
+    color: #197ac5;
+}
 @media (min-width: 768px) and (max-width: 1024px) {
     .navbar {
         display: none;
@@ -115,7 +120,7 @@
 
     .tapbar i {
         font-size: 1.5rem;
-        color: #6ab6f1;
+      
     }
 
     .top-bar {
