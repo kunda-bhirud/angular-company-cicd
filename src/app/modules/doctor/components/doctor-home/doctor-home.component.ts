@@ -6,5 +6,18 @@ import { Component } from '@angular/core';
   styleUrls: ['./doctor-home.component.css']
 })
 export class DoctorHomeComponent {
-
+  doctorsList: string[] = [
+    'Cardiologist',
+    'Dermatologist',
+    'Endocrinologist',
+    'Gastroenterologist',
+    'Neurologist',
+    'Oncologist',
+    'Orthopedic Surgeon',
+    'Pediatrician',
+    'Psychiatrist',
+    'Pulmonologist',
+    'Rheumatologist',
+    'Urologist'
+  ];
 }
