@@ -1,19 +1,41 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { TapbarComponent } from './Components/tapBarComponet/tapBar.component';
-import { HomeComponent } from './Components/homeComponent/home.component';
-import { NewsComponent } from './Components/newsComponent/news.component';
-import { NotifyComponent } from './Components/notificationComponent/notify.component';
-import { UserProfileComponent } from './Components/userProfileComponent/userProfile.component';
+import { DoctorsModule } from './modules/doctor/doctors.module';
+import { AddBusinessComponent } from './shared/components/add-business/add-business.component';
+import { UserProfileComponent } from './shared/components/user-profile/user-profile.component'
+import { NewsComponent } from './shared/components/news/news.component';
+import { NotificationsComponent } from './shared/components/notifications/notifications.component';
+import { HomeComponent } from './shared/components/home/home.component';
 
 const routes: Routes = [
-  { path: 'home', component: HomeComponent },
-  { path: 'news', component: NewsComponent },
-  { path: 'footer', component: TapbarComponent },
-  { path: 'notify', component: NotifyComponent },
-  { path: 'profile', component: UserProfileComponent },
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: '**', redirectTo: '/home' },
+  {
+    path: 'doctors',
+    loadChildren: () => import('./modules/doctor/doctors.module').then(m => m.DoctorsModule)
+  },
+  {
+    path: 'restaurant',
+    loadChildren: () => import('./modules/restaurant/restaurant.module').then(m => m.RestaurantModule)
+  },
+  {
+    path:'addBusiness',
+    component: AddBusinessComponent
+  },
+  {
+    path:'userProfile',
+    component: UserProfileComponent
+  },
+  {
+    path:'news',
+    component: NewsComponent
+  },
+  {
+    path:'notifications',
+    component: NotificationsComponent
+  },
+  {
+    path:'',
+    component: HomeComponent
+  }
 ];
 
 

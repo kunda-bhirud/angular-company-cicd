@@ -4,24 +4,31 @@ import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { TapbarComponent } from './Components/tapBarComponet/tapBar.component';
-import { HomeComponent } from './Components/homeComponent/home.component';
-import { NewsComponent } from './Components/newsComponent/news.component';
-import { UserProfileComponent } from './Components/userProfileComponent/userProfile.component';
-import { NavComponent } from './Components/topNavigationCompnent/nav.component';
-import { NotifyComponent } from './Components/notificationComponent/notify.component';
-import { SearchComponent } from './Components/searchBarComponet/search.component';
+import { FooterComponent } from './layout/footer/footer.component';
+import { HeaderComponent } from './layout/header/header.component';
+import { MainSectionComponent } from './layout/mainBody/main-section.component';
+import { AddBusinessComponent } from './shared/components/add-business/add-business.component';
+import { UserProfileComponent } from './shared/components/user-profile/user-profile.component';
+import { NewsComponent } from './shared/components/news/news.component';
+import { NotificationsComponent } from './shared/components/notifications/notifications.component';
+import { SearchComponent } from './shared/components/search/search.component';
+import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
+import { HomeComponent } from './shared/components/home/home.component';
+
 
 @NgModule({
   declarations: [
     AppComponent,
-    TapbarComponent,
-    HomeComponent,
-    NewsComponent,
+    FooterComponent,
+    HeaderComponent,
+    MainSectionComponent,
+    AddBusinessComponent,
     UserProfileComponent,
-    NavComponent,
-    NotifyComponent,
+    NewsComponent,
+    NotificationsComponent,
     SearchComponent,
+    AdvertisementComponent,
+    HomeComponent,
   ],
   imports: [
     BrowserModule,
