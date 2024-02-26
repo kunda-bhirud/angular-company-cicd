@@ -9,68 +9,70 @@
     position: sticky;
     top: 0px;
     background-color: #fff;
-    color: #6B7A99;
 }
-.navbar-logo{
-    height: auto;
+
+.navbar-logo {
     display: flex;
-    align-items: flex-start;
-}
-.navbar-logo a{
-    text-decoration: none;
-}
-.nav-links{
-    display: flex;
-    justify-content: center;
     align-items: center;
 }
-.nav-links a{
+
+.navbar-logo img {
+    width: 8rem;
+}
+
+.navbar-logo a {
+    text-decoration: none;
+}
+
+.nav-links a {
     text-decoration: none;
     color: #001;
-    
 }
-.nav-links ul li{
+
+.nav-links ul li {
     display: inline-block;
-    padding: 0px 2rem; 
+    padding: 0px 2rem;
+
 }
-.nav-links ul li a:hover{
-    color: purple;
-    border-bottom: 1px solid purple;
-    transition: 2s ease-in-out;
-}
+
 .tapbar {
     display: none;
     background-color: #fff;
-    
+
 }
+
 .top-bar {
     display: none;
     position: sticky;
     top: 0px;
     background-color: #fff;
 }
+
 .askMe-logo {
     padding: 0px 5px;
 }
+
+.askMe-logo img {
+    width: 4rem;
+}
+
 .add-business-button {
     padding: 0px 5px;
 }
-.add-business-button i{
+
+.add-business-button i {
     font-size: 1.5rem;
 }
-.add-business-button a{
+
+.add-business-button a {
     text-decoration: none;
 }
-.tapbar i{
-    color: #6ab6f1;
-}
-.active i{
-    color: #197ac5;
-}
+
 @media (min-width: 768px) and (max-width: 1024px) {
     .navbar {
         display: none;
     }
+
     .tapbar {
         display: block;
         width: 100%;
@@ -104,11 +106,18 @@
         justify-content: space-between;
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
+
+
 }
 
-@media (max-width: 767px)  {
+@media (max-width: 767px) {
     .navbar {
         display: none;
+    }
+
+    .askMe-logo img {
+        padding-left: 1rem;
+        width: 5rem;
     }
 
     .tapbar {
@@ -130,7 +139,7 @@
 
     .tapbar i {
         font-size: 1.5rem;
-      
+        color: #6ab6f1;
     }
 
     .top-bar {
