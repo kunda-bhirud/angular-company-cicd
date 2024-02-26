@@ -9,23 +9,34 @@
     position: sticky;
     top: 0px;
     background-color: #fff;
+    color: #6B7A99;
 }
 .navbar-logo{
-    height: 10vh;
+    height: auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
 }
 .navbar-logo a{
     text-decoration: none;
 }
+.nav-links{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 .nav-links a{
     text-decoration: none;
     color: #001;
+    
 }
 .nav-links ul li{
     display: inline-block;
-    padding: 0px 2rem;
-    
+    padding: 0px 2rem; 
+}
+.nav-links ul li a:hover{
+    color: purple;
+    border-bottom: 1px solid purple;
+    transition: 2s ease-in-out;
 }
 .tapbar {
     display: none;
@@ -60,7 +71,6 @@
     .navbar {
         display: none;
     }
-
     .tapbar {
         display: block;
         width: 100%;
