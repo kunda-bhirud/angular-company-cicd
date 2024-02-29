@@ -1,5 +1,9 @@
 <app-search></app-search>
-<app-advertisement></app-advertisement>
+<app-advertisement [images]="[
+{url: './assets/cal-1.jpg'},
+{url: './assets/cal-2.jpg'},
+{url: './assets/cal-3.jpg'}
+]"></app-advertisement>
 <div class="all-modules">
     <a routerLink="/doctors" routerLinkActive="active"><div class="feature-item"><img src="../../../../assets/doctor.png" alt="">Doctors</div></a>
     <a routerLink="/restaurant" routerLinkActive="active"><div class="feature-item"><img src="../../../../assets/coffee.png" alt="">Restaurants</div></a>
