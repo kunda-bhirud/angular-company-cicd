@@ -1,6 +1,16 @@
-<div class="doctorHome">
+<!-- <div class="doctorHome">
     <div *ngFor="let doctor of doctorsList" class="doctor-item">
-      <p>{{ doctor }}</p>
+      <p>{{ doctor.name}}</p>
     </div>
   </div>
-  
+   -->
+
+<!-- doctor-home.component.html -->
+<div class="doctorHome" *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors">
+  <div *ngFor="let doctor of doctorsList" class="doctor-item">
+    <p>{{ doctor.name}}</p>
+  </div>
+</div>
+<ng-template #loadingDoctors class="doctors-loading">
+  <p>Loading doctors...</p>
+</ng-template>
