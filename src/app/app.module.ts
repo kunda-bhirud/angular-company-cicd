@@ -14,11 +14,8 @@ import { NotificationsComponent } from './shared/components/notifications/notifi
 import { SearchComponent } from './shared/components/search/search.component';
 import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
 import { HomeComponent } from './shared/components/home/home.component';
-
-
-
-
-
+import { HttpClientModule } from '@angular/common/http';
+import { DoctorsService } from './services/doctors.service';
 @NgModule({
   declarations: [
     AppComponent,
@@ -37,9 +34,10 @@ import { HomeComponent } from './shared/components/home/home.component';
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    CommonModule
+    CommonModule,
+    HttpClientModule
   ],
-  providers: [],
+  providers: [DoctorsService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -1,9 +1,13 @@
-  <div class="restaurant-cover-image">
-    <img [src]="images" alt="restaurant-cover-image"> 
-</div>
+<div class="restaurant-cover-image">
+
+    <img [src]="images" alt="restaurant-cover-image">
   
-<div class="restaurantHome">
-    <div ngForOf ="let restaurant of restaurantList" class="restaurant-item">
+  </div>
+  
+  <div class="restaurantHome">
+      <div *ngFor="let restaurant of restaurantList" class="restaurant-item">
         <p>{{ restaurant }}</p>
-    </div>
-</div>
+      </div>
+  </div>
+  
+  

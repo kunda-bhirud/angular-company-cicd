@@ -46,11 +46,9 @@ export class RestaurantListComponent {
     'Pan Asian Restaurants',
     'Panjabi Restaurants',
     'Panjabi Thali Restaurants',
-    'Pure Veg Restaurants',
+    'Pure Veg Restaurants'
   ];
   images: string[] = [
-    '../../../../../assets/restaurant-cover-img.jpg',
-    
+    '../../../../../assets/restaurant-cover-img.jpg',   
   ];
-restaurant: any;
 }
