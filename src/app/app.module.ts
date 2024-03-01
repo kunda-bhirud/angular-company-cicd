@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
-
+import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { FooterComponent } from './layout/footer/footer.component';
@@ -14,8 +14,8 @@ import { NotificationsComponent } from './shared/components/notifications/notifi
 import { SearchComponent } from './shared/components/search/search.component';
 import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
 import { HomeComponent } from './shared/components/home/home.component';
-
-
+import { HttpClientModule } from '@angular/common/http';
+import { DoctorsService } from './services/doctors.service';
 @NgModule({
   declarations: [
     AppComponent,
@@ -35,7 +35,7 @@ import { HomeComponent } from './shared/components/home/home.component';
     AppRoutingModule,
     FormsModule,
   ],
-  providers: [],
+  providers: [DoctorsService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
