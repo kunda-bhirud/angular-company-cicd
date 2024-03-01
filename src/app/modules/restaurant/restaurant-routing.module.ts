@@ -8,13 +8,13 @@ const routes: Routes = [
     path: '', component: RestaurantListComponent
   },
   {
-    path: 'Restauranlist', component: RestaurantListComponent
+    path: 'Restaurantlist', component: RestaurantListComponent
   },
   {
     path: 'Restaurandetails', component: RestauranDetailsComponent
   }
 ];
-
+ 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]

@@ -17,6 +17,11 @@ const routes: Routes = [
     loadChildren: () => import('./modules/restaurant/restaurant.module').then(m => m.RestaurantModule)
   },
   {
+    path: 'beauty-spa',
+    loadChildren: () => import('./modules/beauty-spa/beauty-spa.module').then(m => m.BeautySpaModule )
+  },
+  
+  {
     path:'addBusiness',
     component: AddBusinessComponent
   },
