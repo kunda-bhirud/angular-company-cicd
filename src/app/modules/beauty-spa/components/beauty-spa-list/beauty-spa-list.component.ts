@@ -25,7 +25,7 @@ export class BeautySpaListComponent implements OnInit {
       }
     );
   }
-  images: string[] = [
+images: string[] = [
     
     '../../../../../assets/beautyspa-coverimg.jpg',
   ];
