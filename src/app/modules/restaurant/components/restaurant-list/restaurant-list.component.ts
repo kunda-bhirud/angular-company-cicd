@@ -8,7 +8,7 @@ import { RestaurantService } from '../../services/restaurant.service';
 })
 export class RestaurantListComponent implements OnInit{
 
-  restaurantListData: any;
+  restaurantList: any;
 
   constructor(private restaurantService: RestaurantService) { }
   
@@ -18,8 +18,10 @@ export class RestaurantListComponent implements OnInit{
   getrestaurant(): void {
     this.restaurantService.getrestaurant().subscribe(
       data => {
-        this.restaurantListData = data.body;
+        this.restaurantList = data.body;
         console.log(data.body);
+
+        localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
       },
       error => {
         console.error('Error fetching doctors:', error);
@@ -27,9 +29,6 @@ export class RestaurantListComponent implements OnInit{
     );
   }
   images: string[] = [
-    
     '../../../../../assets/restaurant-coverimg.jpg' 
    ];
-
- 
 }

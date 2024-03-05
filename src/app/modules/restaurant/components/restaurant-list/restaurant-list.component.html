@@ -3,8 +3,8 @@
   <img [src]="images" alt="restaurant-cover-image">
 
 </div>
-<div class="restaurantList" *ngIf="restaurantListData && restaurantListData.length > 0; else loadingrestaurants">
-  <div *ngFor="let item of restaurantListData" class="restaurant-item">
+<div class="restaurantList" *ngIf="restaurantList && restaurantList.length > 0; else loadingrestaurants">
+  <div *ngFor="let item of restaurantList" class="restaurant-item">
     <p>{{ item.name }}</p>
   </div>
 </div>
