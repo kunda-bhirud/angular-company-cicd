@@ -1,6 +1,18 @@
-<!-- beauty-spa-list.component.html -->
-<div class="spalistHome">
-  <div *ngFor="let spa of spaList" class="spa-item">
-    <p>{{ spa }}</p>
+<div class="beautySpa-cover-image">
+
+  <img [src]="images" alt="beautySpa-cover-image">
+
+</div>
+
+<div class="spalistHome" *ngIf="beautySpaList && beautySpaList.length > 0; else loadingbeautySpa">
+  <div *ngFor="let item of beautySpaList" class="spa-item">
+    <p>{{ item.name }}</p>
   </div>
 </div>
+
+<ng-template #loadingbeautySpa class="beautySpa-loading">
+  <div class="spinner">
+    <p>Loading beautySpa...</p>
+  </div>
+</ng-template>
+

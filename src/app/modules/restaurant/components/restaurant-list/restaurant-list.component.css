@@ -1,0 +1,56 @@
+.restaurant-cover-image img{
+    min-width: 100%;
+    height: 35vh;
+}
+.restaurantList {
+    width: 90%;
+    min-height: auto;
+    margin: 0px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 2rem 0px;
+}
+
+.restaurant-item {
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.restaurant-item:hover{
+    transform: scale(1.03);
+    transition: 0.1s ease-in-out;
+}
+.restaurant-item p {
+    margin: 1rem 0px !important;
+    padding: 0px 10px;
+}
+
+.spinner{
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    .restaurantList {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .restaurant-cover-image img{
+        min-width: 100%;
+        height: 30vh;
+    }
+}
+
+@media (max-width: 767px)  {
+    .restaurantList {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+        padding: 2rem 0px 4rem 0px !important;
+    }  
+    .restaurant-cover-image img{
+        min-width: 100%;
+        height: 25vh;
+    }
+}
