@@ -1,0 +1,33 @@
+<!-- <h2>{{ heading }}</h2>
+      <p>Type: {{ type }}</p>
+      <p>ID: {{ id }}</p>
+      <div>
+        <p>Name: {{ detailsData.name }}</p>
+        <ng-container *ngIf="detailsData.specialization">
+          <p>{{ detailsLabel }}: {{ detailsData.specialization }}</p>
+        </ng-container>
+        <ng-container *ngIf="detailsData.field">
+          <p>{{ detailsLabel }}: {{ detailsData.field }}</p>
+        </ng-container>
+        <p>Experience: {{ detailsData.experience }}</p>
+      </div> -->
+<!-- detailed-component.component.html -->
+
+<div class="details-container" *ngIf="detailsData">
+  <h2>{{ heading }}</h2>
+  <div>
+    <ng-container *ngIf="detailsData.specializations && detailsData.specializations.length > 0">
+      <div class="specialization-container">
+        <div *ngFor="let specialization of detailsData.specializations" class="specialization-box">
+          {{ specialization }}
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  <!-- Template for Specialization Box -->
+  <ng-template #specializationTemplate let-specialization>
+    <div class="specialization-box">
+      {{ specialization }}
+    </div>
+  </ng-template>
+</div>
