@@ -21,6 +21,9 @@ export class RestaurantListComponent implements OnInit{
         this.restaurantList = data.body;
         console.log(data.body);
 
+        localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
+
+
       },
       error => {
         console.error('Error fetching doctors:', error);

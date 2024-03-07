@@ -1,1 +1,19 @@
-<p>search works!</p>
+<div class="combined-search">
+  <div class="location" >
+    <input type="text" [(ngModel)]="citySearchQuery" (input)="onCitySearch()" placeholder="Mumbai...">
+    <ul *ngIf="showCitySuggestions && cityAutocompleteSuggestions.length > 0" class="autocomplete">
+      <li *ngFor="let suggestion of cityAutocompleteSuggestions" (click)="selectCitySuggestion(suggestion)">{{ suggestion }}</li>
+    </ul>
+  </div>
+
+  <div class="search-bar" >
+    <input type="text" [(ngModel)]="serviceSearchQuery" (input)="onServiceSearch()" placeholder="Search for Restaurants near me...">
+    <div class="search-icons">
+      <i class="fas fa-search"></i>
+      <i class="fas fa-microphone"></i>
+    </div>
+    <ul *ngIf="showServiceSuggestions && serviceAutocompleteSuggestions.length > 0" class="autocomplete">
+      <li *ngFor="let suggestion of serviceAutocompleteSuggestions" (click)="selectServiceSuggestion(suggestion)">{{ suggestion }}</li>
+    </ul>
+  </div>
+</div>

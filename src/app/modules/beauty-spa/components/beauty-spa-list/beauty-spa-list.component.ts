@@ -20,6 +20,8 @@ export class BeautySpaListComponent implements OnInit {
         this.beautySpaList = data.body;
         console.log(data.body);
          
+        localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));
+
       },
       error => {
         console.error('Error fetching doctors:', error);
