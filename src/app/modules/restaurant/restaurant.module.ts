@@ -3,12 +3,10 @@ import { CommonModule } from '@angular/common';
 
 import { RestaurantRoutingModule } from './restaurant-routing.module';
 import { RestaurantListComponent } from './components/restaurant-list/restaurant-list.component';
-
+import { RestaurantService } from './services/restaurant.service';
 
 @NgModule({
-  declarations: [
-    RestaurantListComponent 
-  ],
+  declarations: [RestaurantListComponent],
   imports: [
     CommonModule,
     RestaurantRoutingModule
@@ -16,7 +14,9 @@ import { RestaurantListComponent } from './components/restaurant-list/restaurant
   exports:
   [
     CommonModule,
-    RestaurantRoutingModule
-  ]
+    RestaurantRoutingModule,
+    RestaurantListComponent
+  ],
+  providers: [RestaurantService],
 })
 export class RestaurantModule { }

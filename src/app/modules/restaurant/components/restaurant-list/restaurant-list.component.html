@@ -1,13 +1,16 @@
 <div class="restaurant-cover-image">
 
-    <img [src]="images" alt="restaurant-cover-image">
-  
+  <img [src]="images" alt="restaurant-cover-image">
+
+</div>
+<div class="restaurantList" *ngIf="restaurantList && restaurantList.length > 0; else loadingrestaurants">
+  <div *ngFor="let item of restaurantList" class="restaurant-item">
+    <p>{{ item.name }}</p>
   </div>
-  
-  <div class="restaurantHome">
-      <div *ngFor="let restaurant of restaurantList" class="restaurant-item">
-        <p>{{ restaurant }}</p>
-      </div>
+</div>
+
+<ng-template #loadingrestaurants class="restaurants-loading">
+  <div class="spinner">
+    <p>Loading restaurants...</p>
   </div>
-  
-  
+</ng-template>

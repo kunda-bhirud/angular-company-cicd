@@ -1,7 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { BeautySpaDetailsComponent } from './components/beauty-spa-details/beauty-spa-details.component';
+
 import { BeautySpaListComponent } from './components/beauty-spa-list/beauty-spa-list.component';
+import { BeautySpaDetailsComponent } from './components/beauty-spa-details/beauty-spa-details.component';
 
 const routes: Routes =  [
   {

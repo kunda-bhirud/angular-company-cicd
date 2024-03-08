@@ -1,26 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { BeautySpaService } from '../../services/beauty-spa.service';
 
 @Component({
   selector: 'app-beauty-spa-list',
   templateUrl: './beauty-spa-list.component.html',
   styleUrls: ['./beauty-spa-list.component.css']
 })
-export class BeautySpaListComponent {
-  spaList: string[] = [
-    'Facial Treatments',
-    'Body spa',
-    'Holistic Spa',
-    'Hot Stone Massage',
-    'Swedish Massage ',
-    'Nail Treatments',
-    'Hair Care Treatments',
-    'Hair Removal',
-    'Cryotherapy & Cold Therapy',
-    'Traditional Ayurvedic Treatments',
-    'Body wraps',
-    'Medi-spa',
-    'Thermal/Mineral Springs Spa',
-    'Sweet Dreams spa',
-    'Serenity Spa'
+export class BeautySpaListComponent implements OnInit {
+ 
+  beautySpaList: any;
+  
+  constructor(private beautyspaService: BeautySpaService) { }
+  ngOnInit(): void {
+    this.getbeautySpa();
+  }
+  getbeautySpa(): void {
+    this.beautyspaService.getbeautySpa().subscribe(
+      data => {
+        this.beautySpaList = data.body;
+        console.log(data.body);
+         
+        localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));
+
+      },
+      error => {
+        console.error('Error fetching doctors:', error);
+      }
+    );
+  }
+images: string[] = [
+    
+    '../../../../../assets/beautyspa-coverimg.jpg',
   ];
+
 }
+

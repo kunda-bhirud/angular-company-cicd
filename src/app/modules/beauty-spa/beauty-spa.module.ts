@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { BeautySpaRoutingModule } from './beauty-spa-routing.module';
 import { BeautySpaListComponent } from './components/beauty-spa-list/beauty-spa-list.component';
+import { BeautySpaService } from './services/beauty-spa.service';
 
 @NgModule({
   declarations: [BeautySpaListComponent],
@@ -13,7 +14,9 @@ import { BeautySpaListComponent } from './components/beauty-spa-list/beauty-spa-
   exports:
   [
     CommonModule,
-    BeautySpaRoutingModule
-  ]
+    BeautySpaRoutingModule,
+    BeautySpaListComponent
+  ],
+  providers: [BeautySpaService],
 })
 export class BeautySpaModule { }
