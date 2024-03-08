@@ -2,19 +2,23 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DoctorsRoutingModule } from './doctors-routing.module';
 import { DoctorHomeComponent } from './components/doctor-home/doctor-home.component';
+import { DoctorListComponent } from './components/doctor-list/doctor-list.component';
 
 
 @NgModule({
   declarations: [
-    DoctorHomeComponent
+    DoctorHomeComponent,
+   DoctorListComponent,
+ 
   ],
   imports: [
     CommonModule,
-    DoctorsRoutingModule
+    DoctorsRoutingModule,
   ],
   exports:[
     CommonModule,
     DoctorsRoutingModule
   ]
+  
 })
 export class DoctorsModule { }

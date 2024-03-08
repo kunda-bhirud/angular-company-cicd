@@ -11,6 +11,7 @@ const routes: Routes = [
   {
     path: 'doctors',
     loadChildren: () => import('./modules/doctor/doctors.module').then(m => m.DoctorsModule)
+    
   },
   {
     path: 'restaurant',

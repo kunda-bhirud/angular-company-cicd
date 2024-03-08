@@ -6,10 +6,16 @@ import { DoctorHomeComponent } from './components/doctor-home/doctor-home.compon
 
 const routes: Routes = [
   {
-    path: '', component: DoctorHomeComponent
+    path: '', component: DoctorHomeComponent,pathMatch: 'full'
   },
   {
-    path: 'doctorlist', component: DoctorListComponent
+    path: 'doctorlist', component: DoctorListComponent,
+  },
+  {
+    path: 'cardiologistList', component: DoctorListComponent 
+  },
+  {
+     path: 'doctor-home', component: DoctorHomeComponent 
   },
   {
     path: 'doctordetails', component: DoctorDetailsComponent
@@ -21,3 +27,6 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class DoctorsRoutingModule { }
+
+
+

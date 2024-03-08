@@ -16,6 +16,8 @@ import { AdvertisementComponent } from './shared/components/advertisement/advert
 import { HomeComponent } from './shared/components/home/home.component';
 import { HttpClientModule } from '@angular/common/http';
 import { DoctorsService } from './services/doctors.service';
+import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
+import { DoctorCategoryService } from './modules/doctor/services/doctor-category.service';
 @NgModule({
   declarations: [
     AppComponent,
@@ -35,9 +37,10 @@ import { DoctorsService } from './services/doctors.service';
     AppRoutingModule,
     FormsModule,
     CommonModule,
-    HttpClientModule
+    HttpClientModule,
+    DoctorsRoutingModule
   ],
-  providers: [DoctorsService],
+  providers: [DoctorsService,DoctorCategoryService],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -1,0 +1,23 @@
+    <!-- <div class="cardiologistHome">
+    <div *ngFor="let cardiologist of cardiologistList" class="cardiologist-item">
+      <p>{{ cardiologist.id}}</p>
+      <p>{{ cardiologist.name}}</p>
+      <p>{{ cardiologist.specialization}}</p>
+    </div>
+</div> -->
+
+<div *ngIf="doctorCategory" class="doctor-category">
+  <div *ngFor="let doctor of doctorCategory" class="doctor-category-item">
+    <h5>{{ doctor.hospital_name }}</h5>
+    <p><b>{{ doctor.doctor_name }}</b></p>
+    <!-- <p>{{ doctor.qualification }}</p>
+    <p>{{ doctor.image1?.url }}</p>
+    <p>{{ doctor.image2?.url}}</p> -->
+  </div>
+</div>
+
+<!-- <div *ngIf="doctorCategory">
+  <div *ngFor="let doctor of doctorCategory; let i = index" class="doctor-item">
+    <p>{{ doctor }}</p>
+  </div>
+</div> -->
