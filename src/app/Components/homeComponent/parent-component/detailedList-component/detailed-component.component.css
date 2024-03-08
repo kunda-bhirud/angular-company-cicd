@@ -1,0 +1,54 @@
+/* details.component.css */
+
+.details-container .specialization-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.details-container .specialization-box {
+    position: relative;
+    /* top: 40%; */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    height: 5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Adjust as needed */
+    border: 1px solid rgba(222, 218, 218, 0.78);
+    /* filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.25)); */
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    padding: 0 20px; /* Adjust padding */
+    font-family: 'Arimo', sans-serif;
+    font-size: 18px;
+    text-align: center;
+    margin-top: 5%;
+}
+
+p {
+    margin: 5px 0;
+}
+
+/* Styling for Type, ID, and Name */
+.details-container > p {
+    font-weight: bold;
+}
+
+/* Styling for Specialization and Field */
+.details-container .specialization,
+.details-container .field {
+    color: #007bff;
+    /* Adjust the color as needed */
+}
+
+/* Styling for Experience */
+.details-container .experience {
+    font-style: italic;
+}
+
+/* Styling for ng-container */
+.details-container ng-container {
+    margin-top: 10px;
+}

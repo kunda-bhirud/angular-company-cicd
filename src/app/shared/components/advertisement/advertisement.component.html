@@ -1,3 +1,4 @@
+
 <div class="slideshow-container">
     <div class="slideshow-slide" *ngFor="let image of images; let i = index" [class.active]="i === currentIndex">
       <img class="slideshow-image" [src]="image.url" alt="Slide {{i}}">
@@ -7,3 +8,4 @@
     <a class="next" (click)="nextSlide()">&#10095;</a>
   </div>
   
+

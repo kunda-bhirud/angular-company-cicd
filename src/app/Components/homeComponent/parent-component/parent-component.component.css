@@ -1,0 +1,31 @@
+/* src/app/parent/app-parent.component.css */
+.child-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Adjust the number of items in a row */
+  gap: 15px;
+}
+
+.child-item {
+  text-align: center;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  /* background-color: black; */
+  overflow: hidden;
+}
+
+.child-item img {
+  max-width: 100%;
+  height: auto;
+  max-height: 150px;
+  margin-bottom: 10px;
+}
+
+.child-item a{
+  text-decoration: none;
+}
+
+.child-item p {
+  color: black;
+  margin: 0;
+}
+
