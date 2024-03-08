@@ -1,16 +1,15 @@
-<!-- <div class="doctorHome">
-    <div *ngFor="let doctor of doctorsList" class="doctor-item">
-      <p>{{ doctor.name}}</p>
-    </div>
-  </div>
-   -->
+<div class="doctor-cover-image">
 
-<!-- doctor-home.component.html -->
+  <img [src]="images" alt="doctor-cover-image">
+
+</div>
 <div class="doctorHome" *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors">
   <div *ngFor="let doctor of doctorsList" class="doctor-item">
     <p>{{ doctor.name}}</p>
   </div>
 </div>
 <ng-template #loadingDoctors class="doctors-loading">
-  <p>Loading doctors...</p>
+  <div class="spinner">
+    <p>Loading Doctors...</p>
+  </div>
 </ng-template>
