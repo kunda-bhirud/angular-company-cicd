@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { DoctorsService } from '../../../../services/doctors.service';
+import { DoctorsService } from '../../services/doctors.service';
 
 @Component({
   selector: 'app-doctor-home',
