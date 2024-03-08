@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
 
@@ -10,11 +9,17 @@ import { DoctorsService } from '../../services/doctors.service';
 export class DoctorHomeComponent implements OnInit {
   doctorsList: any;
 
-
   constructor(private doctorsService: DoctorsService) {}
 
   ngOnInit(): void {
-    this.getDoctors();
+    const storedData = localStorage.getItem('doctorsList');
+    if (storedData) {
+      // Data found in localStorage, parse and use it
+      this.doctorsList = JSON.parse(storedData);
+    } else {
+      // Data not found in localStorage, fetch from API
+      this.getDoctors();
+    }
   }
 
   getDoctors(): void {
@@ -22,8 +27,6 @@ export class DoctorHomeComponent implements OnInit {
       data => {
         this.doctorsList = data.body;
         console.log(data.body);
-
-      
         localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
       },
       error => {
@@ -31,8 +34,8 @@ export class DoctorHomeComponent implements OnInit {
       }
     );
   }
+
   images: string[] = [
-    
     '../../../../../assets/doctor-cover-image',
   ];
 }
