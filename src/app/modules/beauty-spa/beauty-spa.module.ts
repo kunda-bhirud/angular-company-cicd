@@ -8,7 +8,7 @@ import { BeautySpaService } from './services/beauty-spa.service';
 @NgModule({
   declarations: [BeautySpaListComponent],
   imports: [
-    CommonModule,
+    CommonModule, 
     BeautySpaRoutingModule
   ],
   exports:

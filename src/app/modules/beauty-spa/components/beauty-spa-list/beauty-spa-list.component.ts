@@ -14,17 +14,15 @@ export class BeautySpaListComponent implements OnInit {
   ngOnInit(): void {
     const storedData = localStorage.getItem('beautySpaList');
     if (storedData) {
-      // Data found in localStorage, parse and use it
       this.beautySpaList = JSON.parse(storedData);
     } else {
-      // Data not found in localStorage, fetch from API
       this.getBeautySpa();
     }
   }
 
   getBeautySpa(): void {
     this.beautySpaService.getbeautySpa().subscribe( 
-      (data: any) => { // Specify the type for 'data'
+      (data: any) => { 
         this.beautySpaList = data.body;
         console.log(data.body);
         localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));

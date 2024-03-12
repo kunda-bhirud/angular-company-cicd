@@ -16,7 +16,7 @@ import { RestaurantService } from './services/restaurant.service';
     CommonModule,
     RestaurantRoutingModule,
     RestaurantListComponent
-  ],
+  ], 
   providers: [RestaurantService],
 })
 export class RestaurantModule { }

@@ -16,6 +16,7 @@ import { SearchComponent } from './shared/components/search/search.component';
 import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
 import { HomeComponent } from './shared/components/home/home.component';
 import { DoctorsService } from './modules/doctor/services/doctors.service';
+
 @NgModule({
   declarations: [
     AppComponent,

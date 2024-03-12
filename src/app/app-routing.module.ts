@@ -20,7 +20,10 @@ const routes: Routes = [
     path: 'beauty-spa',
     loadChildren: () => import('./modules/beauty-spa/beauty-spa.module').then(m => m.BeautySpaModule )
   },
-  
+  {
+    path: 'salon',
+    loadChildren: () => import('./modules/salon/salon.module').then(m => m.SalonModule)
+  },
   {
     path:'addBusiness',
     component: AddBusinessComponent
