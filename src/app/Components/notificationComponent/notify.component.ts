@@ -1,10 +1,16 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-notify',
-  templateUrl: './notify.component.html',
-  styleUrls: ['./notify.component.css']
+  selector: 'app-navbar',
+  templateUrl: './navbar.component.html',
+  styleUrls: ['./navbar.component.css']
 })
-export class NotifyComponent {
+export class NavbarComponent {
+  showNotificationMenu = false;
+  notificationMessages: string[] = ['Notification 1', 'Notification 2', 'Notification 3'];
 
+  toggleNotificationMenu() {
+    this.showNotificationMenu = !this.showNotificationMenu;
+  }
 }
+

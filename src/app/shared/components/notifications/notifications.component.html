@@ -1,1 +1,17 @@
-<p>notifications works!</p>
+ <!-- <div class="notificationHome">
+  <div *ngFor="let notification of notificationList" class="notification-item">
+    <p>{{ notification }}</p>
+  </div>
+</div>  -->
+
+
+<div class="notificationHome">
+  <div *ngFor="let notification of notificationList; let i = index" class="notification-item" (mouseenter)="showCloseIcon[i] = true" (mouseleave)="showCloseIcon[i] = false">
+    <h5>{{ notification.Title }}</h5>
+    <p>{{ notification.Notification }}</p>
+    <span class="close-icon" *ngIf="showCloseIcon[i]" (click)="removeNotification(i)">
+      <i class="fa fa-window-close" aria-hidden="true"></i>
+    </span>
+  </div>
+</div>
+
