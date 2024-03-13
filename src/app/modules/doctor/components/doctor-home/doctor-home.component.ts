@@ -128,7 +128,7 @@ goToDoctorList(arg0: any) {
 throw new Error('Method not implemented.');
 }
   doctorsList: any;
-
+  
 
   constructor(private doctorsService: DoctorsService,private router:Router) {}
 
@@ -157,6 +157,7 @@ throw new Error('Method not implemented.');
       data => {
         console.log(data);
         this.router.navigate(['/doctorlist']);
+        
       },
       error => {
         console.error('Error fetching doctors by specialization:', error);

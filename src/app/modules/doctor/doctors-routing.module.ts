@@ -9,11 +9,10 @@ const routes: Routes = [
     path: '', component: DoctorHomeComponent,pathMatch: 'full'
   },
   {
-    path: 'doctorlist', component: DoctorListComponent,
-  },
- 
+    path: 'doctor-home', component: DoctorHomeComponent 
+ },
   {
-     path: 'doctor-home', component: DoctorHomeComponent 
+    path: 'doctorlist', component: DoctorListComponent,
   },
   {
     path: 'doctordetails', component: DoctorDetailsComponent

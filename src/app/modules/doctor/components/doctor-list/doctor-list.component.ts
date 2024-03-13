@@ -80,22 +80,17 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./doctor-list.component.css']
 })
 export class DoctorListComponent {
-  doctors: any[] = [];
-  
 
+doctorsList: any;
+  doctorList: any[] = [];
   constructor(private route: ActivatedRoute, private doctorService: DoctorsService){}
 
   ngOnInit(): void{
-    this.route.paramMap.subscribe(params =>{
-      const specializationIdString = params.get('specializationId');
-      if (specializationIdString !== null) {
-        const specializationId = +specializationIdString;
-        this.loadDoctors(specializationId);
-      }
-    });
+  this.getSpecialization(1)
   }
-  private loadDoctors(specializationId: number): void{
+  getSpecialization(specializationId: number): void{
     this.doctorService.getDoctorsBySpecialization(specializationId)
-    .subscribe(doctors => this.doctors = doctors)
+    .subscribe(doctors => this.doctorList = doctors)
   }
+  
 }

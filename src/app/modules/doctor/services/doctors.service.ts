@@ -94,7 +94,7 @@ export class DoctorsService {
     'x-api-key':'Qu26keZtFV5Denwn7olEu2seDjGwxHW623tBa1tW',
     
   })
-  SpecializationId: any;
+  SpecializationList: any;
 
   constructor(private http: HttpClient) { }
 
