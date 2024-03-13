@@ -1,10 +1,13 @@
-<div class="doctor-cover-image">
+
+
+ <!-- <div class="doctor-cover-image">
   <img [src]="images" alt="doctor-cover-image">
 </div>
 
 <div class="doctorHome" *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors">
   <div *ngFor="let doctor of doctorsList" class="doctor-item">
     <p (click)="goToDoctorList(doctor.name)">{{ doctor.name}}</p>
+    <p>{{doctor.name}}</p>
   </div>
 </div>
 
@@ -12,5 +15,21 @@
   <div class="spinner">
     <p>Loading Doctors...</p>
   </div>
-</ng-template>
+</ng-template> -->
 
+<div class="doctor-cover-image">
+
+  <img [src]="images" alt="doctor-cover-image">
+
+</div>
+<div class="doctorHome" *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors">
+  <div *ngFor="let doctor of doctorsList" class="doctor-item">
+    <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name}}</p>
+   
+  </div>
+</div>
+<ng-template #loadingDoctors class="doctors-loading">
+  <div class="spinner">
+    <p>Loading Doctors...</p>
+  </div>
+</ng-template>

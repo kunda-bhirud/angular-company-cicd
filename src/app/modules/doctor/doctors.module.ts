@@ -9,11 +9,13 @@ import { DoctorListComponent } from './components/doctor-list/doctor-list.compon
   declarations: [
     DoctorHomeComponent,
    DoctorListComponent,
+   
  
   ],
   imports: [
     CommonModule,
     DoctorsRoutingModule,
+    
   ],
   exports:[
     CommonModule,

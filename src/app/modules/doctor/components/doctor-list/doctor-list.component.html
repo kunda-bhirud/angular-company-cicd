@@ -6,15 +6,27 @@
     </div>
 </div> -->
 
-<div *ngIf="doctorCategory" class="doctor-category">
+<!-- <div *ngIf="doctorCategory" class="doctor-category">
   <div *ngFor="let doctor of doctorCategory" class="doctor-category-item">
     <h5>{{ doctor.hospital_name }}</h5>
     <p><b>{{ doctor.doctor_name }}</b></p>
-    <!-- <p>{{ doctor.qualification }}</p>
+    <p>{{ doctor.qualification }}</p>
     <p>{{ doctor.image1?.url }}</p>
-    <p>{{ doctor.image2?.url}}</p> -->
+    <p>{{ doctor.image2?.url}}</p>
   </div>
+</div> -->
+<div *ngIf="doctors">
+  <h2>Doctors List</h2>
+  <ul>
+    <li *ngFor="let doctor of doctors">
+      <div>
+        <h3>{{ doctor.name}}</h3>
+      </div>
+    </li>
+  </ul>
 </div>
+
+
 
 <!-- <div *ngIf="doctorCategory">
   <div *ngFor="let doctor of doctorCategory; let i = index" class="doctor-item">

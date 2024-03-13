@@ -15,9 +15,9 @@ import { SearchComponent } from './shared/components/search/search.component';
 import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
 import { HomeComponent } from './shared/components/home/home.component';
 import { HttpClientModule } from '@angular/common/http';
-import { DoctorsService } from './services/doctors.service';
+
 import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
-import { DoctorCategoryService } from './modules/doctor/services/doctor-category.service';
+// import { DoctorCategoryService } from './modules/doctor/services/doctor-category.service';
 @NgModule({
   declarations: [
     AppComponent,
@@ -40,7 +40,7 @@ import { DoctorCategoryService } from './modules/doctor/services/doctor-category
     HttpClientModule,
     DoctorsRoutingModule
   ],
-  providers: [DoctorsService,DoctorCategoryService],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -11,9 +11,7 @@ const routes: Routes = [
   {
     path: 'doctorlist', component: DoctorListComponent,
   },
-  {
-    path: 'cardiologistList', component: DoctorListComponent 
-  },
+ 
   {
      path: 'doctor-home', component: DoctorHomeComponent 
   },
