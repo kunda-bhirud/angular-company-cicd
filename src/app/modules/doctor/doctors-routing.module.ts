@@ -12,11 +12,11 @@ const routes: Routes = [
     path: 'doctor-home', component: DoctorHomeComponent 
  },
   {
-    path: 'doctorlist', component: DoctorListComponent,
+    path: 'doctorlist/:specializationId', component: DoctorListComponent,
   },
   {
     path: 'doctordetails', component: DoctorDetailsComponent
-  }
+  },
 ];
 
 @NgModule({
