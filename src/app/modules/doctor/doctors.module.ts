@@ -23,4 +23,6 @@ import { DoctorListComponent } from './components/doctor-list/doctor-list.compon
   ]
   
 })
-export class DoctorsModule { }
+export class DoctorsModule { 
+
+}

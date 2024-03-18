@@ -1,17 +1,16 @@
-<!-- doctor-list.component.html -->
 
-<div class="doctor-Home" *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors" >
+ <div class="doctorHome" *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors" >
   <div *ngFor="let doctor of doctorsList" class="doctor-item">
     <h5>{{ doctor.hospital_name }}</h5>
     <p><b>{{ doctor.doctor_name }}</b></p>
     <p>{{ doctor.qualification }}</p>
-    <p>{{ doctor.image1?.url }}</p>
-    <p>{{ doctor.image2?.url}}</p>
- 
+    <p>{{ doctor.image1 }}</p>
+    <p>{{ doctor.image2 }}</p>
   </div>
 </div>
+
 <ng-template #loadingDoctors class="doctors-loading">
   <div class="spinner">
-    <p>Loading Doctors...</p>
+    
   </div>
-</ng-template>
+</ng-template> 
