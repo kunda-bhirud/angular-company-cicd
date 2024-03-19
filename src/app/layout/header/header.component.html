@@ -5,25 +5,32 @@
     <div class="nav-links">
         <ul>
             <li><a routerLink="/">Home</a></li>
-            <li><a routerLink="/notifications">Notifications</a></li>
+            <li>
+                <a routerLink="/notifications" (click)="notificationClicked()">
+                    Notifications
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-badge">{{ notificationCount }}</span>
+                </a>
+            </li>
             <li><a routerLink="/news">News</a></li>
             <li><a routerLink="/userProfile">User</a></li>
         </ul>
     </div>
 </div>
 <div class="top-bar">
-     <div class="askMe-logo">
+    <div class="askMe-logo">
         <img src="../../../assets/AskMeIcon.png" alt="ASKME LOGO">
-     </div>
-     <div class="add-business-button">
+    </div>
+    <div class="add-business-button">
         <a routerLink="/addBusiness">Business&nbsp;<i class="fa-regular fa-square-plus"></i></a>
-     </div>
+    </div>
 </div>
 <div class="tapbar">
     <div class="tapbar-icons">
-        <a  routerLink="/"><i class="fa-solid fa-house"></i></a>
-        <a  routerLink="/notifications"><i class="fa-solid fa-bell"></i></a>
-        <a  routerLink="/news"><i class="fa-solid fa-newspaper"></i></a>
-        <a  routerLink="/userProfile"><i class="fa-solid fa-user"></i></a>
+        <a routerLink="/"><i class="fa-solid fa-house"></i></a>
+        <a routerLink="/notifications"><i class="fa-solid fa-bell"></i></a>
+        <a routerLink="/news"><i class="fa-solid fa-newspaper"></i></a>
+        <a routerLink="/userProfile"><i class="fa-solid fa-user"></i></a>
     </div>
 </div>
+
