@@ -1,7 +1,8 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
 import { ActivatedRoute } from '@angular/router';
+import { Subscription, interval } from 'rxjs';
 
 @Component({
   selector: 'app-doctor-list',
@@ -12,6 +13,10 @@ export class DoctorListComponent implements OnInit {
   doctorsList: any;
   doctorId: any;
 
+  @Input() images: { url: string }[] = [];
+  currentIndex = 0;
+  private intervalSubscription: Subscription | undefined;
+  
   constructor(private route: ActivatedRoute, private doctorService: DoctorsService) { }
 
   ngOnInit(): void {
@@ -23,6 +28,7 @@ export class DoctorListComponent implements OnInit {
         this.getDoctors();
       }
     });
+    this.startAutoScroll();
   }
 
   getDoctors(): void {
@@ -48,4 +54,30 @@ export class DoctorListComponent implements OnInit {
       }
     );
   }
+
+  ngOnDestroy() {
+    this.stopAutoScroll();
+  }
+
+  startAutoScroll() {
+    this.intervalSubscription = interval(5000).subscribe(() => {
+      this.nextSlide();
+    });
+  }
+
+  stopAutoScroll() {
+    if (this.intervalSubscription) {
+      this.intervalSubscription.unsubscribe();
+    }
+  }
+
+  nextSlide() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+
+  prevSlide() {
+    this.currentIndex = this.currentIndex > 0 ? this.currentIndex - 1 : this.images.length - 1;
+  }
+
+
 }

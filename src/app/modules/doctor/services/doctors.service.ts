@@ -17,6 +17,7 @@ export class DoctorsService {
     'x-api-key':'Qu26keZtFV5Denwn7olEu2seDjGwxHW623tBa1tW',
   })
 
+  
   constructor(private http: HttpClient) { }
 
   getDoctors(): Observable<any> {
