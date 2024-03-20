@@ -1,4 +1,4 @@
-<div class="navbar">
+ <div class="navbar">
     <div class="navbar-logo">
         <img src="../../../assets/AskMeIcon.png" alt="ASKME LOGO">
     </div>
@@ -7,9 +7,8 @@
             <li><a routerLink="/">Home</a></li>
             <li>
                 <a routerLink="/notifications" (click)="notificationClicked()">
-                    Notifications
-                    <i class="fa-solid fa-bell"></i>
-                    <span class="notification-badge">{{ notificationCount }}</span>
+                    Notifications&nbsp;<i class="fa-solid fa-bell"></i>
+                    <span *ngIf="notificationCount > 0" class="notification-badge">{{ notificationCount }}</span>
                 </a>
             </li>
             <li><a routerLink="/news">News</a></li>
@@ -33,4 +32,3 @@
         <a routerLink="/userProfile"><i class="fa-solid fa-user"></i></a>
     </div>
 </div>
-
