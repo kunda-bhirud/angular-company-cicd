@@ -1,4 +1,3 @@
-
 .doctorHome {
     width: 65%;
     min-height: auto;
@@ -32,13 +31,11 @@
     position: relative;
   }
   
-  .prev,
-  .next {
+  .prev {
     cursor: pointer;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
     color: white;
     padding: 10px;
     border-radius: 20%;
@@ -49,12 +46,11 @@
     left: 1.4rem; 
   }
   
-  .next {
+  /* .next {
     right: 0.4rem;
-  }
+  } */
   
-  .prev:hover,
-  .next:hover {
+  .prev:hover {
     background-color: rgba(0, 0, 0, 0.7);
   }
   
@@ -76,40 +72,37 @@
   
   @media (min-width: 768px) and (max-width: 1024px) {
     .doctor-item {
-        flex-direction: row;
-      }
-      .carousel-container {
-        width: 100%; 
-      }
-    
-      .prev {
-        left: 5px; 
-      }
-    
-      .next {
-        right: 5px; 
-      }
+      flex-direction: row;
+      height: 15vh;
+    }
+    .doctorHome{
+      width: 70%;
+    }
   }
+  
   @media (max-width: 767px) {
-      .doctor-item {
-        width: 100%; 
-      }
-    
-      .carousel-container {
-        width: 100%; 
-      }
-    
-      .prev {
-        left: 5px; 
-      }
-    
-      .next {
-        right: 5px; 
-      }
-      .carousel-inner {
-        max-height: 22vh;
-      }
-      .doctor-details {
-        flex-wrap: wrap;
-      }
+    .doctor-item {
+      width: 90%; 
+      margin: 1%; 
+      height: auto;
+    }
+    .doctorHome{
+      width: 100%;
+    }
+    .carousel-container {
+      width: 50%; 
+    }
+  
+    .carousel-inner {
+      max-height: initial; 
+    }
+  
+    /* .carousel-item {
+      margin: 13px 15px 0px 20px; 
+    }
+   */
+    .doctor-details{
+      padding: 10px;
+    }
   }
+  
