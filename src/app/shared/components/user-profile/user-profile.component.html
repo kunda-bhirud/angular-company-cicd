@@ -1,1 +1,22 @@
-<p>user-profile works!</p>
+<main>
+    
+</main>
+<aside [ngClass]="{'open': isSidebarOpen}">
+    <button (click)="toggleSidebar()">X</button>
+    <h2>User</h2>
+    <!-- <a href="/view-profile.component" target="_blank">Click to user Profile</a> -->
+    <a routerLink="/view-profile" (click)="toggleSidebar()">Click to user Profile</a>
+    <hr>
+    <p>Favorites</p>
+    <p>Saved</p>
+    <p>Edit</p>
+    <p>My Transactions</p>
+    <p>Change Language</p>
+    <hr>
+    <p>Notifications</p>
+    <p>Customer Service</p>
+    <hr>
+    <p>Invester Relations</p>
+    <hr>
+    <p>Policy</p> 
+</aside>

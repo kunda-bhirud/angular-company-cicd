@@ -17,6 +17,7 @@ import { HomeComponent } from './shared/components/home/home.component';
 import { HttpClientModule } from '@angular/common/http';
 
 import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
+import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
 // import { DoctorCategoryService } from './modules/doctor/services/doctor-category.service';
 @NgModule({
   declarations: [
@@ -31,6 +32,7 @@ import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
     SearchComponent,
     AdvertisementComponent,
     HomeComponent,
+    ViewProfileComponent,
   ],
   imports: [
     BrowserModule,
