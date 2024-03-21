@@ -1,5 +1,5 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NotificationService } from 'src/app/shared/components/notification.service';
 
 @Component({
@@ -8,7 +8,7 @@ import { NotificationService } from 'src/app/shared/components/notification.serv
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
-  notificationC  @Input() currentUrl: string = '';
+  notificationCount: number = 0;
   @Input() currentUrl: string = '';
 
   toggleSidebar: any;

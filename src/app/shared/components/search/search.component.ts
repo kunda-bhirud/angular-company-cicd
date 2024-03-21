@@ -29,10 +29,8 @@ export class SearchComponent implements OnInit {
   isListening: boolean = false;
 
   Services: string[] = ['Restaurants', 'Hospitals', 'Salons', 'Hotels', 'Pharmacies', 'Grocery Stores', 'Cinemas', 'Banks', 'Gas Stations', 'Shopping Malls'];
-notificationList: any;
+  notificationList: any;
 
-  constructor() { }
-  Services: string[] = ['Doctors', 'Restaurant', 'Beauty Spa', 'Salon'];
 
   constructor(private http: HttpClient, private router: Router, private zone: NgZone) { }
 
