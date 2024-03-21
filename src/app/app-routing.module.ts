@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { DoctorsModule } from './modules/doctor/doctors.module';
 import { AddBusinessComponent } from './shared/components/add-business/add-business.component';
 import { UserProfileComponent } from './shared/components/user-profile/user-profile.component'
 import { NewsComponent } from './shared/components/news/news.component';

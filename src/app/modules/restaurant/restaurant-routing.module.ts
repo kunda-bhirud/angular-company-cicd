@@ -8,10 +8,10 @@ const routes: Routes = [
     path: '', component: RestaurantListComponent
   },
   {
-    path: 'Restaurantlist', component: RestaurantListComponent
+    path: 'restaurantlist', component: RestaurantListComponent
   },
   {
-    path: 'Restaurandetails', component: RestauranDetailsComponent
+    path: 'restaurandetails', component: RestauranDetailsComponent
   }
 ];
  

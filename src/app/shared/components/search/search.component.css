@@ -14,8 +14,28 @@
 }
 
 .location {
-  width: 30%;
+  /* width: 30%; */
+  position: relative; /* Ensure positioning context for absolute positioning */
 }
+
+.location button {
+  /* width: 100%; */
+  padding: 12px 40px 12px 10px; 
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+  transition: box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.location button:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+.location button:focus {
+  outline: none; /* Remove default focus outline */
+}
+
 
 .search-bar input:hover, .location input:hover {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
@@ -64,24 +84,43 @@
   background-color: #f0f0f0;
 }
 
+.active {
+  color: red;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.2);
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1024px) {
-  .combined-search {
-    flex-direction: row;
-    align-items: center;
-  }
-  .location{
+  /* .location {
     width: 20%;
+  } */
+  .search-bar {
+    width: calc(80% - 40px); /* Adjust based on button width */
   }
-  .search-bar input, .location input {
+  .location input,
+  .search-bar input,
+  .location button,
+  .search-bar button {
     font-size: 14px;
   }
 }
 
 @media (max-width: 767px) {
-  .search-bar{
+  .search-bar {
     width: 100%;
   }
-  .search-bar input, .location input {
+  .location input,
+  .search-bar input,
+  .location button,
+  .search-bar button {
     font-size: 12px;
   }
 }

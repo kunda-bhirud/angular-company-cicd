@@ -1,19 +1,21 @@
 <div class="combined-search">
-  <div class="location" >
-    <input type="text" [(ngModel)]="citySearchQuery" (input)="onCitySearch()" placeholder="Mumbai...">
-    <ul *ngIf="showCitySuggestions && cityAutocompleteSuggestions.length > 0" class="autocomplete">
-      <li *ngFor="let suggestion of cityAutocompleteSuggestions" (click)="selectCitySuggestion(suggestion)">{{ suggestion }}</li>
-    </ul>
+  <div class="location">
+    <button *ngIf="!locationClicked" (click)="getCurrentLocation()">Location </button>
+    <input *ngIf="locationClicked" type="text" [(ngModel)]="currentLocation" placeholder="Current Location"
+      [disabled]="loading">
   </div>
 
-  <div class="search-bar" >
-    <input type="text" [(ngModel)]="serviceSearchQuery" (input)="onServiceSearch()" placeholder="Search for Restaurants near me...">
+  <div class="search-bar">
+    <input type="text" [(ngModel)]="serviceSearchQuery" (keydown.enter)="onEnterKeyPressed($event)"
+      (input)="onServiceSearch()" placeholder="{{ placeholderText }}">
+
     <div class="search-icons">
       <i class="fas fa-search"></i>
-      <i class="fas fa-microphone"></i>
+      <i class="fas fa-microphone" [ngClass]="{'active': isListening}" (click)="toggleVoiceRecognition()"></i>
     </div>
     <ul *ngIf="showServiceSuggestions && serviceAutocompleteSuggestions.length > 0" class="autocomplete">
-      <li *ngFor="let suggestion of serviceAutocompleteSuggestions" (click)="selectServiceSuggestion(suggestion)">{{ suggestion }}</li>
+      <li *ngFor="let suggestion of serviceAutocompleteSuggestions" (click)="selectServiceSuggestion(suggestion)">{{
+        suggestion }}</li>
     </ul>
   </div>
 </div>
