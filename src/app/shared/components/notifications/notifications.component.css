@@ -1,0 +1,134 @@
+/* .notificationHome {
+  position: relative;
+  width: 90%;
+  min-height: auto;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+  padding: 2rem 10px;
+}
+
+.notification-item {
+  width: 90%;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  padding-left: 20px;
+  transition: transform 0.3s ease;
+} */
+
+.notificationHome {
+  position: relative;
+  width: 90%;
+  min-height: auto;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+  padding: 2rem 0; /* Adjusted padding for top and bottom */
+  z-index: 0;
+}
+
+.notification-item {
+  width: 100%; /* Adjusted width for responsiveness */
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 20px; /* Adjusted padding for all sides */
+  transition: transform 0.3s ease;
+  z-index: 0;
+}
+
+
+
+.notification-item:hover {
+  transform: scale(1.03);
+}
+
+.notification-item .close-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  color: red;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.5em;
+}
+
+.notification-item p {
+  margin: 1rem 0px !important;
+  padding: 0px 10px;
+  text-align: center;
+}
+
+.notification-item.alert {
+  background-color: #dc3545;
+  padding: 0.5rem 20px;
+}
+
+.notification-item.warning {
+  background-color: #ffc107;
+  padding: 0.5rem 20px;
+}
+
+.notification-item.info {
+  background-color: #17a2b8;
+  padding: 0.5rem 20px;
+}
+
+.notification-item.success {
+  background-color: #28a745;
+  padding: 0.5rem 20px;
+}
+.notification-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+/* .notification-counter {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+.count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.7em;
+} */

@@ -1,1 +1,14 @@
-<p>Notifications</p>
+<nav class="navbar">
+    <!-- Your other navbar items here -->
+  
+    <div class="notification-wrapper">
+      <button (click)="toggleNotificationMenu()" class="notification-button">
+        Notifications
+      </button>
+      <div *ngIf="showNotificationMenu" class="notification-menu">
+        <!-- Display notifications in one line -->
+        <div class="notification-message" *ngFor="let message of notificationMessages">{{ message }}</div>
+      </div>
+    </div>
+  </nav>
+  

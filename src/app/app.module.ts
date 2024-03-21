@@ -20,6 +20,7 @@ import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
 import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
 // import { DoctorCategoryService } from './modules/doctor/modules/doctor/services/doctor-category.service';
 
+import { NotificationService } from './shared/components/notification.service';
 @NgModule({
   declarations: [
     AppComponent,
