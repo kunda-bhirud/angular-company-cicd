@@ -5,11 +5,13 @@ import { UserProfileComponent } from './shared/components/user-profile/user-prof
 import { NewsComponent } from './shared/components/news/news.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
 import { HomeComponent } from './shared/components/home/home.component';
+import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
 
 const routes: Routes = [
   {
     path: 'doctors',
     loadChildren: () => import('./modules/doctor/doctors.module').then(m => m.DoctorsModule)
+    
   },
   {
     path: 'restaurant',
@@ -30,6 +32,10 @@ const routes: Routes = [
   {
     path:'userProfile',
     component: UserProfileComponent
+  },
+  { 
+    path: 'view-profile', 
+    component: ViewProfileComponent 
   },
   {
     path:'news',

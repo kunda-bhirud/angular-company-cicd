@@ -1,0 +1,22 @@
+<div class="head">
+    <div class="search-bar">
+      <input type="text" placeholder="Search..">
+    </div>
+    <div class="user-list">
+      <p>User</p>
+      <select [(ngModel)]="selectedItem">
+        <option *ngFor="let item of items" [value]="item">{{ item }}</option>
+      </select>
+    </div>
+</div>
+<div class="container">
+    <img class="profile-image" src="../../../../../assets/Vaibhav image.jpg" alt="Profile Image">
+</div>
+<div class="follow-section">
+    <div class="follow-button">
+      <button>Follow</button>
+    </div>
+    <div class="post-section">
+      <p>No post available here.</p>
+    </div>
+</div>

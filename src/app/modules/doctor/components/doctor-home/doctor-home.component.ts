@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-doctor-home',
@@ -9,7 +10,7 @@ import { DoctorsService } from '../../services/doctors.service';
 export class DoctorHomeComponent implements OnInit {
   doctorsList: any;
 
-  constructor(private doctorsService: DoctorsService) {}
+  constructor(private doctorsService: DoctorsService, private router: Router) {}
 
   ngOnInit(): void {
     const storedData = localStorage.getItem('doctorsList');
@@ -27,12 +28,17 @@ export class DoctorHomeComponent implements OnInit {
       data => {
         this.doctorsList = data.body;
         console.log(data.body);
+        
         localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
       },
       error => {
         console.error('Error fetching doctors:', error);
       }
     );
+  }
+
+  loadDoctors(id: number): void {
+        this.router.navigate(['/doctorlist', id]);
   }
 
   images: string[] = [

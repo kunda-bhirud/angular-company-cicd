@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
@@ -8,20 +7,35 @@ import { catchError } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class DoctorsService {
-  private url = "https://jjpty5y8f3.execute-api.us-east-1.amazonaws.com/devStage/getSpecialization";
+  private doctorsUrl = "https://jjpty5y8f3.execute-api.us-east-1.amazonaws.com/devStage/getSpecialization";
   private headers = new HttpHeaders({
     'x-api-key': 'xzHachJqBw1QfLqjanC8eGvAagry8vW8G2CHmCcd',
   });
 
-  constructor(private http: HttpClient) {}
+  private hospitalUrl =  "https://7an35j28de.execute-api.us-east-1.amazonaws.com/devStage/getHospitalInfo?Specialization_id=";
+  private hospitalkey = new HttpHeaders({
+    'x-api-key':'Qu26keZtFV5Denwn7olEu2seDjGwxHW623tBa1tW',
+  })
+
+  
+  constructor(private http: HttpClient) { }
 
   getDoctors(): Observable<any> {
-    return this.http.get<any>(this.url, { headers: this.headers }).pipe(
+    return this.http.get<any>(this.doctorsUrl, { headers: this.headers }).pipe(
       catchError(error => {
-        
         console.error('Error fetching doctors:', error);
         return throwError(error);
       })
     );
   }
+
+  getDoctorsBySpecialization(specializationId: number): Observable<any> {
+    const url = `${this.hospitalUrl}${specializationId}`;
+    return this.http.get<any>(url, { headers: this.hospitalkey }).pipe(
+      catchError(error => {
+        console.error('Error fetching doctors by specialization:', error);
+        return throwError(error);
+      })
+    );
+  } 
 }

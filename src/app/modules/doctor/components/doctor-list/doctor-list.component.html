@@ -1,0 +1,33 @@
+
+<div class="doctorHome" *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors">
+  <div *ngFor="let doctor of doctorsList" class="doctor-item">
+    <div class="carousel-container">
+      <div id="carousel{{ doctor.id }}" class="carousel slide" data-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img [src]="doctor.image1" class="d-block w-80" alt="Image 1">
+          </div>
+          <div class="carousel-item">
+            <img [src]="doctor.image2" class="d-block w-80" alt="Image 2">
+          </div>
+          <div class="carousel-item">
+            <img [src]="doctor.image3" class="d-block w-80" alt="Image 3">
+          </div>
+        </div>
+      
+        <a class="prev" (click)="prevSlide()">&#10094;</a>
+        <!-- <a class="next" (click)="nextSlide()">&#10095;</a> -->
+
+      </div>
+    </div>
+    <div class="doctor-details">
+      <h5>{{ doctor.hospital_name }}</h5>
+      <p><b>{{ doctor.doctor_name }}</b></p>
+      <p>{{ doctor.qualification }}</p>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingDoctors class="doctors-loading">
+  <div class="spinner"></div>
+</ng-template>

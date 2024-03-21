@@ -15,7 +15,10 @@ import { NotificationsComponent } from './shared/components/notifications/notifi
 import { SearchComponent } from './shared/components/search/search.component';
 import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
 import { HomeComponent } from './shared/components/home/home.component';
-import { DoctorsService } from './modules/doctor/services/doctors.service';
+
+import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
+import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
+// import { DoctorCategoryService } from './modules/doctor/modules/doctor/services/doctor-category.service';
 
 @NgModule({
   declarations: [
@@ -30,14 +33,17 @@ import { DoctorsService } from './modules/doctor/services/doctors.service';
     SearchComponent,
     AdvertisementComponent,
     HomeComponent,
+    ViewProfileComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    HttpClientModule
+    CommonModule,
+    HttpClientModule,
+    DoctorsRoutingModule
   ],
-  providers: [DoctorsService],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
