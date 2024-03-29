@@ -16,6 +16,8 @@ export class DoctorListComponent implements OnInit {
   @Input() images: { url: string }[] = [];
   currentIndex = 0;
   private intervalSubscription: Subscription | undefined;
+  router: any;
+doctors: any;
   
   constructor(private route: ActivatedRoute, private doctorService: DoctorsService) { }
 
@@ -30,7 +32,6 @@ export class DoctorListComponent implements OnInit {
     });
     this.startAutoScroll();
   }
-
   getDoctors(): void {
     this.doctorService.getDoctors().subscribe(
       data => {
@@ -42,7 +43,9 @@ export class DoctorListComponent implements OnInit {
       }
     );
   }
-
+goToDoctorDetails(doctorId: number): void {
+  this.router.navigate(['doctordetails', doctorId]); // Ensure doctorId is not undefined
+}
   getSpecialization(specializationId: number): void {
     this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
       data => {
@@ -64,7 +67,10 @@ export class DoctorListComponent implements OnInit {
       this.nextSlide();
     });
   }
-
+ // In DoctorListComponent
+ viewDoctorDetails(doctorId: number): void {
+  this.router.navigate(['/doctors', doctorId]); // Corrected route navigation
+}
   stopAutoScroll() {
     if (this.intervalSubscription) {
       this.intervalSubscription.unsubscribe();

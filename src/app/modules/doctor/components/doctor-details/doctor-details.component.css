@@ -1,0 +1,43 @@
+.container {
+  margin: 20px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.image-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.image-container img {
+  width: 30%; /* Adjust as needed */
+  border-radius: 5px;
+}
+
+.Details {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.Details h2 {
+  margin-bottom: 10px;
+}
+
+.Details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.Details ul li {
+  margin-bottom: 5px;
+}
+
+.Details p {
+  margin: 5px 0;
+}

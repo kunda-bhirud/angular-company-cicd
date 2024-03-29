@@ -1,1 +1,36 @@
-<p>doctor-details works!</p>
+<div class="container">
+  <div class="image-container">
+    <img src="https://www.keralatourism.org/images/Rejuvenation-Therapy-640x360.jpg" alt="Image 1">
+    <img src="https://images.mid-day.com/images/images/2024/jan/ayurvedichomeremediesmidday1_d.jpg" alt="Image 2">
+    <img src="https://5.imimg.com/data5/WV/TF/WK/GLADMIN-27564070/selection-095-500x500.png" alt="Image 3">
+  </div>
+  
+  <div class="container">
+    <div *ngIf="hospitalDetails && hospitalDetails.length > 0" class="Details">
+        <h2>Hospital Details</h2>
+        <ul>
+          <li *ngFor="let service of hospitalDetails.offered_services">{{ service }}</li>
+        </ul>
+        <ul>
+          <li *ngFor="let facility of hospitalDetails.facilities">{{ facility }}</li>
+        </ul>
+        <ul>
+          <li *ngFor="let treatment of hospitalDetails.treatments">{{ treatment }}</li>
+        </ul>
+        <ul>
+          <li *ngFor="let surgery of hospitalDetails.surgeries">{{ surgery }}</li>
+        </ul>
+  
+        <p>{{ hospitalDetails[0].gmail }}</p>
+        <p>{{ hospitalDetails[0].first_visiting_fees }}</p>
+        <p>{{ hospitalDetails[0].second_visiting_fees }}</p>
+        <p>{{ hospitalDetails[0].another_opening_time }}</p>
+        <p>{{ hospitalDetails[0].another_closing_time }}</p>
+        <ul>
+          <li *ngFor="let payment of hospitalDetails.mode_of_payment">{{ payment }}</li>
+        </ul>
+      </div>
+    </div>
+    
+  
+</div>
