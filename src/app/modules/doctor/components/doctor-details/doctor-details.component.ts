@@ -12,7 +12,9 @@ export class DoctorDetailsComponent implements OnInit {
 
   constructor(private route: ActivatedRoute ,private doctorsService: DoctorsService) { }
 
-
+  parseServices(servicesString: string): string[] {
+    return JSON.parse(servicesString);
+  }
   ngOnInit(): void {
     this.getHospitalDetails(1)
   }
@@ -21,7 +23,8 @@ export class DoctorDetailsComponent implements OnInit {
     this.doctorsService.getHospitalDetails(1).subscribe(
       (data) => {
         this.hospitalDetails = data.body;
-        console.log('Hospital Details:', this.hospitalDetails);
+
+        console.log('Hospital Details:', this.hospitalDetails[0].offered_services);
       },
       (error) => {
         console.error('Error fetching hospital details:', error);

@@ -9,16 +9,16 @@
     <div *ngIf="hospitalDetails && hospitalDetails.length > 0" class="Details">
         <h2>Hospital Details</h2>
         <ul>
-          <li *ngFor="let service of hospitalDetails.offered_services">{{ service }}</li>
+          <li *ngFor="let service of parseServices(hospitalDetails[0].offered_services)">{{ service }}</li>
         </ul>
         <ul>
-          <li *ngFor="let facility of hospitalDetails.facilities">{{ facility }}</li>
+          <li *ngFor="let facility of parseServices(hospitalDetails[0].facilities)">{{ facility }}</li>
         </ul>
         <ul>
-          <li *ngFor="let treatment of hospitalDetails.treatments">{{ treatment }}</li>
+          <li *ngFor="let treatment of parseServices(hospitalDetails[0].treatments)">{{ treatment }}</li>
         </ul>
         <ul>
-          <li *ngFor="let surgery of hospitalDetails.surgeries">{{ surgery }}</li>
+          <li *ngFor="let surgery of parseServices(hospitalDetails[0].surgeries)">{{ surgery }}</li>
         </ul>
   
         <p>{{ hospitalDetails[0].gmail }}</p>
@@ -27,7 +27,7 @@
         <p>{{ hospitalDetails[0].another_opening_time }}</p>
         <p>{{ hospitalDetails[0].another_closing_time }}</p>
         <ul>
-          <li *ngFor="let payment of hospitalDetails.mode_of_payment">{{ payment }}</li>
+          <li *ngFor="let payment of parseServices(hospitalDetails[0].mode_of_payment)">{{ payment }}</li>
         </ul>
       </div>
     </div>
