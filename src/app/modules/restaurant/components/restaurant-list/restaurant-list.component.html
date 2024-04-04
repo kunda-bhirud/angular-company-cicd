@@ -1,3 +1,4 @@
+
 <div class="restaurant-cover-image">
 
   <img [src]="images" alt="restaurant-cover-image">
@@ -5,7 +6,10 @@
 </div>
 <div class="restaurantList" *ngIf="restaurantList && restaurantList.length > 0; else loadingrestaurants">
   <div *ngFor="let item of restaurantList" class="restaurant-item">
+    <img *ngIf="item.icon" [src]="item.icon" alt="item Icon">
+    <i *ngIf="item.icon" [class]="item.icon"></i>
     <p>{{ item.name }}</p>
+    <!-- <p>{{item.icon}}</p> -->
   </div>
 </div>
 
@@ -13,3 +17,4 @@
   <div class="spinner">
   </div>
 </ng-template>
+

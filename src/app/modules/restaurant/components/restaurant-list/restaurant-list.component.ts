@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
 
@@ -9,6 +10,7 @@ import { RestaurantService } from '../../services/restaurant.service';
 export class RestaurantListComponent implements OnInit {
 
   restaurantList: any;
+restaurant: any;
 
   constructor(private restaurantService: RestaurantService) { }
 
@@ -40,3 +42,8 @@ export class RestaurantListComponent implements OnInit {
     '../../../../../assets/restaurant-coverimg.jpg'
   ];
 }
+
+
+
+
+
