@@ -1,11 +1,17 @@
-
-<div class="slideshow-container">
+<div class="slideshow-container"
+     (mousedown)="swipeStart($event)"
+     (touchstart)="swipeStart($event)"
+     (mousemove)="swipeMove($event)"
+     (touchmove)="swipeMove($event)"
+     (mouseup)="swipeEnd()"
+     (touchend)="swipeEnd()">
+  <div class="slideshow-wrapper">
     <div class="slideshow-slide" *ngFor="let image of images; let i = index" [class.active]="i === currentIndex">
       <img class="slideshow-image" [src]="image.url" alt="Slide {{i}}">
     </div>
-  
-    <a class="prev" (click)="prevSlide()">&#10094;</a>
-    <a class="next" (click)="nextSlide()">&#10095;</a>
   </div>
   
-
+  <div class="dots">
+    <span class="dot" *ngFor="let image of images; let i = index" [class.active]="i === currentIndex" (click)="jumpToSlide(i)"></span>
+  </div>
+</div>

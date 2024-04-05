@@ -12,6 +12,7 @@
     
   </div>
   
+<<<<<<< HEAD
   <div class="main">
     <img src="https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph" alt="">
     <div class="details">
@@ -39,6 +40,32 @@
       <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
       <div class="direction-mode">
         <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">Get Directions</a></p>
+=======
+  <div class="container">
+    <div *ngIf="hospitalDetails && hospitalDetails.length > 0" class="Details">
+        <h2>Hospital Details</h2>
+        <ul>
+          <li *ngFor="let service of parseServices(hospitalDetails[0].offered_services)">{{ service }}</li>
+        </ul>
+        <ul>
+          <li *ngFor="let facility of parseServices(hospitalDetails[0].facilities)">{{ facility }}</li>
+        </ul>
+        <ul>
+          <li *ngFor="let treatment of parseServices(hospitalDetails[0].treatments)">{{ treatment }}</li>
+        </ul>
+        <ul>
+          <li *ngFor="let surgery of parseServices(hospitalDetails[0].surgeries)">{{ surgery }}</li>
+        </ul>
+  
+        <p>{{ hospitalDetails[0].gmail }}</p>
+        <p>{{ hospitalDetails[0].first_visiting_fees }}</p>
+        <p>{{ hospitalDetails[0].second_visiting_fees }}</p>
+        <p>{{ hospitalDetails[0].another_opening_time }}</p>
+        <p>{{ hospitalDetails[0].another_closing_time }}</p>
+        <ul>
+          <li *ngFor="let payment of parseServices(hospitalDetails[0].mode_of_payment)">{{ payment }}</li>
+        </ul>
+>>>>>>> b02748918b96ec4eda76b3de52d1bcdea66c2aa2
       </div>
     </div>
     
