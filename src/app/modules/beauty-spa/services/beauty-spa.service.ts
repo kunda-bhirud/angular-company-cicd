@@ -1,27 +1,55 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError, throwError } from 'rxjs';
+import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BeautySpaService {
 
-  private url = "https://x5hi1m4jya.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaSpecialization";
+  private baseurl = "https://x5hi1m4jya.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaSpecialization";
   private headers = new HttpHeaders({
     'x-api-key': 'zSEATIbK6Q4tSQBuivES17VIXJOP4Vmd9mV6qB75',
   });
 
+  private beautyspalisturl = "https://m4bpe99k56.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaInfo?specialization_id=1";
+  private beautyspalistkey = new HttpHeaders({
+    'x-api-key': 'J56Cib77rB9kfDgNO53ws86L3YISlocv2TtHQKck',
+  });
+
+  private beautyspadetailsurl = "https://c1pfhhq9yl.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaDetails?id=1";
+  private beautyspadetailskey = new HttpHeaders({
+    'x-api-key': 'DfoX1qXmiL8onJdG3N7LM2Cf8m5tVj3uaG9UkocT',
+  });
+
   constructor(private http: HttpClient) {}
 
-  getbeautySpa(): Observable<any> {
-    return this.http.get<any>(this.url, { headers: this.headers }).pipe(
+ 
+  getBeautyspaSpecialization(specializationId: number): Observable<any> {
+    return this.http.get<any>(this.beautyspalisturl, { headers: this.beautyspalistkey }).pipe(
       catchError(error => {
-        
-        console.error('Error fetching beautySpa:', error);
+        console.error('Error fetching restaurant specialization:', error);
+        return throwError(error);
+      })
+    );
+  }
+
+  getBeautyspaDetails(restaurantId:number): Observable<any> {
+    return this.http.get<any>(this.beautyspadetailsurl, { headers: this.beautyspadetailskey }).pipe(
+      catchError(error => {
+        console.error('Error fetching restaurant details:', error);
+        return throwError(error);
+      })
+    );
+  }
+
+  getBeautySpaData(): Observable<any> {
+    return this.http.get<any>(this.baseurl, { headers: this.headers }).pipe(
+      catchError(error => {
+        console.error('Error fetching restaurant data:', error);
         return throwError(error);
       })
     );
   }
 }
-

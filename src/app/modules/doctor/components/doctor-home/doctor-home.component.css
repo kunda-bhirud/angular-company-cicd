@@ -1,8 +1,17 @@
 .doctor-cover-image img{
-    min-width: 100%;
-    height: 35vh;
-    margin-bottom: 4rem; 
+    width: 100%;
+    height: 45vh;
+    object-fit: cover;
+    padding: 30px 65px 0px;
+    text-align: center;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+
 }
+.doctor-cover-image {
+    max-width: 100%;
+    height: auto;
+  }
 .doctorHome{
     width: 90%;
     min-height: auto;
@@ -25,48 +34,32 @@
     margin: 1rem 0px !important;
     padding: 0px 10px;
 }  
+/* Centered loading container */
 .doctors-loading {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-.spinner{
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #068de8;
-    animation: spin 1s linear infinite;
-    margin-top: 15%;
-    margin-left: 50%;
+    position: relative; /* Ensure relative positioning for absolute child */
     display: flex;
     justify-content: center;
     align-items: center;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.spinner {
+    height: 100vh; /* Full viewport height */
+  }
+  
+  /* Spinner styles */
+  .spinner {
     width: 50px;
     height: 50px;
-    top: 70%;
     border-radius: 50%;
     border: 4px solid #f3f3f3;
     border-top: 4px solid #3498db;
     animation: spin 1s linear infinite;
-    margin: 0 auto;
-}
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
+  }
   
-@keyframes spin {
+  /* Animation for spinner rotation */
+  @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
-}
+  }
+  
+  
 @media (min-width: 768px) and (max-width: 1024px) {
     .doctorHome{
         grid-template-columns: repeat(2, 1fr);
@@ -86,6 +79,8 @@
     .doctor-cover-image img{
         width: 100%; 
         height: 25vh;
+        padding: 0px 16px;
+        border-radius: 20px;
     }   
     
 }

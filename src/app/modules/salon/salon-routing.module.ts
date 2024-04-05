@@ -3,16 +3,20 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { SalonListComponent } from './components/salon-list/salon-list.component';
 import { SalonDetailsComponent } from './components/salon-details/salon-details.component';
+import { SalonHomeComponent } from './components/salon-home/salon-home.component';
 
 const routes: Routes = [
   {
-    path: '', component: SalonListComponent
+    path: '', component: SalonHomeComponent, pathMatch: 'full' 
   },
   {
-    path: 'SalonListComponent', component: SalonListComponent
+    path: 'salonhome', component: SalonHomeComponent 
   },
   {
-    path: 'SalonDetailsComponent', component: SalonDetailsComponent
+    path: 'salonlist/:specializationId', component: SalonListComponent 
+  },
+  {
+    path: 'salon/:id', component: SalonDetailsComponent 
   }
 ];
  

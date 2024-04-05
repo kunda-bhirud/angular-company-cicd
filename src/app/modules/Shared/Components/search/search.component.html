@@ -1,0 +1,11 @@
+<div class="search-bar">
+    <input type="text" [(ngModel)]="serviceSearchQuery" (input)="onServiceSearch()" placeholder="Search All Category">
+    <div class="search-icons">
+      <i class="fas fa-search"></i>
+    </div>
+  </div>
+  
+  <div *ngFor="let doctor of filteredDoctorsList">
+  
+    <p>{{ doctor.name }}</p>
+  </div>

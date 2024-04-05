@@ -21,6 +21,9 @@ import { ViewProfileComponent } from './shared/components/user-profile/view-prof
 // import { DoctorCategoryService } from './modules/doctor/modules/doctor/services/doctor-category.service';
 
 import { NotificationService } from './shared/components/notification.service';
+import { RestaurantRoutingModule } from './modules/restaurant/restaurant-routing.module';
+import { BeautySpaRoutingModule } from './modules/beauty-spa/beauty-spa-routing.module';
+import { SalonRoutingModule } from './modules/salon/salon-routing.module';
 @NgModule({
   declarations: [
     AppComponent,
@@ -42,7 +45,11 @@ import { NotificationService } from './shared/components/notification.service';
     FormsModule,
     CommonModule,
     HttpClientModule,
-    DoctorsRoutingModule
+    DoctorsRoutingModule,
+    RestaurantRoutingModule,
+    BeautySpaRoutingModule,
+    SalonRoutingModule
+    
   ],
   providers: [],
   bootstrap: [AppComponent]

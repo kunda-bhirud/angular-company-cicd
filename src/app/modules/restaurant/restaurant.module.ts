@@ -1,21 +1,32 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+
 import { RestaurantRoutingModule } from './restaurant-routing.module';
 import { RestaurantListComponent } from './components/restaurant-list/restaurant-list.component';
 import { RestaurantService } from './services/restaurant.service';
+import { SharedModule } from '../Shared/Components/shared/shared.module';
+import { RestaurantDetailsComponent } from './components/restaurant-details/restaurant-details.component';
+import { RestaurantHomeComponent } from './components/restaurant-home/restaurant-home.component';
+
+
 
 @NgModule({
-  declarations: [RestaurantListComponent],
+  declarations: [
+    RestaurantListComponent,
+  RestaurantDetailsComponent,
+  RestaurantHomeComponent
+  ],
   imports: [
     CommonModule,
-    RestaurantRoutingModule
+    RestaurantRoutingModule,
+    SharedModule
+
   ],
   exports:
   [
     CommonModule,
     RestaurantRoutingModule,
-    RestaurantListComponent
-  ], 
+  ],
   providers: [RestaurantService],
 })
 export class RestaurantModule { }

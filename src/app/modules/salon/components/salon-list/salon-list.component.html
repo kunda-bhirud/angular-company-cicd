@@ -1,16 +1,19 @@
-<div class="salon-cover-image">
-
-    <img [src]="images" alt="salon-cover-image">
-  
+<div *ngFor="let salon of salonslist" class="salon-details">
+  <h2>{{ salon.salons_name }}</h2>
+  <div class="doctor-item" [routerLink]="['/salon', salon.id]">
+  <div class="images-container">
+    <img *ngIf="salon.image1" [src]="salon.image1" alt="Image 1">
+    <img *ngIf="salon.image2" [src]="salon.image2" alt="Image 2">
+    <img *ngIf="salon.image3" [src]="salon.image3" alt="Image 3">
   </div>
-  <div class="salonList" *ngIf="salonList && salonList.length > 0; else loadingSalons">
-    <div *ngFor="let item of salonList" class="salon-item">
-      <p>{{ item.name }}</p>
-    </div>
+  <div class="details">
+    <p><strong>Experience:</strong> {{ salon.experience }}</p>
+    <p><strong>Address:</strong> {{ salon.address }}</p>
+    <p><strong>Opening Time:</strong> {{ salon.opening_time }}</p>
+    <p><strong>Closing Time:</strong> {{ salon.closing_time }}</p>
+    <p><strong>Closing Day:</strong> {{ salon.closing_day }}</p>
+    <p><strong>Contact Number 1:</strong> {{ salon.contact_number1 }}</p>
+    <p><strong>Contact Number 2:</strong> {{ salon.contact_number2 }}</p>
+    <p><strong>WhatsApp Number:</strong> {{ salon.whatsapp_number }}</p>
   </div>
-  
-  <ng-template #loadingSalons class="salon-loading">
-    <div class="spinner">
-    </div>
-  </ng-template>
-  
+</div>

@@ -2,35 +2,124 @@
   <div class="image-container">
     <img src="https://www.keralatourism.org/images/Rejuvenation-Therapy-640x360.jpg" alt="Image 1">
     <img src="https://images.mid-day.com/images/images/2024/jan/ayurvedichomeremediesmidday1_d.jpg" alt="Image 2">
-    <img src="https://5.imimg.com/data5/WV/TF/WK/GLADMIN-27564070/selection-095-500x500.png" alt="Image 3">
+    <img src="https://5.imimg.com/data5/WV/TF/WK/GLADMIN-27564070/selection-095-500x500.png" alt="Image 3"> 
+    <img src="https://thumbor.forbes.com/thumbor/fit-in/x/https://www.forbes.com/health/wp-content/uploads/2022/06/gettyimages-994810170-612x612-1-e1654255638425.jpg" alt="Image 4"> 
+    <div class="more-photo-upload">
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
+      <label for="morePhotoUpload" class="upload-label">
+        <i class="fas fa-upload"></i> Upload More Photos </label>
+    </div>
+    
   </div>
   
-  <div class="container">
-    <div *ngIf="hospitalDetails && hospitalDetails.length > 0" class="Details">
-        <h2>Hospital Details</h2>
-        <ul>
-          <li *ngFor="let service of hospitalDetails.offered_services">{{ service }}</li>
-        </ul>
-        <ul>
-          <li *ngFor="let facility of hospitalDetails.facilities">{{ facility }}</li>
-        </ul>
-        <ul>
-          <li *ngFor="let treatment of hospitalDetails.treatments">{{ treatment }}</li>
-        </ul>
-        <ul>
-          <li *ngFor="let surgery of hospitalDetails.surgeries">{{ surgery }}</li>
-        </ul>
+  <div class="main">
+    <img src="https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph" alt="">
+    <div class="details">
+        <h3>Omkar Ayurvedic Hospital</h3>
+        <p>Vishal Patil</p>
+        <span>Qualification:-BHMS</span>&nbsp;
+        <span>Experience:-7 Year</span><br>
+        <span>Opens 6Am To 7Pm</span><br>
+        <span>Closing Day:- Sunday</span>
+        <div class="location">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>123 Street Name, City, Country</span>
+        </div>
+        <button class="whatsapp-button">WhatsApp</button>
+<button class="contact-button">Contact</button>
+
+    </div>
+  </div>
   
-        <p>{{ hospitalDetails[0].gmail }}</p>
-        <p>{{ hospitalDetails[0].first_visiting_fees }}</p>
-        <p>{{ hospitalDetails[0].second_visiting_fees }}</p>
-        <p>{{ hospitalDetails[0].another_opening_time }}</p>
-        <p>{{ hospitalDetails[0].another_closing_time }}</p>
-        <ul>
-          <li *ngFor="let payment of hospitalDetails.mode_of_payment">{{ payment }}</li>
-        </ul>
+  <div class="side-container">
+    <div class="address">
+      <h4>Address</h4>
+      <p>Dr. Prakash Joshi's Ayurvedic Clinic</p>
+      <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
+      <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
+      <div class="direction-mode">
+        <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">Get Directions</a></p>
       </div>
     </div>
     
+    <div class="additional-details">
+      <h4>Email</h4>
+      <p> {{ hospitalDetails[0].gmail }}</p>
+      <a href="mailto:{{ hospitalDetails[0].gmail }}" class="enquiry-link">
+        <i class="fas fa-envelope"></i> Send Enquiry by Email
+      </a>
+    </div>
+  </div>
+ 
   
-</div>
+  
+  <div class="container">
+    <div *ngIf="hospitalDetails && hospitalDetails.length > 0" class="Details">
+      <div class="sub-container">
+        <div class="timing-container">
+          <div class="timing">
+            <h3>Timing</h3>
+            <p>Opening Time: {{ hospitalDetails[0].another_opening_time }}</p>
+            <p>Closing Time: {{ hospitalDetails[0].another_closing_time }}</p>
+          </div>
+        </div>
+      
+        <div class="fees-container">
+          <div class="fees">
+            <h3>Fees</h3>
+            <p>First Visiting Fees: {{ hospitalDetails[0].first_visiting_fees }}</p>
+            <p>Second Visiting Fees: {{ hospitalDetails[0].second_visiting_fees }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <h4>Quick Information</h4>
+      <div class="sections-container">
+        <div class="sub">
+        <div class="section">
+          <p>Offered Services:</p>
+          <ul>
+            <li *ngFor="let service of parseServices(hospitalDetails[0].offered_services)">{{ service }}</li>
+          </ul>
+        </div>
+        
+     
+        <div class="section">
+          <p>Facilities:</p>
+          <ul>
+            <li *ngFor="let facility of parseServices(hospitalDetails[0].facilities)">{{ facility }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-1">
+        <div class="section">
+          <p>Treatments:</p>
+          <ul>
+            <li *ngFor="let treatment of parseServices(hospitalDetails[0].treatments)">{{ treatment }}</li>
+          </ul>
+        </div>
+        
+        <div class="section">
+          <p>Surgeries:</p>
+          <ul>
+            <li *ngFor="let surgery of parseServices(hospitalDetails[0].surgeries)">{{ surgery }}</li>
+          </ul>
+        </div>
+
+      </div>
+      
+      <div class="soide">
+          <p>Modes of Payment:</p>
+          <ul>
+            <li *ngFor="let payment of parseServices(hospitalDetails[0].mode_of_payment)">
+              {{ payment }}
+            </li>
+          </ul>
+        </div>
+          </div>
+          
+        
+      </div>
+    </div>

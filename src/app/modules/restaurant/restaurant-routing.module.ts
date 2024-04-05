@@ -1,18 +1,25 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { RestaurantListComponent } from './components/restaurant-list/restaurant-list.component';
-import { RestauranDetailsComponent } from './components/restauran-details/restauran-details.component';
+import { RestaurantDetailsComponent } from './components/restaurant-details/restaurant-details.component';
+import { RestaurantHomeComponent } from './components/restaurant-home/restaurant-home.component';
 
 const routes: Routes = [
   {
-    path: '', component: RestaurantListComponent
+    path: '',
+    component: RestaurantHomeComponent,
+    pathMatch: 'full'
   },
   {
-    path: 'restaurantlist', component: RestaurantListComponent
+    path: 'restaurant-home',
+    component: RestaurantHomeComponent
   },
-  {
-    path: 'restaurandetails', component: RestauranDetailsComponent
+  { path: 'restaurantlist/:specializationId', component: RestaurantListComponent },
+  { 
+    path: 'restaurant/:id', 
+    component: RestaurantDetailsComponent 
   }
+  
 ];
  
 @NgModule({

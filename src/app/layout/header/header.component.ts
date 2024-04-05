@@ -8,6 +8,14 @@ import { NotificationService } from 'src/app/shared/components/notification.serv
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
+  isSearchVisible: boolean = false;
+
+    openSearch() {
+        this.isSearchVisible = !this.isSearchVisible;
+    }
+    closeSearch() {
+      this.isSearchVisible = false;
+  }
   notificationCount: number = 0;
   @Input() currentUrl: string = '';
 

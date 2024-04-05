@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-restaurant-list',
@@ -7,36 +8,43 @@ import { RestaurantService } from '../../services/restaurant.service';
   styleUrls: ['./restaurant-list.component.css']
 })
 export class RestaurantListComponent implements OnInit {
+  specializationId: any;
+  restaurantList: any[] = []; // Initialize as an array
 
-  restaurantList: any;
-
-  constructor(private restaurantService: RestaurantService) { }
+  constructor(private route: ActivatedRoute, private restaurantService: RestaurantService) { }
 
   ngOnInit(): void {
-    const storedData = localStorage.getItem('restaurantList');
-    if (storedData) {
-      // Data found in localStorage, parse and use it
-      this.restaurantList = JSON.parse(storedData);
-    } else {
-      // Data not found in localStorage, fetch from API
-      this.getrestaurant();
-    }
+    this.route.paramMap.subscribe(params => {
+      this.specializationId = params.get('specializationId');
+      if (this.specializationId) {
+        this.getRestaurantSpecialization(parseInt(this.specializationId));
+      } else {
+        this.getRestaurantData();
+      }
+    });
   }
 
-  getrestaurant(): void {
-    this.restaurantService.getrestaurant().subscribe(
+  getRestaurantData(): void {
+    this.restaurantService.getRestaurantData().subscribe(
       data => {
-        this.restaurantList = data.body;
-        console.log(data.body);
-        localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
+        this.restaurantList = data;
+        console.log('Restaurant List:', this.restaurantList);
       },
       error => {
-        console.error('Error fetching restaurants:', error);
+        console.error('Error fetching restaurant data:', error);
       }
     );
   }
 
-  images: string[] = [
-    '../../../../../assets/restaurant-coverimg.jpg'
-  ];
+  getRestaurantSpecialization(specializationId: number): void {
+    this.restaurantService.getRestaurantSpecialization(specializationId).subscribe(
+      data => {
+        this.restaurantList = data.body;
+        console.log('Restaurant by specialization:', this.restaurantList);
+      },
+      error => {
+        console.error('Error fetching restaurant by specialization:', error);
+      }
+    );
+  }
 }

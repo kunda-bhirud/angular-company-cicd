@@ -1,0 +1,14 @@
+<div class="beautySpa-cover-image">
+  <img [src]="images" alt="beautySpa-cover-image">
+</div>
+
+<div class="spalistHome" *ngIf="beautySpaList && beautySpaList.length > 0; else loadingbeautySpa">
+  <div *ngFor="let item of beautySpaList" class="spa-item">
+    <p (click)="loadBeautySpa(item.specialization_id)">{{ item.name }}</p>
+  </div>
+</div>
+
+<ng-template #loadingbeautySpa class="beautySpa-loading">
+  <div class="spinner">
+  </div>
+</ng-template>

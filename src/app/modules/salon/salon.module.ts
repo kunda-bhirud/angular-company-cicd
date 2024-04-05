@@ -6,11 +6,13 @@ import { SalonDetailsComponent } from './components/salon-details/salon-details.
 
 import { SalonService  } from './services/salon.service';
 import { SalonRoutingModule } from './salon-routing.module';
+import { SalonHomeComponent } from './components/salon-home/salon-home.component';
 
 @NgModule({
   declarations: [
     SalonListComponent,
-    SalonDetailsComponent
+    SalonDetailsComponent,
+    SalonHomeComponent
   ],
   imports: [
     CommonModule,
@@ -20,8 +22,6 @@ import { SalonRoutingModule } from './salon-routing.module';
   [
     CommonModule,
     SalonRoutingModule,
-    SalonListComponent,
-    SalonDetailsComponent
   ],
   providers:[SalonService],
 })

@@ -74,6 +74,15 @@
 .notification-icon a {
     position: relative; 
 }
+.userProfile-icon {
+    display: inline-block; 
+    margin-left: 10px; 
+    
+}
+
+.userProfile-icon a {
+    position: relative; 
+}
  .notification-badge {
     
 
@@ -184,3 +193,13 @@
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
 }
+  .nav-links a {
+    /* Default link styles */
+    color: black; /* or whatever default color you want */
+    text-decoration: none; /* remove underline if necessary */
+}
+
+.nav-links a.active {
+    color: #3498db;
+}
+

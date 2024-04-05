@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { SalonService } from '../../services/salon.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-salon-list',
@@ -7,32 +8,44 @@ import { SalonService } from '../../services/salon.service';
   styleUrls: ['./salon-list.component.css']
 })
 export class SalonListComponent {
-  salonList: any;
-  constructor(private salonService: SalonService) { }
+  specializationId: any;
+  salonslist: any[] = []; 
+// salon: any;
+
+  constructor(private route: ActivatedRoute, private SalonService: SalonService) { }
 
   ngOnInit(): void {
-    const storedData = localStorage.getItem('salonList');
-    if (storedData) {
-      this.salonList = JSON.parse(storedData);
-    } else {
-      this.getSalon();
-    }
+    this.route.paramMap.subscribe(params => {
+      this.specializationId = params.get('specializationId');
+      if (this.specializationId) {
+        this.getSalonSpecialization(parseInt(this.specializationId));
+      } else {
+        this.getSalon(); 
+      }
+    });
   }
 
-  getSalon(): void {
-    this.salonService.getSalon().subscribe( 
-      (data: any) => { 
-        this.salonList = data.body;
-        console.log(data.body);
-        localStorage.setItem('salonList', JSON.stringify(this.salonList));
+  getSalonSpecialization(specializationId: number): void {
+    this.SalonService.getSalonSpecialization(specializationId).subscribe(
+      (data: any) => {
+        this.salonslist = data.body;
+        console.log('salon List:', this.salonslist);
       },
       (error: any) => {
-        console.error('Error fetching beauty salon:', error);
+        console.error('Error fetching beauty spa data:', error);
       }
     );
   }
 
-  images: string[] = [
-    '../../../../../assets/salon-cover.jpg'
-  ];
+  getSalon(): void {
+    this.SalonService.getSalon().subscribe(
+      (data: any) => {
+        this.salonslist = data.body;
+        console.log('salon:', this.salonslist);
+      },
+      (error: any) => {
+        console.error('Error fetching beauty spa data:', error);
+      }
+    );
+  }
 }

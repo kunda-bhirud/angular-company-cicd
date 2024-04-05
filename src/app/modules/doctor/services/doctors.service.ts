@@ -36,14 +36,6 @@ export class DoctorsService {
       })
     );
   }
-  getDoctorDetails(): Observable<any> {
-    // Simulate fetching data from backend
-    return of({
-      openingTime: '1 PM',
-      closingTime: '3 PM',
-      // Include other dummy data here
-    });
-  }
   getHospitalDetails(hospitalDetailsId: number): Observable<any> {
     // console.log(hospitalDetailsId);
     const url = `${this.hospitalDetailsUrl}${hospitalDetailsId}`;

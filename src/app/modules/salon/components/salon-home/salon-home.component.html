@@ -1,0 +1,16 @@
+<div class="salon-cover-image">
+
+    <img [src]="images" alt="salon-cover-image">
+  
+  </div>
+  <div class="salonList" *ngIf="salonList && salonList.length > 0; else loadingSalons">
+    <div *ngFor="let item of salonList" class="salon-item">
+      <p (click)="loadsalon(item.specialization_id)">{{ item.name }}</p>
+    </div>
+  </div>
+  
+  <ng-template #loadingSalons class="salon-loading">
+    <div class="spinner">
+    </div>
+  </ng-template>
+  

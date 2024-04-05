@@ -1,0 +1,88 @@
+<div class="container">
+  <div class="image-container">
+    <img src="https://zaykaindiancuisine.files.wordpress.com/2013/11/2017-01-14.jpg?w=535&h=401" alt="Image 1">
+    <img src="https://i.dailymail.co.uk/1s/2019/01/16/17/8608506-0-image-a-5_1547658845908.jpg" alt="Image 2">
+    <img src="https://d4t7t8y8xqo0t.cloudfront.net/resized/720X480/restaurant%2F682095%2Frestaurant020211116065508.jpg" alt="Image 3"> 
+    <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg" alt="Image 4"> 
+    <div class="more-photo-upload">
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
+      <label for="morePhotoUpload" class="upload-label">
+        <i class="fas fa-upload"></i> Upload More Photos </label>
+    </div>
+    
+  </div>
+
+  <div class="main">
+    <img [src]="salon.image" alt="">
+    <div class="details">
+        <h3>{{ salon.name }}</h3>
+        <span>Experience: {{ salon.experience }}</span>
+        <span [style.color]="closingDayColor">Closing Day: {{ closingDay }}</span>
+        <span>Specialities:{{ salon.specialities }}</span>
+        <div class="location">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>{{ salon.address }}</span>
+        </div>
+        <button class="whatsapp-button" (click)="openWhatsApp('4782365451')">WhatsApp</button>
+        <button class="contact-button" (click)="contact('4782365451')">Contact</button>
+    </div>
+</div>
+  
+    <div class="side-container">
+      <div class="address">
+        <h4>Address</h4>
+        <p>Dr. Prakash Joshi's Ayurvedic Clinic</p>
+        <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
+        <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
+        <div class="direction-mode">
+          <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">Get Directions</a></p>
+        </div>
+      </div>
+      
+      <div class="additional-details">
+        <h4>Email</h4>
+        <p> {{ restaurantDetails[0].gmail }}</p>
+        <a href="mailto:{{ restaurantDetails[0].gmail }}" class="enquiry-link">
+          <i class="fas fa-envelope"></i> Send Enquiry by Email
+        </a>
+      </div>
+    </div>
+  
+        <div class="first">
+        <div class="section">
+          <p>Offered Services:</p>
+          <ul *ngIf="restaurantDetails[0].offered_services">
+            <li *ngFor="let service of parseServices(restaurantDetails[0].offered_services)">{{ service }}</li>
+          </ul>
+        </div>
+  
+        <div class="section">
+          <p>Facilities:</p>
+          <ul *ngIf="restaurantDetails[0].facilities">
+            <li *ngFor="let facility of parseServices(restaurantDetails[0].facilities)">{{ facility }}</li>
+          </ul>
+        </div>
+        </div>
+        
+      <div class="section">
+        <p>Seating Type:</p>
+        <ul *ngIf="restaurantDetails[0].seating_type">
+          <li *ngFor="let seatingType of parseServices(restaurantDetails[0].seating_type)">
+            {{ seatingType }}
+          </li>
+        </ul>
+        <img [src]="dineInImageUrl" alt="Dine In" class="dine-in">
+        <img [src]="indoorSeatingImageUrl" alt="Indoor Seating" class="indoor-seating">
+        <img [src]="OutdoorSeatingImageUrl" alt="Outdoor Seating" class="outdoor-seating">
+      </div>
+      
+        
+        
+        <div class="section">
+        <p>Mode of Payment:</p>
+          <ul *ngIf="restaurantDetails[0].mode_of_payment">
+            <li *ngFor="let paymentMode of parseServices(restaurantDetails[0].mode_of_payment)">{{ paymentMode }}</li>
+          </ul>
+        </div>
+  
+</div>

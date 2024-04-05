@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { BeautySpaService } from '../../services/beauty-spa.service';
+import { ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-beauty-spa-list',
@@ -7,33 +9,43 @@ import { BeautySpaService } from '../../services/beauty-spa.service';
   styleUrls: ['./beauty-spa-list.component.css']
 })
 export class BeautySpaListComponent implements OnInit {
-  beautySpaList: any;
+  specializationId: any;
+  beautySpaList: any[] = []; // Initialize as an array
 
-  constructor(private beautySpaService: BeautySpaService) { }
+  constructor(private route: ActivatedRoute, private beautySpaService: BeautySpaService) { }
 
   ngOnInit(): void {
-    const storedData = localStorage.getItem('beautySpaList');
-    if (storedData) {
-      this.beautySpaList = JSON.parse(storedData);
-    } else {
-      this.getBeautySpa();
-    }
+    this.route.paramMap.subscribe(params => {
+      this.specializationId = params.get('specializationId');
+      if (this.specializationId) {
+        this.getBeautyspaSpecialization(parseInt(this.specializationId));
+      } else {
+        this.getBeautySpaData(); 
+      }
+    });
   }
 
-  getBeautySpa(): void {
-    this.beautySpaService.getbeautySpa().subscribe( 
-      (data: any) => { 
+  getBeautyspaSpecialization(specializationId: number): void {
+    this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
+      (data: any) => {
         this.beautySpaList = data.body;
-        console.log(data.body);
-        localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));
+        console.log('Beauty Spa List:', this.beautySpaList);
       },
       (error: any) => {
-        console.error('Error fetching beauty spas:', error);
+        console.error('Error fetching beauty spa data:', error);
       }
     );
   }
 
-  images: string[] = [
-    '../../../../../assets/beautyspa-coverimg.jpg',
-  ];
+  getBeautySpaData(): void {
+    this.beautySpaService.getBeautySpaData().subscribe(
+      (data: any) => {
+        this.beautySpaList = data.body;
+        console.log('Beauty Spa data:', this.beautySpaList);
+      },
+      (error: any) => {
+        console.error('Error fetching beauty spa data:', error);
+      }
+    );
+  }
 }

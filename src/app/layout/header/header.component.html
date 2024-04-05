@@ -4,15 +4,21 @@
     </div>
     <div class="nav-links">
         <ul>
-            <li><a routerLink="/">Home</a></li>
+            <li><a routerLink="/" routerLinkActive="active">Home</a></li>
             <li>
-                <a routerLink="/notifications" (click)="notificationClicked()">
+                <a routerLink="/notifications" routerLinkActive="active" (click)="notificationClicked()">
                     Notifications&nbsp;<i class="fa-solid fa-bell"></i>
                     <span *ngIf="notificationCount > 0" class="notification-badge">{{ notificationCount }}</span>
                 </a>
             </li>
-            <li><a routerLink="/news">News</a></li>
-            <li><a routerLink="/userProfile"  (click)="toggleSidebar()">User</a></li>
+            <li><a routerLink="/news" routerLinkActive="active">News</a></li>
+           
+            <li>
+                <a routerLink="/userProfile" routerLinkActive="active" (click)="toggleSidebar()">
+                User&nbsp; <i class="fas fa-user"></i> </a></li>
+                
+
+
         </ul>
     </div>
 </div>
