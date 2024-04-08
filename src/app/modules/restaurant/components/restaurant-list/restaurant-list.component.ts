@@ -1,4 +1,3 @@
-
 import { Component, OnInit } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
 import { ActivatedRoute } from '@angular/router';
@@ -11,12 +10,13 @@ import { ActivatedRoute } from '@angular/router';
 export class RestaurantListComponent implements OnInit {
   specializationId: any;
   restaurantList: any[] = []; // Initialize as an array
+  restaurant: any;
+  images: any;
 
-restaurant: any;
-  route: any;
-images: any;
-
-  constructor(private restaurantService: RestaurantService) { }
+  constructor(
+    private restaurantService: RestaurantService,
+    private route: ActivatedRoute // Inject ActivatedRoute here
+  ) { }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params: { get: (arg0: string) => any; }) => {
@@ -53,8 +53,3 @@ images: any;
     );
   }
 }
-
-
-
-
-

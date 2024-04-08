@@ -1,24 +1,19 @@
 <div class="restaurant-cover-image">
     <img [src]="images" alt="restaurant-cover-image">
   </div>
-
+   
   <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
 
   <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
   </div>
   
-
-  <div class="restaurantList" *ngIf="restaurantList">
+ <div class="restaurantList" *ngIf="restaurantList">
     <div *ngFor="let restaurant of restaurantList" class="restaurant-item">
-      <!-- Pass the restaurant's specialization_id to loadRestaurants method -->
       <p (click)="loadRestaurants(restaurant.specialization_id)">{{ restaurant.name }}</p>
       <img *ngIf="restaurant?.icon" [src]="restaurant.icon" alt="Restaurant Icon">
     </div>
   </div>
-  
-  
-
 
 <ng-template #loadingRestaurants class="restaurants-loading">
     <div class="spinner">

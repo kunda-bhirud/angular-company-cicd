@@ -15,20 +15,12 @@ export class DoctorDetailsComponent implements OnInit {
   hospitalService: any;
 doctor: any;
 
-<<<<<<< HEAD
 
 
  constructor(private route: ActivatedRoute ,private doctorsService: DoctorsService) { }
 
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
-=======
-  parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
-  }
-  ngOnInit(): void {
-    this.getHospitalDetails(1)
->>>>>>> b02748918b96ec4eda76b3de52d1bcdea66c2aa2
   }
   ngOnInit(): void {
     this.getHospitalDetails(1);
@@ -41,11 +33,7 @@ doctor: any;
     this.doctorsService.getHospitalDetails(1).subscribe(
       (data) => {
         this.hospitalDetails = data.body;
-<<<<<<< HEAD
         localStorage.setItem('HospitalDetails', JSON.stringify(this.hospitalDetails));
-=======
-
->>>>>>> b02748918b96ec4eda76b3de52d1bcdea66c2aa2
         console.log('Hospital Details:', this.hospitalDetails[0].offered_services);
       },
       (error) => {
