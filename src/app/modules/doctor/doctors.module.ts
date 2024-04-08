@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { SharedModule } from '../Shared/Components/shared/shared.module';
 import { DoctorListComponent } from './components/doctor-list/doctor-list.component';
 import { DoctorDetailsComponent } from './components/doctor-details/doctor-details.component';
-import { NgxPaginationModule } from 'ngx-pagination';
+// import { NgxPaginationModule } from 'ngx-pagination';
 
 
 @NgModule({
@@ -21,7 +21,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
     DoctorsRoutingModule,
     FormsModule,
     SharedModule,
-    NgxPaginationModule
+    // NgxPaginationModule
   ],
   exports:[
     CommonModule,
