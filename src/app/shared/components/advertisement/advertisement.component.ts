@@ -11,6 +11,8 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   private intervalSubscription: Subscription | undefined;
   private startX: number | undefined;
+  elementRef: any;
+
 
   ngOnInit() {
     this.startAutoScroll();
@@ -21,7 +23,7 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
   }
 
   startAutoScroll() {
-    this.intervalSubscription = interval(5000).subscribe(() => {
+    this.intervalSubscription = interval(10000).subscribe(() => {
       this.nextSlide();
     });
   }
@@ -40,7 +42,7 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
     if (this.startX !== undefined) {
       const currentX = this.getEventX(event);
       const deltaX = currentX - this.startX;
-      const sensitivity = 50; // Adjust the sensitivity according to your needs
+      const sensitivity = 50;
 
       if (deltaX > sensitivity) {
         this.prevSlide();
@@ -76,4 +78,6 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
   jumpToSlide(index: number) {
     this.currentIndex = index;
   }
+  
 }
+

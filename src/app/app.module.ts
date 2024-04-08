@@ -24,6 +24,35 @@ import { NotificationService } from './shared/components/notification.service';
 import { RestaurantRoutingModule } from './modules/restaurant/restaurant-routing.module';
 import { BeautySpaRoutingModule } from './modules/beauty-spa/beauty-spa-routing.module';
 import { SalonRoutingModule } from './modules/salon/salon-routing.module';
+// import { NotificationService } from './shared/components/notification.service';
+// @NgModule({
+//   declarations: [
+//     AppComponent,
+//     FooterComponent,
+//     HeaderComponent,
+//     MainSectionComponent,
+//     AddBusinessComponent,
+//     UserProfileComponent,
+//     NewsComponent,
+//     NotificationsComponent,
+//     SearchComponent,
+//     AdvertisementComponent,
+//     HomeComponent,
+//     ViewProfileComponent,
+//   ],
+//   imports: [
+//     BrowserModule,
+//     AppRoutingModule,
+//     FormsModule,
+//     CommonModule,
+//     HttpClientModule,
+//     DoctorsRoutingModule
+//   ],
+//   providers: [],
+//   bootstrap: [AppComponent]
+// })
+
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -55,3 +84,6 @@ import { SalonRoutingModule } from './modules/salon/salon-routing.module';
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
+
+

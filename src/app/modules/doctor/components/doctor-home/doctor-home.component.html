@@ -9,7 +9,9 @@
 
 <div class="doctorHome">
   <div *ngFor="let doctor of doctorsList" class="doctor-item">
-    <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name }}</p>
+    <img *ngIf="doctor.icon" [src]="doctor.icon" alt="Doctor Icon">
+    <i *ngIf="doctor.icon" [class]="doctor.icon"></i>
+     <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name}}</p>
   </div>
 </div>
 

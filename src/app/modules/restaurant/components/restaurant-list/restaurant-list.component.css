@@ -1,16 +1,39 @@
-.restaurant-details {
-    margin: 20px;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-  }
-  
-  .restaurant-details h2 {
-    font-size: 24px;
-    margin-bottom: 10px;
-  }
-  
-  .restaurant-details .images {
+.restaurant-cover-image img{
+    min-width: 100%;
+    height: 40vh;
+    margin-bottom: 4rem; 
+    
+}
+.restaurantList {
+    width: 90%;
+    min-height: auto;
+    margin: 0px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 2rem 0px;
+}
+.restaurant-item {
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+}
+.restaurant-item:hover{
+    transform: scale(1.03);
+    transition: 0.1s ease-in-out;
+}
+.restaurant-item p {
+    margin: 1rem 0px !important;
+    padding: 0px 10px;
+}
+.restaurant-item img{
+    max-width: 60px;
+    min-height: 8vh;
+    padding: 10px;
+}  
+
+.doctors-loading {
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
