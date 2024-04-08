@@ -1,9 +1,10 @@
 .navbar {
     width: 100%;
     padding: 1.5rem 0px;
+    padding-left:5%;
     max-height: 12vh;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     align-items: center;
     box-shadow: rgba(50, 50, 93, 0.026) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
     position: sticky;
@@ -28,6 +29,9 @@
     text-decoration: none;
     color: #001;
 }
+.nav-links a:hover {
+  color: gray;
+  }
 
 .nav-links ul li {
     display: inline-block;

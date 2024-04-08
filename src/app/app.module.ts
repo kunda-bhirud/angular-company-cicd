@@ -20,7 +20,35 @@ import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
 import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
 // import { DoctorCategoryService } from './modules/doctor/modules/doctor/services/doctor-category.service';
 
-import { NotificationService } from './shared/components/notification.service';
+// import { NotificationService } from './shared/components/notification.service';
+// @NgModule({
+//   declarations: [
+//     AppComponent,
+//     FooterComponent,
+//     HeaderComponent,
+//     MainSectionComponent,
+//     AddBusinessComponent,
+//     UserProfileComponent,
+//     NewsComponent,
+//     NotificationsComponent,
+//     SearchComponent,
+//     AdvertisementComponent,
+//     HomeComponent,
+//     ViewProfileComponent,
+//   ],
+//   imports: [
+//     BrowserModule,
+//     AppRoutingModule,
+//     FormsModule,
+//     CommonModule,
+//     HttpClientModule,
+//     DoctorsRoutingModule
+//   ],
+//   providers: [],
+//   bootstrap: [AppComponent]
+// })
+
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -42,9 +70,13 @@ import { NotificationService } from './shared/components/notification.service';
     FormsModule,
     CommonModule,
     HttpClientModule,
-    DoctorsRoutingModule
+    DoctorsRoutingModule,
+
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
+
+
