@@ -37,7 +37,7 @@ export class SalonHomeComponent {
     this.salonService.getSalonSpecialization(specializationId).subscribe(
       (data: any) => {       
         console.log("salon loaded", data);
-        this.router.navigate(['/salonlist', specializationId]); // Ensure the route is defined correctly
+        this.router.navigate(['/salonlist', specializationId]); 
       },
       (error: any) => {
         console.error('Error fetching beauty spas by specialization:', error);
@@ -46,6 +46,6 @@ export class SalonHomeComponent {
   }
 
   images: string[] = [
-    '../../../../../assets/salon-cover.jpg'
+    '../../../../../assets/salon.jpeg'
   ];
 }

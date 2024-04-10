@@ -33,6 +33,7 @@ export class RestaurantListComponent implements OnInit {
     this.restaurantService.getRestaurantData().subscribe(
       data => {
         this.restaurantList = data;
+        localStorage.setItem('restaurantData', JSON.stringify(this.restaurantList));
         console.log('Restaurant List:', this.restaurantList);
       },
       error => {

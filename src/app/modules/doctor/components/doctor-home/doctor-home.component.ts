@@ -14,6 +14,7 @@ export class DoctorHomeComponent implements OnInit {
   originalDoctorsList: any;
   doctor: any;
   showSearchCategory: boolean = false;
+  showLoading: boolean = true;
 
 
   constructor(private doctorsService: DoctorsService, private router: Router) {} 
@@ -26,8 +27,9 @@ export class DoctorHomeComponent implements OnInit {
     this.doctorsService.getDoctors().subscribe(
       data => {
         this.doctorsList = data.body;
+        localStorage.setItem('doctorsData', JSON.stringify(this.doctorsList));
         this.originalDoctorsList = data.body;
-        localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
+        this.showLoading = false; 
       },
       error => {
         console.error('Error fetching doctors:', error);
@@ -66,6 +68,6 @@ export class DoctorHomeComponent implements OnInit {
   
   
   images: string[] = [
-    'https://assets.delawaretoday.com/2023/10/dt-oct-23-top-doctors-AdobeStock_622269781-1068x712.jpg',
+    '../../../../../assets/doctor.jpeg',
   ];
 }

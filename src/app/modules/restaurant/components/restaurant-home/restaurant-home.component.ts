@@ -26,6 +26,7 @@ export class RestaurantHomeComponent {
         // Check if the response body contains an array
         if (Array.isArray(response.body)) {
           this.restaurantList = response.body;
+          
         } else {
           console.error('Received data is not an array:', response.body);
           // Handle the case when data is not an array, such as displaying an error message
@@ -76,6 +77,6 @@ export class RestaurantHomeComponent {
   
 
   images: string[] = [
-    '../../../../../assets/restaurant-coverimg.jpg'
+    '../../../../../assets/restaurant.jpeg'
   ];
 }

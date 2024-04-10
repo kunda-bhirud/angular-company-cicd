@@ -1,1 +1,320 @@
-<p>add-business works!</p>
+<mat-horizontal-stepper class="start" [selectedIndex]="selectedModuleIndex">
+
+    <!-- Step 1 -->
+    <mat-step [stepControl]="firstFormGroup">
+      <ng-template matStepLabel>Step 1</ng-template>
+      <form [formGroup]="firstFormGroup">
+
+        <div class="cover-image">
+            <img src="https://getwallpapers.com/wallpaper/full/5/d/d/765277-top-business-wallpapers-2000x1333-picture.jpg" alt="">
+        </div>
+  
+        <div class="container">
+          <h4>Enter Your Business Details</h4>
+          <div class="row">
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="Category" formControlName="category" required>
+            </mat-form-field>
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="Business name" formControlName="businessName" required>
+            </mat-form-field>
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="Pincode" formControlName="pincode" required>
+            </mat-form-field>
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="Block Number/Building Name"
+                formControlName="blockNumberBuildingName" required>
+            </mat-form-field>
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="Street/Colony Name" formControlName="streetColonyName"
+                required>
+            </mat-form-field>
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="Area" formControlName="area" required>
+            </mat-form-field>
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="Landmark" formControlName="landmark" required>
+            </mat-form-field>
+  
+            <mat-form-field>
+              <input matInput class="input-field" placeholder="City" formControlName="city" required>
+            </mat-form-field>
+          </div>
+          <div class="prime">
+          <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
+            Continue</button>
+          </div>
+        </div>
+      </form>
+  
+    </mat-step>
+  
+    <!-- Step 2 -->
+    <mat-step [stepControl]="secondFormGroup">
+      <ng-template matStepLabel>Step 2</ng-template>
+      <form [formGroup]="secondFormGroup">
+
+        <div class="cover-image">
+          <img src="https://st4.depositphotos.com/2903611/29109/i/450/depositphotos_291092974-stock-photo-man-touching-social-network-icons.jpg" alt="">
+      </div>
+
+  
+        <div class="container">
+          <h4>Contact Details</h4>
+          <div class="row">
+            <mat-form-field>
+              <input matInput placeholder="Contact Person's Name" formControlName="contactPersonName" required>
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput placeholder="Mobile Number" formControlName="mobileNumber" required>
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput placeholder="Mobile Number" formControlName="mobileNumber" required>
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput placeholder="WhatsApp Number" formControlName="whatsappNumber" required>
+            </mat-form-field>
+          </div>
+          <div>
+            <div class="prime">
+            <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
+              Continue</button>
+          </div>
+          </div>
+        </div>
+      </form>
+    </mat-step>
+  
+    <!-- Step 3 -->
+    <mat-step [stepControl]="thirdFormGroup">
+      <ng-template matStepLabel>Step 3</ng-template>
+      <form [formGroup]="thirdFormGroup">
+
+        <div class="cover-image">
+          <img src="https://media.istockphoto.com/id/1311598658/photo/businessman-trading-online-stock-market-on-teblet-screen-digital-investment-concept.jpg?s=612x612&w=0&k=20&c=HYlIJ1VFfmHPwGkM3DtVIFNLS5ejfMMzEQ81ko534ak=" alt="">
+      </div>
+
+  
+        <div class="container">
+          <h4>Doctor Information</h4>
+          <div class="row">
+            <mat-form-field>
+              <input matInput placeholder="Doctor Name" formControlName="doctorName" required>
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput placeholder="Qualification" formControlName="qualification" required>
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput placeholder="Experience" formControlName="experience" required>
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput placeholder="Service Name" formControlName="serviceName" required>
+            </mat-form-field>
+            <mat-form-field>
+                <input matInput placeholder="Contact Number" formControlName="contactNumber" required>
+            </mat-form-field>
+          </div>
+          <div>
+            <div class="prime">
+            <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
+              Continue</button>
+          </div>
+          </div>
+        </div>
+      </form>
+    </mat-step>
+  
+  
+    <!-- Step 4 -->
+    <mat-step [stepControl]="fourthFormGroup">
+      <ng-template matStepLabel>Step 4</ng-template>
+      <form [formGroup]="fourthFormGroup">
+
+        <div class="cover-image">
+          <img src="https://st.depositphotos.com/1594308/4627/i/450/depositphotos_46270137-stock-photo-business-deal.jpg" alt="">
+      </div>
+
+  
+        <div class="container">
+          <h4>Hospital Details</h4>
+          <div class="row">
+            <ng-container *ngIf="selectedModule === 'doctor'; else restaurantFields beautySpaFields">
+              <mat-form-field>
+                <input matInput placeholder="Treatment" formControlName="Treatment" required>
+              </mat-form-field>
+              <mat-form-field>
+                <input matInput placeholder="Surgeries" formControlName="Surgeries" required>
+              </mat-form-field>
+              <mat-form-field>
+                <input matInput placeholder="Facilities" formControlName="facilities" required>
+              </mat-form-field>
+            </ng-container>
+  
+            <ng-template #restaurantFields>
+              <mat-form-field>
+                <input matInput placeholder="Restaurant Field 1" formControlName="restaurantField1" required>
+              </mat-form-field>
+              <mat-form-field>
+                <input matInput placeholder="Restaurant Field 2" formControlName="restaurantField2" required>
+              </mat-form-field>
+            </ng-template>
+  
+          <ng-template #beautySpaFields>
+            <mat-form-field>
+              <input matInput placeholder="Beauty Spa Field 1" formControlName="beautySpaField1" required>
+            </mat-form-field>
+            <mat-form-field>
+              <input matInput placeholder="Beauty Spa Field 2" formControlName="beautySpaField2" required>
+            </mat-form-field>
+          </ng-template>
+          </div>
+          <div>
+            <div class="prime">
+            <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
+              Continue</button>
+          </div>
+          </div>
+        </div>
+      </form>
+    </mat-step>
+  
+  
+    <!-- Step 5 -->
+    <mat-step [stepControl]="fifthFormGroup">
+      <ng-template matStepLabel>Step 5</ng-template>
+      <app-form5 [formGroup]="fifthFormGroup">
+
+        <div class="cover-image">
+          <img src="https://online.hbs.edu/Style%20Library/api/resize.aspx?imgpath=/PublishingImages/overhead-view-of-business-strategy-meeting.jpg&w=1200&h=630" alt="">
+      </div>
+
+        <div class="container">
+          <div class="row">
+            <form [formGroup]="fifthFormGroup">
+              <h4>Add Business Timing</h4>
+              <div>
+                <label for="closedDay">Closed Day:</label>
+                <select id="closedDay" name="closedDay" formControlName="closedDay">
+                  <option value="">Select a day to close</option>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                </select>
+     </div>
+     <div class="time-container time-row">
+        <div>
+          <input type="text" id="openAtHour" name="openAtHour" formControlName="openAtHour" placeholder="Open At">
+          <select id="openAtPeriod" name="openAtPeriod" formControlName="openAtPeriod">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+
+        <div>
+          <input type="text" id="closeAtHour" name="closeAtHour" formControlName="closeAtHour"
+            placeholder="Close At">
+          <select id="closeAtPeriod" name="closeAtPeriod" formControlName="closeAtPeriod">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+      </div>
+    </form>
+  </div>
+  <br>
+  <div>
+    <div class="prime">
+    <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
+      Continue</button>
+    </div>
+  </div>
+</div>
+</app-form5>
+
+</mat-step>
+
+<!-- Step 6 -->
+<mat-step [stepControl]="SixthFormGroup">
+<ng-template matStepLabel>Step 6</ng-template>
+<app-form6 [formGroup]="SixthFormGroup">
+
+  <div class="cover-image">
+    <img src="https://img.freepik.com/free-photo/aerial-view-business-data-analysis-graph_53876-146152.jpg" alt="">
+</div>
+
+<div class="container">
+  <div class="row">
+    <form [formGroup]="SixthFormGroup" class="container">
+      <h4>Payment Details</h4>
+      <div class="form-group mb-4">
+        <label for="consultationFees">Consultation Fees: <span class="required">*</span></label>
+        <input type="number" id="consultationFees" name="consultationFees" class="form-control" required
+          formControlName="consultationFees">
+      </div>
+      <div class="row">
+        <mat-form-field>
+          <select matNativeControl formControlName="modeOfPayment" required>
+            <option value="credit">Credit Card</option>
+            <option value="debit">Debit Card</option>
+            <option value="paypal">PayPal</option>
+            <!-- Add more options as needed -->
+          </select>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  <div>
+    <div class="prime">
+    <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
+      Continue</button>
+    </div>
+  </div>
+</div>
+</app-form6>
+</mat-step>
+
+<!-- Step 7 -->
+<mat-step [stepControl]="seventhFormGroup">
+<ng-template matStepLabel>Step 7</ng-template>
+<app-form7 [formGroup]="seventhFormGroup">
+
+  <div class="cover-image">
+    <img src="https://st4.depositphotos.com/22162388/38971/i/450/depositphotos_389719198-stock-photo-e-commerce-online-shopping-digital.jpg" alt="">
+</div>
+
+<div class="container">
+  <div class="row">
+    <form [formGroup]="seventhFormGroup" class="container">
+      <h4>Add Images</h4>
+      <input type="file" (change)="onFileSelected($event)">
+    </form>
+  </div>
+  <br>
+  <div>
+    <button style="background-color: rgb(21, 147, 225); color: white;" mat-button matStepperNext
+      (click)="onSubmitStep7(); uploadImage()">Submit</button>
+  
+    <span style="margin-left: 10
+    px;"></span> <!-- Add space between buttons -->
+   <div class="prime">
+    <button mat-button style="background-color: rgb(21, 147, 225); color: white;"
+      (click)="resetForm()">Reset</button>
+   </div>
+  </div>
+  
+</div>
+</app-form7>
+</mat-step>
+
+</mat-horizontal-stepper>

@@ -67,7 +67,7 @@
   .side-container a {
     display: inline-block;
     padding: 10px 20px;
-    background-color: #6c757d;
+    background-color: #2f70d0;
     color: #fff;
     text-decoration: none;
     border-radius: 5px;
@@ -314,7 +314,7 @@
   .upload-label {
     display: inline-block;
     padding: 10px 20px;
-    background-color: #007bff;
+    background-color: #2f70d0;
     color: #fff;
     text-align: center;
     cursor: pointer;

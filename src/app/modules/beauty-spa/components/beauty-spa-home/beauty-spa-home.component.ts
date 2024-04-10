@@ -50,6 +50,6 @@ export class BeautySpaHomeComponent {
 
 
   images: string[] = [
-    'https://e0.pxfuel.com/wallpapers/890/428/desktop-wallpaper-skin-care-beauty-products.jpg',
+    '../../../../../assets/spa.jpeg',
   ];
 }

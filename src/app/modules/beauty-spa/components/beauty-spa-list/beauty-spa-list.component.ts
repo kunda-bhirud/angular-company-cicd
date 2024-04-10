@@ -29,6 +29,7 @@ export class BeautySpaListComponent implements OnInit {
     this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
       (data: any) => {
         this.beautySpaList = data.body;
+        localStorage.setItem('beautySpaSpecialization_' + specializationId, JSON.stringify(this.beautySpaList));
         console.log('Beauty Spa List:', this.beautySpaList);
       },
       (error: any) => {
@@ -41,6 +42,7 @@ export class BeautySpaListComponent implements OnInit {
     this.beautySpaService.getBeautySpaData().subscribe(
       (data: any) => {
         this.beautySpaList = data.body;
+        localStorage.setItem('beautySpaData', JSON.stringify(this.beautySpaList));
         console.log('Beauty Spa data:', this.beautySpaList);
       },
       (error: any) => {

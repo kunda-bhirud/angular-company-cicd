@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
@@ -15,42 +15,16 @@ import { NotificationsComponent } from './shared/components/notifications/notifi
 import { SearchComponent } from './shared/components/search/search.component';
 import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
 import { HomeComponent } from './shared/components/home/home.component';
-
 import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
 import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
-// import { DoctorCategoryService } from './modules/doctor/modules/doctor/services/doctor-category.service';
-
-import { NotificationService } from './shared/components/notification.service';
 import { RestaurantRoutingModule } from './modules/restaurant/restaurant-routing.module';
 import { BeautySpaRoutingModule } from './modules/beauty-spa/beauty-spa-routing.module';
 import { SalonRoutingModule } from './modules/salon/salon-routing.module';
-// import { NotificationService } from './shared/components/notification.service';
-// @NgModule({
-//   declarations: [
-//     AppComponent,
-//     FooterComponent,
-//     HeaderComponent,
-//     MainSectionComponent,
-//     AddBusinessComponent,
-//     UserProfileComponent,
-//     NewsComponent,
-//     NotificationsComponent,
-//     SearchComponent,
-//     AdvertisementComponent,
-//     HomeComponent,
-//     ViewProfileComponent,
-//   ],
-//   imports: [
-//     BrowserModule,
-//     AppRoutingModule,
-//     FormsModule,
-//     CommonModule,
-//     HttpClientModule,
-//     DoctorsRoutingModule
-//   ],
-//   providers: [],
-//   bootstrap: [AppComponent]
-// })
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+
 
 
 @NgModule({
@@ -73,11 +47,16 @@ import { SalonRoutingModule } from './modules/salon/salon-routing.module';
     AppRoutingModule,
     FormsModule,
     CommonModule,
+    ReactiveFormsModule,
     HttpClientModule,
     DoctorsRoutingModule,
     RestaurantRoutingModule,
     BeautySpaRoutingModule,
-    SalonRoutingModule
+    SalonRoutingModule,
+    MatStepperModule,
+    MatInputModule,
+    MatFormFieldModule,
+    BrowserAnimationsModule
     
   ],
   providers: [],

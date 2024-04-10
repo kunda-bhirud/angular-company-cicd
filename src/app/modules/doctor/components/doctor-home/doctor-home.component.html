@@ -1,6 +1,7 @@
 <div class="doctor-cover-image">
-  <img [src]="images" alt="doctor-cover-image">
+  <img [src]="images[0]" alt="doctor-cover-image"> 
 </div>
+
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
 
 <div class="search-category" *ngIf="showSearchCategory">
@@ -11,12 +12,10 @@
   <div *ngFor="let doctor of doctorsList" class="doctor-item">
     <img *ngIf="doctor.icon" [src]="doctor.icon" alt="Doctor Icon">
     <i *ngIf="doctor.icon" [class]="doctor.icon"></i>
-     <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name}}</p>
+    <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name}}</p>
   </div>
 </div>
 
-<ng-template #loadingDoctors class="doctors-loading">
-  <div class="spinner">
-    <p>Loading Doctors...</p>
-  </div>
+<ng-template *ngIf="showLoading" #loadingDoctors class="doctors-loading">
+  <div class="spinner"></div> <!-- You can include text "Loading Doctors..." here if needed -->
 </ng-template>

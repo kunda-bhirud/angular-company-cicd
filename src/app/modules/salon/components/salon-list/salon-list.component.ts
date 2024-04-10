@@ -29,6 +29,7 @@ export class SalonListComponent {
     this.SalonService.getSalonSpecialization(specializationId).subscribe(
       (data: any) => {
         this.salonslist = data.body;
+        localStorage.setItem('salonSpecialization_' + specializationId, JSON.stringify(this.salonslist));
         console.log('salon List:', this.salonslist);
       },
       (error: any) => {
@@ -41,6 +42,7 @@ export class SalonListComponent {
     this.SalonService.getSalon().subscribe(
       (data: any) => {
         this.salonslist = data.body;
+        localStorage.setItem('salonData', JSON.stringify(this.salonslist));
         console.log('salon:', this.salonslist);
       },
       (error: any) => {

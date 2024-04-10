@@ -40,6 +40,7 @@ export class DoctorListComponent implements OnInit ,OnDestroy {
     this.doctorService.getDoctors().subscribe(
       data => {
         this.doctorsList = data;
+        localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList)); 
         console.log('Doctors List:', this.doctorsList);
         // this.fetchPageData();
       },
@@ -52,6 +53,7 @@ export class DoctorListComponent implements OnInit ,OnDestroy {
     this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
       data => {
         this.doctorsList = data.body;
+        localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
         console.log('Doctors by specialization:', this.doctorsList);
         // this.fetchPageData();
       },
