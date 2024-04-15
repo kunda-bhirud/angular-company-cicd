@@ -1,5 +1,5 @@
 
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, HostListener, Input, OnInit } from '@angular/core';
 import { NotificationService } from 'src/app/shared/components/notification.service';
 
 @Component({
@@ -9,7 +9,13 @@ import { NotificationService } from 'src/app/shared/components/notification.serv
 })
 export class HeaderComponent implements OnInit {
   isSearchVisible: boolean = false;
+  isFixed: boolean = false;
 
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isFixed = window.pageYOffset > 100;
+  }
     openSearch() {
         this.isSearchVisible = !this.isSearchVisible;
     }

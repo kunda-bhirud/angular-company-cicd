@@ -1,22 +1,4 @@
-/* .notificationHome {
-  position: relative;
-  width: 90%;
-  min-height: auto;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: 20px;
-  padding: 2rem 10px;
-}
 
-.notification-item {
-  width: 90%;
-  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-  border-radius: 6px;
-  cursor: pointer;
-  padding-left: 20px;
-  transition: transform 0.3s ease;
-} */
 
 .notificationHome {
   position: relative;
@@ -74,24 +56,24 @@
 }
 
 .notification-item.warning {
-  background-color: #ffc107;
+  background-color: #e6bb39;
   padding: 0.5rem 20px;
 }
 
 .notification-item.info {
-  background-color: #17a2b8;
+  background-color: #3cafc1;
   padding: 0.5rem 20px;
 }
 
 .notification-item.success {
-  background-color: #28a745;
+  background-color: #54ac68;
   padding: 0.5rem 20px;
 }
 .notification-badge {
   position: absolute;
   top: 10px;
   right: 10px;
-  background-color: red;
+  background-color: rgb(214, 81, 81);
   color: white;
   border-radius: 50%;
   width: 25px;

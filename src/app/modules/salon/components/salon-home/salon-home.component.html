@@ -5,6 +5,7 @@
   </div>
   <div class="salonList" *ngIf="salonList && salonList.length > 0; else loadingSalons">
     <div *ngFor="let item of salonList" class="salon-item">
+      <img *ngIf="item?.icon" [src]="item.icon" alt="salon Icon" class="salon-icon">
       <p (click)="loadsalon(item.specialization_id)">{{ item.name }}</p>
     </div>
   </div>
