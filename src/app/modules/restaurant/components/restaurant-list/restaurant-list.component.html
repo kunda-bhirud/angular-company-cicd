@@ -1,20 +1,159 @@
-<div *ngIf="restaurantList && restaurantList.length > 0" class="restaurant-list">
-  <div *ngFor="let restaurant of restaurantList" class="restaurant-details">
-    <div class="doctor-item" [routerLink]="['/restaurant', restaurant.id]">
-    <h2>{{ restaurant.restaurant_name }}</h2>
-    <div class="images">
-      <img src="{{ restaurant.image1 }}" alt="Image 1">
-      <img src="{{ restaurant.image2 }}" alt="Image 2">
-      <img src="{{ restaurant.image3 }}" alt="Image 3">
+<div class="restaurantHome" *ngIf="restaurantList && restaurantList.length > 0; else loadingRestaurants">
+  <div class="row">
+    <!-- First Column -->
+    <div class="col-md-6">
+      <ng-container *ngFor="let restaurant of restaurantList.slice(0, restaurantList.length / 2) 
+      | paginate:{itemsPerPage: pSize,currentPage:currentPage}; 
+      let i = index">
+        <div class="restaurant-item">
+          
+          <div class="carousel-container">
+            <div class="carousel-images" (scroll)="scrollHandler($event)">
+              <img
+                *ngFor="let image of images; let j = index"
+                [src]="image.url"
+                [class.active]="j === currentIndex"
+                class="carousel-slide"
+              />
+            </div>
+            <div class="carousel-dots">
+              <span
+                class="dot"
+                [class.active]="j === currentIndex"
+                *ngFor="let image of images; let j = index"
+                (click)="goToImage(j)"
+              ></span>
+            </div>
+          </div>
+
+
+
+          <div class="restaurant-details">
+            
+            <h5><b>{{ restaurant.restaurant_name }}</b></h5>
+            
+            <p>{{ restaurant.address }}</p>
+
+          <p><strong>Experience:</strong> {{ restaurant.experience }}</p>
+          
+          <p class="specialities">
+            <strong>Specialities:</strong>
+            <span class="icon">{{ restaurant.speciality1 }}</span>
+            <span class="icon">{{ restaurant.speciality2 }}</span>
+            <span class="icon">{{ restaurant.speciality3 }}</span>
+          </p>
+          <p>
+            <span style="color: green">Available from:&nbsp;</span>
+            <span>{{ restaurant.opening_time }}</span>
+            <span style="color: green"> - </span>
+            <span>{{ restaurant.closing_time }}</span>
+        </p>
+
+          <p *ngIf="isWeekday(restaurant.closing_day)" class="closing-day">
+            Closing Day: {{ restaurant.closing_day }}
+          </p>
+        <p>
+          <button
+          class="whatsapp-button"
+          (click)="openWhatsAppChat(restaurant.whatsapp_number)"
+        >
+          WhatsApp
+        </button>
+
+        <button
+          class="contact-button"
+          (click)="makePhoneCall(restaurant.contact_number1)"
+        >
+          Contact
+        </button>
+
+          </div>
+        </div>
+      </ng-container>
     </div>
-    <p><strong>Experience:</strong> {{ restaurant.experience }}</p>
-    <p><strong>Address:</strong> {{ restaurant.address }}</p>
-    <p><strong>Specialities:</strong> {{ restaurant.speciality1 }}, {{ restaurant.speciality2 }}, {{ restaurant.speciality3 }}</p>
-    <p><strong>Opening Time:</strong> {{ restaurant.opening_time }}</p>
-    <p><strong>Closing Time:</strong> {{ restaurant.closing_time }}</p>
-    <p><strong>Closing Day:</strong> {{ restaurant.closing_day }}</p>
-    <p><strong>Contact Number:</strong> {{ restaurant.contact_number1 }}, {{ restaurant.contact_number2 }}</p>
-    <p><strong>WhatsApp Number:</strong> {{ restaurant.whatsapp_number }}</p>
+    
+    <!-- Second Column -->
+    <div class="col-md-6">
+      <ng-container *ngFor="let restaurant of restaurantList.slice(restaurantList.length / 2)
+      | paginate:{itemsPerPage: pSize,currentPage:currentPage};
+       let i = index">
+        <div class="restaurant-item">
+          
+          <div class="carousel-container">
+            <div class="carousel-images" (scroll)="scrollHandler($event)">
+              <img
+                *ngFor="let image of images; let j = index"
+                [src]="image.url"
+                [class.active]="j === currentIndex"
+                class="carousel-slide"
+              />
+            </div>
+            <div class="carousel-dots">
+              <span
+                class="dot"
+                [class.active]="j === currentIndex"
+                *ngFor="let image of images; let j = index"
+                (click)="goToImage(j)"
+              ></span>
+            </div>
+          </div>
+
+
+          <div class="restaurant-details">
+           
+            <h5><b>{{ restaurant.restaurant_name }}</b></h5>
+            
+            <p>{{ restaurant.address }}</p>
+
+          <p><strong>Experience:</strong> {{ restaurant.experience }}</p>
+          
+          <p class="specialities">
+            <strong>Specialities:</strong>
+            <span class="icon">{{ restaurant.speciality1 }}</span>
+            <span class="icon">{{ restaurant.speciality2 }}</span>
+            <span class="icon">{{ restaurant.speciality3 }}</span>
+          </p>
+          <p>
+            <span style="color: green">Available from:&nbsp;</span>
+            <span>{{ restaurant.opening_time }}</span>
+            <span style="color: green"> - </span>
+            <span>{{ restaurant.closing_time }}</span>
+        </p>
+
+          <p *ngIf="isWeekday(restaurant.closing_day)" class="closing-day">
+            Closing Day: {{ restaurant.closing_day }}
+          </p>
+        <p>
+          <button
+          class="whatsapp-button"
+          (click)="openWhatsAppChat(restaurant.whatsapp_number)"
+        >
+          WhatsApp
+        </button>
+
+        <button
+          class="contact-button"
+          (click)="makePhoneCall(restaurant.contact_number1)"
+        >
+          Contact
+        </button>
+
+
+
+
+          </div>
+        </div>
+      </ng-container>
+    </div>
   </div>
+
+  <div class="paginate"> 
+    <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+  </div>
+
+  
 </div>
 
+<ng-template #loadingRestaurants class="restaurants-loading">
+  <div class="spinner"></div>
+</ng-template>

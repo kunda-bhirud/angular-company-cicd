@@ -27,7 +27,7 @@ export class SalonService {
   getSalonSpecialization(specializationId: number): Observable<any> {
     return this.http.get<any>(this.salonslisturl, { headers: this.salonslistkey }).pipe(
       catchError(error => {
-        console.error('Error fetching restaurant specialization:', error);
+        console.error('Error fetching salon specialization:', error);
         return throwError(error);
       })
     );
@@ -36,7 +36,7 @@ export class SalonService {
   getSalonDetails(Id:number): Observable<any> {
     return this.http.get<any>(this.salondetailsurl, { headers: this.salondetailskay }).pipe(
       catchError(error => {
-        console.error('Error fetching restaurant details:', error);
+        console.error('Error fetching salon details:', error);
         return throwError(error);
       })
     );

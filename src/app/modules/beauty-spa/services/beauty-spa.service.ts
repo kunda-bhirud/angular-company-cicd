@@ -29,7 +29,7 @@ export class BeautySpaService {
   getBeautyspaSpecialization(specializationId: number): Observable<any> {
     return this.http.get<any>(this.beautyspalisturl, { headers: this.beautyspalistkey }).pipe(
       catchError(error => {
-        console.error('Error fetching restaurant specialization:', error);
+        console.error('Error fetching beautyspa specialization:', error);
         return throwError(error);
       })
     );
@@ -38,7 +38,7 @@ export class BeautySpaService {
   getBeautyspaDetails(restaurantId:number): Observable<any> {
     return this.http.get<any>(this.beautyspadetailsurl, { headers: this.beautyspadetailskey }).pipe(
       catchError(error => {
-        console.error('Error fetching restaurant details:', error);
+        console.error('Error fetching beautyspa details:', error);
         return throwError(error);
       })
     );
@@ -47,7 +47,7 @@ export class BeautySpaService {
   getBeautySpaData(): Observable<any> {
     return this.http.get<any>(this.baseurl, { headers: this.headers }).pipe(
       catchError(error => {
-        console.error('Error fetching restaurant data:', error);
+        console.error('Error fetching beautyspa data:', error);
         return throwError(error);
       })
     );

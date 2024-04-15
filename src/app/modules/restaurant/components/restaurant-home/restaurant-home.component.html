@@ -11,12 +11,11 @@
  <div class="restaurantList" *ngIf="restaurantList">
     <div *ngFor="let restaurant of restaurantList" class="restaurant-item">
       <p (click)="loadRestaurants(restaurant.specialization_id)">{{ restaurant.name }}</p>
-      <img *ngIf="restaurant?.icon" [src]="restaurant.icon" alt="Restaurant Icon">
+      <!-- <img *ngIf="restaurant?.icon" [src]="restaurant.icon" alt="Restaurant Icon"> -->
     </div>
   </div>
 
 <ng-template #loadingRestaurants class="restaurants-loading">
     <div class="spinner">
-        <p>Loading restaurants...</p>
     </div>
 </ng-template>

@@ -10,17 +10,13 @@ import { NotificationService } from 'src/app/shared/components/notification.serv
 export class HeaderComponent implements OnInit {
   isSearchVisible: boolean = false;
 
-    openSearch() {
-        this.isSearchVisible = !this.isSearchVisible;
-    }
-    closeSearch() {
-      this.isSearchVisible = false;
-  }
   notificationCount: number = 0;
   @Input() currentUrl: string = '';
 
   toggleSidebar: any;
   ount: number = 0;
+
+  fullName: string = '';
 
   constructor(private notificationService: NotificationService) { }
 
@@ -28,10 +24,18 @@ export class HeaderComponent implements OnInit {
     this.notificationService.notificationCount$.subscribe(count => {
       this.notificationCount = count;
     });
+    this.fullName = 'John Doe';
   }
   notificationClicked() {
      this.notificationService.clearNotifications();
   }
+
+  openSearch() {
+    this.isSearchVisible = !this.isSearchVisible;
+}
+closeSearch() {
+  this.isSearchVisible = false;
+}
 }
 
 

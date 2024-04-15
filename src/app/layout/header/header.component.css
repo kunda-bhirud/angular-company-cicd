@@ -6,8 +6,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: rgba(50, 50, 93, 0.026) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
-    position: sticky;
+    background-color: #fff; /* Adjust background color */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add shadow */
+    transition: box-shadow 0.3s ease; /* Add transition effect for shadow */    position: sticky;
     top: 0px;
     background-color: #fff;
 }
@@ -17,9 +18,43 @@
     align-items: center;
 }
 
-.navbar-logo img {
+/* .navbar-logo img {
     width: 8rem;
-}
+} */
+
+.navbar-logo img:hover {
+    transform: scale(1.1); /* Increase size of logo on hover */
+  }
+
+/* Assuming this is your component's CSS file */
+.navbar-logo img {
+    width: 100px; /* Adjust size as needed */
+    height: auto; /* Maintain aspect ratio */
+    transition: transform 0.3s ease; /* Add transition effect for hovering */
+  
+    /* Add keyframe animation for cartoon effect */
+    animation-name: cartoon;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  
+  @keyframes cartoon {
+    0% {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(-10deg) scale(1.1);
+    }
+    100% {
+      transform: rotate(0deg) scale(1);
+    }
+  }
+  
+  .navbar-logo img:hover {
+    transform: scale(1.1); /* Increase size of logo on hover */
+  }
+  
 
 .navbar-logo a {
     text-decoration: none;
@@ -29,9 +64,13 @@
     text-decoration: none;
     color: #001;
 }
-.nav-links a:hover {
-  color: gray;
-  }
+.nav-links ul li a {
+  transition: color 0.3s ease; /* Add transition effect for text color */
+}
+
+.nav-links ul li a:hover {
+  color: #6d9df7; /* Change text color on hover */
+}
 
 .nav-links ul li {
     display: inline-block;
@@ -197,13 +236,25 @@
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
 }
-  .nav-links a {
-    /* Default link styles */
-    color: black; /* or whatever default color you want */
-    text-decoration: none; /* remove underline if necessary */
+
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #3391f7; 
+    color: #fff;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
 }
 
-.nav-links a.active {
-    color: #3498db;
+.profile-icon:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1); /* Slightly larger shadow on hover */
+    transform: scale(1.1); /* Scale up icon on hover */
+    border: 2px solid #fff; /* Add a border on hover */
 }
-

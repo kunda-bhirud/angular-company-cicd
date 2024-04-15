@@ -1,20 +1,154 @@
-<div *ngFor="let parlour of beautySpaList" class="parlour-details">
-  <h2>{{ parlour.parlour_name }}</h2>
-  <div class="doctor-item" [routerLink]="['/beauty-spa', parlour.id]">
-    <div class="images">
-      <img *ngIf="parlour.image1" [src]="parlour.image1" alt="Image 1">
-      <img *ngIf="parlour.image2" [src]="parlour.image2" alt="Image 2">
-      <img *ngIf="parlour.image3" [src]="parlour.image3" alt="Image 3">
+<div class="beautyspaHome"   
+ *ngIf="beautySpaList && beautySpaList.length ">
+  <div class="row">
+    <div class="col-md-6">
+      <ng-container *ngFor="let parlour of beautySpaList
+      | paginate:{itemsPerPage: pSize,currentPage:currentPage} ;
+       let i=index">
+      <div class="spa-item"  
+      [routerLink]="['/beauty-spa', parlour.id]">
+        
+      <div class="carousel-container">
+        <div class="carousel-images" (scroll)="scrollHandler($event)">
+          <img
+            *ngFor="let image of images; let j = index"
+            [src]="image.url"
+            [class.active]="j === currentIndex"
+            class="carousel-slide"
+          />
+        </div>
+        <div class="carousel-dots">
+          <span
+            class="dot"
+            [class.active]="j === currentIndex"
+            *ngFor="let image of images; let j = index"
+            (click)="goToImage(j)"
+          ></span>
+        </div>
+      </div>
+      
+      
+
+        <div class="spa-details">
+          <h5><b>{{ parlour.parlour_name }}</b></h5>
+
+          <p>{{ parlour.address }}</p>
+
+          <p><strong>Experience:</strong> {{ parlour.experience }}</p>
+        
+          <p>
+            <span style="color: green">Available from:&nbsp;</span>
+            <span>{{ parlour.opening_time }}</span>
+            <span style="color: green"> - </span>
+            <span>{{ parlour.closing_time }}</span>
+        </p>
+          
+        <p *ngIf="isWeekday(parlour.closing_day)" class="closing-day">
+          Closing Day: {{ parlour.closing_day }}
+        </p>
+      <p>
+
+        <button
+        class="whatsapp-button"
+        (click)="openWhatsAppChat(parlour.whatsapp_number)"
+      >
+        WhatsApp
+        </button>
+
+        <button
+        class="contact-button"
+        (click)="makePhoneCall(parlour.contact_number1)"
+      >
+        Contact
+      </button>
+
+
+          
+          </div>
+        </div>
+      </ng-container>
+      </div>
+    
+
+
+      <div class="col-md-6">
+        <ng-container *ngFor="let parlour of beautySpaList
+        | paginate:{itemsPerPage: pSize,currentPage:currentPage} ;
+         let i=index">
+        <div class="spa-item" 
+         [routerLink]="['/beauty-spa', parlour.id]">
+          
+         <div class="carousel-container">
+          <div class="carousel-images" (scroll)="scrollHandler($event)">
+            <img
+              *ngFor="let image of images; let j = index"
+              [src]="image.url"
+              [class.active]="j === currentIndex"
+              class="carousel-slide"
+            />
+          </div>
+          <div class="carousel-dots">
+            <span
+              class="dot"
+              [class.active]="j === currentIndex"
+              *ngFor="let image of images; let j = index"
+              (click)="goToImage(j)"
+            ></span>
+          </div>
+        </div>
+        
+        
+  
+          <div class="spa-details">
+            <h5><b>{{ parlour.parlour_name }}</b></h5>
+  
+            <p>{{ parlour.address }}</p>
+  
+            <p><strong>Experience:</strong> {{ parlour.experience }}</p>
+          
+            <p>
+              <span style="color: green">Available from:&nbsp;</span>
+              <span>{{ parlour.opening_time }}</span>
+              <span style="color: green"> - </span>
+              <span>{{ parlour.closing_time }}</span>
+          </p>
+            
+          <p *ngIf="isWeekday(parlour.closing_day)" class="closing-day">
+            Closing Day: {{ parlour.closing_day }}
+          </p>
+        <p>
+  
+          <button
+          class="whatsapp-button"
+          (click)="openWhatsAppChat(parlour.whatsapp_number)"
+        >
+          WhatsApp
+          </button>
+  
+          <button
+          class="contact-button"
+          (click)="makePhoneCall(parlour.contact_number1)"
+        >
+          Contact
+        </button>
+  
+  
+            
+            </div>
+          </div>
+        </ng-container>
+        </div>
+
+
     </div>
-    <div class="details">
-      <p><strong>Experience:</strong> {{ parlour.experience }}</p>
-      <p><strong>Address:</strong> {{ parlour.address }}</p>
-      <p><strong>Opening Time:</strong> {{ parlour.opening_time }}</p>
-      <p><strong>Closing Time:</strong> {{ parlour.closing_time }}</p>
-      <p><strong>Closing Day:</strong> {{ parlour.closing_day }}</p>
-      <p><strong>Contact Number 1:</strong> {{ parlour.contact_number1 }}</p>
-      <p><strong>Contact Number 2:</strong> {{ parlour.contact_number2 }}</p>
-      <p><strong>WhatsApp Number:</strong> {{ parlour.whatsapp_number }}</p>
+
+    <div class="paginate"> 
+      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
     </div>
+
   </div>
-</div>
+
+
+  <ng-template #loadingspa class="spa-loading">
+    <div class="spinner"></div>
+  </ng-template>

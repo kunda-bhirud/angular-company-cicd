@@ -7,6 +7,8 @@ import { SalonDetailsComponent } from './components/salon-details/salon-details.
 import { SalonService  } from './services/salon.service';
 import { SalonRoutingModule } from './salon-routing.module';
 import { SalonHomeComponent } from './components/salon-home/salon-home.component';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   declarations: [
@@ -16,7 +18,9 @@ import { SalonHomeComponent } from './components/salon-home/salon-home.component
   ],
   imports: [
     CommonModule,
-    SalonRoutingModule
+    SalonRoutingModule,
+    MatPaginatorModule,
+    NgxPaginationModule
   ],
   exports:
   [

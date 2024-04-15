@@ -7,7 +7,8 @@ import { FormsModule } from '@angular/forms';
 import { SharedModule } from '../Shared/Components/shared/shared.module';
 import { DoctorListComponent } from './components/doctor-list/doctor-list.component';
 import { DoctorDetailsComponent } from './components/doctor-details/doctor-details.component';
-// import { NgxPaginationModule } from 'ngx-pagination';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 
 @NgModule({
@@ -21,7 +22,8 @@ import { DoctorDetailsComponent } from './components/doctor-details/doctor-detai
     DoctorsRoutingModule,
     FormsModule,
     SharedModule,
-    // NgxPaginationModule
+    NgxPaginationModule,
+    MatPaginatorModule
   ],
   exports:[
     CommonModule,

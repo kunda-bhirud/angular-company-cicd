@@ -4,7 +4,9 @@
 >
   <div class="row">
     <div class="col-md-6">
-      <ng-container *ngFor="let doctor of doctorsList; let i = index">
+      <ng-container *ngFor="let doctor of doctorsList
+      | paginate:{itemsPerPage: pSize,currentPage:currentPage}; 
+      let i = index">
         <div class="doctor-item"[routerLink]="['/doctors', doctor.id]">
           <div class="carousel-container">
             <div class="carousel-images" (scroll)="scrollHandler($event)">
@@ -65,7 +67,9 @@
       </ng-container>
     </div>
     <div class="col-md-6">
-      <ng-container *ngFor="let doctor of doctorsList; let i = index">
+      <ng-container *ngFor="let doctor of doctorsList
+      | paginate:{itemsPerPage: pSize,currentPage:currentPage};
+       let i = index">
         <div class="doctor-item">
           <div class="carousel-container">
             <div class="carousel-images" (scroll)="scrollHandler($event)">
@@ -128,6 +132,11 @@
     </div>
   </div>
   
+  <div class="paginate"> 
+    <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+  </div>
+
+
 </div>
 <ng-template #loadingDoctors class="doctors-loading">
   <div class="spinner"></div>

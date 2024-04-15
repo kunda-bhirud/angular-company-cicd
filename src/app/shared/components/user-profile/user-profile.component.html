@@ -1,22 +1,32 @@
-<main>
-    
-</main>
-<aside [ngClass]="{'open': isSidebarOpen}">
-    <button (click)="toggleSidebar()">X</button>
-    <h2>User</h2>
-    <!-- <a href="/view-profile.component" target="_blank">Click to user Profile</a> -->
-    <a routerLink="/view-profile" (click)="toggleSidebar()">Click to user Profile</a>
-    <hr>
-    <p>Favorites</p>
-    <p>Saved</p>
-    <p>Edit</p>
-    <p>My Transactions</p>
-    <p>Change Language</p>
-    <hr>
-    <p>Notifications</p>
-    <p>Customer Service</p>
-    <hr>
-    <p>Invester Relations</p>
-    <hr>
-    <p>Policy</p> 
-</aside>
+<div class="personal-info">
+  <div class="profile-picture">
+      <img src="./assets/doctor.png" alt="Profile Picture">
+  </div>
+  <div class="info">
+      <h2>{{ fullName }}</h2>
+      <p>{{ bio }}</p>
+      <p>Email: {{ email }}</p>
+      <p>Phone: {{ phoneNumber }}</p>
+      <p>
+          <a *ngFor="let socialMedia of socialMediaHandles" [href]="socialMedia.url">
+              <img [src]="socialMedia.iconSrc"
+                   class="social-media-icon rotate-animation">
+          </a>
+      </p>
+      <button (click)="toggleEditMode()">Edit</button>
+  </div>
+</div>
+
+<!-- Editable Fields -->
+<div *ngIf="editMode" class="editable-fields">
+  <h2>Edit Profile</h2>
+  <form>
+      <label for="fullName">Full Name:</label>
+      <input type="text" id="fullName" [(ngModel)]="editedFullName" name="fullName">
+
+      <!-- Add more input fields for other profile information (e.g., bio, email, phone number, social media) -->
+
+      <button type="button" (click)="saveChanges()">Save</button>
+      <button type="button" (click)="cancelEdit()">Cancel</button>
+  </form>
+</div>

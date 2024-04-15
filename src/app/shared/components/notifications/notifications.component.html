@@ -1,28 +1,9 @@
-<!-- <div class="notificationHome">
-  <div *ngFor="let notification of notificationList; let i = index" class="notification-item" [ngClass]="notification.type" (mouseenter)="showCloseIcon[i] = true" (mouseleave)="showCloseIcon[i] = false">
-    <p>{{ notification.Title }} {{ notification.Notification }}</p>
-    <span class="close-icon" *ngIf="showCloseIcon[i]" (click)="removeNotification(i)">
-      <i class="fa fa-window-close" aria-hidden="true"></i>
-    </span>
-  </div> -->
-  <!-- <div class="notification-counter">
-    <span class="fa-stack fa-2x">
-      <i class="fa fa-circle fa-stack-2x"></i>
-      <i class="fa fa-bell fa-stack-1x fa-inverse"></i>
-      <span class="count">{{ notificationList.length }}</span>
-    </span>
-  </div>
-</div> -->
-
 <div class="notificationHome">
-  <div *ngFor="let notification of notificationList; let i = index" class="notification-item" [ngClass]="notification.type" (mouseenter)="showCloseIcon[i] = true" (mouseleave)="showCloseIcon[i] = false">
+  <div *ngFor="let notification of notificationList; let i = index" class="notification-item" [ngClass]="getNotificationClass(notification.type)" (mouseenter)="showCloseIcon[i] = true" (mouseleave)="showCloseIcon[i] = false">
     <p>{{ notification.Title }} {{ notification.Notification }}</p>
     <span class="close-icon" *ngIf="showCloseIcon[i]" (click)="removeNotification(i)">
       <i class="fa fa-window-close" aria-hidden="true"></i>
     </span>
   </div>
-  <div class="notification-badge" *ngIf="unreadNotificationsCount > 0">{{ unreadNotificationsCount }}</div> </div>
-
-
-
-
+  <div class="notification-badge" *ngIf="unreadNotificationsCount > 0">{{ unreadNotificationsCount }}</div>
+</div>

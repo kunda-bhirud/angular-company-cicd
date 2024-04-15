@@ -1,40 +1,48 @@
- <div class="navbar">
-    <div class="navbar-logo">
-        <img src="../../../assets/AskMeIcon.png" alt="ASKME LOGO">
-    </div>
-    <div class="nav-links">
-        <ul>
-            <li><a routerLink="/" routerLinkActive="active">Home</a></li>
-            <li>
-                <a routerLink="/notifications" routerLinkActive="active" (click)="notificationClicked()">
-                    Notifications&nbsp;<i class="fa-solid fa-bell"></i>
-                    <span *ngIf="notificationCount > 0" class="notification-badge">{{ notificationCount }}</span>
-                </a>
-            </li>
-            <li><a routerLink="/news" routerLinkActive="active">News</a></li>
-           
-            <li>
-                <a routerLink="/userProfile" routerLinkActive="active" (click)="toggleSidebar()">
-                User&nbsp; <i class="fas fa-user"></i> </a></li>
-                
+<div class="navbar">
+  <div class="navbar-logo">
+    <img src="../../../assets/AskMeIcon.png" alt="ASKME LOGO" />
+  </div>
 
+  <div class="nav-links">
+    <ul>
+      <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+      <!-- Header Component -->
+      <li>
+        <a
+          routerLink="/notifications"
+          routerLinkActive="active"
+          (click)="notificationClicked()"
+        >
+          Notifications&nbsp;<i class="fa-solid fa-bell"></i>
+          <span *ngIf="notificationCount > 0" class="notification-badge">{{
+            notificationCount
+          }}</span>
+        </a>
+      </li>
 
-        </ul>
-    </div>
+      <li><a routerLink="/news">News</a></li>
+      <li>
+        <a routerLink="/userProfile" (click)="toggleSidebar()">
+          <div class="profile-icon">{{ fullName.charAt(0) }}</div>
+        </a>
+      </li>
+    </ul>
+  </div>
 </div>
 <div class="top-bar">
-    <div class="askMe-logo">
-        <img src="../../../assets/AskMeIcon.png" alt="ASKME LOGO">
-    </div>
-    <div class="add-business-button">
-        <a routerLink="/addBusiness">Business&nbsp;<i class="fa-regular fa-square-plus"></i></a>
-    </div>
+  <div class="askMe-logo">
+    <img src="../../../assets/AskMeIcon.png" alt="ASKME LOGO" />
+  </div>
+  <div class="add-business-button">
+    <a routerLink="/addBusiness"
+      >Business&nbsp;<i class="fa-regular fa-square-plus"></i
+    ></a>
+  </div>
 </div>
 <div class="tapbar">
-    <div class="tapbar-icons">
-        <a routerLink="/"><i class="fa-solid fa-house"></i></a>
-        <a routerLink="/notifications"><i class="fa-solid fa-bell"></i></a>
-        <a routerLink="/news"><i class="fa-solid fa-newspaper"></i></a>
-      
-    </div>
+  <div class="tapbar-icons">
+    <a routerLink="/"><i class="fa-solid fa-house"></i></a>
+    <a routerLink="/notifications"><i class="fa-solid fa-bell"></i></a>
+    <a routerLink="/news"><i class="fa-solid fa-newspaper"></i></a>
+  </div>
 </div>

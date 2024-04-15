@@ -8,7 +8,8 @@ import { SharedModule } from '../Shared/Components/shared/shared.module';
 import { RestaurantDetailsComponent } from './components/restaurant-details/restaurant-details.component';
 import { RestaurantHomeComponent } from './components/restaurant-home/restaurant-home.component';
 
-
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,9 @@ import { RestaurantHomeComponent } from './components/restaurant-home/restaurant
   imports: [
     CommonModule,
     RestaurantRoutingModule,
-    SharedModule
+    SharedModule,
+    MatPaginatorModule,
+    NgxPaginationModule
 
   ],
   exports:
