@@ -9,6 +9,11 @@ import { MatStepper } from '@angular/material/stepper';
 })
 export class AddBusinessComponent implements OnInit {
 
+  imageUrls: string[] = [
+    "https://media.licdn.com/dms/image/D4D12AQFppsjYiP_lgw/article-cover_image-shrink_720_1280/0/1690048500985?e=2147483647&v=beta&t=nbOrLXneUWVt5E9AgvmtLMHfuslbi6Ixy802yjcsHeM",
+  ];
+  
+
   @ViewChild('stepper') stepper!: MatStepper;
   form: any;
 selectModule: any;

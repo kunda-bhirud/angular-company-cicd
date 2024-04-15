@@ -3,14 +3,15 @@
     <!-- Step 1 -->
     <mat-step [stepControl]="firstFormGroup">
       <ng-template matStepLabel>Step 1</ng-template>
+      <div class="cover-image">
+        <img [src]="imageUrls[0]" alt="">
+      </div>
       <form [formGroup]="firstFormGroup">
 
-        <div class="cover-image">
-            <img src="https://getwallpapers.com/wallpaper/full/5/d/d/765277-top-business-wallpapers-2000x1333-picture.jpg" alt="">
-        </div>
   
         <div class="container">
           <h4>Enter Your Business Details</h4>
+          <div class="step">
           <div class="row">
   
             <mat-form-field>
@@ -29,7 +30,8 @@
               <input matInput class="input-field" placeholder="Block Number/Building Name"
                 formControlName="blockNumberBuildingName" required>
             </mat-form-field>
-  
+          </div>
+            <div class="row">
             <mat-form-field>
               <input matInput class="input-field" placeholder="Street/Colony Name" formControlName="streetColonyName"
                 required>
@@ -47,6 +49,7 @@
               <input matInput class="input-field" placeholder="City" formControlName="city" required>
             </mat-form-field>
           </div>
+        </div>
           <div class="prime">
           <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
             Continue</button>
@@ -59,15 +62,17 @@
     <!-- Step 2 -->
     <mat-step [stepControl]="secondFormGroup">
       <ng-template matStepLabel>Step 2</ng-template>
+      <div class="cover-image">
+        <img [src]="imageUrls[0]" alt="">
+      </div>
       <form [formGroup]="secondFormGroup">
 
-        <div class="cover-image">
-          <img src="https://st4.depositphotos.com/2903611/29109/i/450/depositphotos_291092974-stock-photo-man-touching-social-network-icons.jpg" alt="">
-      </div>
+      
 
   
         <div class="container">
           <h4>Contact Details</h4>
+          <div class="step">
           <div class="row">
             <mat-form-field>
               <input matInput placeholder="Contact Person's Name" formControlName="contactPersonName" required>
@@ -75,6 +80,8 @@
             <mat-form-field>
               <input matInput placeholder="Mobile Number" formControlName="mobileNumber" required>
             </mat-form-field>
+          </div>
+            <div class="row">
             <mat-form-field>
               <input matInput placeholder="Mobile Number" formControlName="mobileNumber" required>
             </mat-form-field>
@@ -82,6 +89,7 @@
               <input matInput placeholder="WhatsApp Number" formControlName="whatsappNumber" required>
             </mat-form-field>
           </div>
+        </div>
           <div>
             <div class="prime">
             <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white;">Save and
@@ -95,15 +103,13 @@
     <!-- Step 3 -->
     <mat-step [stepControl]="thirdFormGroup">
       <ng-template matStepLabel>Step 3</ng-template>
-      <form [formGroup]="thirdFormGroup">
-
-        <div class="cover-image">
-          <img src="https://media.istockphoto.com/id/1311598658/photo/businessman-trading-online-stock-market-on-teblet-screen-digital-investment-concept.jpg?s=612x612&w=0&k=20&c=HYlIJ1VFfmHPwGkM3DtVIFNLS5ejfMMzEQ81ko534ak=" alt="">
+      <div class="cover-image">
+        <img [src]="imageUrls[0]" alt="">
       </div>
-
-  
+      <form [formGroup]="thirdFormGroup">
         <div class="container">
           <h4>Doctor Information</h4>
+          <div class="step">
           <div class="row">
             <mat-form-field>
               <input matInput placeholder="Doctor Name" formControlName="doctorName" required>
@@ -114,12 +120,15 @@
             <mat-form-field>
               <input matInput placeholder="Experience" formControlName="experience" required>
             </mat-form-field>
+          </div>
+            <div class="row">
             <mat-form-field>
               <input matInput placeholder="Service Name" formControlName="serviceName" required>
             </mat-form-field>
             <mat-form-field>
                 <input matInput placeholder="Contact Number" formControlName="contactNumber" required>
             </mat-form-field>
+          </div>
           </div>
           <div>
             <div class="prime">
@@ -135,11 +144,11 @@
     <!-- Step 4 -->
     <mat-step [stepControl]="fourthFormGroup">
       <ng-template matStepLabel>Step 4</ng-template>
+      <div class="cover-image">
+        <img [src]="imageUrls[0]" alt="">
+      </div>
       <form [formGroup]="fourthFormGroup">
 
-        <div class="cover-image">
-          <img src="https://st.depositphotos.com/1594308/4627/i/450/depositphotos_46270137-stock-photo-business-deal.jpg" alt="">
-      </div>
 
   
         <div class="container">
@@ -189,11 +198,12 @@
     <!-- Step 5 -->
     <mat-step [stepControl]="fifthFormGroup">
       <ng-template matStepLabel>Step 5</ng-template>
+      <div class="cover-image">
+        <img [src]="imageUrls[0]" alt="">
+      </div>
       <app-form5 [formGroup]="fifthFormGroup">
 
-        <div class="cover-image">
-          <img src="https://online.hbs.edu/Style%20Library/api/resize.aspx?imgpath=/PublishingImages/overhead-view-of-business-strategy-meeting.jpg&w=1200&h=630" alt="">
-      </div>
+       
 
         <div class="container">
           <div class="row">
@@ -247,11 +257,10 @@
 <!-- Step 6 -->
 <mat-step [stepControl]="SixthFormGroup">
 <ng-template matStepLabel>Step 6</ng-template>
-<app-form6 [formGroup]="SixthFormGroup">
-
-  <div class="cover-image">
-    <img src="https://img.freepik.com/free-photo/aerial-view-business-data-analysis-graph_53876-146152.jpg" alt="">
+<div class="cover-image">
+  <img [src]="imageUrls[0]" alt="">
 </div>
+<app-form6 [formGroup]="SixthFormGroup">
 
 <div class="container">
   <div class="row">
@@ -287,11 +296,12 @@
 <!-- Step 7 -->
 <mat-step [stepControl]="seventhFormGroup">
 <ng-template matStepLabel>Step 7</ng-template>
+<div class="cover-image">
+  <img [src]="imageUrls[0]" alt="">
+</div>
 <app-form7 [formGroup]="seventhFormGroup">
 
-  <div class="cover-image">
-    <img src="https://st4.depositphotos.com/22162388/38971/i/450/depositphotos_389719198-stock-photo-e-commerce-online-shopping-digital.jpg" alt="">
-</div>
+  
 
 <div class="container">
   <div class="row">
