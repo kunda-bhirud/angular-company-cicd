@@ -4,7 +4,9 @@
 
 <div class="spalistHome" *ngIf="beautySpaList && beautySpaList.length > 0; else loadingbeautySpa">
   <div *ngFor="let item of beautySpaList" class="spa-item">
+    <img *ngIf="item?.icon" [src]="item.icon" alt="beautySpa Icon" class="beautySpa-icon">
     <p (click)="loadBeautySpa(item.specialization_id)">{{ item.name }}</p>
+ 
   </div>
 </div>
 

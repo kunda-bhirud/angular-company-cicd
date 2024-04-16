@@ -11,6 +11,8 @@
     transition: box-shadow 0.3s ease; /* Add transition effect for shadow */    position: sticky;
     top: 0px;
     background-color: #fff;
+    position: relative; 
+    transition: top 0.3s; 
 }
 
 .navbar-logo {
@@ -18,9 +20,18 @@
     align-items: center;
 }
 
-/* .navbar-logo img {
-    width: 8rem;
-} */
+
+.fixed-top {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+
 
 .navbar-logo img:hover {
     transform: scale(1.1); /* Increase size of logo on hover */
@@ -177,6 +188,7 @@
         align-items: center;
         justify-content: space-around;
     }
+   
 
     .tapbar i {
         font-size: 1.5rem;
@@ -211,7 +223,7 @@
         bottom: 0px;
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
-
+   
     .tapbar-icons {
         width: 100%;
         margin: 0px auto;

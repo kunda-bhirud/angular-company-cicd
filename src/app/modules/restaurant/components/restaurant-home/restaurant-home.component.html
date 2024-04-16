@@ -8,12 +8,15 @@
     {{ filterData.category }}
   </div>
   
- <div class="restaurantList" *ngIf="restaurantList">
+  <div class="restaurantList" *ngIf="restaurantList">
     <div *ngFor="let restaurant of restaurantList" class="restaurant-item">
-      <p (click)="loadRestaurants(restaurant.specialization_id)">{{ restaurant.name }}</p>
-      <!-- <img *ngIf="restaurant?.icon" [src]="restaurant.icon" alt="Restaurant Icon"> -->
+      <div class="restaurant-info" (click)="loadRestaurants(restaurant.specialization_id)">
+        <img *ngIf="restaurant?.icon" [src]="restaurant.icon" alt="Restaurant Icon" class="restaurant-icon">
+        <p class="restaurant-name">{{ restaurant.name }}</p>
+      </div>
     </div>
   </div>
+  
 
 <ng-template #loadingRestaurants class="restaurants-loading">
     <div class="spinner">
