@@ -27,6 +27,13 @@ export class DoctorListComponent implements OnInit, OnDestroy {
 
   pSize = 4;
   currentPage = 1;
+
+  // thumbnails: { url: string }[] = [
+  //   { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM6PDj_g9V3qSHUMXU3OEFMTeYEl09JtYw9Q&s' },
+  
+  // ];
+  
+
   constructor(
     private route: ActivatedRoute,
     private doctorService: DoctorsService

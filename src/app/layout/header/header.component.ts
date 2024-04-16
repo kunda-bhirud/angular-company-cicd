@@ -1,4 +1,3 @@
-
 import { Component, Input, OnInit } from '@angular/core';
 import { NotificationService } from 'src/app/shared/components/notification.service';
 
@@ -10,6 +9,12 @@ import { NotificationService } from 'src/app/shared/components/notification.serv
 export class HeaderComponent implements OnInit {
   isSearchVisible: boolean = false;
 
+    openSearch() {
+        this.isSearchVisible = !this.isSearchVisible;
+    }
+    closeSearch() {
+      this.isSearchVisible = false;
+  }
   notificationCount: number = 0;
   @Input() currentUrl: string = '';
 
@@ -30,12 +35,6 @@ export class HeaderComponent implements OnInit {
      this.notificationService.clearNotifications();
   }
 
-  openSearch() {
-    this.isSearchVisible = !this.isSearchVisible;
-}
-closeSearch() {
-  this.isSearchVisible = false;
-}
-}
 
+}
 

@@ -8,16 +8,11 @@
       <li><a routerLink="/" routerLinkActive="active">Home</a></li>
       <!-- Header Component -->
       <li>
-        <a
-          routerLink="/notifications"
-          routerLinkActive="active"
-          (click)="notificationClicked()"
-        >
-          Notifications&nbsp;<i class="fa-solid fa-bell"></i>
-          <span *ngIf="notificationCount > 0" class="notification-badge">{{
-            notificationCount
-          }}</span>
-        </a>
+        <li>
+          <a routerLink="/notifications" routerLinkActive="active" (click)="notificationClicked()">
+              Notifications&nbsp;<i class="fa-solid fa-bell"></i>
+              <span *ngIf="notificationCount > 0" class="notification-badge">{{ notificationCount }}</span>
+          </a>
       </li>
 
       <li><a routerLink="/news">News</a></li>

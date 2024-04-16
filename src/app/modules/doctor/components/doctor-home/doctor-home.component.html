@@ -11,11 +11,12 @@
 <div class="doctorHome">
   <div *ngFor="let doctor of doctorsList" class="doctor-item">
     <img *ngIf="doctor.icon" [src]="doctor.icon" alt="Doctor Icon">
-    <i *ngIf="doctor.icon" [class]="doctor.icon"></i>
     <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name}}</p>
   </div>
 </div>
 
 <ng-template *ngIf="showLoading" #loadingDoctors class="doctors-loading">
-  <div class="spinner"></div> <!-- You can include text "Loading Doctors..." here if needed -->
+  <div class="spinner">
+
+  </div> <!-- You can include text "Loading Doctors..." here if needed -->
 </ng-template>

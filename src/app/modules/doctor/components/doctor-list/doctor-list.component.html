@@ -1,13 +1,14 @@
 <div
   class="doctorHome"
   *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors"
->
+> 
   <div class="row">
     <div class="col-md-6">
       <ng-container *ngFor="let doctor of doctorsList
       | paginate:{itemsPerPage: pSize,currentPage:currentPage}; 
       let i = index">
         <div class="doctor-item"[routerLink]="['/doctors', doctor.id]">
+          
           <div class="carousel-container">
             <div class="carousel-images" (scroll)="scrollHandler($event)">
               <img
@@ -26,6 +27,7 @@
               ></span>
             </div>
           </div>
+
           <div class="doctor-details">
             <h5>
               <h4> {{ doctor.hospital_name }}</h4>
