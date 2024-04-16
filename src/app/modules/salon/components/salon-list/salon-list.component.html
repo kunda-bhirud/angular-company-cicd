@@ -8,7 +8,7 @@
       <ng-container *ngFor="let salon of salonList
        | paginate:{itemsPerPage: pSize,currentPage:currentPage} ;
        let i = index">
-        <div class="salon-item"  [routerLink]="['/salon-list', salon.id]">
+        <div class="salon-item"  [routerLink]="['/salon', salon.id]">
           
           <div class="carousel-container">
             <div class="carousel-images" (scroll)="scrollHandler($event)">

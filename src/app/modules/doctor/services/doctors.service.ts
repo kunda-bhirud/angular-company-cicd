@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 @Injectable({
   providedIn: 'root'
 })
@@ -21,6 +21,10 @@ export class DoctorsService {
   constructor(private http: HttpClient) { }
   getDoctors(): Observable<any> {
     return this.http.get<any>(this.doctorsUrl, { headers: this.headers }).pipe(
+
+      tap((data: any) => {
+        console.log('Doctors data:', data); // Logging data to console
+      }),
       catchError(error => {
         console.error('Error fetching doctors:', error);
         return throwError(error);

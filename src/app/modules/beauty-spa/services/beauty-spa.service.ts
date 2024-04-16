@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -46,6 +46,9 @@ export class BeautySpaService {
 
   getBeautySpaData(): Observable<any> {
     return this.http.get<any>(this.baseurl, { headers: this.headers }).pipe(
+      tap((data: any) => {
+        console.log('Beauty spa data:', data); // Logging data to console
+      }),
       catchError(error => {
         console.error('Error fetching beautyspa data:', error);
         return throwError(error);

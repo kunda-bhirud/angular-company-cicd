@@ -5,7 +5,7 @@
       <ng-container *ngFor="let restaurant of restaurantList.slice(0, restaurantList.length / 2) 
       | paginate:{itemsPerPage: pSize,currentPage:currentPage}; 
       let i = index">
-        <div class="restaurant-item">
+          <div class="restaurant-item"[routerLink]="['/restaurant', restaurant.id]">
           
           <div class="carousel-container">
             <div class="carousel-images" (scroll)="scrollHandler($event)">

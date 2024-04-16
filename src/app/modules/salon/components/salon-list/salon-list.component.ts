@@ -23,6 +23,7 @@ export class SalonListComponent  implements OnInit{
   
   pSize=4;
   currentPage=1;
+  router: any;
 
   constructor(private route: ActivatedRoute, private salonService: SalonService) { }
 

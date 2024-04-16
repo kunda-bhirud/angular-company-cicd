@@ -26,6 +26,7 @@ export class BeautySpaListComponent implements OnInit {
   pSize=4;
   currentPage=1;
 
+  // isLoading: boolean = false;
   constructor(private route: ActivatedRoute, private beautySpaService: BeautySpaService) { }
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -34,15 +35,18 @@ export class BeautySpaListComponent implements OnInit {
         this.getBeautyspaSpecialization(parseInt(this.specializationId));
       } else {
         this.getBeautySpaData(); 
+        // this.isLoading = false;
       }
     });
   }
   getBeautyspaSpecialization(specializationId: number): void {
+    // this.isLoading = true; 
     this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
       (data: any) => {
         this.beautySpaList = data.body;
         console.log('Beauty Spa List:', this.beautySpaList);
         localStorage.setItem('beauty-spa by specialization', JSON.stringify(this.beautySpaList));
+        // this.isLoading = false;
 
       },
       (error: any) => {
@@ -51,13 +55,16 @@ export class BeautySpaListComponent implements OnInit {
     );
   }
   getBeautySpaData(): void {
+    // this.isLoading = true; 
     this.beautySpaService.getBeautySpaData().subscribe(
       (data: any) => {
         this.beautySpaList = data.body;
         console.log('Beauty Spa data:', this.beautySpaList);
+        // this.isLoading = false;
       },
       (error: any) => {
         console.error('Error fetching beauty spa data:', error);
+        // this.isLoading = false; 
       }
     );
   }
