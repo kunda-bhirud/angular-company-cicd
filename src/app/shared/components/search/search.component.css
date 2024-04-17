@@ -123,4 +123,7 @@
   .search-bar button {
     font-size: 12px;
   }
+  .search-icons  {
+    margin-right: -16px; 
+  }
 }

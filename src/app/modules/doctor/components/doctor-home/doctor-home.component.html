@@ -1,3 +1,5 @@
+
+
 <div class="doctor-cover-image">
   <img [src]="images[0]" alt="doctor-cover-image"> 
 </div>
@@ -15,7 +17,7 @@
   </div>
 </div>
 
-<ng-template *ngIf="showLoading" #loadingDoctors class="doctors-loading">
-  <div class="spinner">
 
-  </div> 
+<div class="loading-overlay" *ngIf="showLoading">
+  <div class="spinner"></div>
+</div>

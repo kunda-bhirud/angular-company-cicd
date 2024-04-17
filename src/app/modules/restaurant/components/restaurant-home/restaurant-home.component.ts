@@ -12,11 +12,14 @@ export class RestaurantHomeComponent {
   restaurantList: any; // Initialize restaurantList as an array
   showSearchCategory: boolean = false;
   restaurant: any;
+  showRestaurantLoading: boolean = true;
+showLoading: boolean= true;
 
   constructor(private restaurantService: RestaurantService, private router: Router) {}
 
   ngOnInit(): void {
     this.getRestaurantData();
+    this.showLoading = false; 
   }
 
   getRestaurantData(): void {
@@ -26,15 +29,18 @@ export class RestaurantHomeComponent {
         // Check if the response body contains an array
         if (Array.isArray(response.body)) {
           this.restaurantList = response.body;
-          
+          // Hide the loading overlay when data is successfully fetched
+          this.showLoading = false;
         } else {
           console.error('Received data is not an array:', response.body);
           // Handle the case when data is not an array, such as displaying an error message
           // or setting a default value for restaurantList
+          this.showLoading = false; // Also hide loading overlay in case of error
         }
       },
       (error: any) => {
         console.error('Error fetching restaurant data:', error);
+        this.showLoading = false; // Hide the loading overlay on error
       }
     );
   }

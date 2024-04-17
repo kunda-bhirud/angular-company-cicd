@@ -1,7 +1,5 @@
-
 import { Component, HostListener, Input, OnInit } from '@angular/core';
 import { NotificationService } from 'src/app/shared/components/notification.service';
-
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -10,7 +8,6 @@ import { NotificationService } from 'src/app/shared/components/notification.serv
 export class HeaderComponent implements OnInit {
   isSearchVisible: boolean = false;
   isFixed: boolean = false;
-
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
@@ -24,14 +21,10 @@ export class HeaderComponent implements OnInit {
   }
   notificationCount: number = 0;
   @Input() currentUrl: string = '';
-
   toggleSidebar: any;
   ount: number = 0;
-
   fullName: string = '';
-
   constructor(private notificationService: NotificationService) { }
-
   ngOnInit(): void {
     this.notificationService.notificationCount$.subscribe(count => {
       this.notificationCount = count;
@@ -42,6 +35,4 @@ export class HeaderComponent implements OnInit {
      this.notificationService.clearNotifications();
   }
 
-
 }
-

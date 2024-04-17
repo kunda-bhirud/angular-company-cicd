@@ -6,116 +6,100 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #fff; /* Adjust background color */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add shadow */
-    transition: box-shadow 0.3s ease; /* Add transition effect for shadow */    position: sticky;
+    box-shadow: rgba(50, 50, 93, 0.026) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    position: sticky;
     top: 0px;
     background-color: #fff;
-    position: relative; 
-    transition: top 0.3s; 
 }
-
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #3391f7;
+    color: #fff;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
 .navbar-logo {
     display: flex;
     align-items: center;
 }
-
-
-.fixed-top {
-    position: fixed; 
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000; 
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-
-
-
 .navbar-logo img:hover {
-    transform: scale(1.1); /* Increase size of logo on hover */
-  }
-
-/* Assuming this is your component's CSS file */
+    transform: scale(1.1);
+}
 .navbar-logo img {
-    width: 100px; /* Adjust size as needed */
-    height: auto; /* Maintain aspect ratio */
-    transition: transform 0.3s ease; /* Add transition effect for hovering */
-  
-    /* Add keyframe animation for cartoon effect */
+    width: 100px;
+    height: auto;
+    transition: transform 0.3s ease;
     animation-name: cartoon;
     animation-duration: 2s;
     animation-iteration-count: infinite;
     animation-timing-function: ease-in-out;
-  }
-  
-  @keyframes cartoon {
+}
+@keyframes cartoon {
     0% {
-      transform: rotate(0deg) scale(1);
+        transform: rotate(0deg) scale(1);
     }
     50% {
-      transform: rotate(-10deg) scale(1.1);
+        transform: rotate(-10deg) scale(1.1);
     }
     100% {
-      transform: rotate(0deg) scale(1);
+        transform: rotate(0deg) scale(1);
     }
-  }
-  
-  .navbar-logo img:hover {
-    transform: scale(1.1); /* Increase size of logo on hover */
-  }
-  
-
+}
+.profile-icon:hover {
+    background-color: #0056b3;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1);
+    transform: scale(1.1);
+    border: 2px solid #fff;
+}
+.navbar-logo {
+    display: flex;
+    align-items: center;
+}
+.navbar-logo img {
+    width: 8rem;
+}
 .navbar-logo a {
     text-decoration: none;
 }
-
 .nav-links a {
     text-decoration: none;
     color: #001;
 }
-.nav-links ul li a {
-  transition: color 0.3s ease; /* Add transition effect for text color */
-}
-
-.nav-links ul li a:hover {
-  color: #6d9df7; /* Change text color on hover */
-}
-
+.nav-links a:hover {
+  color: gray;
+  }
 .nav-links ul li {
     display: inline-block;
     padding: 0px 2rem;
 }
-
 .tapbar {
     display: none;
     background-color: #fff;
 }
-
 .top-bar {
     display: none;
     position: sticky;
     top: 0px;
     background-color: #fff;
 }
-
 .askMe-logo {
     padding: 0px 5px;
 }
-
 .askMe-logo img {
     width: 4rem;
 }
-
 .add-business-button {
     padding: 0px 5px;
 }
-
 .add-business-button i {
     font-size: 1.5rem;
 }
-
 .add-business-button a {
     text-decoration: none;
 }
@@ -124,7 +108,6 @@
     margin-left: 10px; 
     
 }
-
 .notification-icon a {
     position: relative; 
 }
@@ -133,13 +116,11 @@
     margin-left: 10px; 
     
 }
-
 .userProfile-icon a {
     position: relative; 
 }
- .notification-badge {
+.notification-badge {
     
-
     position: absolute;
     top: -8px;
     right: -8px;
@@ -158,18 +139,15 @@
     display: inline-block;
     position: relative; 
 }
-
 .nav-links ul li a {
     display: flex;
     align-items: center;
     position: relative; 
 }
-
 @media (min-width: 768px) and (max-width: 1024px) {
     .navbar {
         display: none;
     }
-
     .tapbar {
         display: block;
         width: 100%;
@@ -179,7 +157,6 @@
         padding: 1rem 0px;
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
-
     .tapbar-icons {
         width: 80%;
         margin: 0px auto;
@@ -188,17 +165,27 @@
         align-items: center;
         justify-content: space-around;
     }
+    .tapbar i {
+        font-size: 1.5rem;
+        color: #6ab6f1;
+    }
+    .top-bar {
+        height: 10vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
 }
 @media (max-width: 767px) {
     .navbar {
         display: none;
     }
-
     .askMe-logo img {
         padding-left: 1rem;
         width: 5rem;
     }
-
     .tapbar {
         display: block;
         width: 100%;
@@ -206,7 +193,6 @@
         bottom: 0px;
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
-   
     .tapbar-icons {
         width: 100%;
         margin: 0px auto;
@@ -219,7 +205,6 @@
         font-size: 1.5rem;
         color: #6ab6f1;
     }
-
     .top-bar {
         height: 10vh;
         width: 100%;
@@ -230,25 +215,11 @@
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
 }
-
-
-.profile-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: #3391f7; 
-    color: #fff;
-    font-size: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
+  .nav-links a {
+    /* Default link styles */
+    color: black; /* or whatever default color you want */
+    text-decoration: none; /* remove underline if necessary */
 }
-
-.profile-icon:hover {
-    background-color: #0056b3; /* Darker blue on hover */
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1); /* Slightly larger shadow on hover */
-    transform: scale(1.1); /* Scale up icon on hover */
-    border: 2px solid #fff; /* Add a border on hover */
+.nav-links a.active {
+    color: #3498db;
 }

@@ -18,7 +18,6 @@
   </div>
   
 
-<ng-template #loadingRestaurants class="restaurants-loading">
-    <div class="spinner">
-    </div>
-</ng-template>
+  <div class="loading-overlay" *ngIf="showLoading">
+    <div class="spinner"></div>
+</div>
