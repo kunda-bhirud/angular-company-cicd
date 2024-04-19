@@ -27,6 +27,11 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { MatOptionModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
+import { MatListModule } from '@angular/material/list';
+import { MatRadioModule } from '@angular/material/radio';
+
 
 
 @NgModule({
@@ -57,10 +62,14 @@ import { NgxPaginationModule } from 'ngx-pagination';
     SalonRoutingModule,
     MatStepperModule,
     MatInputModule,
+    MatOptionModule,
+    MatSelectModule,
     MatFormFieldModule,
     BrowserAnimationsModule,
     MatPaginatorModule,
-    NgxPaginationModule
+    NgxPaginationModule,
+    MatListModule,
+    MatRadioModule 
     
   ],
   providers: [],
