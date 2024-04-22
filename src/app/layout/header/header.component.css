@@ -223,3 +223,21 @@
 .nav-links a.active {
     color: #3498db;
 }
+
+
+/* .tapbar {
+    z-index: 999;
+  }
+.content {
+    padding-bottom: 60px; 
+    
+} */
+.nav-links a {
+    text-decoration: none;
+    color: #001;
+    transition: color 0.3s ease; 
+}
+
+.nav-links ul li a:hover {
+    color: #6d9df7; 
+}

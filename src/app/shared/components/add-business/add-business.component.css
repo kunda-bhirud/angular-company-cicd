@@ -14,8 +14,11 @@
 }
 
 .prime {
-  text-align: center;
-  margin-top: 20px;
+  /* text-align: center;
+  margin-top: 20px; */
+  display: flex;
+  justify-content: space-evenly;
+
 }
 
 @media (min-width: 768px) {
@@ -23,11 +26,15 @@
     width: calc(50% - 20px);
     margin-right: 20px;
   }
+  /* .start{
+    padding: 0;
+  } */
 }
 
 .prime {
   display: flex;
   justify-content: center;
+  gap: 10px;
 }
 
 .prime button {
@@ -52,7 +59,7 @@
   margin-bottom: 20px; 
 }
 
-.day-circle {
+/* .day-circle {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -63,10 +70,30 @@
   margin-right: 10px;
   cursor: pointer;
   transition: background-color 0.3s ease;
+} */
+
+.day-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  color: white;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(24, 160, 24); /* Default color */
+  text-align: center;
+  margin-right: 10px;
+
+  /* line-height: 30px; */
+  /* margin: 5px; */
+  cursor: pointer;
+}
+day-circle {
+  background-color: green;
 }
 
-.day-circle:hover {
-  background-color: lightblue;
+.day-circle.selected {
+  background-color: red;
 }
 
 /* Add a new class to style the circles with a blue background */
@@ -74,3 +101,76 @@
   background-color: blue;
   color: white;
 }
+
+.mat-radio-button {
+  font-size: 10px; 
+  color: rgb(30, 113, 236);
+}
+
+/* Hover shadow */
+.step-with-animation:hover {
+  transition: box-shadow 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Animations */
+.step-with-animation {
+  transition: transform 0.3s ease;
+}
+
+.step-with-animation:hover {
+  transform: translateY(-5px);
+}
+/* Hover effect for form fields */
+.mat-form-field:hover {
+  transition: box-shadow 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Apply shadow to focused form fields */
+.mat-form-field.mat-focused {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.card {
+  transition: box-shadow 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles for the full page container */
+.full-page-container {
+  background-color: #5976f8; /* Blue background color */
+  min-height: 100vh; /* Make sure the container covers the entire viewport height */
+  padding: 20px; /* Add padding to the container */
+}
+
+
+.start {
+  width: 100%;
+  background-color: #fff;
+  /* border-radius: 10px;  */
+  overflow: hidden; 
+  position: relative; 
+  border-top-left-radius: 10% 50%;
+  border-bottom-left-radius: 10% 50%;
+  display: flex;
+  flex-direction: column;
+  padding: 5rem;
+}
+
+.start:before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 0;
+  width: 40px; 
+  height: 100%;
+ 
+}
+/* .mat-horizontal-stepper-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 5rem;
+} */

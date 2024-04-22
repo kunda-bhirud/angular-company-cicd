@@ -14,6 +14,14 @@
             <li><a routerLink="/news" routerLinkActive="active">News</a></li>
            
             <li>
+                <div class="add-business-button">
+                    <a routerLink="/addBusiness">
+                        Business&nbsp;
+                    </a>
+                </div>
+            </li>
+
+            <li>
               <a routerLink="/userProfile" (click)="toggleSidebar()">
                 <div class="profile-icon">{{ fullName.charAt(0) }}</div>
               </a>
@@ -21,6 +29,7 @@
         </ul>
     </div>
 </div>
+
 <div class="top-bar"[ngClass]="{'fixed-top': isFixed}">
     <div class="askMe-logo">
         <img src="../../../assets/AskMeIcon.png" alt="ASKME LOGO">
@@ -28,6 +37,7 @@
     <div class="add-business-button">
         <a routerLink="/addBusiness">Business&nbsp;<i class="fa-regular fa-square-plus"></i></a>
     </div>
+
 </div>
 <div class="tapbar">
     <div class="tapbar-icons">

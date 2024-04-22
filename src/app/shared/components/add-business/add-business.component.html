@@ -1,38 +1,54 @@
+<div class="full-page-container">
+
 <mat-horizontal-stepper class="start" [selectedIndex]="selectedModuleIndex">
-  <!-- Step1 -->
-  <mat-step>
-   
+
+  <mat-step [stepControl]="firstFormGroup" class="step-with-animation">
+    <ng-template matStepLabel></ng-template>
     <form [formGroup]="firstFormGroup">
       <div class="container-fluid">
         <h4>Enter Your Business Details</h4>
+
         <div class="step">
           <div class="row">
-
-            <mat-form-field appearance="fill" class="input-field">
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Service Category</mat-label>
-              <mat-select formControlName="category" (selectionChange)="onServiceCategoryChange()" required>
-                <mat-option *ngFor="let category of serviceCategories" [value]="category.value">
+              <mat-select
+                formControlName="category"
+                (selectionChange)="onServiceCategoryChange()"
+                required
+              >
+                <mat-option
+                  *ngFor="let category of serviceCategories"
+                  [value]="category.value"
+                >
                   {{ category.viewValue }}
                 </mat-option>
               </mat-select>
+
             </mat-form-field>
 
-            <div>
-              <mat-radio-group formControlName="Specializationcategory">
-                <mat-radio-button *ngFor="let category of specializationCategories" [value]="category.value">
-                  {{ category.viewValue }}
-                </mat-radio-button>
-              </mat-radio-group>
-            </div>
 
-            <div *ngIf="isCustomSelected">
-              <mat-form-field appearance="fill">
-                <mat-label>Enter Custom Specialization</mat-label>
-                <input matInput formControlName="customSpecialization">
-              </mat-form-field>
-            </div>
+            <mat-form-field
+              *ngIf="isCustomSelected"
+              appearance="outline"
+              class="input-field"
+            >
+              <mat-label>Enter Custom Specialization</mat-label>
+              <input matInput formControlName="customSpecialization" />
+            </mat-form-field>
 
-            <!-- <mat-form-field appearance="fill">
+            <mat-form-field appearance="outline" class="input-field">
+              <mat-label>Business Name</mat-label>
+              <input
+                matInput
+                class="input-field"
+                formControlName="businessName"
+                required
+              />
+            </mat-form-field>
+
+
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Specialization Category</mat-label>
               <mat-select formControlName="Specializationcategory">
                 <mat-option *ngFor="let category of specializationCategories" [value]="category.value">
@@ -40,139 +56,175 @@
                 </mat-option>
               </mat-select>
             </mat-form-field>
-            
             <div *ngIf="isCustomSelected">
-              <mat-form-field appearance="fill">
+              <mat-form-field appearance="outline">
                 <mat-label>Enter Custom Specialization</mat-label>
                 <input matInput formControlName="customSpecialization">
               </mat-form-field>
-            </div> -->
-            <!-- <mat-radio-group formControlName="Specializationcategory">
-              <mat-radio-button *ngFor="let category of specializationCategories" [value]="category.value">
-                {{ category.viewValue }}
-              </mat-radio-button>
-            </mat-radio-group> -->
+            </div>
 
 
-
-            <mat-form-field>
-              <mat-label>Business Name</mat-label>
-              <input matInput class="input-field" formControlName="businessName" required>
-            </mat-form-field>
-
-            <mat-form-field>
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Pincode</mat-label>
-              <input matInput class="input-field" formControlName="pincode" required>
+              <input
+                matInput
+                class="input-field"
+                formControlName="pincode"
+                required
+              />
             </mat-form-field>
-
-            <mat-form-field>
+          
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Block Number/Building Name</mat-label>
-              <input matInput class="input-field" formControlName="blockNumberBuildingName" required>
-            </mat-form-field>
-          </div>
-          <div class="row">
-            <mat-form-field>
-              <mat-label>street/ColonyName</mat-label>
-              <input matInput class="input-field" placeholder="Street/Colony Name" formControlName="streetColonyName"
-                required>
+              <input
+                matInput
+                class="input-field"
+                formControlName="blockNumberBuildingName"
+                required
+              />
             </mat-form-field>
 
-            <mat-form-field>
+            <mat-form-field appearance="outline" class="input-field">
+              <mat-label>Street/Colony Name</mat-label>
+              <input
+                matInput
+                class="input-field"
+                placeholder="Street/Colony Name"
+                formControlName="streetColonyName"
+                required
+              />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Area</mat-label>
-              <input matInput class="input-field" formControlName="area" required>
+              <input
+                matInput
+                class="input-field"
+                formControlName="area"
+                required
+              />
             </mat-form-field>
 
-            <mat-form-field>
-              <mat-label>LandMark</mat-label>
-              <input matInput class="input-field" formControlName="landmark" required>
+            <mat-form-field appearance="outline" class="input-field">
+              <mat-label>Landmark</mat-label>
+              <input
+                matInput
+                class="input-field"
+                formControlName="landmark"
+                required
+              />
             </mat-form-field>
 
-            <mat-form-field appearance="fill">
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>State</mat-label>
               <mat-select formControlName="State" required>
                 <mat-option value="State1">Maharashtra</mat-option>
                 <mat-option value="State2">State2</mat-option>
-
               </mat-select>
             </mat-form-field>
 
-            <mat-form-field appearance="fill">
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>City</mat-label>
-              <mat-select formControlName="city" required [panelClass]="'city-dropdown'">
+              <mat-select
+                formControlName="city"
+                required
+                [panelClass]="'city-dropdown'"
+              >
                 <mat-option value="City1">City1</mat-option>
                 <mat-option value="City2">City2</mat-option>
               </mat-select>
             </mat-form-field>
+            <!-- </div> -->
           </div>
         </div>
 
-      </div>
-
-      <div class="prime">
-        <button mat-button matStepperNext>Save and Continue</button>
+        <div class="prime">
+          <button mat-button matStepperNext>Save and Continue</button>
+        </div>
       </div>
     </form>
   </mat-step>
 
   <!-- step2 -->
 
-
-  <mat-step [stepControl]="secondFormGroup">
+  <mat-step [stepControl]="secondFormGroup" class="step-with-animation">
     <ng-template matStepLabel></ng-template>
     <form [formGroup]="secondFormGroup">
       <div class="container-fluid">
         <h4>Contact Details</h4>
         <div class="step">
           <div class="row">
-            <mat-form-field class="input-field" appearance="fill">
+            <mat-form-field class="input-field" appearance="outline">
               <mat-label>Contact Person Name</mat-label>
-              <input matInput formControlName="contactPersonName" required aria-label="Contact Person's Name"
-                autocomplete="name" minlength="2" maxlength="50" />
+              <input
+                matInput
+                formControlName="contactPersonName"
+                required
+                aria-label="Contact Person's Name"
+                autocomplete="name"
+                minlength="2"
+                maxlength="50"
+              />
             </mat-form-field>
 
-            <mat-form-field class="input-field" appearance="fill">
+            <mat-form-field class="input-field" appearance="outline">
               <mat-label>Mobile Number</mat-label>
               <span matPrefix>+91</span>
-              <input matInput formControlName="mobileNumber" required aria-label="Mobile Number" autocomplete="tel"
-                pattern="[0-9]{10}" title="Enter a 10-digit mobile number" />
+              <input
+                matInput
+                formControlName="mobileNumber"
+                required
+                aria-label="Mobile Number"
+                autocomplete="tel"
+                pattern="[0-9]{10}"
+                title="Enter a 10-digit mobile number"
+              />
             </mat-form-field>
 
-            <mat-form-field class="input-field">
+            <mat-form-field class="input-field" appearance="outline">
               <mat-label>WhatsApp Number</mat-label>
               <span matPrefix>+91</span>
-              <input matInput formControlName="whatsappNumber" required />
+              <input 
+              matInput 
+              formControlName="whatsappNumber" 
+              required 
+              />
             </mat-form-field>
           </div>
         </div>
 
         <div class="prime">
-          <button mat-button matStepperNext style="background-color: rgb(21, 147, 225); color: white">
+          <button
+            mat-button
+            matStepperNext
+            style="background-color: rgb(21, 147, 225); color: white"
+          >
             Save and Continue
           </button>
         </div>
       </div>
-
     </form>
   </mat-step>
+
   <!-- Step 3 -->
-  <mat-step [stepControl]="thirdFormGroup">
+  <mat-step [stepControl]="thirdFormGroup" class="step-with-animation">
     <ng-template matStepLabel></ng-template>
     <form [formGroup]="thirdFormGroup">
       <div class="container-fluid">
         <h4>About Owner</h4>
         <div class="row wide-row">
           <!-- Added wide-row class -->
-          <mat-form-field class="input-field">
+          <mat-form-field class="input-field" appearance="outline">
             <mat-label>Name</mat-label>
             <input matInput formControlName="doctorName" required />
           </mat-form-field>
 
-          <mat-form-field class="input-field">
+          <mat-form-field class="input-field" appearance="outline">
             <mat-label>Qualification</mat-label>
             <input matInput formControlName="qualification" required />
           </mat-form-field>
 
-          <mat-form-field class="input-field">
+          <mat-form-field class="input-field" appearance="outline">
             <mat-label>Experience</mat-label>
             <input matInput formControlName="experience" required />
           </mat-form-field>
@@ -185,7 +237,7 @@
   </mat-step>
 
   <!-- Step 4 -->
-  <mat-step [stepControl]="fourthFormGroup">
+  <mat-step [stepControl]="fourthFormGroup" class="step-with-animation">
     <ng-template matStepLabel></ng-template>
     <form [formGroup]="fourthFormGroup">
       <div class="container-fluid">
@@ -193,66 +245,85 @@
 
         <div class="step">
           <div class="row">
-
-            <mat-form-field appearance="fill" class="input-field">
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Hospital Services</mat-label>
-              <mat-select formControlName="hospitalServices" multiple required>
-                <mat-option *ngFor="let service of hospitalServices" [value]="service.value">
+              <mat-select 
+              formControlName="hospitalServices" 
+              multiple required>
+                <mat-option
+                  *ngFor="let service of hospitalServices"
+                  [value]="service.value"
+                >
                   {{ service.viewValue }}
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
-            <mat-form-field appearance="fill" class="input-field">
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Hospital Facilities</mat-label>
-              <mat-select formControlName="hospitalFacilities" multiple required>
-                <mat-option *ngFor="let facilities of hospitalFacilities" [value]="facilities.value">
+              <mat-select
+                formControlName="hospitalFacilities"
+                multiple
+                required
+              >
+                <mat-option
+                  *ngFor="let facilities of hospitalFacilities"
+                  [value]="facilities.value"
+                >
                   {{ facilities.viewValue }}
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
-            <mat-form-field appearance="fill" class="input-field">
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Available Treatments</mat-label>
               <mat-select formControlName="avaibleTreatments" multiple required>
-                <mat-option *ngFor="let treatment of hospitalTreatments" [value]="treatment.value">
+                <mat-option
+                  *ngFor="let treatment of hospitalTreatments"
+                  [value]="treatment.value"
+                >
                   {{ treatment.viewValue }}
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
-            <mat-form-field appearance="fill" class="input-field">
+            <mat-form-field appearance="outline" class="input-field">
               <mat-label>Available Surgeries</mat-label>
-              <mat-select formControlName="availableSurgeries" multiple required>
-                <mat-option *ngFor="let surgeries of hospitalSurgeries" [value]="surgeries.value">
+              <mat-select
+                formControlName="availableSurgeries"
+                multiple
+                required
+              >
+                <mat-option
+                  *ngFor="let surgeries of hospitalSurgeries"
+                  [value]="surgeries.value"
+                >
                   {{ surgeries.viewValue }}
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
-            <mat-form-field class="input-field">
+            <mat-form-field class="input-field" appearance="outline">
               <mat-label>Hospital Latitude</mat-label>
               <input matInput formControlName="hospitalLatitude" required />
             </mat-form-field>
 
-            <mat-form-field class="input-field">
+            <mat-form-field class="input-field" appearance="outline">
               <mat-label>hospital Longitude</mat-label>
               <input matInput formControlName="hospitalLongitude" required />
             </mat-form-field>
 
-            <div class="row-fees">
-              <mat-form-field class="input-field-cons">
-                <mat-label>Consultation Fees</mat-label>
-                <input matInput formControlName="consultationFees" required />
-              </mat-form-field>
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>Consultation Fees</mat-label>
+              <input matInput formControlName="consultationFees" required />
+            </mat-form-field>
 
-              <mat-form-field class="input-field-cons">
-                <mat-label>Consultation Fees</mat-label>
-                <input matInput formControlName="consultationFees" required />
-              </mat-form-field>
-            </div>
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>Consultation Fees</mat-label>
+              <input matInput formControlName="consultationFees" required />
+            </mat-form-field>
 
-            <mat-form-field class="input-field">
+            <mat-form-field class="input-field" appearance="outline">
               <mat-label>Mode of Payment</mat-label>
               <mat-select formControlName="modeOfPayment">
                 <mat-option value="credit">Credit Card</mat-option>
@@ -269,8 +340,9 @@
     </form>
   </mat-step>
 
+  <!-- step 5 -->
 
-  <mat-step [stepControl]="fifthFormGroup">
+  <mat-step [stepControl]="fifthFormGroup" class="step-with-animation">
     <ng-template matStepLabel></ng-template>
     <form [formGroup]="fifthFormGroup">
       <div class="container-fluid">
@@ -281,17 +353,16 @@
         <h6>Select Days of the Week</h6>
         <div class="step">
           <div class="row justify-content-center">
+            
             <div class="days-container">
-              <div class="day-circle">Mon</div>
-              <div class="day-circle">Tue</div>
-              <div class="day-circle">Wed</div>
-              <div class="day-circle">Thu</div>
-              <div class="day-circle">Fri</div>
-              <div class="day-circle">Sat</div>
-              <div class="day-circle">Sun</div>
+              <div class="day-circle" [class.selected]="isClosedDay(day)" *ngFor="let day of days" (click)="toggleClosedDay(day)">
+                {{ day }}
+              </div>
             </div>
+            
+
             <div class="closed-day-input">
-              <mat-form-field class="input-field">
+              <mat-form-field class="input-field" appearance="outline">
                 <mat-label>Closed Day</mat-label>
                 <mat-select formControlName="closedDay">
                   <mat-option value="Monday">Monday</mat-option>
@@ -304,14 +375,15 @@
                 </mat-select>
               </mat-form-field>
             </div>
+            
 
             <div class="opens-closes-container">
-              <mat-form-field class="input-field">
+              <mat-form-field class="input-field" appearance="outline">
                 <mat-label>Opens At</mat-label>
                 <input matInput formControlName="opensAt" required />
               </mat-form-field>
 
-              <mat-form-field class="input-field">
+              <mat-form-field class="input-field" appearance="outline">
                 <mat-label>AM/PM</mat-label>
                 <mat-select formControlName="opensAtPeriod">
                   <mat-option value="AM">AM</mat-option>
@@ -320,12 +392,12 @@
               </mat-form-field>
 
               <span class="divider"></span>
-              <mat-form-field class="input-field">
+              <mat-form-field class="input-field" appearance="outline">
                 <mat-label>Closes At</mat-label>
                 <input matInput formControlName="closesAt" required />
               </mat-form-field>
 
-              <mat-form-field class="input-field">
+              <mat-form-field class="input-field" appearance="outline">
                 <mat-label>AM/PM</mat-label>
                 <mat-select formControlName="closesAtPeriod">
                   <mat-option value="AM">AM</mat-option>
@@ -342,39 +414,53 @@
     </form>
   </mat-step>
 
-  <!-- Step 6 -->
-  <mat-step [stepControl]="SixthFormGroup">
-    <ng-template matStepLabel></ng-template>
-    <form [formGroup]="SixthFormGroup">
-      <div class="container-fluid">
-        <h4>Add Images</h4>
-        <div class="step">
-          <div class="row">
-            <div class="col-md-6">
-              <label for="imageUpload">Upload Image:</label>
-              <input type="file" id="imageUpload" (change)="onFileSelected($event)" accept="image/*" />
-            </div>
-            <div class="col-md-6">
-              Image preview container
-              <div class="image-preview" *ngIf="selectedImage">
-                <img [src]="selectedImage" alt="Preview" />
-              </div>
-              <div *ngIf="uploadSuccess" class="upload-success-message">
-                Image uploaded successfully!
+ <!-- Step 6 -->
+<mat-step [stepControl]="SixthFormGroup" class="step-with-animation">
+  <ng-template matStepLabel></ng-template>
+  <form [formGroup]="SixthFormGroup" (ngSubmit)="onSubmitStep6()">
+    <div class="container-fluid">
+      <h4>Add Images</h4>
+      <div class="step">
+        <div class="row">
+          <div class="col-md-4 mb-4" *ngFor="let i of [1, 2, 3]">
+            <div class="card">
+              <div class="card-body">
+                <label for="imageUpload{{i}}">Upload Image {{i}}: *</label>
+                <input
+                  class="form-control"
+                  type="file"
+                  id="imageUpload{{i}}"
+                  (change)="onFileSelected($event, i)"
+                  accept="image/*"
+                  required
+                />
+                <mat-error *ngIf="SixthFormGroup.get('imageUpload'+i)?.invalid && SixthFormGroup.get('imageUpload'+i)?.touched">
+                  Please upload an image.
+                </mat-error>
+                <div class="image-preview mt-3" *ngIf="selectedImages[i]">
+                  <img class="img-fluid" [src]="selectedImages[i]" alt="Preview" />
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="prime">
-          <button mat-button (click)="onSubmitStep6(); uploadImage()" style="margin: 10px">
-            Submit
-          </button>
-          <button mat-button (click)="resetForm()" style="margin: 10px; justify-content: center">
-            Reset
-          </button>
-        </div>
       </div>
-    </form>
-  </mat-step>
+      <div class="prime mt-4">
+        <button mat-button type="submit" class="btn btn-primary mr-3" [disabled]="!SixthFormGroup.valid">
+          Submit
+        </button>
+        <button mat-button type="button" class="btn btn-secondary" (click)="resetForm()">
+          Reset
+        </button>
+      </div>
+    </div>
+  </form>
+</mat-step>
+
+
+
 
 </mat-horizontal-stepper>
+
+
+</div>
