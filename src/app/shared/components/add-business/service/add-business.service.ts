@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { of } from 'rxjs';
+import { catchError, of, tap } from 'rxjs';
 import { Observable } from 'rxjs/internal/Observable';
 
 @Injectable({
@@ -105,6 +105,90 @@ export class AddBusinessService {
           return of(mockAvailableSurgeries);
         }
 
+        uploadImage(imageData: string, body: any): Observable<any> {
+          return this.http.post<any>('https://3q9pw22xbb.execute-api.us-east-1.amazonaws.com/devStage/demoreg', body)
+            .pipe(
+              tap(response => {
+                console.log('Image uploaded successfully:', response);
+              }),
+              catchError(error => {
+                console.error('Error uploading image:', error);
+                throw error;
+              })
+            );
+        
+        }
+
+        // submitFormData(formData: any): Observable<any> {
+         
+        //   return this.http.post<any>('your-api-endpoint', formData).pipe(
+        //     tap(response => {
+        //       console.log('Form data submitted successfully:', response);
+        //     }),
+        //     catchError(error => {
+        //       console.error('Error submitting form data:', error);
+        //       throw error;
+        //     })
+        //   );
+        // }
+
+
+        submitFormData(formData: any): Observable<any> {
+          const hospital_info = {
+            "hospital_name": formData.firstFormGroup.hospital_name,
+            "doctor_name": formData.thirdFormGroup.doctor_name,
+            "qualification": formData.thirdFormGroup.qualification,
+            "image1": formData.SixthFormGroup.image1,
+            "image2": formData.SixthFormGroup.image2,
+            "image3": formData.SixthFormGroup.image3,
+            "experience": formData.thirdFormGroup.experience,
+            "address": formData.firstFormGroup.address,
+            "latitude": formData.fourthFormGroup.latitude,
+            "longitude": formData.fourthFormGroup.longitude,
+            "opening_time": formData.fifthFormGroup.opening_time,
+            "closing_time": formData.fifthFormGroup.closing_time,
+            "closing_day": formData.fifthFormGroup.closing_day,
+            "contact_number1": formData.secondFormGroup.contact_number1,
+            "contact_number2": formData.secondFormGroup.contact_number2,
+            "whatsapp_number": formData.secondFormGroup.whatsapp_number,
+            // "Specialization_id": formData.firstFormGroup.Specialization_id,
+           
+          };
+      
+          // const specialization = {
+          //   "specialization_category": formData.firstFormGroup.Specializationcategory,
+          //   "name": formData.thirdFormGroup.doctorName,
+          //   "icon": "",
+          // };
+
+          const hospital_details = {
+            // "offered_services": formData.fourthFormGroup.hospitalServices,
+            // "facilities": formData.fourthFormGroup.hospitalFacilities,
+            // "treatment": formData.fourthFormGroup. avaibleTreatments,
+            // "surgeries": formData.fourthFormGroup.availableSurgeries,
+            "gmail": "",
+            "first_visiting_fees": formData.fourthFormGroup.first_visiting_fees,
+            "second_visiting_fees": formData.fourthFormGroup.second_visiting_fees,
+            "another_opening_time": '',
+            "another_closing_time": '',
+            "mode_of_payment": formData.fourthFormGroup.mode_of_payment,
+            "id": 228,
+          }
+      
+          const completeFormData = {
+            "hospital_info": hospital_info,
+            // "specialist": specialization,
+            "hospital_details": hospital_details,
+           
+          };
+      
+         
+          return this.http.post<any>('https://8ysl16bybi.execute-api.us-east-1.amazonaws.com/devStage/registration-form', completeFormData);
+        }
+      }
+        
+        
       
 
-}
+      
+

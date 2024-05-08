@@ -31,6 +31,7 @@ import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatListModule } from '@angular/material/list';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 
 
@@ -69,8 +70,8 @@ import { MatRadioModule } from '@angular/material/radio';
     MatPaginatorModule,
     NgxPaginationModule,
     MatListModule,
-    MatRadioModule 
-    
+    MatRadioModule, 
+    MatProgressSpinnerModule
   ],
   providers: [],
   bootstrap: [AppComponent]
