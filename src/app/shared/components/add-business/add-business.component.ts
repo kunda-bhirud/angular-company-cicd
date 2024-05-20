@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { AddBusinessService } from './service/add-business.service';
+import { switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-add-business',
@@ -8,16 +9,21 @@ import { AddBusinessService } from './service/add-business.service';
   styleUrls: ['./add-business.component.css']
 })
 export class AddBusinessComponent implements OnInit {
-  formGroup!: FormGroup;
-  firstFormGroup!: FormGroup;
-  secondFormGroup!: FormGroup;
-  thirdFormGroup!: FormGroup;
-  fourthFormGroup!: FormGroup;
-  fifthFormGroup!: FormGroup;
-  SixthFormGroup!: FormGroup;
+                      // All variable are declared
+  firstFormGroup: FormGroup;
+  secondFormGroup: FormGroup;
+  thirdFormGroup: FormGroup;
+  fourthFormGroup: FormGroup;
+  fifthFormGroup: FormGroup; 
+  SixthFormGroup: FormGroup;
+  formData: any;
 
   serviceCategories: any[] = [];
-  specializationCategories: any[] = [];
+  specializationCategoryMap: { [key: string]: number } = {
+    "Category1": 1, 
+    "Category2": 2, 
+  };
+  specializationCategories: { value: string, viewValue: string }[] = [];
   hospitalServices: any[] = [];
   hospitalFacilities: any[] = [];
   hospitalTreatments: any[] = [];
@@ -42,16 +48,19 @@ export class AddBusinessComponent implements OnInit {
  
   showUploadResetButtons: boolean[] = [false, false, false];
 index: any;
+imageUrls!: string[];
 
-  constructor(
+
+specializationId!: number;
+  formGroup!: FormGroup<{ closedDay: FormControl<string | null>; }>;
+
+                      //Constructor
+constructor(
     private businessService: AddBusinessService,
     private formBuilder: FormBuilder,
     
    
-  ) {}
-
-  ngOnInit(): void {
-  
+  ) {
     this.firstFormGroup = this.formBuilder.group({
       category: ['', Validators.required],
       specializationCategoryInput: ['', Validators.required],
@@ -64,7 +73,12 @@ index: any;
       landmark: ['', Validators.required],
       State: ['', Validators.required],
       city: ['', Validators.required],
+      specialization_id: [null],
+      specializationId: ''
     });
+
+
+    
   
     this.secondFormGroup = this.formBuilder.group({
       contactPersonName: ['', Validators.required],
@@ -106,6 +120,16 @@ index: any;
       image3: ['', Validators.required],
     });
   
+  }
+
+
+
+
+
+
+
+  ngOnInit(): void {
+  
     // Fetch initial data
     this.fetchServiceCategories();
     this.fetchHospitalServices();
@@ -125,12 +149,49 @@ index: any;
     });
   }
 
+ 
+  
   onServiceCategoryChange(): void {
     const selectedServiceCategory = this.firstFormGroup.get('category')?.value;
     this.businessService.getMockSpecializationCategories(selectedServiceCategory).subscribe((specializations: any[]) => {
       this.specializationCategories = specializations;
+  
+      // Populate specializationCategoryMap
+      this.specializationCategoryMap = {}; // Reset the map
+      this.specializationCategories.forEach(spec => {
+        // this.specializationCategoryMap[spec.viewValue] = spec.value;
+      });
     });
   }
+
+
+                                  //SpecializationCategory Change method
+
+ onSpecializationCategoryChange(): void {
+  const selectedServiceCategory = this.firstFormGroup.get('category')?.value;
+  const selectedSpecializationCategory = this.firstFormGroup.get('Specializationcategory')?.value;
+
+  // Call the service to fetch specialization ID
+  this.businessService.fetchSpecializationId(selectedServiceCategory, selectedSpecializationCategory)
+    .subscribe(
+      (specializationId: number) => { // Capture the specializationId
+        if (specializationId) {
+          // Here you can use the specializationId as needed
+          console.log('Specialization ID:', specializationId);
+          this.specializationId = specializationId; // Store specializationId
+          this.firstFormGroup.patchValue({ specialization_id: specializationId });
+        } else {
+          console.log('specializationId Not found:')
+        }                   
+      },
+      error => {
+        console.error('Error fetching specialization ID:', error);
+        alert('Error fetching specialization ID. Please try again.');
+      }
+    );
+}
+
+  
 
   get isCustomSelected() {
     return this.SixthFormGroup.get('Specializationcategory')?.value === 'custom';
@@ -141,6 +202,8 @@ index: any;
       this.hospitalServices = services;
     });
   }
+
+  
 
   fetchHospitalfacilities(): void {
     this.businessService.getMockHospitalFacilities().subscribe((facilities: any[]) => {
@@ -187,6 +250,8 @@ index: any;
     this.showUploadResetButtons[index] = false;
   }
 
+                // method for image uploading
+
   uploadImage(index: number): void {
     this.uploadInProgress = true;
     this.uploading[index] = true;
@@ -210,68 +275,14 @@ index: any;
     }).add(() => {
       this.uploadInProgress = false;
     });
-  }onFileSelected(event: any, index: number) {
-    const file: File = event.target.files[0];
-  
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (e: any) => {
-        this.selectedImages[index] = e.target.result;
-        this.showUploadResetButtons[index] = true;
-        this.imageUploadStatus[index] = true; // Mark image as selected
-      };
-      reader.readAsDataURL(file);
-    }
   }
-  
-  // Modify onSubmitStep6 method
-  onSubmitStep6() {
-    // Check if all images are uploaded before proceeding
-    // if (!this.areAllImagesUploaded()) {
-    //   alert("Please upload all images first.");
-    //   return;
-    // }
-  
-    // Upload images
-    for (const key in this.selectedImages) {
-      if (this.selectedImages.hasOwnProperty(key)) {
-        const imageData = this.selectedImages[key];
-  
-        const body = {
-          body: {
-            "s3BucketName": "s3hospitalbucket",
-            "folderName": "hospital_info",
-            "fileName": "image",
-            "base64Url": ""
-          }
-        };
-  
-        this.businessService.uploadImage(imageData, body).subscribe(response => {
-          console.log('Image uploaded successfully:', response);
-        }, error => {
-          console.error('Error uploading image:', error);
-        });
-      }
-    }
-    // if (this.areAllFormControlsValid()) {
-     
-    //   console.log("First Form Group Data:", this.firstFormGroup.value);
-    //   console.log("Second Form Group Data:", this.secondFormGroup.value);
-    //   console.log("Third Form Group Data:", this.thirdFormGroup.value);
-    //   console.log("Fourth Form Group Data:", this.fourthFormGroup.value);
-    //   console.log("Fifth Form Group Data:", this.fifthFormGroup.value);
-    //   console.log("Sixth Form Group Data:", this.SixthFormGroup.value);
-  
-   
-    //   alert("Form submitted successfully!");
-    // } else {
-     
-    //   console.log("Please fill out all the form fields.");
-    // }
-  }
-  
+
+
+
  
-  areAllImagesUploaded(): boolean {
+  
+  
+areAllImagesUploaded(): boolean {
     return this.imageUploadStatus.every(status => status);
   }
  
@@ -286,20 +297,57 @@ index: any;
     return firstFormValid && secondFormValid && thirdFormValid && fourthFormValid && fifthFormValid && sixthFormValid;
   }
   
-
-
-
-  submitFormData() {
-    console.log('First Form Group:', this.firstFormGroup.value);
-    console.log('Second Form Group:', this.secondFormGroup.value);
-    console.log('Third Form Group:', this.thirdFormGroup.value);
-    console.log('Fourth Form Group:', this.fourthFormGroup.value);
-    console.log('Fifth Form Group:', this.fifthFormGroup.value);
-    console.log('Sixth Form Group:', this.SixthFormGroup.value);
+  onFileSelected(event: any, index: number) {
+    const file: File = event.target.files[0];
   
-  
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.selectedImages[index] = e.target.result;
+        this.showUploadResetButtons[index] = true;
+        this.imageUploadStatus[index] = true; // Mark image as selected
+      };
+      reader.readAsDataURL(file);
+    } else {
+      // If no file is selected, mark image as not selected
+      this.imageUploadStatus[index] = false;
+    }
   }
+
+
   
+
+  submitFullFormData(): void {
+    // Merge form data from all form groups
+    const formData = {
+      firstFormGroup: this.firstFormGroup.value,
+      secondFormGroup: this.secondFormGroup.value,
+      thirdFormGroup: this.thirdFormGroup.value,
+      fourthFormGroup: this.fourthFormGroup.value,
+      fifthFormGroup: this.fifthFormGroup.value,
+      sixthFormGroup: this.SixthFormGroup.value,
+    };
+  
+    // Log formData and specializationId for debugging
+    console.log('Form Data:', formData);
+    console.log('Specialization ID:', this.specializationId);
+  
+    // Check if specializationId is defined
+    if (this.specializationId !== undefined && this.specializationId !== null) {
+      // Call the service method and pass the formData and specializationId
+      this.businessService.submitFormData(formData, this.specializationId).subscribe(
+        response => {
+          console.log('Form submitted successfully', response);
+        },
+        error => {
+          console.error('Error submitting form:', error);
+        }
+      );
+    } else {
+      console.error('Specialization ID is not defined');
+    }
+  }
+                           
   resetForm() {
     this.firstFormGroup.reset();
     this.secondFormGroup.reset();

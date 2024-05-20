@@ -8,23 +8,16 @@
         <div class="container-fluid">
           <h4>Enter Your Business Details</h4>
   
+         
           <div class="step">
             <div class="row">
               <mat-form-field appearance="outline" class="input-field">
                 <mat-label>Service Category</mat-label>
-                <mat-select
-                  formControlName="category"
-                  (selectionChange)="onServiceCategoryChange()"
-                  required
-                >
-                  <mat-option
-                    *ngFor="let category of serviceCategories"
-                    [value]="category.value"
-                  >
+                <mat-select formControlName="category" (selectionChange)="onServiceCategoryChange()" required>
+                  <mat-option *ngFor="let category of serviceCategories" [value]="category.value">
                     {{ category.viewValue }}
                   </mat-option>
                 </mat-select>
-  
               </mat-form-field>
   
   
@@ -50,7 +43,7 @@
   
               <mat-form-field appearance="outline" class="input-field">
                 <mat-label>Specialization Category</mat-label>
-                <mat-select formControlName="Specializationcategory">
+                <mat-select formControlName="Specializationcategory" (selectionChange)="onSpecializationCategoryChange()">
                   <mat-option *ngFor="let category of specializationCategories" [value]="category.value">
                     {{ category.viewValue }}
                   </mat-option>
@@ -62,8 +55,8 @@
                   <input matInput formControlName="customSpecialization">
                 </mat-form-field>
               </div>
-  
-  
+
+
               <mat-form-field appearance="outline" class="input-field">
                 <mat-label>Pincode</mat-label>
                 <input
@@ -147,6 +140,38 @@
   
     <!-- step2 -->
   
+    <mat-step [stepControl]="thirdFormGroup" class="step-with-animation">
+      <ng-template matStepLabel></ng-template>
+      <form [formGroup]="thirdFormGroup">
+        <div class="container-fluid">
+          <h4>About Owner</h4>
+          <div class="row wide-row">
+            <!-- Added wide-row class -->
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>doctor_name</mat-label>
+              <input matInput formControlName="doctor_name" required />
+            </mat-form-field>
+  
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>Qualification</mat-label>
+              <input matInput formControlName="qualification" required />
+            </mat-form-field>
+  
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>Experience</mat-label>
+              <input matInput formControlName="experience" required />
+            </mat-form-field>
+          </div>
+          <div class="prime">
+            <button mat-button matStepperNext>Save and Continue</button>
+          </div>
+        </div>
+      </form>
+    </mat-step>
+   
+    <!-- Step 3 -->
+
+
     <mat-step [stepControl]="secondFormGroup" class="step-with-animation">
       <ng-template matStepLabel></ng-template>
       <form [formGroup]="secondFormGroup">
@@ -220,142 +245,10 @@
       </form>
     </mat-step>
   
-    <!-- Step 3 -->
-    <mat-step [stepControl]="thirdFormGroup" class="step-with-animation">
-      <ng-template matStepLabel></ng-template>
-      <form [formGroup]="thirdFormGroup">
-        <div class="container-fluid">
-          <h4>About Owner</h4>
-          <div class="row wide-row">
-            <!-- Added wide-row class -->
-            <mat-form-field class="input-field" appearance="outline">
-              <mat-label>doctor_name</mat-label>
-              <input matInput formControlName="doctor_name" required />
-            </mat-form-field>
-  
-            <mat-form-field class="input-field" appearance="outline">
-              <mat-label>Qualification</mat-label>
-              <input matInput formControlName="qualification" required />
-            </mat-form-field>
-  
-            <mat-form-field class="input-field" appearance="outline">
-              <mat-label>Experience</mat-label>
-              <input matInput formControlName="experience" required />
-            </mat-form-field>
-          </div>
-          <div class="prime">
-            <button mat-button matStepperNext>Save and Continue</button>
-          </div>
-        </div>
-      </form>
-    </mat-step>
   
     <!-- Step 4 -->
-    <mat-step [stepControl]="fourthFormGroup" class="step-with-animation">
-      <ng-template matStepLabel></ng-template>
-      <form [formGroup]="fourthFormGroup">
-        <div class="container-fluid">
-          <h4>Hospital Details</h4>
-  
-          <div class="step">
-            <div class="row">
-              <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Hospital Services</mat-label>
-                <mat-select 
-                formControlName="hospitalServices" 
-                multiple required>
-                  <mat-option
-                    *ngFor="let service of hospitalServices"
-                    [value]="service.value"
-                  >
-                    {{ service.viewValue }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-  
-              <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Hospital Facilities</mat-label>
-                <mat-select
-                  formControlName="hospitalFacilities"
-                  multiple
-                  required
-                >
-                  <mat-option
-                    *ngFor="let facilities of hospitalFacilities"
-                    [value]="facilities.value"
-                  >
-                    {{ facilities.viewValue }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-  
-              <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Available Treatments</mat-label>
-                <mat-select formControlName="avaibleTreatments" multiple required>
-                  <mat-option
-                    *ngFor="let treatment of hospitalTreatments"
-                    [value]="treatment.value"
-                  >
-                    {{ treatment.viewValue }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-  
-              <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Available Surgeries</mat-label>
-                <mat-select
-                  formControlName="availableSurgeries"
-                  multiple
-                  required
-                >
-                  <mat-option
-                    *ngFor="let surgeries of hospitalSurgeries"
-                    [value]="surgeries.value"
-                  >
-                    {{ surgeries.viewValue }}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-  
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>latitude</mat-label>
-                <input matInput formControlName="latitude" required />
-              </mat-form-field>
-  
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>hospital Longitude</mat-label>
-                <input matInput formControlName="longitude" required />
-              </mat-form-field>
-  
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>Consultation Fees</mat-label>
-                <input matInput formControlName="first_visiting_fees" required />
-              </mat-form-field>
-  
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>Second Consultation Fees</mat-label>
-                <input matInput formControlName="second_visiting_fees" required />
-              </mat-form-field>
-  
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>Mode of Payment</mat-label>
-                <mat-select formControlName="mode_of_payment">
-                  <mat-option value="credit">Credit Card</mat-option>
-                  <mat-option value="debit">Debit Card</mat-option>
-                  <mat-option value="paypal">PayPal</mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-          </div>
-          <div class="prime">
-            <button mat-button matStepperNext>Save and Continue</button>
-          </div>
-        </div>
-      </form>
-    </mat-step>
-  
-    <!-- step 5 -->
-  
+   
+    
     <mat-step [stepControl]="fifthFormGroup" class="step-with-animation">
       <ng-template matStepLabel></ng-template>
       <form [formGroup]="fifthFormGroup">
@@ -428,72 +321,179 @@
       </form>
     </mat-step>
   
-   <!-- Step 6 -->
-   <mat-step [stepControl]="SixthFormGroup" class="step-with-animation">
-    <ng-template matStepLabel></ng-template>
-    <form [formGroup]="SixthFormGroup" (ngSubmit)="onSubmitStep6()">
-      <div class="container-fluid">
-        <h4>Add Images</h4>
-        <div class="step">
-          <div class="row">
-            <div class="col-md-4 mb-4" *ngFor="let i of [1, 2, 3]">
-              <div class="card">
-                <div class="card-body">
-                  <label for="imageUpload{{i}}">Upload Image {{i}}: *</label>
-                  <input
-                    class="form-control"
-                    type="file"
-                    id="imageUpload{{i}}"
-                    (change)="onFileSelected($event, i)"
-                    accept="image/*"
-                    required
-                    [disabled]="uploadInProgress || (!imageUploadStatus[index - 1] && index > 0)"
-                  />
-                  <div class="spinner-container" *ngIf="uploading[i]">
-                    <mat-spinner></mat-spinner>
-                  </div>
-                  <mat-error *ngIf="SixthFormGroup.get('imageUpload'+i)?.invalid && SixthFormGroup.get('imageUpload'+i)?.touched">
-                    Please upload an image.
-                  </mat-error>
-                  <div class="image-preview mt-3" *ngIf="selectedImages[i]">
-                    <img class="img-fluid" [src]="selectedImages[i]" alt="Preview" />
-                    <span class="success-message" *ngIf="uploadSuccess">Image uploaded successfully</span>
-                  </div>
-                  
-                </div>
+    <!-- step 5 -->
   
-              </div>
-              <!-- Display upload and reset buttons only if image is selected -->
-              <div *ngIf="showUploadResetButtons[i]" class="mt-3">
-                <button mat-button (click)="uploadImage(i)" [disabled]="uploading[i]" [ngClass]="{'background-color-blue': selectedImages[i]}">Upload</button>
-                <button mat-button (click)="resetImage(i)" [ngClass]="{'background-color-blue': selectedImages[i]}">Reset</button>
+    <mat-step [stepControl]="SixthFormGroup" class="step-with-animation">
+      <ng-template matStepLabel></ng-template>
+      <form [formGroup]="SixthFormGroup" >
+        <div class="container-fluid">
+          <h4>Add Images</h4>
+          <div class="step">
+            <div class="row">
+              <div class="col-md-4 mb-4" *ngFor="let i of [1, 2, 3]">
+                <div class="card">
+                  <div class="card-body">
+                    <label for="imageUpload{{i}}">Upload Image {{i}}: *</label>
+                    <input
+                      class="form-control"
+                      type="file"
+                      id="imageUpload{{i}}"
+                      (change)="onFileSelected($event, i)"
+                      accept="image/*"
+                      required
+                      [disabled]="uploadInProgress || (!imageUploadStatus[index - 1] && index > 0)"
+                    />
+                    <div class="spinner-container" *ngIf="uploading[i]">
+                      <mat-spinner></mat-spinner>
+                    </div>
+                    <mat-error *ngIf="SixthFormGroup.get('imageUpload'+i)?.invalid && SixthFormGroup.get('imageUpload'+i)?.touched">
+                      Please upload an image.
+                    </mat-error>
+                    <div class="image-preview mt-3" *ngIf="selectedImages[i]">
+                      <img class="img-fluid" [src]="selectedImages[i]" alt="Preview" />
+                      <span class="success-message" *ngIf="uploadSuccess">Image uploaded successfully</span>
+                    </div>
+                    
+                  </div>
+    
+                </div>
+                <!-- Display upload and reset buttons only if image is selected -->
+                <div *ngIf="showUploadResetButtons[i]" class="mt-3">
+                  <button mat-button (click)="uploadImage(i)" [disabled]="uploading[i]" [ngClass]="{'background-color-blue': selectedImages[i]}">Upload</button>
+                  <button mat-button (click)="resetImage(i)" [ngClass]="{'background-color-blue': selectedImages[i]}">Reset</button>
+                </div>
               </div>
             </div>
           </div>
+         
         </div>
-       
-      </div>
-  
-      <div class="prime mt-4">
-
-      <button mat-raised-button color="primary" (click)="submitFormData()">Submit Form Data</button>
-      <!--  [disabled]="!areAllFormControlsValid() || !allImagesUploaded" -->
-     
-      <!-- <button mat-button type="submit" class="btn btn-primary mr-3">
-        Submit
-      </button>
-     
-      <button mat-button type="button" class="btn btn-secondary" (click)="resetForm()" [disabled]="allImagesUploaded">
-        Reset
-      </button> -->
-    </div>
-     
-    </form>
-   
     
+        <div class="prime mt-4">
+  
+        <button mat-raised-button color="primary"  (click)="submitFullFormData()">Submit Form Data</button>
+        <!--  [disabled]="!areAllFormControlsValid() || !allImagesUploaded" -->
+       
+        <!-- <button mat-button type="submit" class="btn btn-primary mr-3">
+          Submit
+        </button>
+       
+        <button mat-button type="button" class="btn btn-secondary" (click)="resetForm()" [disabled]="allImagesUploaded">
+          Reset
+        </button> -->
+      </div>
+       
+      </form>
+     
+      
+    </mat-step>
+  
+  
+   <!-- Step 6 -->
+
+
+   <mat-step [stepControl]="fourthFormGroup" class="step-with-animation">
+    <ng-template matStepLabel></ng-template>
+    <form [formGroup]="fourthFormGroup">
+      <div class="container-fluid">
+        <h4>Hospital Details</h4>
+
+        <div class="step">
+          <div class="row">
+            <mat-form-field appearance="outline" class="input-field">
+              <mat-label>Hospital Services</mat-label>
+              <mat-select 
+              formControlName="hospitalServices" 
+              multiple required>
+                <mat-option
+                  *ngFor="let service of hospitalServices"
+                  [value]="service.value"
+                >
+                  {{ service.viewValue }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="input-field">
+              <mat-label>Hospital Facilities</mat-label>
+              <mat-select
+                formControlName="hospitalFacilities"
+                multiple
+                required
+              >
+                <mat-option
+                  *ngFor="let facilities of hospitalFacilities"
+                  [value]="facilities.value"
+                >
+                  {{ facilities.viewValue }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="input-field">
+              <mat-label>Available Treatments</mat-label>
+              <mat-select formControlName="avaibleTreatments" multiple required>
+                <mat-option
+                  *ngFor="let treatment of hospitalTreatments"
+                  [value]="treatment.value"
+                >
+                  {{ treatment.viewValue }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="input-field">
+              <mat-label>Available Surgeries</mat-label>
+              <mat-select
+                formControlName="availableSurgeries"
+                multiple
+                required
+              >
+                <mat-option
+                  *ngFor="let surgeries of hospitalSurgeries"
+                  [value]="surgeries.value"
+                >
+                  {{ surgeries.viewValue }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>latitude</mat-label>
+              <input matInput formControlName="latitude" required />
+            </mat-form-field>
+
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>hospital Longitude</mat-label>
+              <input matInput formControlName="longitude" required />
+            </mat-form-field>
+
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>Consultation Fees</mat-label>
+              <input matInput formControlName="first_visiting_fees" required />
+            </mat-form-field>
+
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>Second Consultation Fees</mat-label>
+              <input matInput formControlName="second_visiting_fees" required />
+            </mat-form-field>
+
+            <mat-form-field class="input-field" appearance="outline">
+              <mat-label>Mode of Payment</mat-label>
+              <mat-select formControlName="mode_of_payment">
+                <mat-option value="credit">Credit Card</mat-option>
+                <mat-option value="debit">Debit Card</mat-option>
+                <mat-option value="paypal">PayPal</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="prime">
+          <button mat-button matStepperNext>Save and Continue</button>
+        </div>
+      </div>
+    </form>
   </mat-step>
-  
-  
+ 
   </mat-horizontal-stepper>
   
   
