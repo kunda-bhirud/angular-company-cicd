@@ -32,6 +32,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatListModule } from '@angular/material/list';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { BusinessSelectionComponent } from './shared/components/business-selection/business-selection.component';
 
 
 
@@ -49,6 +50,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     AdvertisementComponent,
     HomeComponent,
     ViewProfileComponent,
+    BusinessSelectionComponent
   ],
   imports: [
     BrowserModule,

@@ -1,17 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AddBusinessComponent } from './shared/components/add-business/add-business.component';
-import { UserProfileComponent } from './shared/components/user-profile/user-profile.component'
+import { UserProfileComponent } from './shared/components/user-profile/user-profile.component';
 import { NewsComponent } from './shared/components/news/news.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
 import { HomeComponent } from './shared/components/home/home.component';
 import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
+import { BusinessSelectionComponent } from './shared/components/business-selection/business-selection.component';
+
 
 const routes: Routes = [
   {
     path: 'doctors',
     loadChildren: () => import('./modules/doctor/doctors.module').then(m => m.DoctorsModule)
-    
   },
   {
     path: 'restaurant',
@@ -19,38 +20,38 @@ const routes: Routes = [
   },
   {
     path: 'beauty-spa',
-    loadChildren: () => import('./modules/beauty-spa/beauty-spa.module').then(m => m.BeautySpaModule )
+    loadChildren: () => import('./modules/beauty-spa/beauty-spa.module').then(m => m.BeautySpaModule)
   },
   {
     path: 'salon',
     loadChildren: () => import('./modules/salon/salon.module').then(m => m.SalonModule)
   },
   {
-    path:'addBusiness',
+    path: 'add-business',
     component: AddBusinessComponent
   },
+  { path: 'business-selection', component: BusinessSelectionComponent },
   {
-    path:'userProfile',
+    path: 'userProfile',
     component: UserProfileComponent
   },
-  { 
-    path: 'view-profile', 
-    component: ViewProfileComponent 
+  {
+    path: 'view-profile',
+    component: ViewProfileComponent
   },
   {
-    path:'news',
+    path: 'news',
     component: NewsComponent
   },
   {
-    path:'notifications',
+    path: 'notifications',
     component: NotificationsComponent
   },
   {
-    path:'',
+    path: '',
     component: HomeComponent
   }
 ];
-
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

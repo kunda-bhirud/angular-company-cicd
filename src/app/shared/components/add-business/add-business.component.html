@@ -5,7 +5,7 @@
     <mat-step [stepControl]="firstFormGroup" class="step-with-animation">
       <ng-template matStepLabel></ng-template>
       <form [formGroup]="firstFormGroup">
-        <div class="container-fluid">
+        <div class="container">
           <h4>Enter Your Business Details</h4>
   
          
@@ -132,7 +132,7 @@
           </div>
   
           <div class="prime">
-            <button mat-button matStepperNext>Save and Continue</button>
+            <button  matStepperNext  class="SaveButton">Save and Continue</button>
           </div>
         </div>
       </form>
@@ -142,8 +142,8 @@
   
     <mat-step [stepControl]="thirdFormGroup" class="step-with-animation">
       <ng-template matStepLabel></ng-template>
-      <form [formGroup]="thirdFormGroup">
-        <div class="container-fluid">
+      <form [formGroup]="thirdFormGroup" class="step2Form">
+        <div class="">
           <h4>About Owner</h4>
           <div class="row wide-row">
             <!-- Added wide-row class -->
@@ -161,98 +161,82 @@
               <mat-label>Experience</mat-label>
               <input matInput formControlName="experience" required />
             </mat-form-field>
+
+            <form [formGroup]="secondFormGroup">
+              <div class="container">
+                <h4>Contact Details</h4>
+                <div class="step">
+                  <div class="row">
+                    <mat-form-field class="input-field" appearance="outline">
+                      <mat-label>Contact Person Name</mat-label>
+                      <input
+                        matInput
+                        formControlName="contactPersonName"
+                        required
+                        aria-label="Contact Person's Name"
+                        autocomplete="name"
+                        minlength="2"
+                        maxlength="50"
+                      />
+                    </mat-form-field>
+        
+                    <mat-form-field class="input-field" appearance="outline">
+                      <mat-label>Mobile Number</mat-label>
+                      <span matPrefix>+91</span>
+                      <input
+                        matInput
+                        formControlName="contact_number1"
+                        required
+                        aria-label="Mobile Number"
+                        autocomplete="tel"
+                        pattern="[0-9]{10}"
+                        title="Enter a 10-digit mobile number"
+                      />
+                    </mat-form-field>
+      
+                    <mat-form-field class="input-field" appearance="outline">
+                      <mat-label>Mobile Number2</mat-label>
+                      <span matPrefix>+91</span>
+                      <input
+                        matInput
+                        formControlName="contact_number2"
+                        required
+                        aria-label="Mobile Number"
+                        autocomplete="tel"
+                        pattern="[0-9]{10}"
+                        title="Enter a 10-digit mobile number"
+                      />
+                    </mat-form-field>
+        
+                    <mat-form-field class="input-field" appearance="outline">
+                      <mat-label>WhatsApp Number</mat-label>
+                      <span matPrefix>+91</span>
+                      <input 
+                      matInput 
+                      formControlName="whatsapp_number" 
+                      required 
+                      />
+                    </mat-form-field>
+                  </div>
+                </div>
+        
           </div>
           <div class="prime">
-            <button mat-button matStepperNext>Save and Continue</button>
+            <button  matStepperNext  class="SaveButton1">Save and Continue</button>
           </div>
+          </form>
         </div>
-      </form>
+    </div>
+    </form>
     </mat-step>
    
-    <!-- Step 3 -->
-
-
-    <mat-step [stepControl]="secondFormGroup" class="step-with-animation">
-      <ng-template matStepLabel></ng-template>
-      <form [formGroup]="secondFormGroup">
-        <div class="container-fluid">
-          <h4>Contact Details</h4>
-          <div class="step">
-            <div class="row">
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>Contact Person Name</mat-label>
-                <input
-                  matInput
-                  formControlName="contactPersonName"
-                  required
-                  aria-label="Contact Person's Name"
-                  autocomplete="name"
-                  minlength="2"
-                  maxlength="50"
-                />
-              </mat-form-field>
-  
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>Mobile Number</mat-label>
-                <span matPrefix>+91</span>
-                <input
-                  matInput
-                  formControlName="contact_number1"
-                  required
-                  aria-label="Mobile Number"
-                  autocomplete="tel"
-                  pattern="[0-9]{10}"
-                  title="Enter a 10-digit mobile number"
-                />
-              </mat-form-field>
-
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>Mobile Number2</mat-label>
-                <span matPrefix>+91</span>
-                <input
-                  matInput
-                  formControlName="contact_number2"
-                  required
-                  aria-label="Mobile Number"
-                  autocomplete="tel"
-                  pattern="[0-9]{10}"
-                  title="Enter a 10-digit mobile number"
-                />
-              </mat-form-field>
-  
-              <mat-form-field class="input-field" appearance="outline">
-                <mat-label>WhatsApp Number</mat-label>
-                <span matPrefix>+91</span>
-                <input 
-                matInput 
-                formControlName="whatsapp_number" 
-                required 
-                />
-              </mat-form-field>
-            </div>
-          </div>
-  
-          <div class="prime">
-            <button
-              mat-button
-              matStepperNext
-              style="background-color: rgb(21, 147, 225); color: white"
-            >
-              Save and Continue
-            </button>
-          </div>
-        </div>
-      </form>
-    </mat-step>
-  
-  
     <!-- Step 4 -->
    
     
     <mat-step [stepControl]="fifthFormGroup" class="step-with-animation">
       <ng-template matStepLabel></ng-template>
       <form [formGroup]="fifthFormGroup">
-        <div class="container-fluid">
+        <div class="container">
           <h4>Add Business Timing</h4>
   
           <p>Let your custumers know when you are open to business</p>
@@ -298,7 +282,7 @@
                   </mat-select>
                 </mat-form-field>
   
-                <span class="divider"></span>
+                <span class="opens-closes-container"></span>
                 <mat-form-field class="input-field" appearance="outline">
                   <mat-label>Closes At</mat-label>
                   <input matInput formControlName="closing_time" required />
@@ -315,7 +299,7 @@
             </div>
           </div>
           <div class="prime">
-            <button mat-button matStepperNext>Save and Continue</button>
+            <button  matStepperNext  class="SaveButton">Save and Continue</button>
           </div>
         </div>
       </form>
@@ -325,8 +309,8 @@
   
     <mat-step [stepControl]="SixthFormGroup" class="step-with-animation">
       <ng-template matStepLabel></ng-template>
-      <form [formGroup]="SixthFormGroup" >
-        <div class="container-fluid">
+      <form [formGroup]="SixthFormGroup" class=".step5Form" >
+        <div class="container">
           <h4>Add Images</h4>
           <div class="step">
             <div class="row">
@@ -363,24 +347,15 @@
                   <button mat-button (click)="resetImage(i)" [ngClass]="{'background-color-blue': selectedImages[i]}">Reset</button>
                 </div>
               </div>
+              <div class="prime">
+                <button  matStepperNext class="SaveButton">Save and Continue</button>
+              </div>
             </div>
           </div>
          
         </div>
     
-        <div class="prime mt-4">
-  
-        <button mat-raised-button color="primary"  (click)="submitFullFormData()">Submit Form Data</button>
-        <!--  [disabled]="!areAllFormControlsValid() || !allImagesUploaded" -->
        
-        <!-- <button mat-button type="submit" class="btn btn-primary mr-3">
-          Submit
-        </button>
-       
-        <button mat-button type="button" class="btn btn-secondary" (click)="resetForm()" [disabled]="allImagesUploaded">
-          Reset
-        </button> -->
-      </div>
        
       </form>
      
@@ -394,7 +369,7 @@
    <mat-step [stepControl]="fourthFormGroup" class="step-with-animation">
     <ng-template matStepLabel></ng-template>
     <form [formGroup]="fourthFormGroup">
-      <div class="container-fluid">
+      <div class="container">
         <h4>Hospital Details</h4>
 
         <div class="step">
@@ -487,9 +462,21 @@
             </mat-form-field>
           </div>
         </div>
-        <div class="prime">
-          <button mat-button matStepperNext>Save and Continue</button>
+
+        <div class="prime mt-4">
+  
+          <button class="SaveButton"  (click)="submitFullFormData()">Submit Form Data</button>
+          <!--  [disabled]="!areAllFormControlsValid() || !allImagesUploaded" -->
+         
+          <!-- <button mat-button type="submit" class="btn btn-primary mr-3">
+            Submit
+          </button>
+         
+          <button mat-button type="button" class="btn btn-secondary" (click)="resetForm()" [disabled]="allImagesUploaded">
+            Reset
+          </button> -->
         </div>
+        
       </div>
     </form>
   </mat-step>
