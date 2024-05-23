@@ -12,7 +12,7 @@
           <div class="step">
             <div class="row">
               <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Service Category</mat-label>
+                <mat-label>Enter Your Business</mat-label>
                 <mat-select formControlName="category" (selectionChange)="onServiceCategoryChange()" required>
                   <mat-option *ngFor="let category of serviceCategories" [value]="category.value">
                     {{ category.viewValue }}
@@ -31,7 +31,7 @@
               </mat-form-field>
   
               <mat-form-field appearance="outline" class="input-field">
-                <mat-label>hospital_name</mat-label>
+                <mat-label>hospitalName</mat-label>
                 <input
                   matInput
                   class="input-field"
@@ -42,7 +42,7 @@
   
   
               <mat-form-field appearance="outline" class="input-field">
-                <mat-label>Specialization Category</mat-label>
+                <mat-label>BusinessSpecialization Category</mat-label>
                 <mat-select formControlName="Specializationcategory" (selectionChange)="onSpecializationCategoryChange()">
                   <mat-option *ngFor="let category of specializationCategories" [value]="category.value">
                     {{ category.viewValue }}
@@ -144,11 +144,11 @@
       <ng-template matStepLabel></ng-template>
       <form [formGroup]="thirdFormGroup" class="step2Form">
         <div class="">
-          <h4>About Owner</h4>
+          <h4>About Doctor</h4>
           <div class="row wide-row">
             <!-- Added wide-row class -->
             <mat-form-field class="input-field" appearance="outline">
-              <mat-label>doctor_name</mat-label>
+              <mat-label>DoctorName</mat-label>
               <input matInput formControlName="doctor_name" required />
             </mat-form-field>
   
@@ -157,7 +157,7 @@
               <input matInput formControlName="qualification" required />
             </mat-form-field>
   
-            <mat-form-field class="input-field" appearance="outline">
+            <mat-form-field class="input-field-experience"  appearance="outline">
               <mat-label>Experience</mat-label>
               <input matInput formControlName="experience" required />
             </mat-form-field>
@@ -452,7 +452,7 @@
               <input matInput formControlName="second_visiting_fees" required />
             </mat-form-field>
 
-            <mat-form-field class="input-field" appearance="outline">
+            <mat-form-field  class="input-field-mode-of-payment" appearance="outline">
               <mat-label>Mode of Payment</mat-label>
               <mat-select formControlName="mode_of_payment">
                 <mat-option value="credit">Credit Card</mat-option>

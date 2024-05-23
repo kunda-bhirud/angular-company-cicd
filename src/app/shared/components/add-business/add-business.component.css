@@ -5,79 +5,67 @@ body {
 
 .full-page-container {
   padding: 20px;
-  background-color: #5976f8; 
+  background-color: #5976f8;
+}
+.container[_ngcontent-ng-c281506425] {
+  margin: 35px auto;
 }
 
-.container[_ngcontent-ng-c3408554711] {
-  margin: 31px auto;
-}
-
+.step2Form,
+.step5Form,
 .container {
   background-color: #ffffff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 20px;
-  margin: 90px auto 40px auto;
-  width: 100%;
+  margin: 44px auto;
+  width: calc(100% - 40px);
   max-width: 1200px;
   display: flex;
   flex-direction: column;
-  align-items: center; 
-  position: relative;
-  z-index: 1;
-}
-
-.step2Form, .step5Form {
-  background-color: #ffffff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 20px;
-  margin: 0 auto 40px auto; 
-  width: 50%;
-  max-width: 1200px; 
-  display: flex;
-  flex-direction: column;
-  align-items: center; 
+  align-items: center;
   position: relative;
   z-index: 1;
 }
 
 h4 {
   color: #5976f8;
-  text-align: center; 
-  margin-bottom: 20px; 
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .prime {
-  text-align: center; 
+  text-align: center;
   width: 100%;
 }
 
-.SaveButton {
-  background-color: #5976f8;
-  color: white;
-  border-radius: 4px;
-  padding: 8px 16px;
-  display: inline-block;
-  margin-top: 5px;
-  transition: background-color 0.3s; 
-  border: none;
-}
-
+.SaveButton,
 .SaveButton1 {
   background-color: #5976f8;
   color: white;
   border-radius: 4px;
   padding: 8px 16px;
   display: inline-block;
-  margin-top: 35px;
-  transition: background-color 0.3s; 
+  margin-top: 5px;
+  transition: background-color 0.3s;
   border: none;
 }
 
-.saveButton:hover,
-.saveButton1:hover {
-  background-color: #4a5dc1; 
+.SaveButton1 {
+  margin-top: 15px;
 }
 
+.SaveButton:hover,
+.SaveButton1:hover {
+  background-color: #4a5dc1;
+}
+
+.mat-mdc-form-field-flex {
+  display: inline-flex;
+  align-items: baseline;
+  box-sizing: border-box;
+  width: 100%;
+  margin-left: 1%;
+}
 
 .input-field {
   flex: 1 1 auto;
@@ -85,6 +73,17 @@ h4 {
   margin-right: 16px;
 }
 
+.input-field-experience {
+  flex: 1 1 auto;
+  max-width: 50vh;
+  margin-left: 38vh;
+}
+
+.input-field-mode-of-payment {
+  flex: 1 1 auto;
+  max-width: 50vh;
+  margin-left: 45vh;
+}
 
 .opens-closes-container .input-field:nth-child(3),
 .opens-closes-container .input-field:nth-child(5) {
@@ -92,34 +91,47 @@ h4 {
   min-width: 100px;
 }
 
-
 .opens-closes-container .input-field:nth-child(3) input,
 .opens-closes-container .input-field:nth-child(5) input {
   width: 100%;
 }
 
-
-
-
-/* Form Field Styles */
 .mat-form-field {
   width: 100%;
-  margin-bottom: 24px; 
+  margin-bottom: 24px;
 }
 
 .mat-form-field.mat-focused .mat-form-field-label {
   color: #5976f8;
 }
 
-.mat-form-field-appearance-outline .mat-form-field-outline {
-  color: #5976f8;
-}
-
+.mat-form-field-appearance-outline .mat-form-field-outline,
 .mat-form-field-appearance-outline .mat-form-field-outline-thick {
   color: #5976f8;
 }
+.mat-mdc-form-field-icon-prefix, .mat-mdc-form-field-icon-suffix {
+  align-self: center;
+  line-height: 0;
+  pointer-events: auto;
+  padding: 0px 8px 0px 10px;
+}
 
-/* Stepper Styles */
+::ng-deep .mat-step-header .mat-step-icon {
+  background-color: #3f51b5;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+}
+
+.mat-step {
+  margin-top: 30px;
+}
+
+.mat-form-field .mat-form-field-prefix span {
+  margin-right: 8px; /* Adjust the space as needed */
+}
+
+
 .mat-stepper-wrapper {
   background-color: #5976f8;
   padding: 16px;
@@ -151,12 +163,32 @@ mat-step {
     flex-direction: column;
   }
 
-  .input-field {
+  .container,
+  .step2Form,
+  .step5Form {
     width: 100%;
+  }
+
+  .input-field,
+  .input-field-mode-of-payment,
+  .input-field-experience {
+    flex: 1 1 100%;
+    margin: 0;
+  }
+
+  .opens-closes-container .input-field:nth-child(3),
+  .opens-closes-container .input-field:nth-child(5) {
+    flex: 1 1 100%;
+    margin: 0;
   }
 
   .step-with-animation {
     transform: translateX(0);
+  }
+
+  ::ng-deep .mat-step-header .mat-step-icon {
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -177,7 +209,6 @@ mat-step {
   }
 }
 
-/* Additional Styles for Upload Images Section */
 .card {
   border: 1px solid #ddd;
   border-radius: 8px;
@@ -214,7 +245,6 @@ mat-step {
   margin-top: 32px;
 }
 
-/* Days Selector */
 .days-container {
   display: flex;
   flex-wrap: wrap;
@@ -252,7 +282,6 @@ mat-step {
   width: 16px;
 }
 
-/* Button Styles */
 button.mat-button {
   padding: 8px 16px;
 }
@@ -263,19 +292,16 @@ button[disabled] {
   cursor: not-allowed;
 }
 
-/* Custom Background Color for Selected Day Circle */
 .day-circle.selected {
   background-color: #1563e1;
 }
 
-/* Centering step2Form, step5Form, and container */
 .step2Form,
 .step5Form,
 .container {
-  margin: 0 auto; /* Center horizontally */
+  margin: 0 auto;
 }
 
-/* Ensuring Consistent Width for Input Fields */
 .input-field {
   flex: 1 1 45%;
   min-width: 200px;
