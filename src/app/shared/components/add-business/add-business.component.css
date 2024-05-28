@@ -7,13 +7,28 @@ body {
   padding: 20px;
   background-color: #5976f8;
 }
-.container[_ngcontent-ng-c281506425] {
-  margin: 35px auto;
+.container[_ngcontent-ng-c4154847366] {
+  margin: 30px auto;
+}
+.step2Form[_ngcontent-ng-c1776271445] {
+  margin: 30px auto;
 }
 
-.step2Form,
-.step5Form,
-.container {
+
+.container-steps{
+  background-color: #ffffff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 44px auto;
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.container-step2form{
   background-color: #ffffff;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 20px;
@@ -27,7 +42,7 @@ body {
   z-index: 1;
 }
 
-h4 {
+ .title {
   color: #5976f8;
   text-align: center;
   margin-bottom: 20px;
@@ -68,6 +83,13 @@ h4 {
 }
 
 .input-field {
+  flex: 1 1 auto;
+  min-width: 200px;
+  width: auto;
+  margin-right: 16px;
+}
+.input-field-time{
+
   flex: 1 1 auto;
   min-width: 200px;
   margin-right: 16px;
@@ -132,6 +154,7 @@ h4 {
 }
 
 
+
 .mat-stepper-wrapper {
   background-color: #5976f8;
   padding: 16px;
@@ -163,10 +186,11 @@ mat-step {
     flex-direction: column;
   }
 
-  .container,
-  .step2Form,
-  .step5Form {
+  .container-steps{
     width: 100%;
+  }
+  .container-step2form{
+    width: 100vh;
   }
 
   .input-field,
@@ -174,6 +198,10 @@ mat-step {
   .input-field-experience {
     flex: 1 1 100%;
     margin: 0;
+  }
+
+  .input-field-closeat{
+    width: auto
   }
 
   .opens-closes-container .input-field:nth-child(3),
@@ -301,6 +329,7 @@ button[disabled] {
 .container {
   margin: 0 auto;
 }
+
 
 .input-field {
   flex: 1 1 45%;

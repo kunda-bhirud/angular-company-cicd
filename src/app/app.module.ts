@@ -50,7 +50,7 @@ import { BusinessSelectionComponent } from './shared/components/business-selecti
     AdvertisementComponent,
     HomeComponent,
     ViewProfileComponent,
-    BusinessSelectionComponent
+    BusinessSelectionComponent,
   ],
   imports: [
     BrowserModule,

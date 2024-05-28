@@ -6,6 +6,9 @@ import { catchError } from 'rxjs/operators';
   providedIn: 'root',
 })
 export class RestaurantService {
+  getMockServiceCategories() {
+    throw new Error('Method not implemented.');
+  }
 
   private baseUrl = "https://6pplp3qbpi.execute-api.us-east-1.amazonaws.com/devStage/getRestaurantSpecialization";
   private headers = new HttpHeaders({

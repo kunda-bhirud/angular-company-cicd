@@ -54,21 +54,20 @@ export class AddBusinessService {
           { value: 'Banarsi', viewValue: 'Banarsi' },
         ];
         break;
-      case 'Beauty-Spa':
-        mockSpecializations = [
-          { value: 'Parlour1', viewValue: 'Parlour1' },
-          { value: 'Parlour2', viewValue: 'Parlour2' },
-          { value: 'Parlour3', viewValue: 'Parlour3' },
-        ];
-        break;
-
-      case 'Saloon':
-        mockSpecializations = [
-          { value: 'saloon1', viewValue: 'saloon1' },
-          { value: 'saloon2', viewValue: 'saloon2' },
-          { value: 'saloon3', viewValue: 'saloon3' },
-        ];
-        break;
+        case 'Beauty-Spa':
+          mockSpecializations = [
+            { value: 'Beauty Parlours', viewValue: 'Beauty Parlours'},
+            { value: 'Bridal Makeup', viewValue: 'Bridal Makeup'},
+            { value: 'Mehandi', viewValue: 'Mehandi' }
+          ];
+          break;
+  
+        case 'Salon':
+          mockSpecializations = [
+            { value: 'Hair salon', viewValue: 'Hair salon' },
+            { value: 'Groom Makeup', viewValue: 'Groom Makeup' },
+          ];
+          break;
     }
     return of(mockSpecializations);
   }

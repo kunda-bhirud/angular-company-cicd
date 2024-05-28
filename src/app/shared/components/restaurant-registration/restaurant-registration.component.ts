@@ -1,0 +1,351 @@
+import { Component } from '@angular/core';
+import { switchMap } from 'rxjs';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select'; // Add this
+import { MatOptionModule } from '@angular/material/core';   // Add this
+import { RestaurantServiceService } from './restaurantService/restaurant-service.service';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
+@Component({
+  selector: 'app-restaurant-registration',
+  templateUrl: './restaurant-registration.component.html',
+  styleUrl: './restaurant-registration.component.css',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    MatStepperModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatButtonModule,
+    MatSelectModule,
+    MatOptionModule,
+    MatProgressSpinnerModule,
+    MatStepperModule
+    // any other modules you need
+  ]
+})
+export class RestaurantRegistrationComponent {
+
+  firstFormGroup: FormGroup;
+  secondFormGroup: FormGroup;
+  thirdFormGroup: FormGroup;
+  fourthFormGroup: FormGroup;
+  fifthFormGroup: FormGroup;
+  formData: any;
+
+  serviceCategories: any[] = [];
+  specializationCategoryMap: { [key: string]: number } = {
+    "Category1": 1, 
+    "Category2": 2, 
+  };
+  specializationCategories: { value: string, viewValue: string }[] = [];
+  restaurantServices: any[] = [];
+  restaurantFacilities: any[] = [];
+  
+
+  selectedSpecializationControl = new FormControl();
+  selectedModuleIndex: any[] = [];
+  selectCategory: any;
+  selectedImages: { [key: number]: string } = {};
+
+  uploadSuccess = false;
+  uploading: boolean[] = [false, false, false];
+  uploadInProgress: boolean = false; // Variable to track whether upload is in progress
+  imageUploadStatus: boolean[] = [false, false, false];
+  allImagesUploaded: boolean = false;
+
+
+  days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  selectedDays: { [key: string]: boolean } = {};
+  selectedDay: string | null = null;
+
+ 
+  showUploadResetButtons: boolean[] = [false, false, false];
+index: any;
+imageUrls!: string[];
+
+
+specializationId!: number;
+  formGroup!: FormGroup<{ closedDay: FormControl<string | null>; }>; 
+// isCustomSelected: any;
+
+  constructor(
+    private restaurantBusinessService:RestaurantServiceService ,
+    private formBuilder: FormBuilder,
+    
+   
+  ) {
+    this.firstFormGroup = this.formBuilder.group({
+      category: ['', Validators.required],
+      specializationCategoryInput: ['', Validators.required],
+      Specializationcategory: ['', Validators.required],
+      restaurant_name: ['', Validators.required],
+      pincode: ['', Validators.required],
+      blockNumberBuildingName: ['', Validators.required],
+      streetColonyName: ['', Validators.required],
+      area: ['', Validators.required],
+      landmark: ['', Validators.required],
+      State: ['', Validators.required],
+      city: ['', Validators.required],
+      specialization_id: [null],
+      specializationId: ''
+    });
+
+    this.secondFormGroup = this.formBuilder.group({
+      experience: ['', Validators.required],
+      speciality1: ['', Validators.required],
+      speciality2: ['', Validators.required],
+      speciality3: ['', Validators.required],
+      contactPersonName: ['', Validators.required],
+      contact_number1: ['', Validators.required],
+      contact_number2: ['', Validators.required],
+      whatsapp_number: ['', Validators.required],
+    });
+  
+    this.thirdFormGroup = this.formBuilder.group({
+      closing_day: ['', Validators.required],
+      opening_time: ['', Validators.required],
+      closing_time: ['', Validators.required],
+      opensAtPeriod: ['', Validators.required],
+      closesAt: ['', Validators.required],
+      closesAtPeriod: ['', Validators.required],
+      another_opening_time: ['', Validators.required],
+      another_closing_time: ['', Validators.required],
+    });
+  
+    this.fourthFormGroup = this.formBuilder.group({
+      image1: ['', Validators.required],
+      image2: ['', Validators.required],
+      image3: ['', Validators.required],
+    });
+
+    this.fifthFormGroup = this.formBuilder.group({
+      offered_services: ['', Validators.required],
+      facilities: ['', Validators.required],
+      latitude: ['', Validators.required],
+      seating_type: ['', Validators.required],
+      longitude: ['', Validators.required],
+      mode_of_payment: ['', Validators.required]
+    });
+
+  }
+
+  ngOnInit(): void {
+    // Fetch initial data
+    this.fetchServiceCategories();
+    this.fetchHospitalServices();
+    this.fetchHospitalfacilities();
+  }
+
+
+        // ////
+  fetchServiceCategories(): void {
+    this.restaurantBusinessService.getMockServiceCategories().subscribe((categories: any[]) => {
+      this.serviceCategories = categories;
+    });
+    this.formGroup = this.formBuilder.group({
+      closedDay: [''],
+    });
+  }
+
+ 
+  
+  onServiceCategoryChange(): void {
+    const selectedServiceCategory = this.firstFormGroup.get('category')?.value;
+    this.restaurantBusinessService.getMockSpecializationCategories(selectedServiceCategory).subscribe((specializations: any[]) => {
+      this.specializationCategories = specializations;
+  
+      // Populate specializationCategoryMap
+      this.specializationCategoryMap = {}; // Reset the map
+      this.specializationCategories.forEach(spec => {
+        // this.specializationCategoryMap[spec.viewValue] = spec.value;
+      });
+    });
+  }
+
+
+                                  //SpecializationCategory Change method
+
+ onSpecializationCategoryChange(): void {
+  const selectedServiceCategory = this.firstFormGroup.get('category')?.value;
+  const selectedSpecializationCategory = this.firstFormGroup.get('Specializationcategory')?.value;
+
+  // Call the service to fetch specialization ID
+  this.restaurantBusinessService.fetchRestaurantSpecializationId(selectedServiceCategory, selectedSpecializationCategory)
+    .subscribe(
+      (specializationId: number) => { // Capture the specializationId
+        if (specializationId) {
+          // Here you can use the specializationId as needed
+          console.log('Specialization ID:', specializationId);
+          this.specializationId = specializationId; // Store specializationId
+          this.firstFormGroup.patchValue({ specialization_id: specializationId });
+        } else {
+          console.log('specializationId Not found:')
+        }                   
+      },
+      error => {
+        console.error('Error fetching specialization ID:', error);
+        alert('Error fetching specialization ID. Please try again.');
+      }
+    );
+}
+
+  
+
+  get isCustomSelected() {
+    return this.fourthFormGroup.get('Specializationcategory')?.value === 'custom';
+  }
+
+  fetchHospitalServices(): void {
+    this.restaurantBusinessService.getMockRestaurantServices().subscribe((services: any[]) => {
+      this.restaurantServices = services;
+    });
+  }
+
+  
+
+  fetchHospitalfacilities(): void {
+    this.restaurantBusinessService.getMockRestaurantFacilities().subscribe((facilities: any[]) => {
+      this.restaurantFacilities = facilities;
+    });
+  }
+
+  isClosedDay(day: string): boolean {
+    return this.formGroup?.get('closedDay')?.value === day;
+  }
+
+  resetDays(): void {
+    this.days.forEach(day => {
+      this.selectedDays[day] = false;
+    });
+  }
+
+  toggleClosedDay(day: string): void {
+    this.thirdFormGroup?.get('closedDay')?.setValue(day);
+    this.resetDays();
+    this.selectedDay = day;
+  }
+  
+  getCircleColor(day: string): string {
+    return this.selectedDay === day ? 'red' : 'green';
+  }
+  
+
+  resetImage(index: number): void {
+    this.selectedImages[index] = '';
+    this.fourthFormGroup.get('imageUpload' + index)?.setValue('');
+    this.showUploadResetButtons[index] = false;
+  }
+
+                // method for image uploading
+
+  uploadImage(index: number): void {
+    this.uploadInProgress = true;
+    this.uploading[index] = true;
+    const imageData = this.selectedImages[index];
+
+    const body = {
+      body: {
+        "s3BucketName": "s3hospitalbucket",
+        "folderName": "hospital_info",
+        "fileName": "image" + index,
+        "base64Url": ""
+      }
+    };
+
+    this.restaurantBusinessService.uploadImage(imageData, body).subscribe(response => {
+      this.uploading[index] = false;
+      this.showUploadResetButtons[index] = false;
+    }, error => {
+      console.error('Error uploading image:', error);
+      this.uploading[index] = false;
+    }).add(() => {
+      this.uploadInProgress = false;
+    });
+  }
+
+
+
+ 
+  
+  
+areAllImagesUploaded(): boolean {
+    return this.imageUploadStatus.every(status => status);
+  }
+ 
+  areAllFormControlsValid(): boolean {
+    const firstFormValid = this.firstFormGroup.valid;
+    const secondFormValid = this.secondFormGroup.valid;
+    const thirdFormValid = this.thirdFormGroup.valid;
+    const fourthFormValid = this.fourthFormGroup.valid;
+    const fifthFormValid = this.fifthFormGroup.valid;
+  
+    return firstFormValid && secondFormValid && thirdFormValid && fourthFormValid  && fifthFormValid;
+  }
+  
+  onFileSelected(event: any, index: number) {
+    const file: File = event.target.files[0];
+  
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.selectedImages[index] = e.target.result;
+        this.showUploadResetButtons[index] = true;
+        this.imageUploadStatus[index] = true; // Mark image as selected
+      };
+      reader.readAsDataURL(file);
+    } else {
+      // If no file is selected, mark image as not selected
+      this.imageUploadStatus[index] = false;
+    }
+  }
+
+
+  
+
+  submitFullFormData(): void {
+    // Merge form data from all form groups
+    const formData = {
+      firstFormGroup: this.firstFormGroup.value,
+      secondFormGroup: this.secondFormGroup.value,
+      thirdFormGroup: this.thirdFormGroup.value,
+      fourthFormGroup: this.fourthFormGroup.value,
+      fifthFormGroup: this.fifthFormGroup.value,
+    };
+  
+    // Log formData and specializationId for debugging
+    console.log('Form Data:', formData);
+    console.log('Specialization ID:', this.specializationId);
+  
+    // Check if specializationId is defined
+    if (this.specializationId !== undefined && this.specializationId !== null) {
+      // Call the service method and pass the formData and specializationId
+      this.restaurantBusinessService.submitFormData(formData, this.specializationId).subscribe(
+        response => {
+          console.log('Form submitted successfully', response);
+        },
+        error => {
+          console.error('Error submitting form:', error);
+        }
+      );
+    } else {
+      console.error('Specialization ID is not defined');
+    }
+  }
+                           
+  resetForm() {
+    this.firstFormGroup.reset();
+    this.secondFormGroup.reset();
+    
+  }
+
+
+}
+
+ 

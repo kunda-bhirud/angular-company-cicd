@@ -7,6 +7,10 @@ import { NotificationsComponent } from './shared/components/notifications/notifi
 import { HomeComponent } from './shared/components/home/home.component';
 import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
 import { BusinessSelectionComponent } from './shared/components/business-selection/business-selection.component';
+import { RestaurantRegistrationComponent } from './shared/components/restaurant-registration/restaurant-registration.component';
+import { BeautySpaRegistrationComponent } from './shared/components/beauty-spa-registration/beauty-spa-registration.component';
+import { SalonRegistrationComponent } from './shared/components/salon-registration/salon-registration.component';
+
 
 
 const routes: Routes = [
@@ -30,7 +34,21 @@ const routes: Routes = [
     path: 'add-business',
     component: AddBusinessComponent
   },
-  { path: 'business-selection', component: BusinessSelectionComponent },
+  { 
+    path: 'business-selection', component: BusinessSelectionComponent 
+  },
+  {
+    path: 'restaurant-registration',
+    component: RestaurantRegistrationComponent
+  },
+  {
+    path: 'beautySpa-registration',
+    component: BeautySpaRegistrationComponent
+  },
+  {
+    path: 'salon-registration',
+    component: SalonRegistrationComponent
+  },
   {
     path: 'userProfile',
     component: UserProfileComponent

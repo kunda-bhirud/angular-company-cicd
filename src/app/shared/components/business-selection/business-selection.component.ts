@@ -11,7 +11,8 @@ interface BusinessOption {
 @Component({
   selector: 'app-business-selection',
   templateUrl: './business-selection.component.html',
-  styleUrls: ['./business-selection.component.css']
+  styleUrls: ['./business-selection.component.css'],
+  
 })
 export class BusinessSelectionComponent implements OnInit {
   searchQuery: string = '';
