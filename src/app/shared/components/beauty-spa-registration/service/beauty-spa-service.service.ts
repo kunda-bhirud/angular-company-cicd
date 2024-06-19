@@ -148,7 +148,7 @@ export class BeautySpaServiceService {
     return of(mockBeautySpaMassage);
   }
 
-
+              // Image Uploading
 
   uploadImage(imageData: string, body: any): Observable<any> {
     return this.http.post<any>('https://3q9pw22xbb.execute-api.us-east-1.amazonaws.com/devStage/demoreg', body)
@@ -183,8 +183,11 @@ export class BeautySpaServiceService {
         })
       );
   }
+
+                    // Code for fetching Specialization id
   
   fetchBeautySpaSpecializationId(serviceCategory: string, specialization: string): Observable<number> {
+    console.log(serviceCategory, specialization)
     const url = `https://egebrbkmv7.execute-api.us-east-1.amazonaws.com/devStage/demoap1?services_name=${serviceCategory}&specialization_name=${specialization}`;
     return this.http.get<any>(url).pipe(
       tap(response => {
@@ -206,6 +209,7 @@ export class BeautySpaServiceService {
   }
   
   
+                // Submit form data through service
 
   submitFormData(formData: any, specializationId: number): Observable<any> {
     console.log('Submitting form data:', formData);

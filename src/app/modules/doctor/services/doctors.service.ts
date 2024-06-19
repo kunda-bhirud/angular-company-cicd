@@ -14,9 +14,9 @@ export class DoctorsService {
   private hospitalkey = new HttpHeaders({
     'x-api-key':'Qu26keZtFV5Denwn7olEu2seDjGwxHW623tBa1tW',
   });
-  private hospitalDetailsUrl =  "https://z6ejcqi447.execute-api.us-east-1.amazonaws.com/getStage/getHospitalDetails?id=";
+  private hospitalDetailsUrl =  "https://z6ejcqi447.execute-api.us-east-1.amazonaws.com/devStage/getHospitalDetails?id=1";
   private hospitalDetailskey = new HttpHeaders({
-    'x-api-key':'LPMK7J9vJEayoh8R36QYP9x5JcMFwuuh90F1VJB6',
+    'x-api-key':'J84A8nxPTM7KDvLl5vHuwfKFfwBN7R11G7Nlt570',
   });
   constructor(private http: HttpClient) { }
   getDoctors(): Observable<any> {
