@@ -1,7 +1,7 @@
 <div
   class="doctorHome"
-  *ngIf="doctorsList && doctorsList.length > 0; else loadingDoctors"
-> 
+  *ngIf="doctorsList && doctorsList.length "> 
+
   <div class="row">
     <div class="col-md-6">
       <ng-container *ngFor="let doctor of doctorsList
@@ -141,6 +141,6 @@
 
 </div>
 
-<ng-template #loadingDoctors class="doctors-loading">
+<div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
-</ng-template>
+</div>

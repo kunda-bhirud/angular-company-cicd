@@ -15,7 +15,7 @@ export class BeautySpaService {
 
   private beautyspalisturl = "https://m4bpe99k56.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaInfo?specialization_id=1";
   private beautyspalistkey = new HttpHeaders({
-    'x-api-key': 'PyN8XQNOnN31y1fIPNjo3aWLfsKKiBUf1a5hnA0U',
+    'x-api-key': 'J56Cib77rB9kfDgNO53ws86L3YISlocv2TtHQKck',
   });
 
   private beautyspadetailsurl = "https://c1pfhhq9yl.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaDetails?id=1";

@@ -1,4 +1,5 @@
-<div class="restaurantHome" *ngIf="restaurantList && restaurantList.length > 0; else loadingRestaurants">
+<div class="restaurantHome" *ngIf="restaurantList && restaurantList.length">
+  
   <div class="row">
     <!-- First Column -->
     <div class="col-md-6">
@@ -153,7 +154,6 @@
 
   
 </div>
-
-<ng-template #loadingRestaurants class="restaurants-loading">
+<div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
-</ng-template>
+</div>

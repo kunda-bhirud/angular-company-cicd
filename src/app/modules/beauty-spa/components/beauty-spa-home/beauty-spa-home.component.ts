@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { BeautySpaService } from '../../services/beauty-spa.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -9,17 +9,50 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class BeautySpaHomeComponent {
   beautySpaList: any;
+  loading: boolean = true; // Use this flag for showing spinner
+originalBeautySpaList: any;
 
-  constructor(private route: ActivatedRoute, private router: Router, private beautySpaService: BeautySpaService) { }
+  constructor(private route: ActivatedRoute, private router: Router, 
+    private beautySpaService: BeautySpaService,
+    private cdr: ChangeDetectorRef) { }
 
-  ngOnInit(): void {
-    const storedData = localStorage.getItem('beautySpaList');
-    if (storedData) {
-      this.beautySpaList = JSON.parse(storedData);
-    } else {
-      this.getBeautySpaData();
+  
+    ngOnInit(): void {
+      this.getBeautySpa();
     }
-  }
+  
+  
+    getBeautySpa(): void {
+      const cachedBeautySpa = localStorage.getItem('beautySpaData');
+      if (cachedBeautySpa) {
+        this.beautySpaList = JSON.parse(cachedBeautySpa);
+        this.originalBeautySpaList = this.beautySpaList;
+        this.loading = false; // Hide spinner since data is already cached
+        this.cdr.detectChanges();
+      } else {
+        this.fetchBeautySpaFromServer();
+      }
+    }
+  
+    fetchBeautySpaFromServer(): void {
+      this.loading = true; // Show spinner while fetching from server
+      this.cdr.detectChanges();
+      this.beautySpaService.getBeautySpaData().subscribe(
+        data => {
+          this.beautySpaList = data.body;
+          this.originalBeautySpaList = data.body;
+          console.log('BeautySpa data fetched:', this.beautySpaList);
+          localStorage.setItem('beautySpaData', JSON.stringify(this.beautySpaList)); // Correct casing in localStorage key
+          this.loading = false; // Hide spinner after data is fetched
+          this.cdr.detectChanges();
+        },
+        error => {
+          console.error('Error fetching restaurants:', error);
+          this.loading = false; // Hide spinner on error as well
+          this.cdr.detectChanges();
+        }
+      );
+    }
 
   getBeautySpaData(): void {
     this.beautySpaService.getBeautySpaData().subscribe( 

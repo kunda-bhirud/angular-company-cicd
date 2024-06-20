@@ -1,7 +1,5 @@
-
-
 <div class="doctor-cover-image">
-  <img [src]="images[0]" alt="doctor-cover-image"> 
+  <img [src]="images[0]" alt="doctor-cover-image">
 </div>
 
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
@@ -13,11 +11,10 @@
 <div class="doctorHome">
   <div *ngFor="let doctor of doctorsList" class="doctor-item">
     <img *ngIf="doctor.icon" [src]="doctor.icon" alt="Doctor Icon">
-    <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name}}</p>
+    <p (click)="loadDoctors(doctor.Specialization_id)">{{ doctor.name }}</p>
   </div>
 </div>
 
-
-<div class="loading-overlay" *ngIf="showLoading">
+<div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>

@@ -13,6 +13,7 @@ import { UserProfileComponent } from './shared/components/user-profile/user-prof
 import { NewsComponent } from './shared/components/news/news.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
 import { SearchComponent } from './shared/components/search/search.component';
+import { TapbarComponent } from './Components/tapBarComponet/tapBar.component';
 import { AdvertisementComponent } from './shared/components/advertisement/advertisement.component';
 import { HomeComponent } from './shared/components/home/home.component';
 import { DoctorsRoutingModule } from './modules/doctor/doctors-routing.module';
@@ -51,6 +52,7 @@ import { BusinessSelectionComponent } from './shared/components/business-selecti
     HomeComponent,
     ViewProfileComponent,
     BusinessSelectionComponent,
+    TapbarComponent
   ],
   imports: [
     BrowserModule,

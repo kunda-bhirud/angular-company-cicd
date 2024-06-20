@@ -6,8 +6,8 @@ import { Component, HostListener } from '@angular/core';
   styleUrls: ['./tapBar.component.css']
 })
 export class TapbarComponent {
-
   private scrollPos = 0;
+  hideFooter = false;
 
   @HostListener('window:scroll', ['$event'])
   handleScroll(event: any): void {
@@ -19,5 +19,4 @@ export class TapbarComponent {
     }
     this.scrollPos = currentScrollPos;
   }
-
 }

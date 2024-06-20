@@ -1,5 +1,4 @@
-
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
 import { Router } from '@angular/router';
 
@@ -12,27 +11,47 @@ export class DoctorHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   doctorsList: any;
   originalDoctorsList: any;
-  doctor: any;
   showSearchCategory: boolean = false;
-  showLoading: boolean = true;
+  loading: boolean = true; // Use this flag for showing spinner
 
-
-  constructor(private doctorsService: DoctorsService, private router: Router) {} 
+  constructor(
+    private doctorsService: DoctorsService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.getDoctors();
   }
 
   getDoctors(): void {
+    const cachedDoctors = localStorage.getItem('doctorsData');
+    if (cachedDoctors) {
+      this.doctorsList = JSON.parse(cachedDoctors);
+      this.originalDoctorsList = this.doctorsList;
+      this.loading = false; // Hide spinner
+      this.cdr.detectChanges();
+    } else {
+      this.fetchDoctorsFromServer();
+    }
+  }
+
+  fetchDoctorsFromServer(): void {
+    this.loading = true; // Show spinner
+    this.cdr.detectChanges();
     this.doctorsService.getDoctors().subscribe(
       data => {
         this.doctorsList = data.body;
-        localStorage.setItem('doctorsData', JSON.stringify(this.doctorsList));
         this.originalDoctorsList = data.body;
-        this.showLoading = false; 
+        console.log('Doctors data fetched:', this.doctorsList);
+        localStorage.setItem('doctorsData', JSON.stringify(this.doctorsList));
+        this.loading = false; // Hide spinner
+        this.cdr.detectChanges();
       },
       error => {
         console.error('Error fetching doctors:', error);
+        this.loading = false; // Hide spinner
+        this.cdr.detectChanges();
       }
     );
   }
@@ -47,26 +66,31 @@ export class DoctorHomeComponent implements OnInit {
       this.doctorsList = this.originalDoctorsList;
       this.showSearchCategory = false;
     }
+    this.cdr.detectChanges();
   }
 
   onSearchServiceEntered(searchvalue: string): void {
-    this.filterData.searchTerm = searchvalue.toLowerCase(); // Update searchTerm
+    this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterDoctors();
   }
 
   loadDoctors(Specialization_id: number): void {
+    this.loading = true; // Show spinner
+    this.cdr.detectChanges();
     this.doctorsService.getDoctorsBySpecialization(Specialization_id).subscribe(
-      data => {       
-        console.log("doctor-home load doctor",data);
+      data => {
+        this.loading = false; // Hide spinner
+        this.cdr.detectChanges();
         this.router.navigate(['/doctorlist', Specialization_id]);
       },
       error => {
         console.error('Error fetching doctors by specialization:', error);
+        this.loading = false; // Hide spinner
+        this.cdr.detectChanges();
       }
     );
   }
-  
-  
+
   images: string[] = [
     '../../../../../assets/doctor.jpeg',
   ];
