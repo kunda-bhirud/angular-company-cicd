@@ -1,7 +1,7 @@
 
 <div
   class="salonHome"
-  *ngIf="salonList && salonList.length > 0; else loadingSalons"
+  *ngIf="salonList && salonList.length "
 >
   <div class="row">
     <div class="col-md-6">
@@ -144,6 +144,7 @@
 
   </div>
 
-<ng-template #loadingSalons class="salons-loading">
-  <div class="spinner"></div>
-</ng-template>
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+  </div>
+  

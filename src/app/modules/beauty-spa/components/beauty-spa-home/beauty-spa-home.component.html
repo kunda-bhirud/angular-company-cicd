@@ -1,7 +1,6 @@
 <div class="beautySpa-cover-image">
   <img [src]="images" alt="beautySpa-cover-image">
 </div>
-
 <div class="spalistHome" *ngIf="beautySpaList && beautySpaList.length ">
   <div *ngFor="let item of beautySpaList" class="spa-item">
     <img *ngIf="item?.icon" [src]="item.icon" alt="beautySpa Icon" class="beautySpa-icon">
@@ -9,7 +8,6 @@
  
   </div>
 </div>
-
-<!-- <div *ngIf="loading" class="spinner-overlay">
+<div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
-</div> -->
+</div>

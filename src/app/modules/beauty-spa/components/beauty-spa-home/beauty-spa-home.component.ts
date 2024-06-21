@@ -1,7 +1,6 @@
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { BeautySpaService } from '../../services/beauty-spa.service';
 import { ActivatedRoute, Router } from '@angular/router';
-
 @Component({
   selector: 'app-beauty-spa-home',
   templateUrl: './beauty-spa-home.component.html',
@@ -11,11 +10,9 @@ export class BeautySpaHomeComponent {
   beautySpaList: any;
   loading: boolean = true; // Use this flag for showing spinner
 originalBeautySpaList: any;
-
   constructor(private route: ActivatedRoute, private router: Router, 
     private beautySpaService: BeautySpaService,
     private cdr: ChangeDetectorRef) { }
-
   
     ngOnInit(): void {
       this.getBeautySpa();
@@ -53,19 +50,6 @@ originalBeautySpaList: any;
         }
       );
     }
-
-  getBeautySpaData(): void {
-    this.beautySpaService.getBeautySpaData().subscribe( 
-      (data: any) => { 
-        this.beautySpaList = data.body;
-        console.log(data.body);
-        localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));
-      },
-      (error: any) => {
-        console.error('Error fetching beauty spas:', error);
-      }
-    );
-  }
   loadBeautySpa(specializationId: any): void {
     console.log("Loading beautyspa for specialization ID:", specializationId);
     this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
@@ -80,7 +64,6 @@ originalBeautySpaList: any;
   }
  
   
-
 
   images: string[] = [
     '../../../../../assets/spa.jpeg',

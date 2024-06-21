@@ -10,6 +10,7 @@ import { ActivatedRoute } from '@angular/router';
 export class SalonListComponent  implements OnInit{
   specializationId: any;
   salonList: any[] = []; // Initialize as an array
+  loading: boolean= false;
 
   isShaking: boolean = false;
  

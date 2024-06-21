@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { SalonService } from '../../services/salon.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -9,7 +9,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class SalonHomeComponent {
   salonList: any;
-  constructor(private route: ActivatedRoute,private salonService: SalonService,private router: Router) { }
+  loading: boolean = true; // Use this flag for showing spinner
+originalSalonList: any;
+  constructor(private route: ActivatedRoute,
+    private salonService: SalonService,
+    private router: Router,
+    private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
     const storedData = localStorage.getItem('salonList');
@@ -19,19 +24,39 @@ export class SalonHomeComponent {
       this.getSalon();
     }
   }
-
   getSalon(): void {
-    this.salonService.getSalon().subscribe( 
-      (data: any) => { 
+    const cachedSalon = localStorage.getItem('salonData');
+    if (cachedSalon) {
+      this.salonList = JSON.parse(cachedSalon);
+      this.originalSalonList = this.salonList;
+      this.loading = false; // Hide spinner since data is already cached
+      this.cdr.detectChanges();
+    } else {
+      this.fetchSalonFromServer();
+    }
+  }
+
+  fetchSalonFromServer(): void {
+    this.loading = true; // Show spinner while fetching from server
+    this.cdr.detectChanges();
+    this.salonService.getSalon().subscribe(
+      data => {
         this.salonList = data.body;
-        console.log(data.body);
-        localStorage.setItem('salonList', JSON.stringify(this.salonList));
+        this.originalSalonList = data.body;
+        console.log('Salon data fetched:', this.salonList);
+        localStorage.setItem('salonData', JSON.stringify(this.salonList)); // Correct casing in localStorage key
+        this.loading = false; // Hide spinner after data is fetched
+        this.cdr.detectChanges();
       },
-      (error: any) => {
-        console.error('Error fetching beauty salon:', error);
+      error => {
+        console.error('Error fetching restaurants:', error);
+        this.loading = false; // Hide spinner on error as well
+        this.cdr.detectChanges();
       }
     );
   }
+
+ 
   loadsalon(specializationId: any): void {
     console.log("Loading beautyspa for specialization ID:", specializationId);
     this.salonService.getSalonSpecialization(specializationId).subscribe(

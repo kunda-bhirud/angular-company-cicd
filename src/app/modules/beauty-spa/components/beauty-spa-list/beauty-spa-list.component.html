@@ -149,6 +149,6 @@
   </div>
 
 
-  <ng-template #loadingSpa class="spa-loading">
+  <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
-  </ng-template>
+  </div>

@@ -2,7 +2,7 @@
 import { Component, OnInit ,Input} from '@angular/core';
 import { BeautySpaService } from '../../services/beauty-spa.service';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 @Component({
   selector: 'app-beauty-spa-list',
   templateUrl: './beauty-spa-list.component.html',
@@ -10,10 +10,15 @@ import { Observable } from 'rxjs';
 })
 export class BeautySpaListComponent implements OnInit {
   specializationId: any;
-  beautySpaList: any[] = []; // Initialize as an array
 
 
   isShaking: boolean = false;
+
+  beautySpaList: any;
+  beautySpaId: any;
+  dataLoaded: boolean = false; // Flag to track if data is loaded for current specialization
+  errorMessage: string | null = null; // For displaying error messages
+  private routeSubscription!: Subscription;
 
   @Input() images: { url: string }[] = [
     { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY0N-xFW4v8QF0zJVqer0Nm8qGLSdPNUwthQ&s' },
@@ -25,55 +30,93 @@ export class BeautySpaListComponent implements OnInit {
 
   pSize=4;
   currentPage=1;
+  loading: boolean = true;
 
   // isLoading: boolean = false;
-  constructor(private route: ActivatedRoute, private beautySpaService: BeautySpaService) { }
-  ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      this.specializationId = params.get('specializationId');
-      if (this.specializationId) {
-        this.getBeautyspaSpecialization(parseInt(this.specializationId));
+  constructor(private route: ActivatedRoute, 
+    private beautySpaService: BeautySpaService) { }
+
+    ngOnInit(): void {
+      this.routeSubscription = this.route.paramMap.subscribe((params) => {
+        this.beautySpaId = params.get('specializationId');
+        if (this.beautySpaId) {
+          this.getBeautySpaSpecialization(parseInt(this.beautySpaId));
+        } else {
+          this.getBeautySpa();
+        }
+      });
+  
+      this.autoSwipeInterval = setInterval(() => {
+        this.nextImage();
+      }, 3000);
+    }
+  
+    getBeautySpa(): void {
+      const cachedData = localStorage.getItem('beautySpaList');
+      if (cachedData) {
+        this.beautySpaList = JSON.parse(cachedData);
+        this.loading = false;
+        this.dataLoaded = true;
       } else {
-        this.getBeautySpaData(); 
-        // this.isLoading = false;
+        this.beautySpaService. getBeautySpaData().subscribe(
+          (data) => {
+            this.beautySpaList = data;
+            localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));
+            this.loading = false;
+            this.dataLoaded = true;
+          },
+          (error) => {
+            console.error('Error fetching beautySpa:', error);
+            this.errorMessage = 'Error fetching beautySpa. Please try again later.';
+            this.loading = false;
+          }
+        );
       }
-    });
-  }
-  getBeautyspaSpecialization(specializationId: number): void {
-    // this.isLoading = true; 
-    this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
-      (data: any) => {
-        this.beautySpaList = data.body;
-        console.log('Beauty Spa List:', this.beautySpaList);
-        localStorage.setItem('beauty-spa by specialization', JSON.stringify(this.beautySpaList));
-        // this.isLoading = false;
-
-      },
-      (error: any) => {
-        console.error('Error fetching beauty spa data:', error);
+    }
+  
+    getBeautySpaSpecialization(specializationId: number): void {
+      // Retrieve cached data from local storage
+      const cachedSpecializationId = localStorage.getItem('specializationId');
+      const cachedData = localStorage.getItem('beautySpaList');
+      console.log('cachedata', cachedData);
+      
+      // Check if the cached data is valid and corresponds to the requested specializationId
+      if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
+          // If valid cached data exists, use it
+          this.beautySpaList = JSON.parse(cachedData);
+          this.loading = false;
+          this.dataLoaded = true;
+      } else {
+          // If no valid cached data, fetch from server
+          this.beautySpaService. getBeautyspaSpecialization(specializationId).subscribe(
+              (data) => {
+                  // Update the component state with the fetched data
+                  this.beautySpaList = data.body;
+                  // Cache the fetched data in local storage
+                  localStorage.setItem('beautySpa', JSON.stringify(this.beautySpaList));
+                  localStorage.setItem('specializationId', specializationId.toString());
+                  this.loading = false;
+                  this.dataLoaded = true;
+              },
+              (error) => {
+                  // Handle any errors that occur during the API call
+                  console.error('Error fetching beautySpa by specialization:', error);
+                  this.errorMessage = 'Error fetching beautySpa by specialization. Please try again later.';
+                  this.loading = false;
+              }
+          );
       }
-    );
   }
-  getBeautySpaData(): void {
-    // this.isLoading = true; 
-    this.beautySpaService.getBeautySpaData().subscribe(
-      (data: any) => {
-        this.beautySpaList = data.body;
-        console.log('Beauty Spa data:', this.beautySpaList);
-        // this.isLoading = false;
-      },
-      (error: any) => {
-        console.error('Error fetching beauty spa data:', error);
-        // this.isLoading = false; 
+  
+    ngOnDestroy(): void {
+      if (this.autoSwipeInterval) {
+        clearInterval(this.autoSwipeInterval);
       }
-    );
-  }
-
-   
-  ngOnDestroy(): void {
-    this.stopAutoSwipe();
-  }
-
+      if (this.routeSubscription) {
+        this.routeSubscription.unsubscribe();
+      }
+    }
+  
   startAutoSwipe(): void {
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();

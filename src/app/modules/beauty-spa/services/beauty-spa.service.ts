@@ -10,7 +10,7 @@ export class BeautySpaService {
 
   private baseurl = "https://x5hi1m4jya.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'zSEATIbK6Q4tSQBuivES17VIXJOP4Vmd9mV6qB75',
+    'x-api-key': 'PyN8XQNOnN31y1fIPNjo3aWLfsKKiBUf1a5hnA0U',
   });
 
   private beautyspalisturl = "https://m4bpe99k56.execute-api.us-east-1.amazonaws.com/devStage/getBeautySpaInfo?specialization_id=1";
@@ -56,3 +56,4 @@ export class BeautySpaService {
     );
   }
 }
+// this.router.navigate(['/beauty-spa-list', specializationId]);

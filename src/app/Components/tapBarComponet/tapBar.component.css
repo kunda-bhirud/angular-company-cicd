@@ -5,6 +5,7 @@
     background-color: aliceblue;
     color: black;
     position: fixed;
+    height: 100vh;
     bottom: 0;
     left: 0;
     width: 100%;

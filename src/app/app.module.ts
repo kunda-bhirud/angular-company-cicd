@@ -33,6 +33,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatListModule } from '@angular/material/list';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
+
 import { BusinessSelectionComponent } from './shared/components/business-selection/business-selection.component';
 
 
@@ -75,7 +78,8 @@ import { BusinessSelectionComponent } from './shared/components/business-selecti
     NgxPaginationModule,
     MatListModule,
     MatRadioModule, 
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatSnackBarModule 
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -2,6 +2,7 @@ import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
 import { ActivatedRoute, NavigationStart, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-restaurant-list',
@@ -10,11 +11,16 @@ import { filter } from 'rxjs/operators';
 })
 export class RestaurantListComponent implements OnInit, OnDestroy {
   specializationId: any;
-  restaurantList: any[] = [];
   isShaking: boolean = false;
   autoSwipeInterval: any;
   currentIndex = 0;
   loading: boolean = true; // Use this flag for showing spinner
+
+  restaurantList: any;
+  restaurantId: any;
+  dataLoaded: boolean = false; // Flag to track if data is loaded for current specialization
+  errorMessage: string | null = null; // For displaying error messages
+  private routeSubscription!: Subscription;
 
   @Input() images: { url: string }[] = [
     { url: 'https://images.unsplash.com/photo-1613946069412-38f7f1ff0b65?ixid=M3wxMzcxOTN8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50c3xlbnwwfHx8fDE2ODQ0MDc3Njh8MA&ixlib=rb-4.0.3&fm=jpg&w=3024&h=4032&fit=max' },
@@ -30,52 +36,39 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private router: Router
   ) { }
-
+  
   ngOnInit(): void {
-    // Subscribe to router events to manage loading state
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationStart || event instanceof NavigationEnd)
-    ).subscribe(event => {
-      if (event instanceof NavigationStart) {
-        // Navigation started, show loading spinner if necessary
-        this.loading = true;
-      } else if (event instanceof NavigationEnd) {
-        // Navigation ended, hide loading spinner
-        this.loading = false;
-      }
-    });
-
-    this.route.paramMap.subscribe((params) => {
-      this.specializationId = params.get('specializationId');
-      if (this.specializationId) {
-        this.getRestaurantSpecialization(parseInt(this.specializationId));
+    this.routeSubscription = this.route.paramMap.subscribe((params) => {
+      this.restaurantId = params.get('specializationId');
+      if (this.restaurantId) {
+        this.getRestaurantSpecialization(parseInt(this.restaurantId));
       } else {
-        this.getRestaurantData();
+        this.getRestaurant();
       }
     });
 
-    this.startAutoSwipe();
+    this.autoSwipeInterval = setInterval(() => {
+      this.nextImage();
+    }, 3000);
   }
 
-  ngOnDestroy(): void {
-    this.stopAutoSwipe();
-  }
-
-  getRestaurantData(): void {
-    const storedData = localStorage.getItem('restaurantData');
-    if (storedData) {
-      this.restaurantList = JSON.parse(storedData);
+  getRestaurant(): void {
+    const cachedData = localStorage.getItem('restaurantList');
+    if (cachedData) {
+      this.restaurantList = JSON.parse(cachedData);
       this.loading = false;
+      this.dataLoaded = true;
     } else {
       this.restaurantService.getRestaurantData().subscribe(
-        data => {
+        (data) => {
           this.restaurantList = data;
-          localStorage.setItem('restaurantData', JSON.stringify(this.restaurantList));
+          localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
           this.loading = false;
-          console.log('Restaurant List:', this.restaurantList);
+          this.dataLoaded = true;
         },
-        error => {
-          console.error('Error fetching restaurant data:', error);
+        (error) => {
+          console.error('Error fetching restaurant:', error);
+          this.errorMessage = 'Error fetching restaurant. Please try again later.';
           this.loading = false;
         }
       );
@@ -83,25 +76,48 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
   }
 
   getRestaurantSpecialization(specializationId: number): void {
-    const storedData = localStorage.getItem('restaurantList');
-    if (storedData) {
-      this.restaurantList = JSON.parse(storedData);
-      this.loading = false;
+    // Retrieve cached data from local storage
+    const cachedSpecializationId = localStorage.getItem('specializationId');
+    const cachedData = localStorage.getItem('restaurantList');
+    console.log('cachedata', cachedData);
+    
+    // Check if the cached data is valid and corresponds to the requested specializationId
+    if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
+        // If valid cached data exists, use it
+        this.restaurantList = JSON.parse(cachedData);
+        this.loading = false;
+        this.dataLoaded = true;
     } else {
-      this.restaurantService.getRestaurantSpecialization(specializationId).subscribe(
-        data => {
-          this.restaurantList = data.body;
-          localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
-          this.loading = false;
-          console.log('Restaurant by specialization:', this.restaurantList);
-        },
-        error => {
-          console.error('Error fetching restaurant by specialization:', error);
-          this.loading = false;
-        }
-      );
+        // If no valid cached data, fetch from server
+        this.restaurantService.getRestaurantSpecialization(specializationId).subscribe(
+            (data) => {
+                // Update the component state with the fetched data
+                this.restaurantList = data.body;
+                // Cache the fetched data in local storage
+                localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
+                localStorage.setItem('specializationId', specializationId.toString());
+                this.loading = false;
+                this.dataLoaded = true;
+            },
+            (error) => {
+                // Handle any errors that occur during the API call
+                console.error('Error fetching doctors by specialization:', error);
+                this.errorMessage = 'Error fetching doctors by specialization. Please try again later.';
+                this.loading = false;
+            }
+        );
+    }
+}
+
+  ngOnDestroy(): void {
+    if (this.autoSwipeInterval) {
+      clearInterval(this.autoSwipeInterval);
+    }
+    if (this.routeSubscription) {
+      this.routeSubscription.unsubscribe();
     }
   }
+
 
   startAutoSwipe(): void {
     this.autoSwipeInterval = setInterval(() => {

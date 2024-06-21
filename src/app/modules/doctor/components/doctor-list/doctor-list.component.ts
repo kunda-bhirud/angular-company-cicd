@@ -56,10 +56,6 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   }
 
   getDoctors(): void {
-    if (this.dataLoaded) {
-      this.loading = false;
-      return;
-    }
     const cachedData = localStorage.getItem('doctorsList');
     if (cachedData) {
       this.doctorsList = JSON.parse(cachedData);
@@ -81,39 +77,47 @@ export class DoctorListComponent implements OnInit, OnDestroy {
       );
     }
   }
+
   getSpecialization(specializationId: number): void {
+    // Retrieve cached data from local storage
     const cachedSpecializationId = localStorage.getItem('specializationId');
     const cachedData = localStorage.getItem('doctorsList');
-    if (
-      cachedSpecializationId &&
-      cachedData &&
-      parseInt(cachedSpecializationId) === specializationId
-    ) {
-      this.doctorsList = JSON.parse(cachedData);
-      this.loading = false;
-      this.dataLoaded = true;
+    console.log('cachedata', cachedData);
+    
+    // Check if the cached data is valid and corresponds to the requested specializationId
+    if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
+        // If valid cached data exists, use it
+        this.doctorsList = JSON.parse(cachedData);
+        this.loading = false;
+        this.dataLoaded = true;
     } else {
-      this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
-        (data) => {
-          this.doctorsList = data.body;
-          localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
-          localStorage.setItem('specializationId', specializationId.toString());
-          this.loading = false;
-          this.dataLoaded = true;
-        },
-        (error) => {
-          console.error('Error fetching doctors by specialization:', error);
-          this.errorMessage =
-            'Error fetching doctors by specialization. Please try again later.';
-          this.loading = false;
-        }
-      );
+        // If no valid cached data, fetch from server
+        this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
+            (data) => {
+                // Update the component state with the fetched data
+                this.doctorsList = data.body;
+                // Cache the fetched data in local storage
+                localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
+                localStorage.setItem('specializationId', specializationId.toString());
+                this.loading = false;
+                this.dataLoaded = true;
+            },
+            (error) => {
+                // Handle any errors that occur during the API call
+                console.error('Error fetching doctors by specialization:', error);
+                this.errorMessage = 'Error fetching doctors by specialization. Please try again later.';
+                this.loading = false;
+            }
+        );
     }
-  }
+}
 
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
+    }
+    if (this.routeSubscription) {
+      this.routeSubscription.unsubscribe();
     }
   }
 
