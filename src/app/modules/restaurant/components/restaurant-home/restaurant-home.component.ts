@@ -1,6 +1,7 @@
-import { ChangeDetectorRef, Component } from '@angular/core';
+import { ChangeDetectorRef, Component, TemplateRef, ViewChild } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-restaurant-home',
@@ -9,31 +10,30 @@ import { Router } from '@angular/router';
 })
 export class RestaurantHomeComponent {
   filterData = { searchTerm: '', category: '' };
-  restaurantList: any; // Initialize restaurantList as an array
+  restaurantList: any[] = [];
   showSearchCategory: boolean = false;
-  restaurant: any;
-  showRestaurantLoading: boolean = true;
-showLoading: boolean= true;
-loading: boolean = true; // Use this flag for showing spinner
-originalRestaurantList: any;
+  loading: boolean = true;
+  originalRestaurantList: any;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  errorMessage: string = '';
 
-
-  constructor(private restaurantService: RestaurantService, private router: Router,
-    private cdr: ChangeDetectorRef
-   ) {}
+  constructor(
+    private restaurantService: RestaurantService, 
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    public dialog: MatDialog
+  ) {}
 
   ngOnInit(): void {
     this.getRestaurant();
-    this.showLoading = false; 
   }
-
 
   getRestaurant(): void {
     const cachedRestaurant = localStorage.getItem('restaurantData');
     if (cachedRestaurant) {
       this.restaurantList = JSON.parse(cachedRestaurant);
       this.originalRestaurantList = this.restaurantList;
-      this.loading = false; // Hide spinner since data is already cached
+      this.loading = false;
       this.cdr.detectChanges();
     } else {
       this.fetchRestaurantFromServer();
@@ -41,86 +41,74 @@ originalRestaurantList: any;
   }
 
   fetchRestaurantFromServer(): void {
-    this.loading = true; // Show spinner while fetching from server
+    this.loading = true;
     this.cdr.detectChanges();
     this.restaurantService.getRestaurantData().subscribe(
       data => {
-        this.restaurantList = data.body;
-        this.originalRestaurantList = data.body;
-        console.log('Restaurants data fetched:', this.restaurantList);
-        localStorage.setItem('restaurantData', JSON.stringify(this.restaurantList)); // Correct casing in localStorage key
-        this.loading = false; // Hide spinner after data is fetched
+        if (data.body && data.body.length > 0) {
+          this.restaurantList = data.body;
+          this.originalRestaurantList = data.body;
+          localStorage.setItem('restaurantData', JSON.stringify(this.restaurantList));
+        } else {
+          this.showErrorDialog('No data found');
+        }
+        this.loading = false;
         this.cdr.detectChanges();
       },
       error => {
         console.error('Error fetching restaurants:', error);
-        this.loading = false; // Hide spinner on error as well
-        this.cdr.detectChanges();
+        this.showErrorDialog('Error fetching data');
       }
     );
   }
-  
-  
 
-  // getRestaurantData(): void {
-  //   // Call the service method to fetch restaurant data
-  //   this.restaurantService.getRestaurantData().subscribe(
-  //     (response: any) => {
-  //       // Check if the response body contains an array
-  //       if (Array.isArray(response.body)) {
-  //         this.restaurantList = response.body;
-  //         // Hide the loading overlay when data is successfully fetched
-  //         this.showLoading = false;
-  //       } else {
-  //         console.error('Received data is not an array:', response.body);
-  //         // Handle the case when data is not an array, such as displaying an error message
-  //         // or setting a default value for restaurantList
-  //         this.showLoading = false; // Also hide loading overlay in case of error
-  //       }
-  //     },
-  //     (error: any) => {
-  //       console.error('Error fetching restaurant data:', error);
-  //       this.showLoading = false; // Hide the loading overlay on error
-  //     }
-  //   );
-  // }
+  loadRestaurants(specializationId: any): void {
+    this.loading = true;
+    this.cdr.detectChanges();
+    this.restaurantService.getRestaurantSpecialization(specializationId).subscribe(
+      data => {
+        if (data.body && data.body.length > 0) {
+          this.loading = false;
+          this.cdr.detectChanges();
+          this.router.navigate(['/restaurantlist', specializationId]);
+        } else {
+          this.showErrorDialog('No data found');
+        }
+      },
+      error => {
+        console.error('Error fetching restaurants:', error);
+        this.showErrorDialog('Error fetching data');
+      }
+    );
+  }
 
-  filterDoctors(): void {
+  showErrorDialog(message: string): void {
+    this.loading = false;
+    this.cdr.detectChanges();
+    this.errorMessage = message;
+    this.dialog.open(this.errorDialog);
+  }
+
+  closeErrorDialog(): void {
+    this.dialog.closeAll();
+  }
+
+  filterRestaurants(): void {
     if (this.filterData.searchTerm.trim() !== '') {
-      this.restaurantList= this.restaurantList.filter((restaurant: { name: string }) =>
+      this.restaurantList = this.restaurantList.filter((restaurant: { name: string }) =>
         restaurant.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
       );
       this.showSearchCategory = true;
     } else {
-      this.restaurantList = this.restaurantList;
+      this.restaurantList = this.originalRestaurantList;
       this.showSearchCategory = false;
     }
   }
 
-  onSearchServiceEntered(searchvalue: string): void {
-    this.filterData.searchTerm = searchvalue.toLowerCase(); 
-    this.filterDoctors();
+  onSearchServiceEntered(searchValue: string): void {
+    this.filterData.searchTerm = searchValue.toLowerCase();
+    this.filterRestaurants();
   }
-  loadRestaurants(specializationId: any): void {
-    console.log("Loading restaurants for specialization ID:", specializationId);
-    this.restaurantService.getRestaurantSpecialization(specializationId).subscribe(
-      (data: any) => {       
-        console.log("Fetched restaurant data:", data);
-        // Navigate to the 'restaurantlist' route with the 'specializationId' parameter
-        this.router.navigate(['/restaurantlist', specializationId]);
-      },
-      (error: any) => {
-        console.error('Error fetching restaurants:', error);
-      }
-    );
-  }
-  
-  
-  
-  
-  
-  
-  
 
   images: string[] = [
     '../../../../../assets/restaurant.jpeg'

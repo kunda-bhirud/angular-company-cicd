@@ -1,6 +1,8 @@
 @import "~font-awesome/css/font-awesome.min.css";
 @import '~@fortawesome/fontawesome-free/css/all.css';
 @import '~font-awesome/css/font-awesome.min.css';
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+
 
 *{
     padding: 0px;

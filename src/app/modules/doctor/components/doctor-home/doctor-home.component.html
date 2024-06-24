@@ -18,3 +18,12 @@
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
+
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
+    </div>
+  </div>
+</ng-template>

@@ -12,7 +12,8 @@ export class BeautySpaDetailsComponent implements OnInit {
     image: "https://s3.amazonaws.com/s3beautyspainfo/image1.jpg",
     name: "Nayra Makeup Mantra",
     experience: "3 Years",
-    address: "Pratap nagar Jalgaon"
+    address: "Pratap nagar Jalgaon",
+  
   };
   closingDay: string = "Monday";
   closingDayColor: string = "red";

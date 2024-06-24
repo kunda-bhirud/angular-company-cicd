@@ -13,6 +13,7 @@
 .row {
   display: flex;
   flex-wrap: wrap;
+  max-width: 100%;
 }
 
 .col-md-6 {
@@ -133,7 +134,7 @@
       width: 90%;
     }
     .col-md-6 {
-      min-width: 95%;
+      min-width: 98%;
     }
     .doctor-details{
       padding-left: 1.1rem;

@@ -16,25 +16,37 @@ originalSalonList: any;
     private router: Router,
     private cdr: ChangeDetectorRef) { }
 
-  ngOnInit(): void {
-    const storedData = localStorage.getItem('salonList');
-    if (storedData) {
-      this.salonList = JSON.parse(storedData);
-    } else {
-      this.getSalon();
+    ngOnInit(): void {
+      const storedData = localStorage.getItem('salonList');
+      if (storedData) {
+        try {
+          this.salonList = JSON.parse(storedData);
+        } catch (e) {
+          console.error('Error parsing salonList from localStorage:', e);
+          this.salonList = [];
+        }
+      } else {
+        this.getSalon();
+      }
     }
-  }
-  getSalon(): void {
-    const cachedSalon = localStorage.getItem('salonData');
-    if (cachedSalon) {
-      this.salonList = JSON.parse(cachedSalon);
-      this.originalSalonList = this.salonList;
-      this.loading = false; // Hide spinner since data is already cached
-      this.cdr.detectChanges();
-    } else {
-      this.fetchSalonFromServer();
+    
+    getSalon(): void {
+      const cachedSalon = localStorage.getItem('salonData');
+      if (cachedSalon) {
+        try {
+          this.salonList = JSON.parse(cachedSalon);
+          this.originalSalonList = this.salonList;
+          this.loading = false; // Hide spinner since data is already cached
+          this.cdr.detectChanges();
+        } catch (e) {
+          console.error('Error parsing salonData from localStorage:', e);
+          this.fetchSalonFromServer();
+        }
+      } else {
+        this.fetchSalonFromServer();
+      }
     }
-  }
+    
 
   fetchSalonFromServer(): void {
     this.loading = true; // Show spinner while fetching from server

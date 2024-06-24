@@ -177,6 +177,10 @@
     position: absolute;
     left: 0;
   }
+  .beautyspa-image{
+    vertical-align: middle;
+    width: 33%;
+  }
   
   /* Main Section */
   .main {

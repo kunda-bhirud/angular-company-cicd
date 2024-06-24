@@ -1,6 +1,7 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
 import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-doctor-home',
@@ -14,10 +15,14 @@ export class DoctorHomeComponent implements OnInit {
   showSearchCategory: boolean = false;
   loading: boolean = true; // Use this flag for showing spinner
 
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  errorMessage: string = '';
+
   constructor(
     private doctorsService: DoctorsService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    public dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -41,17 +46,20 @@ export class DoctorHomeComponent implements OnInit {
     this.cdr.detectChanges();
     this.doctorsService.getDoctors().subscribe(
       data => {
-        this.doctorsList = data.body;
-        this.originalDoctorsList = data.body;
-        console.log('Doctors data fetched:', this.doctorsList);
-        localStorage.setItem('doctorsData', JSON.stringify(this.doctorsList));
+        if (data.body && data.body.length > 0) {
+          this.doctorsList = data.body;
+          this.originalDoctorsList = data.body;
+          console.log('Doctors data fetched:', this.doctorsList);
+          localStorage.setItem('doctorsData', JSON.stringify(this.doctorsList));
+        } else {
+          this.showErrorDialog('No data found');
+        }
         this.loading = false; // Hide spinner
         this.cdr.detectChanges();
       },
       error => {
         console.error('Error fetching doctors:', error);
-        this.loading = false; // Hide spinner
-        this.cdr.detectChanges();
+        this.showErrorDialog('Error fetching data');
       }
     );
   }
@@ -79,16 +87,30 @@ export class DoctorHomeComponent implements OnInit {
     this.cdr.detectChanges();
     this.doctorsService.getDoctorsBySpecialization(Specialization_id).subscribe(
       data => {
-        this.loading = false; // Hide spinner
-        this.cdr.detectChanges();
-        this.router.navigate(['/doctorlist', Specialization_id]);
+        if (data.body && data.body.length > 0) {
+          this.loading = false; // Hide spinner
+          this.cdr.detectChanges();
+          this.router.navigate(['/doctorlist', Specialization_id]);
+        } else {
+          this.showErrorDialog('No data found');
+        }
       },
       error => {
         console.error('Error fetching doctors by specialization:', error);
-        this.loading = false; // Hide spinner
-        this.cdr.detectChanges();
+        this.showErrorDialog('Error fetching data');
       }
     );
+  }
+
+  showErrorDialog(message: string): void {
+    this.loading = false; // Hide spinner
+    this.cdr.detectChanges();
+    this.errorMessage = message;
+    this.dialog.open(this.errorDialog);
+  }
+
+  closeErrorDialog(): void {
+    this.dialog.closeAll();
   }
 
   images: string[] = [

@@ -25,7 +25,6 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { MatOptionModule } from '@angular/material/core';
@@ -34,10 +33,10 @@ import { MatListModule } from '@angular/material/list';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDialogModule } from '@angular/material/dialog';
 
 
 import { BusinessSelectionComponent } from './shared/components/business-selection/business-selection.component';
-
 
 
 @NgModule({
@@ -79,12 +78,10 @@ import { BusinessSelectionComponent } from './shared/components/business-selecti
     MatListModule,
     MatRadioModule, 
     MatProgressSpinnerModule,
-    MatSnackBarModule 
+    MatSnackBarModule,
+    MatDialogModule // Ensure MatDialogModule is imported
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
-
-
-

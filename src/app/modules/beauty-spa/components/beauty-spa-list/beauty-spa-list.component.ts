@@ -40,7 +40,7 @@ export class BeautySpaListComponent implements OnInit {
       this.routeSubscription = this.route.paramMap.subscribe((params) => {
         this.beautySpaId = params.get('specializationId');
         if (this.beautySpaId) {
-          this.getBeautySpaSpecialization(parseInt(this.beautySpaId));
+          this.getSpecialization(parseInt(this.beautySpaId));
         } else {
           this.getBeautySpa();
         }
@@ -58,7 +58,7 @@ export class BeautySpaListComponent implements OnInit {
         this.loading = false;
         this.dataLoaded = true;
       } else {
-        this.beautySpaService. getBeautySpaData().subscribe(
+        this.beautySpaService.getBeautySpaData().subscribe(
           (data) => {
             this.beautySpaList = data;
             localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));
@@ -66,15 +66,15 @@ export class BeautySpaListComponent implements OnInit {
             this.dataLoaded = true;
           },
           (error) => {
-            console.error('Error fetching beautySpa:', error);
-            this.errorMessage = 'Error fetching beautySpa. Please try again later.';
+            console.error('Error fetching beautyspa:', error);
+            this.errorMessage = 'Error fetching beautyspa. Please try again later.';
             this.loading = false;
           }
         );
       }
     }
   
-    getBeautySpaSpecialization(specializationId: number): void {
+    getSpecialization(specializationId: number): void {
       // Retrieve cached data from local storage
       const cachedSpecializationId = localStorage.getItem('specializationId');
       const cachedData = localStorage.getItem('beautySpaList');
@@ -88,20 +88,20 @@ export class BeautySpaListComponent implements OnInit {
           this.dataLoaded = true;
       } else {
           // If no valid cached data, fetch from server
-          this.beautySpaService. getBeautyspaSpecialization(specializationId).subscribe(
+          this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
               (data) => {
                   // Update the component state with the fetched data
                   this.beautySpaList = data.body;
                   // Cache the fetched data in local storage
-                  localStorage.setItem('beautySpa', JSON.stringify(this.beautySpaList));
+                  localStorage.setItem('beautySpaList', JSON.stringify(this.beautySpaList));
                   localStorage.setItem('specializationId', specializationId.toString());
                   this.loading = false;
                   this.dataLoaded = true;
               },
               (error) => {
                   // Handle any errors that occur during the API call
-                  console.error('Error fetching beautySpa by specialization:', error);
-                  this.errorMessage = 'Error fetching beautySpa by specialization. Please try again later.';
+                  console.error('Error fetching doctors by specialization:', error);
+                  this.errorMessage = 'Error fetching doctors by specialization. Please try again later.';
                   this.loading = false;
               }
           );

@@ -1,60 +1,93 @@
-
 .container {
-  max-width: 100%; 
+  max-width: 100%;
   margin: 0 auto;
   padding: 20px;
-  background-color: #f8f9fa; 
+  background-color: #f8f9fa;
 }
 
 .container h4 {
   font-weight: 400;
-  color:  #007bff;
-  padding: 25px 0px 10px 0px;
+  color: #007bff;
+  padding: 25px 0 10px 0;
 }
 
 .image-container {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap; /* Allow images to wrap */
+  flex-wrap: wrap;
   margin-bottom: 20px;
+  position: relative;
 }
 
 .image-container img {
-  width: 45%; /* Set width to 45% to fit two images side by side on mobile */
-  max-width: 100%; /* Ensure images don't exceed their container */
+  width: 45%;
+  max-width: 100%;
   height: auto;
-  margin: 0 2.5%; /* Add some margin between images */
+  margin: 0 2.5%;
 }
 
 .more-photo-upload {
   display: block;
-  text-align: center; /* Center the upload option */
-  width: 100%; /* Ensure upload option spans full width */
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-/* Media queries for tablets and larger devices */
-@media only screen and (min-width: 768px) {
-  .image-container img {
-    width: 100%; /* Set width to 100% for larger screens */
-    max-width: 335px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    display: block; 
-    margin: 0 10px; /* Add some spacing between images */
+.upload-label {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.upload-label i {
+  margin-right: 5px;
+}
+
+.more-photo-upload input[type="file"] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .upload-label {
+      padding: 8px 16px;
   }
 }
 
-/* Side Container */
+@media (max-width: 576px) {
+  .upload-label {
+      padding: 6px 12px;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .image-container img {
+      width: 100%;
+      max-width: 335px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 10px;
+  }
+}
+
 .side-container {
-  max-width: 96%;
+  max-width: 100%;
   margin: 10px auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background-color: white;
   padding: 20px;
-  border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
 .side-container > div {
@@ -80,11 +113,25 @@
 }
 
 /* Details Section */
+.container-details {
+  max-width: 100%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
 .Details {
   background-color: #f9f9f9;
   padding: 20px;
-  border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
 .Details h2 {
@@ -93,14 +140,18 @@
 }
 
 .section {
-  flex: 1; 
+  flex: 1;
   margin-right: 20px;
-  margin-bottom: 20px; 
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 5px;
 }
 
 .sections-container {
-  display: flex; 
-  flex-wrap: wrap; 
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .section p {
@@ -133,18 +184,16 @@
   text-decoration: none;
 }
 
-/* Media queries for tablets and larger devices */
-@media only screen and (min-width: 768px) {
-  .additional-details a {
-    width: 46%; /* Set width back to auto for larger screens */
-  }
-}
-
 .additional-details a:hover {
   text-decoration: underline;
 }
 
-/* Enquiry Email Link */
+@media only screen and (min-width: 768px) {
+  .additional-details a {
+      width: 46%;
+  }
+}
+
 .enquiry-link {
   display: inline-block;
   padding: 10px 20px;
@@ -160,24 +209,23 @@
 }
 
 .section ul {
-  list-style-type: none; /* Remove default bullets */
+  list-style-type: none;
   padding: 0;
 }
 
 .section ul li {
-  padding-left: 20px; /* Add space for custom bullet */
+  padding-left: 20px;
   position: relative;
 }
 
 .section ul li:before {
-  content: "\2713"; 
-  color: green; 
-  font-size: 1.2em; 
+  content: "\2713";
+  color: green;
+  font-size: 1.2em;
   position: absolute;
   left: 0;
 }
 
-/* Main Section */
 .main {
   display: flex;
   flex-direction: column;
@@ -200,83 +248,75 @@
 
 .location {
   margin-top: 5px;
-}
-
-/* Media queries for tablets and larger devices */
-@media only screen and (min-width: 768px) {
-  .main {
-    flex-direction: row;
-    align-items: flex-start;
-    text-align: left;
-    width: 96%;
-    margin-left: 28px;
-  }
-
-  .main img {
-    max-width: 50%;
-    margin-right: 20px;
-  }
-
-  .details {
-    margin-top: 0;
-    padding: 20px;
-  }
-
-  .location {
-    margin-top: 10px;
-  }
-}
-
-/* Media queries for desktops and larger devices */
-@media only screen and (min-width: 1024px) {
-  .main img {
-    max-width: 100%;
-    margin-right: 0;
-  }
-}
-
-.location {
   display: flex;
   align-items: center;
 }
 
 .location img {
-  width: 20px; /* Adjust the width of the location symbol */
+  width: 20px;
   height: auto;
-  margin-right: 5px; /* Adjust the margin as needed */
+  margin-right: 5px;
+}
+
+@media only screen and (min-width: 768px) {
+  .main {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      width: 96%;
+      margin-left: 28px;
+  }
+
+  .main img {
+      max-width: 50%;
+      margin-right: 20px;
+  }
+
+  .details {
+      margin-top: 0;
+      padding: 20px;
+  }
+
+  .location {
+      margin-top: 10px;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  .main img {
+      max-width: 100%;
+      margin-right: 0;
+  }
 }
 
 .sections-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 columns, each occupying equal space */
-  gap: 10px; /* Gap between sections */
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
-.section {
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  padding: 10px;
-}
-.soide {
-  flex: 1; /* Take up full width */
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid #ccc; /* Add border */
-  margin-top: 10px; /* Add margin for spacing */
+@media only screen and (min-width: 768px) {
 }
 
-.soide p{
-    font-weight: 700;
+@media only screen and (min-width: 1024px) {
+  
 }
 
 .sub-container {
   display: flex;
+  flex-direction: column;
+}
+
+@media only screen and (min-width: 768px) {
+  .sub-container {
+      flex-direction: row;
+  }
 }
 
 .timing-container,
 .fees-container {
   flex: 1;
-  margin-right: 20px; 
+  margin-bottom: 20px;
 }
 
 .timing,
@@ -304,20 +344,25 @@
 }
 
 .timing-container {
-  background-color: #f9f9f9; /* Default background color */
+  background-color: #f9f9f9;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
 .fees-container {
-  background-color: #f8f9fa; /* Default background color */
+  background-color: #f8f9fa;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
 }
 
-/* Change text color for timing and fees */
 .timing p {
   color: gray;
 }
 
 .timing h3 {
-  color: red; /* Change text color for timing section */
+  color: red;
 }
 
 .fees p {
@@ -325,110 +370,67 @@
 }
 
 .fees h3 {
-  color: green; /* Change text color for fees section */
+  color: green;
 }
 
-.side-container {
-  display: flex;
-  justify-content: space-between; 
-  flex-direction: row;/* Adjust spacing between sections */
-}
-
-.address,
-.direction-mode,
-.additional-details {
-  flex: 1; /* Each section takes equal width */
-}
-
-.address {
-  margin-right: 10px; /* Add some space between sections */
-}
-
-.direction-mode,
-.additional-details {
-  margin-left: 10px; 
-}
-
-.image-container {
-  position: relative; 
-}
-
-.more-photo-upload {
-  position: absolute; 
-  bottom: 0; 
-  left: 50%; 
-  transform: translateX(-50%); 
-}
-
-.upload-label {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #2f70d0;
-  color: #fff;
-  text-align: center;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-.upload-label i {
-  margin-right: 5px;
-}
-
-/* Hide the default text of the label */
-.more-photo-upload input[type="file"] {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .upload-label {
-    padding: 8px 16px;
-  }
-}
-@media (max-width: 576px) {
-  .upload-label {
-    padding: 6px 12px;
+@media only screen and (min-width: 1024px) {
+  .timing-container,
+  .fees-container {
+      margin-right: 20px;
   }
 }
 
-.sections-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  
-}
-
-.sub {
-  flex: 1;
-  padding: 10px;
-  display: flex;
- 
-}
-
-.sub-1 {
-  flex: 1;
-  padding: 10px;
-  display: flex;
-}
-
+.side-container,
+.container-details,
+.details,
 .section {
-  margin-bottom: 20px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.section p {
-  font-weight: bold;
+@media only screen and (max-width: 576px) {
+  .side-container,
+  .container-details,
+  .details,
+  .section {
+      padding: 10px;
+      margin: 0;
+  }
+  
+  .section {
+      width: 100%;
+      margin: 6px;
+  }
 }
 
-.section ul {
-  list-style: none;
-  padding: 0;
+.direction-mode p {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
-.section li {
-  margin-left: 20px;
+@media only screen and (min-width: 768px) {
+  .side-container {
+      flex-direction: row;
+      justify-content: space-between;
+  }
+
+  .address,
+  .direction-mode,
+  .additional-details {
+      flex: 1;
+  }
+
+  .address {
+      margin-right: 10px;
+  }
+
+  .direction-mode,
+  .additional-details {
+      margin-left: 10px;
+  }
 }
+
 .whatsapp-button {
   background-color: #1ea21e;
   color: white;
@@ -441,7 +443,7 @@
 }
 
 .contact-button {
-  background-color: #2f70d0; /* Blue */
+  background-color: #2f70d0;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -453,11 +455,11 @@
 }
 
 .whatsapp-button:hover {
-  background-color: darkgreen; /* Darker green on hover */
+  background-color: darkgreen;
   transform: translateY(-3px);
 }
 
 .contact-button:hover {
-  background-color: darkblue; /* Darker blue on hover */
+  background-color: darkblue;
   transform: translateY(-3px);
 }
