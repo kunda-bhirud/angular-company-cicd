@@ -1,16 +1,23 @@
 <div class="salon-cover-image">
+  <img [src]="images" alt="salon-cover-image">
+</div>
 
-    <img [src]="images" alt="salon-cover-image">
-  
+<div class="salonHome" *ngIf="salonList && salonList.length">
+  <div *ngFor="let item of salonList" class="salon-item">
+    <img *ngIf="item?.icon" [src]="item.icon" alt="salon Icon" class="salon-icon">
+    <p (click)="loadSalon(item.specialization_id)">{{ item.name }}</p>
   </div>
-  <div class="salonList" *ngIf="salonList && salonList.length ">
-    <div *ngFor="let item of salonList" class="salon-item">
-      <img *ngIf="item?.icon" [src]="item.icon" alt="salon Icon" class="salon-icon">
-      <p (click)="loadsalon(item.specialization_id)">{{ item.name }}</p>
+</div>
+
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
     </div>
   </div>
-  
-  <div *ngIf="loading" class="spinner-overlay">
-    <div class="spinner"></div>
-  </div>
-  
+</ng-template>

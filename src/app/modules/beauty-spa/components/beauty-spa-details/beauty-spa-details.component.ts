@@ -12,39 +12,37 @@ export class BeautySpaDetailsComponent implements OnInit {
     image: "https://s3.amazonaws.com/s3beautyspainfo/image1.jpg",
     name: "Nayra Makeup Mantra",
     experience: "3 Years",
-    address: "Pratap nagar Jalgaon",
-  
+    address: "Pratap nagar Jalgaon"
   };
   closingDay: string = "Monday";
   closingDayColor: string = "red";
-  parlour: any;
+  parlour: any[] = []; // Initialize parlour as an array
   pagedSections: any[] = []; 
   ParlourDetails: any;
- 
 
   constructor(private route: ActivatedRoute, private beautySpaService: BeautySpaService) { }
 
   ngOnInit(): void {
- 
-      this.getBeautyspaDetails(1); // Fetch parlour details using the ID
-    
+    this.getBeautyspaDetails(1); // Fetch parlour details using the ID
   }
+
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
 
   getBeautyspaDetails(parlourId: number): void {
-    this.beautySpaService.getBeautyspaDetails(1).subscribe(
+    this.beautySpaService.getBeautyspaDetails(parlourId).subscribe(
       (data) => {
         this.parlour = data.body;
-        localStorage.setItem('ParlourDetails', JSON.stringify(this.ParlourDetails));
-        console.log('Parlour Details:', this.parlour[0].offered_services);
+        localStorage.setItem('ParlourDetails', JSON.stringify(this.parlour)); // Corrected to save parlour
+        console.log('Parlour Details:', this.parlour[0]?.offered_services);
       },
       (error) => {
         console.error('Error fetching parlour details:', error);
       }
     );
   }
+
   openWhatsApp(number: string) {
     window.open(`https://wa.me/${number}`, '_blank');
   }
@@ -53,6 +51,3 @@ export class BeautySpaDetailsComponent implements OnInit {
     window.open(`tel:${number}`, '_blank');
   }
 }
-
-  
-

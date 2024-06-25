@@ -84,7 +84,7 @@
   @media (max-width: 768px) {
     .business-selection {
       padding: 30px;
-      max-width: 95%;
+      max-width: 100%;
     }
   
     .business-option {
