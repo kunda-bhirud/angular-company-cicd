@@ -31,7 +31,7 @@
     </div>
   </div>
   
-  <div class="side-container">
+  <div class="side-container" *ngIf="hospitalDetails.length > 0">
     <div class="address">
       <h4>Address</h4>
       <p>Dr. Prakash Joshi's Ayurvedic Clinic</p>
@@ -41,85 +41,76 @@
         <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">Get Directions</a></p>
       </div>
     </div>
-    
+  
     <div class="additional-details">
       <h4>Email</h4>
-      <p> {{ hospitalDetails[0].gmail }}</p>
-      <a href="mailto:{{ hospitalDetails[0].gmail }}" class="enquiry-link">
+      <p>{{ hospitalDetails[0]?.gmail }}</p>
+      <a href="mailto:{{ hospitalDetails[0]?.gmail }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
       </a>
     </div>
   </div>
- 
   
-  
-  <div class="container-details">
-    <div *ngIf="hospitalDetails && hospitalDetails.length > 0" class="Details">
+  <div class="container-details" *ngIf="hospitalDetails.length > 0">
+    <div class="Details">
       <div class="sub-container">
         <div class="timing-container">
           <div class="timing">
             <h3>Timing</h3>
-            <p>Opening Time: {{ hospitalDetails[0].another_opening_time }}</p>
-            <p>Closing Time: {{ hospitalDetails[0].another_closing_time }}</p>
+            <p>Opening Time: {{ hospitalDetails[0]?.another_opening_time }}</p>
+            <p>Closing Time: {{ hospitalDetails[0]?.another_closing_time }}</p>
           </div>
         </div>
-      
+  
         <div class="fees-container">
           <div class="fees">
             <h3>Fees</h3>
-            <p>First Visiting Fees: {{ hospitalDetails[0].first_visiting_fees }}</p>
-            <p>Second Visiting Fees: {{ hospitalDetails[0].second_visiting_fees }}</p>
+            <p>First Visiting Fees: {{ hospitalDetails[0]?.first_visiting_fees }}</p>
+            <p>Second Visiting Fees: {{ hospitalDetails[0]?.second_visiting_fees }}</p>
           </div>
         </div>
       </div>
-      
+  
       <h4>Quick Information</h4>
       <div class="sections-container">
         <div class="sub">
-        <div class="section">
-          <p>Offered Services:</p>
-          <ul>
-            <li *ngFor="let service of parseServices(hospitalDetails[0].offered_services)">{{ service }}</li>
-          </ul>
-        </div>
-        
-     
-        <div class="section">
-          <p>Facilities:</p>
-          <ul>
-            <li *ngFor="let facility of parseServices(hospitalDetails[0].facilities)">{{ facility }}</li>
-          </ul>
+          <div class="section">
+            <p>Offered Services:</p>
+            <ul>
+              <li *ngFor="let service of parseServices(hospitalDetails[0]?.offered_services)">{{ service }}</li>
+            </ul>
+          </div>
+  
+          <div class="section">
+            <p>Facilities:</p>
+            <ul>
+              <li *ngFor="let facility of parseServices(hospitalDetails[0]?.facilities)">{{ facility }}</li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div class="sub-1">
+  
+      <div class="sub-1">
         <div class="section">
           <p>Treatments:</p>
           <ul>
-            <li *ngFor="let treatment of parseServices(hospitalDetails[0].treatments)">{{ treatment }}</li>
+            <li *ngFor="let treatment of parseServices(hospitalDetails[0]?.treatments)">{{ treatment }}</li>
           </ul>
         </div>
-        
+  
         <div class="section">
           <p>Surgeries:</p>
           <ul>
-            <li *ngFor="let surgery of parseServices(hospitalDetails[0].surgeries)">{{ surgery }}</li>
+            <li *ngFor="let surgery of parseServices(hospitalDetails[0]?.surgeries)">{{ surgery }}</li>
           </ul>
         </div>
-
       </div>
-      
+  
       <div class="soide">
-          <p>Modes of Payment:</p>
-          <ul>
-            <li *ngFor="let payment of parseServices(hospitalDetails[0].mode_of_payment)">
-              {{ payment }}
-            </li>
-          </ul>
-        </div>
-          </div>
-          
-        
+        <p>Modes of Payment:</p>
+        <ul>
+          <li *ngFor="let payment of parseServices(hospitalDetails[0]?.mode_of_payment)">{{ payment }}</li>
+        </ul>
       </div>
     </div>
+  </div>

@@ -79,7 +79,7 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     // Retrieve cached data from local storage
     const cachedSpecializationId = localStorage.getItem('specializationId');
     const cachedData = localStorage.getItem('restaurantList');
-    console.log('cachedata', cachedData);
+    // console.log('cachedata', cachedData);
     
     // Check if the cached data is valid and corresponds to the requested specializationId
     if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {

@@ -78,7 +78,7 @@ export class BeautySpaListComponent implements OnInit {
       // Retrieve cached data from local storage
       const cachedSpecializationId = localStorage.getItem('specializationId');
       const cachedData = localStorage.getItem('beautySpaList');
-      console.log('cachedata', cachedData);
+      // console.log('cachedata', cachedData);
       
       // Check if the cached data is valid and corresponds to the requested specializationId
       if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {

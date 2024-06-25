@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { SalonService } from '../../services/salon.service';
 
@@ -7,7 +7,7 @@ import { SalonService } from '../../services/salon.service';
   templateUrl: './salon-details.component.html',
   styleUrls: ['./salon-details.component.css']
 })
-export class SalonDetailsComponent {
+export class SalonDetailsComponent implements OnInit {
   salon: any = {
     image: "https://s3.amazonaws.com/s3salonsinfo/image1.jpg",
     name: "Ajay Salons",
@@ -16,34 +16,42 @@ export class SalonDetailsComponent {
   };
   closingDay: string = "Monday";
   closingDayColor: string = "red";
-  parlour: any;
+  parlour: any[] = [];
   pagedSections: any[] = []; 
   ParlourDetails: any;
- 
 
   constructor(private route: ActivatedRoute, private SalonService: SalonService) { }
 
   ngOnInit(): void {
- 
-      this.getSalonDetails(1); // Fetch parlour details using the ID
-    
+    this.getSalonDetails(1); // Fetch parlour details using the ID
   }
+
   parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
+    try {
+      return JSON.parse(servicesString);
+    } catch (e) {
+      console.error('Error parsing services:', e);
+      return [];
+    }
   }
 
   getSalonDetails(parlourId: number): void {
-    this.SalonService.getSalonDetails(1).subscribe(
+    this.SalonService.getSalonDetails(parlourId).subscribe(
       (data) => {
         this.parlour = data.body;
-        localStorage.setItem('salonDetails', JSON.stringify(this.ParlourDetails));
-        console.log('salon Details:', this.parlour[0].offered_services);
+        if (this.parlour && this.parlour.length > 0) {
+          localStorage.setItem('salonDetails', JSON.stringify(this.parlour));
+          console.log('Salon Details:', this.parlour[0].offered_services);
+        } else {
+          console.error('No data found for salon details');
+        }
       },
       (error) => {
         console.error('Error fetching salon details:', error);
       }
     );
   }
+
   openWhatsApp(number: string) {
     window.open(`https://wa.me/${number}`, '_blank');
   }

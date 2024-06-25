@@ -9,40 +9,34 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./doctor-details.component.css']
 })
 export class DoctorDetailsComponent implements OnInit {
-  hospitalDetails: any;
+  hospitalDetails: any[] = [];  // Initialize as an empty array
   pagedSections: any[] = []; 
-  bookingFormVisible: any;
-  hospitalService: any;
-doctor: any;
+  bookingFormVisible: boolean = false;
 
-
-
- constructor(private route: ActivatedRoute ,private doctorsService: DoctorsService) { }
+  constructor(private route: ActivatedRoute, private doctorsService: DoctorsService) { }
 
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
+
   ngOnInit(): void {
     this.getHospitalDetails(1);
-
   }
- 
+
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
+
   getHospitalDetails(hospitalId: number): void {
-    this.doctorsService.getHospitalDetails(1).subscribe(
+    this.doctorsService.getHospitalDetails(hospitalId).subscribe(
       (data: { body: any; }) => {
-        this.hospitalDetails = data.body;
+        this.hospitalDetails = data.body || [];
         localStorage.setItem('HospitalDetails', JSON.stringify(this.hospitalDetails));
-        console.log('Hospital Details:', this.hospitalDetails[0].offered_services);
+        console.log('Hospital Details:', this.hospitalDetails[0]?.offered_services);
       },
       (error: any) => {
         console.error('Error fetching hospital details:', error);
       }
     );
   }
-
-  
 }
-
