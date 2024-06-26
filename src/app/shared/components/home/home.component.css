@@ -1,3 +1,17 @@
+.navbar {
+    width: 100%;
+    padding: 1.5rem 0;
+    max-height: 12vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: rgba(50, 50, 93, 0.026) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    position: fixed; /* Changed from sticky to fixed */
+    top: 0;
+    background-color: #fff;
+    z-index: 1000; /* Ensure it is above other content */
+  }
+  
 .all-modules {
     width: 90%;
     height: auto;
@@ -5,11 +19,12 @@
     display: grid;
     grid-template-columns: repeat(8, 1fr);
     gap: 20px;
-    padding: 30px 0px;
+    padding: 33px 0px;
 }
 .feature-item{
     height: 20vh;
-    border: 1px solid #000;
+    /* border: 1px solid #000; */
+    /* border: .25px solid #e9e5e5; */
     border-radius: 5px;
     text-align: center;
     display: flex;
@@ -26,6 +41,11 @@
 .all-modules img{
     width: 50%;
     display: inline-block;
+}
+.iconName{
+    margin-top: 1rem;
+    font-size: 18px;
+    color: #001;
 }
 @media (min-width: 768px) and (max-width: 1024px) {
     .all-modules {

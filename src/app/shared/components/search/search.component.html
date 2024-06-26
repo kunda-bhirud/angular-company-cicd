@@ -1,16 +1,16 @@
 <div class="combined-search">
   <div class="location">
-    <button *ngIf="!locationClicked" (click)="getCurrentLocation()">Location </button>
+    <button *ngIf="!locationClicked" (click)="getCurrentLocation()">CurrentLocation </button>
     <input *ngIf="locationClicked" type="text" [(ngModel)]="currentLocation" placeholder="Current Location"
       [disabled]="loading">
   </div>
 
   <div class="search-bar">
     <input type="text" [(ngModel)]="serviceSearchQuery" (keydown.enter)="onEnterKeyPressed($event)"
-      (input)="onServiceSearch()" placeholder="{{ placeholderText }}">
+      (input)="onServiceSearch()" placeholder="{{ placeholderText }}">    
 
     <div class="search-icons">
-      <i class="fas fa-search"></i>
+      <i class="fas fa-search iconName "></i>
       <i class="fas fa-microphone" [ngClass]="{'active': isListening}" (click)="toggleVoiceRecognition()"></i>
     </div>
     <ul *ngIf="showServiceSuggestions && serviceAutocompleteSuggestions.length > 0" class="autocomplete">

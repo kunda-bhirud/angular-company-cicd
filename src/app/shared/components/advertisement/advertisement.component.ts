@@ -8,18 +8,24 @@ import { Subscription, interval } from 'rxjs';
 })
 export class AdvertisementComponent implements OnInit, OnDestroy {
   @Input() images: { url: string }[] = [];
+  imageRows: { url: string }[][] = [];
   currentIndex = 0;
   private intervalSubscription: Subscription | undefined;
   private startX: number | undefined;
-  elementRef: any;
-
 
   ngOnInit() {
+    this.splitImagesIntoRows();
     this.startAutoScroll();
   }
 
   ngOnDestroy() {
     this.stopAutoScroll();
+  }
+
+  splitImagesIntoRows() {
+    for (let i = 0; i < this.images.length; i += 2) {
+      this.imageRows.push(this.images.slice(i, i + 2));
+    }
   }
 
   startAutoScroll() {
@@ -68,16 +74,14 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
   }
 
   nextSlide() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+    this.currentIndex = (this.currentIndex + 1) % this.imageRows.length;
   }
 
   prevSlide() {
-    this.currentIndex = this.currentIndex > 0 ? this.currentIndex - 1 : this.images.length - 1;
+    this.currentIndex = this.currentIndex > 0 ? this.currentIndex - 1 : this.imageRows.length - 1;
   }
 
   jumpToSlide(index: number) {
     this.currentIndex = index;
   }
-  
 }
-
