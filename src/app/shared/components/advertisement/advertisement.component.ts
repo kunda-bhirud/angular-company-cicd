@@ -23,16 +23,18 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
   }
 
   splitImagesIntoRows() {
-    for (let i = 0; i < this.images.length; i += 2) {
-      this.imageRows.push(this.images.slice(i, i + 2));
+    for (let i = 0; i < this.images.length; i += 4) {
+      this.imageRows.push(this.images.slice(i, i + 4));
     }
   }
+  
 
   startAutoScroll() {
-    this.intervalSubscription = interval(10000).subscribe(() => {
+    this.intervalSubscription = interval(3000).subscribe(() => {
       this.nextSlide();
     });
   }
+  
 
   stopAutoScroll() {
     if (this.intervalSubscription) {

@@ -1,14 +1,8 @@
-<div class="slideshow-container"
-    (mousedown)="swipeStart($event)"
-    (touchstart)="swipeStart($event)"
-    (mousemove)="swipeMove($event)"
-    (touchmove)="swipeMove($event)"
-    (mouseup)="swipeEnd()"
-    (touchend)="swipeEnd()">
+<div class="slideshow-container">
   <div class="slideshow-wrapper">
     <div class="slideshow-row" *ngFor="let row of imageRows; let rowIndex = index" [class.active]="rowIndex === currentIndex">
       <div class="slideshow-slide" *ngFor="let image of row">
-        <img class="slideshow-image" [src]="image.url" alt="Slide {{rowIndex * 2 + images.indexOf(image)}}">
+        <img class="slideshow-image" [src]="image.url" alt="Slide {{rowIndex * 4 + row.indexOf(image)}}">
       </div>
     </div>
   </div>

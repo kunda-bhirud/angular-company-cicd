@@ -32,6 +32,8 @@
   .restaurant-item p {
     margin: 1rem 0px !important;
     padding: 0px 10px;
+    font-size: 18px;
+    color: #001;
   }
   
   .restaurant-info {

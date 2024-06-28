@@ -1,4 +1,3 @@
-
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { NgZone, OnInit, OnDestroy, Component } from '@angular/core';
@@ -10,6 +9,8 @@ import * as annyang from 'annyang';
   styleUrls: ['./search.component.css']
 })
 export class SearchComponent implements OnInit, OnDestroy {
+
+                // All variables declaration
   citySearchQuery: string = '';
   serviceSearchQuery: string = '';
   showCitySuggestions: boolean = false;
@@ -32,6 +33,8 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   constructor(private http: HttpClient, private router: Router, private zone: NgZone) { }
 
+                // Code for voice recognization
+
   ngOnInit(): void {
     setInterval(() => {
       this.placeholderText = this.getPlaceholderText();
@@ -47,33 +50,17 @@ export class SearchComponent implements OnInit, OnDestroy {
     if (annyang) {
       this.annyangInstance = annyang;
       const voiceCommands = {
-        'doctors': () => {
+        '*term': (term: string) => {
           this.zone.run(() => {
-            this.updateSearchQuery('doctors');
+            this.updateSearchQuery(term);
+            this.stopVoiceRecognition(); // Stop the microphone after getting the term
           });
-        },
-        'restaurants': () => {
-          this.zone.run(() => {
-            this.updateSearchQuery('restaurant');
-          });
-        },
-        'Beauty Spa': () => {
-          this.zone.run(() => {
-            this.updateSearchQuery('Beauty Spa');
-          });
-        },
-        'Salon': () => {
-          this.zone.run(() => {
-            this.updateSearchQuery('Salon');
-          });
-        },
-        'Hospitals': () => {
-          this.zone.run(() => {
-            this.updateSearchQuery('Hospital');
-          });
-        },
+        }
       };
       this.annyangInstance.addCommands(voiceCommands);
+      this.annyangInstance.addCallback('resultNoMatch', (userSaid: string) => {
+        console.log("Voice recognition could not match:", userSaid);
+      });
     } else {
       console.error('Annyang not available. Voice recognition will not work.');
     }
@@ -93,9 +80,16 @@ export class SearchComponent implements OnInit, OnDestroy {
     }
   }
 
+  stopVoiceRecognition(): void {
+    if (this.annyangInstance) {
+      this.annyangInstance.abort();
+      this.isListening = false;
+    }
+  }
+
   updateSearchQuery(query: string): void {
     this.serviceSearchQuery = query;
-    this.updatePlaceholder();
+    this.onServiceSearch();
     this.resetVoiceRecognition();
   }
 
@@ -112,12 +106,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     }
   }
 
-  updatePlaceholder(): void {
-    let correctedQuery = this.serviceSearchQuery.trim(); // Trim whitespace
-    correctedQuery = this.correctCase(correctedQuery); // Correct case
-    correctedQuery = this.correctSuffix(correctedQuery); // Correct common suffixes
-    this.placeholderText = `Search for ${correctedQuery} near me...`;
-  }
+              // Code for searching location
 
   getCurrentLocation() {
     if (navigator.geolocation) {

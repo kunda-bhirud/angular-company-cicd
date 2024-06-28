@@ -3,9 +3,9 @@
 </div>
 
 <div class="salonHome" *ngIf="salonList && salonList.length">
-  <div *ngFor="let item of salonList" class="salon-item">
+  <div *ngFor="let item of salonList" class="salon-item" (click)="loadSalon(item.specialization_id)">
     <img *ngIf="item?.icon" [src]="item.icon" alt="salon Icon" class="salon-icon">
-    <p (click)="loadSalon(item.specialization_id)">{{ item.name }}</p>
+    <p>{{ item.name }}</p>
   </div>
 </div>
 
