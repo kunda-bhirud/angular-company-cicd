@@ -49,7 +49,7 @@ export class DoctorHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.doctorsList = data.body;
           this.originalDoctorsList = data.body;
-          console.log('Doctors data fetched:', this.doctorsList);
+          console.log('Doctors data fetched:', this.doctorsList); // Log the data here
           localStorage.setItem('doctorsData', JSON.stringify(this.doctorsList));
         } else {
           this.showErrorDialog('No data found');

@@ -12,6 +12,8 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   private intervalSubscription: Subscription | undefined;
   private startX: number | undefined;
+i: any;
+row: any;
 
   ngOnInit() {
     this.splitImagesIntoRows();
@@ -86,4 +88,5 @@ export class AdvertisementComponent implements OnInit, OnDestroy {
   jumpToSlide(index: number) {
     this.currentIndex = index;
   }
+  
 }

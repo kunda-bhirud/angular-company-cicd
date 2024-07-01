@@ -10,10 +10,11 @@
 
 <div class="doctorHome">
   <div *ngFor="let doctor of doctorsList" class="doctor-item" (click)="loadDoctors(doctor.Specialization_id)">
-    <img *ngIf="doctor.icon" [src]="doctor.icon" alt="Doctor Icon">
+    <img *ngIf="doctor.icon" [src]="doctor.icon" alt="{{ doctor.name }}">
     <p>{{ doctor.name }}</p>
   </div>
 </div>
+
 
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>

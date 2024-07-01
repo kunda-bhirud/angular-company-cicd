@@ -29,7 +29,7 @@ export class DoctorsService {
   getDoctors(): Observable<any> {
     return this.http.get<any>(this.doctorsUrl, { headers: this.headers }).pipe(
       tap((data: any) => {
-        console.log('Doctors data:', data); // Logging data to console
+        console.log('Doctors data:', data); 
       }),
       catchError(error => {
         console.error('Error fetching doctors:', error);
@@ -37,17 +37,20 @@ export class DoctorsService {
       })
     );
   }
+  
+  
 
   getDoctorsBySpecialization(specializationId: number): Observable<any> {
     const url = `${this.hospitalUrl}${specializationId}`;
     return this.http.get<any>(url, { headers: this.hospitalkey }).pipe(
+      tap(data => console.log('Doctors by specialization:', data)), // Log the response
       catchError(error => {
         console.error('Error fetching doctors by specialization:', error);
         return throwError(error);
       })
     );
   }
-
+  
   getHospitalDetails(hospitalDetailsId: number): Observable<any> {
     // Check if the details are already cached
     if (this.hospitalDetailsCache[hospitalDetailsId]) {

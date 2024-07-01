@@ -3,10 +3,10 @@
     <div class="slideshow-row" *ngFor="let row of imageRows; let rowIndex = index" [class.active]="rowIndex === currentIndex">
       <div class="slideshow-slide" *ngFor="let image of row">
         <img class="slideshow-image" [src]="image.url" alt="Slide {{rowIndex * 4 + row.indexOf(image)}}">
+        <div class="dots dots-right">
+          <span class="dot" *ngFor="let dot of [1, 2, 3]"></span>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="dots">
-    <span class="dot" *ngFor="let row of imageRows; let i = index" [class.active]="i === currentIndex" (click)="jumpToSlide(i)"></span>
   </div>
 </div>

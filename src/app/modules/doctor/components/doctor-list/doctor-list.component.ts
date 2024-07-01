@@ -1,7 +1,8 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-doctor-list',
@@ -14,8 +15,10 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   isShaking: boolean = false;
   loading: boolean = true; // Use this flag for showing spinner
   dataLoaded: boolean = false; // Flag to track if data is loaded for current specialization
-  errorMessage: string | null = null; // For displaying error messages
   private routeSubscription!: Subscription;
+
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  errorMessage: string = '';
 
   @Input() images: { url: string }[] = [
     {
@@ -37,7 +40,9 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private doctorService: DoctorsService
+    private doctorService: DoctorsService,
+    private cdr: ChangeDetectorRef,
+    public dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -79,34 +84,29 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   }
 
   getSpecialization(specializationId: number): void {
-    // Retrieve cached data from local storage
     const cachedSpecializationId = localStorage.getItem('specializationId');
     const cachedData = localStorage.getItem('doctorsList');
-    console.log('cachedata', cachedData);
     
-    // Check if the cached data is valid and corresponds to the requested specializationId
     if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
-        // If valid cached data exists, use it
         this.doctorsList = JSON.parse(cachedData);
         this.loading = false;
         this.dataLoaded = true;
     } else {
-        // If no valid cached data, fetch from server
+      
         this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
             (data) => {
-                // Update the component state with the fetched data
                 this.doctorsList = data.body;
-                // Cache the fetched data in local storage
                 localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
                 localStorage.setItem('specializationId', specializationId.toString());
                 this.loading = false;
                 this.dataLoaded = true;
+                this.showErrorDialog('No data found');
             },
             (error) => {
-                // Handle any errors that occur during the API call
                 console.error('Error fetching doctors by specialization:', error);
                 this.errorMessage = 'Error fetching doctors by specialization. Please try again later.';
                 this.loading = false;
+                this.showErrorDialog('Error fetching data');
             }
         );
     }
@@ -186,7 +186,15 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     }
   }
 
-  closeErrorPopup(): void {
-    this.errorMessage = null;
+ 
+  showErrorDialog(message: string): void {
+    this.loading = false; // Hide spinner
+    this.cdr.detectChanges();
+    this.errorMessage = message;
+    this.dialog.open(this.errorDialog);
+  }
+
+  closeErrorDialog(): void {
+    this.dialog.closeAll();
   }
 }
