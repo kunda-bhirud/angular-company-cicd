@@ -87,7 +87,7 @@
 
 @media (min-width: 768px) and (max-width: 1024px) {
   .slideshow-slide {
-    flex: 0 0 100%;
+    flex: 0 0 50%;
   }
   .slideshow-image {
     height: 35vh;
@@ -101,6 +101,7 @@
 
   .slideshow-row.active {
     flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   .slideshow-image {
