@@ -23,36 +23,42 @@
         </div>
         <div class="doctor-details">
           <h4>{{ doctor.hospital_name }}</h4>
-          <h6>
-            <img src="../../../../assets/user3.png" alt="User Icon" class="icon-image" />{{ doctor.doctor_name }}
+          
+          <h6 class="doctor-name">
+            <img src="../../../../assets/user3.png" alt="User Icon" class="icon-image" />&nbsp;{{ doctor.doctor_name }}
           </h6>
           <address>
-            <img src="../../../../assets/location 2.png" alt="User Icon" class="icon-image" /> {{ doctor.address }}
+            <img src="../../../../assets/location 2.png" alt="User Icon" class="icon-image" />&nbsp; {{ doctor.address }}
           </address>
-          <h6>
-            <img src="../../../../assets/certificate2.png" alt="User Icon" class="icon-image" />
-            Qualification: <span class="qualification-info">{{ doctor.qualification }}</span>&nbsp;&nbsp;
-            <span>Experience: <span class="qualification-info">{{ doctor.experience }}</span>&nbsp;</span>
-          </h6>
+          <p class="Education-details">
+            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+            Qualification: &nbsp;{{ doctor.qualification }}&nbsp;&nbsp;&nbsp;
+            <span class="doctor-experience">Experience: &nbsp;{{ doctor.experience }}&nbsp;</span>
+         </p>
+
+
           <p class=".icon-image">
-            <span style="color: green; font-size: 18px; font-weight: 400;">Opens:&nbsp;</span>
-            <span class="opening-time ">{{ doctor.opening_time }}</span>
-            <span style="color: green; font-size: 18px; font-weight: 400;">&nbsp;&nbsp;Closes:&nbsp;</span>
-            <span class="opening-time">{{ doctor.closing_time }}</span>
+            <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+            <span class="timing">Opens:&nbsp;</span>
+
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time ">{{ doctor.opening_time }}</span>
+            <span  class="timing">&nbsp;&nbsp;Closes:&nbsp;&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;"  class="opening-time">{{ doctor.closing_time }}</span>
           </p>
           <p *ngIf="isWeekday(doctor.closing_day)" class="closing-day">
-            Closing Day:&nbsp;<span style="color: #001;font-size: 18px;">{{ doctor.closing_day }}</span>
+            <img src="../../../../assets/padlock.png" alt="Clock Icon" class="icon-image" />&nbsp;
+            Closing Day:&nbsp;&nbsp;<span style="color: red;font-size: 20px;">{{ doctor.closing_day }}</span>
           </p>
           <button class="whatsapp-button" (click)="openWhatsAppChat(doctor.whatsapp_number)">
-            <i class="fa-solid fa-whatsup"></i>
+            <i class="fa-brands fa-whatsapp"></i>&nbsp;
             WhatsApp
           </button>
           <button class="contact-button" (click)="makePhoneCall(doctor.contact_number1)">
-            <i class="fa-solid fa-phone"></i>
+            <i class="fa-solid fa-phone"></i>&nbsp;
             Contact
           </button>
           <button class="location-button" (click)="makePhoneCall(doctor.contact_number1)">
-            <i class="fa-solid fa-location"></i>
+            <i class="fa-solid fa-location-dot"></i>&nbsp;
             Location
           </button>
         </div>
