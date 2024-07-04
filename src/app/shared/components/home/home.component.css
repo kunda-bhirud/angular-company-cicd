@@ -41,13 +41,13 @@
 
 @media (min-width: 1024px) {
     .all-modules {
-        grid-template-columns: repeat(10, 1fr); /* 10 images per row for desktop */
+        grid-template-columns: repeat(10, 1fr); 
     }
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
     .all-modules {
-        grid-template-columns: repeat(4, 1fr); /* 4 images per row for tablets */
+        grid-template-columns: repeat(4, 1fr); 
         gap: 10px;
         justify-content: center;
     }
@@ -59,10 +59,10 @@
 
 @media (max-width: 767px) {
     .all-modules {
-        grid-template-columns: repeat(3, 1fr); /* 4 images per row for mobile devices */
+        grid-template-columns: repeat(3, 1fr); 
         gap: 10px;
         justify-content: center;
-        margin-left: 2rem;
+        margin-left: 1.5rem;
     }
 
     .feature-item {

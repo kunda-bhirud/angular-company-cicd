@@ -112,48 +112,38 @@
   }
 }
 
-@media (min-width: 1025px) {
-  .search-bar input {
-    padding: 15px; 
+@media (max-width: 767px) {
+  .combined-search {
+    flex-direction: column;
+    gap: 15px;
+    margin-top: -4vh;
+  }
+  .location button{
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    text-align: left;
+    width: 21rem;
+  }
+
+  .search-bar,
+  .location {
+    width: 100%;
+  }
+
+  .search-icons {
+    right: 10px;
   }
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
-  .search-bar {
-    width: calc(80% - 40px); 
-  }
-  .location input,
-  .search-bar input,
-  .location button,
-  .search-bar button {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 767px) {
-  .combined-search {
-    width: 100%;
-    flex-direction: row;
-    gap: 5px; 
+  .slideshow-slide {
+    flex: 0 0 100%;
   }
 
-  .search-bar, .location {
-    width: 47%; 
-  }
-
-  .location button {
-    width: 100%; 
-    padding: 12px; 
-  }
-
-  .search-icons {
-    right: -6px;
-  }
-
-  .location input,
-  .search-bar input,
-  .location button,
-  .search-bar button {
-    font-size: 12px;
+  .slideshow-image {
+    height: 35vh;
   }
 }

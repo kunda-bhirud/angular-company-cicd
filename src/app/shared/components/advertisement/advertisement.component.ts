@@ -32,7 +32,7 @@ row: any;
   
 
   startAutoScroll() {
-    this.intervalSubscription = interval(3000).subscribe(() => {
+    this.intervalSubscription = interval(5000).subscribe(() => {
       this.nextSlide();
     });
   }

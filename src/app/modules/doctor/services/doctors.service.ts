@@ -38,8 +38,6 @@ export class DoctorsService {
     );
   }
   
-  
-
   getDoctorsBySpecialization(specializationId: number): Observable<any> {
     const url = `${this.hospitalUrl}${specializationId}`;
     return this.http.get<any>(url, { headers: this.hospitalkey }).pipe(
@@ -65,6 +63,18 @@ export class DoctorsService {
       }),
       catchError(error => {
         console.error('Error fetching hospital details:', error);
+        return throwError(error);
+      })
+    );
+  }
+  
+  // New method to get more doctors for pagination
+  getMoreDoctors(startIndex: number, limit: number): Observable<any> {
+    const url = `${this.doctorsUrl}?start=${startIndex}&limit=${limit}`;
+    return this.http.get<any>(url, { headers: this.headers }).pipe(
+      tap(data => console.log('More doctors data:', data)),
+      catchError(error => {
+        console.error('Error fetching more doctors:', error);
         return throwError(error);
       })
     );

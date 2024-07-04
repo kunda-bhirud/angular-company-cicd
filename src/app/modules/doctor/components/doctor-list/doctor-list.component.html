@@ -1,9 +1,9 @@
-<div class="doctorHome" *ngIf="doctorsList && doctorsList.length"> 
+<div class="doctorHome" *ngIf="displayedDoctorsList && displayedDoctorsList.length">
   <div class="row">
-    <div class="col-md-6" *ngFor="let doctor of doctorsList | paginate: { itemsPerPage: pSize, currentPage: currentPage }; let i = index">
+    <div class="col-md-6" *ngFor="let doctor of displayedDoctorsList">
       <div class="doctor-item" [routerLink]="['/doctors', doctor.id]">
         <div class="carousel-container">
-          <div class="carousel-images" (scroll)="scrollHandler($event)">
+          <div class="carousel-images">
             <img
               class="carousel-slide-container"
               *ngFor="let image of images; let j = index"
@@ -23,46 +23,53 @@
         </div>
         <div class="doctor-details">
           <h4>{{ doctor.hospital_name }}</h4>
-          <h6>{{ doctor.doctor_name }}</h6>
-          <address>{{ doctor.address }}</address>
-          <p>
-            <b>Qualification:</b> <span>{{ doctor.qualification }}</span>&nbsp;
-            <b>Experience:</b> <span>{{ doctor.experience }}</span>
-          </p>
-          <p>
-            <span style="color: green">Opens&nbsp;</span>
-            <span>{{ doctor.opening_time }}</span>
-            <span style="color: green">&nbsp;To&nbsp;</span>
-            <span>{{ doctor.closing_time }}</span>
+          <h6>
+            <img src="../../../../assets/user3.png" alt="User Icon" class="icon-image" />{{ doctor.doctor_name }}
+          </h6>
+          <address>
+            <img src="../../../../assets/location 2.png" alt="User Icon" class="icon-image" /> {{ doctor.address }}
+          </address>
+          <h6>
+            <img src="../../../../assets/certificate2.png" alt="User Icon" class="icon-image" />
+            Qualification: <span class="qualification-info">{{ doctor.qualification }}</span>&nbsp;&nbsp;
+            <span>Experience: <span class="qualification-info">{{ doctor.experience }}</span>&nbsp;</span>
+          </h6>
+          <p class=".icon-image">
+            <span style="color: green; font-size: 18px; font-weight: 400;">Opens:&nbsp;</span>
+            <span class="opening-time ">{{ doctor.opening_time }}</span>
+            <span style="color: green; font-size: 18px; font-weight: 400;">&nbsp;&nbsp;Closes:&nbsp;</span>
+            <span class="opening-time">{{ doctor.closing_time }}</span>
           </p>
           <p *ngIf="isWeekday(doctor.closing_day)" class="closing-day">
-            Closing Day: {{ doctor.closing_day }}
+            Closing Day:&nbsp;<span style="color: #001;font-size: 18px;">{{ doctor.closing_day }}</span>
           </p>
           <button class="whatsapp-button" (click)="openWhatsAppChat(doctor.whatsapp_number)">
+            <i class="fa-solid fa-whatsup"></i>
             WhatsApp
           </button>
           <button class="contact-button" (click)="makePhoneCall(doctor.contact_number1)">
+            <i class="fa-solid fa-phone"></i>
             Contact
+          </button>
+          <button class="location-button" (click)="makePhoneCall(doctor.contact_number1)">
+            <i class="fa-solid fa-location"></i>
+            Location
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="paginate"> 
-    <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
   </div>
-</div>
 
-<div *ngIf="loading" class="spinner-overlay">
-  <div class="spinner"></div>
-</div>
-
-<ng-template #errorDialog>
-  <div class="modal">
-    <div class="modal-content">
-      <span class="close" (click)="closeErrorDialog()">&times;</span>
-      <p>{{ errorMessage }}</p>
+  <ng-template #errorDialog>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeErrorDialog()">&times;</span>
+        <p>{{ errorMessage }}</p>
+      </div>
     </div>
-  </div>
-</ng-template>
+  </ng-template>
+</div>

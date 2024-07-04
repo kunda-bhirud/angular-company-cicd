@@ -10,32 +10,30 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./doctor-list.component.css'],
 })
 export class DoctorListComponent implements OnInit, OnDestroy {
-  doctorsList: any;
+  doctorsList: any[] = [];
+  displayedDoctorsList: any[] = [];
   doctorId: any;
   isShaking: boolean = false;
-  loading: boolean = true; // Use this flag for showing spinner
-  dataLoaded: boolean = false; // Flag to track if data is loaded for current specialization
+  loading: boolean = true;
+  dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
+
+  currentPage = 1;
+  pageSize = 10; // Number of items to load per page
+  totalPages = 3; // Total number of pages based on data length
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
 
   @Input() images: { url: string }[] = [
-    {
-      url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph',
-    },
-    {
-      url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph',
-    },
-    {
-      url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph',
-    },
+    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph' },
+    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph' },
+    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph' }
   ];
 
   currentIndex = 0;
-  pSize = 4;
-  currentPage = 1;
   autoSwipeInterval: any;
+  loadedPages: Set<number> = new Set();
 
   constructor(
     private route: ActivatedRoute,
@@ -48,6 +46,9 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.doctorId = params.get('specializationId');
+      this.currentPage = 1;
+      this.doctorsList = [];
+      this.loadedPages.clear();
       if (this.doctorId) {
         this.getSpecialization(parseInt(this.doctorId));
       } else {
@@ -58,14 +59,18 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
+
+    window.addEventListener('scroll', this.scrollHandler.bind(this));
   }
 
   getDoctors(): void {
+    this.loading = true;
     const cachedData = localStorage.getItem('doctorsList');
     if (cachedData) {
       this.doctorsList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
+      this.loadPage(1);
     } else {
       this.doctorService.getDoctors().subscribe(
         (data) => {
@@ -73,44 +78,47 @@ export class DoctorListComponent implements OnInit, OnDestroy {
           localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
           this.loading = false;
           this.dataLoaded = true;
+          this.loadPage(1);
         },
         (error) => {
           console.error('Error fetching doctors:', error);
           this.errorMessage = 'Error fetching doctors. Please try again later.';
           this.loading = false;
+          this.showErrorDialog(this.errorMessage);
         }
       );
     }
   }
 
   getSpecialization(specializationId: number): void {
+    this.loading = true;
     const cachedSpecializationId = localStorage.getItem('specializationId');
     const cachedData = localStorage.getItem('doctorsList');
-    
+
     if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
-        this.doctorsList = JSON.parse(cachedData);
-        this.loading = false;
-        this.dataLoaded = true;
+      this.doctorsList = JSON.parse(cachedData);
+      this.loading = false;
+      this.dataLoaded = true;
+      this.loadPage(1);
     } else {
-      
-        this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
-            (data) => {
-                this.doctorsList = data.body;
-                localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
-                localStorage.setItem('specializationId', specializationId.toString());
-                this.loading = false;
-                this.dataLoaded = true;
-                this.showErrorDialog('No data found');
-            },
-            (error) => {
-                console.error('Error fetching doctors by specialization:', error);
-                this.errorMessage = 'Error fetching doctors by specialization. Please try again later.';
-                this.loading = false;
-                this.showErrorDialog('Error fetching data');
-            }
-        );
+      this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
+        (data) => {
+          this.doctorsList = data.body;
+          localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
+          localStorage.setItem('specializationId', specializationId.toString());
+          this.loading = false;
+          this.dataLoaded = true;
+          this.loadPage(1);
+        },
+        (error) => {
+          console.error('Error fetching doctors by specialization:', error);
+          this.errorMessage = 'Error fetching doctors by specialization. Please try again later.';
+          this.loading = false;
+          this.showErrorDialog(this.errorMessage);
+        }
+      );
     }
-}
+  }
 
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
@@ -119,6 +127,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     if (this.routeSubscription) {
       this.routeSubscription.unsubscribe();
     }
+    window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
   goToImage(index: number) {
@@ -130,71 +139,69 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   }
 
   prevImage() {
-    this.currentIndex =
-      (this.currentIndex - 1 + this.images.length) % this.images.length;
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
-  scrollHandler(event: any) {
-    const scrollPosition = event.target.scrollLeft;
-    const carouselWidth = event.target.clientWidth;
-    const scrollPercentage = (scrollPosition / carouselWidth) * 100;
-    if (scrollPercentage >= 30) {
-      this.nextImage();
-      event.target.scrollLeft = 0;
+  loadPage(page: number): void {
+    if (page <= this.totalPages && !this.loadedPages.has(page)) {
+      const startIndex = (page - 1) * this.pageSize;
+      const endIndex = Math.min(page * this.pageSize, this.doctorsList.length);
+      const pageData = this.doctorsList.slice(startIndex, endIndex);
+      
+      // Initially, replace displayedDoctorsList with the first page data
+      if (page === 1) {
+        this.displayedDoctorsList = pageData;
+      } else {
+        // Append subsequent pages to displayedDoctorsList
+        this.displayedDoctorsList = [...this.displayedDoctorsList, ...pageData];
+      }
+  
+      // Track loaded pages
+      this.loadedPages.add(page);
     }
+  }
+  
+  scrollHandler(): void {
+    const scrollThreshold = 100;
+    const scrollPosition = window.pageYOffset + window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+  
+    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.loading = true; // Set loading to true to show spinner
+      this.loadPage(this.currentPage);
+  
+      setTimeout(() => {
+        this.loading = false; 
+      }, 1000); 
+    }
+  }
+
+  openWhatsAppChat(whatsappNumber: string): void {
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+    window.open(whatsappUrl, '_blank');
+  }
+
+  makePhoneCall(contactNumber: string): void {
+    const phoneUrl = `tel:${contactNumber}`;
+    window.location.href = phoneUrl;
+  }
+
+  showErrorDialog(errorMessage: string): void {
+    this.dialog.open(this.errorDialog, {
+      data: { message: errorMessage },
+    });
+  }
+
+  closeErrorDialog(): void {
+    this.dialog.closeAll();
   }
 
   isWeekday(day: string): boolean {
     const date = new Date();
     const dayOfWeek = date.getDay();
-    const daysOfWeek = [
-      'Sunday',
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-    ];
+    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
-  }
-
-  openWhatsAppChat(whatsappNumber: string): void {
-    if (whatsappNumber) {
-      const cleanedNumber = whatsappNumber.replace(/\D/g, '');
-      window.open(`https://wa.me/${cleanedNumber}`);
-      this.isShaking = true;
-      setTimeout(() => {
-        this.isShaking = false;
-      }, 1000);
-    } else {
-      console.error('WhatsApp number not provided');
-    }
-  }
-
-  makePhoneCall(contactNumber: string): void {
-    if (contactNumber) {
-      const cleanedNumber = contactNumber.replace(/\D/g, '');
-      window.open(`tel:${cleanedNumber}`);
-      this.isShaking = true;
-      setTimeout(() => {
-        this.isShaking = false;
-      }, 1000);
-    } else {
-      console.error('Contact number not provided');
-    }
-  }
-
- 
-  showErrorDialog(message: string): void {
-    this.loading = false; // Hide spinner
-    this.cdr.detectChanges();
-    this.errorMessage = message;
-    this.dialog.open(this.errorDialog);
-  }
-
-  closeErrorDialog(): void {
-    this.dialog.closeAll();
   }
 }
