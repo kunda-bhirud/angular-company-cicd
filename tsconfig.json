@@ -1,6 +1,7 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
@@ -13,16 +14,18 @@
     "declaration": false,
     "downlevelIteration": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
-    "importHelpers": true,
-    "target": "ES2022",
-    "module": "ES2022",
     "useDefineForClassFields": false,
     "lib": [
       "ES2022",
       "dom"
-    ]
+    ],
+    "module": "esnext", // or "commonjs" depending on your setup
+    "target": "es5",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "types": ["googlemaps"]
   },
+  "include": ["src/**/*.ts"],
   "angularCompilerOptions": {
     "enableIvy": false,
     "enableI18nLegacyMessageIdFormat": false,

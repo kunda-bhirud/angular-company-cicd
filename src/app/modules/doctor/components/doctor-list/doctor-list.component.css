@@ -12,7 +12,6 @@
   padding: 0 1rem;
 }
 
-
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -52,31 +51,29 @@
   color: #001;
   margin-bottom: 18px; 
 }
-.doctor-name, address{
-  margin-top: 1rem;
+
+.doctor-name {
+  font-size: 25px;
+  font-weight: 500;
+  margin-top: -12px;
 }
 
 .doctor-details address, .Education-details {
   font-size: 20px;
   color: #001;
-  margin-bottom: 18px; 
-}
-.doctor-details .doctor-name{
-  font-size: 24px;
-  font-weight: 500;
+ 
 }
 
-.timing{
+.timing {
   font-size: 20px;
   color: #001;
-  margin-bottom: 18px; 
+ 
 }
 
 .doctor-details p {
-  margin-bottom: 18px; 
+  
   line-height: 1.5;
 }
-
 
 .doctor-details .icon-image {
   width: 25px;
@@ -84,13 +81,28 @@
   margin: 2px 5px 2px 0; 
 }
 
- 
+.qualification-timing {
+  margin-top: 1.5rem; /* Decreased margin */
+  gap: 5px; /* Decreased gap */
+}
+
+.Education-details,
+.timing-details,
+.closing-day {
+  margin-bottom: 0.5rem; /* Decreased margin */
+}
+
+.doctor-details p {
+  line-height: 1.2; /* Adjust line height to reduce space between lines */
+}
+.address-details{
+  margin-top: 1.2rem;
+}
+
 
 .closing-day {
-  /* color: red; */
   color: #001;
   font-size: 20px;
-   /* font-weight: 500; */
 }
 
 .closing-day:hover {
@@ -115,7 +127,8 @@
   background-color: darkblue;
   transform: translateY(-3px);
 }
-.location-button{
+
+.location-button {
   background-color: #164fb0;
   color: white;
   border: none;
@@ -126,9 +139,9 @@
   margin-left: 10px;
   font-size: 18px;
   font-weight: 500;
-  width: 22%;
-  
+  width: 30%;
 }
+
 .location-button:hover {
   background-color: darkblue;
   transform: translateY(-3px);
@@ -186,7 +199,6 @@
   }
 }
 
-
 .spinner-overlay {
   position: fixed;
   top: 0;
@@ -242,8 +254,6 @@
   border-radius: 4px;
 }
 
-
-
 .carousel-container {
   position: relative;
   width: 35%;
@@ -297,123 +307,106 @@
   line-height: 1;
 }
 
-  @media (min-width: 768px) and (max-width: 1024px) {
-    .doctor-item {
-      width: 100%;
-      flex-direction: column;
-      height: auto;
-      left: 0;
-    }
-    .doctorHome{
-      width: 90%;
-    }
-    .col-md-6 {
-      min-width: 98%;
-    }
-    .doctor-details{
-      padding-left: 1.1rem;
-      margin-left: 15px;
-    }
-    .carousel-container {
-      min-width: 95%; 
-      left: 11px;
-    }
-  
-    .carousel-dots {
-      bottom: 3%;  
-    }
-    .carousel-images{
-      margin-top: 0;
-    }
-    .whatsapp-button,
-    .contact-button,
-    .location-button {
-      font-size: 14px;
-          padding: 8px;
-          width: 29%;
-    }
+@media (min-width: 768px) and (max-width: 1024px) {
+  .doctor-item {
+    width: 100%;
+    flex-direction: column;
+    height: auto;
+    left: 0;
   }
-  
-  @media (max-width: 767px) {
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px; /* Remove gap to avoid overflow */
-      margin: 0;
-      padding: 0;
-    }
-  
-    .col-md-6 {
-      flex-basis: 100%;
-      max-width: 100%; /* Ensure full width */
-      margin: 0; /* Remove margin to prevent overflow */
-      padding: 0;
-    }
-  
-    .doctor-item {
-      width: 100%; /* Ensure full width */
-      height: auto;
-      flex-direction: column;
-      margin: 0; /* Remove margin to prevent overflow */
-      padding: 10px; /* Adjust padding as needed */
-    }
-  
-    .doctorHome {
-      width: 97%;
-      padding: 0 1rem; /* Adjust padding as needed */
-    }
-  
-    .doctor-details {
-      padding: 10px; /* Adjust padding as needed */
-      margin-left: 0; /* Remove margin to prevent overflow */
-    }
-    .doctor-experience{
-      padding: 2.5rem;
-    }
-  
-    .carousel-container {
-      width: 100%; /* Ensure full width */
-      margin: 0; /* Remove margin to prevent overflow */
-      padding: 0; /* Remove padding to prevent overflow */
-    }
-  
-    .carousel-dots {
-      bottom: 15%; /* Adjust position as needed */
-    }
-  
-    .carousel-images {
-      margin-top: 0; /* Adjust margin as needed */
-    }
-  
-    .doctor-details h4 {
-      font-size: 24px;
-        color: #001;
-        margin-top: 1rem;
-    }
-  
-    .doctor-details h6,
-    address {
-      font-size: 18px;
-      color: #001;
-    }
-  
-    .opening-time {
-      font-size: 18px;
-      color: #001;
-    }
-  
-    .closing-day {
-      color: red;
-      font-size: 18px;
-    }
-    .whatsapp-button,
+  .doctorHome {
+    width: 90%;
+  }
+  .col-md-6 {
+    min-width: 98%;
+  }
+  .doctor-details {
+    padding-left: 1.1rem;
+    margin-left: 15px;
+  }
+  .carousel-container {
+    min-width: 95%; 
+    left: 11px;
+  }
+
+  .carousel-dots {
+    bottom: 3%;  
+  }
+  .carousel-images {
+    margin-top: 0;
+  }
+  .whatsapp-button,
   .contact-button,
   .location-button {
     font-size: 14px;
-        padding: 8px;
-        width: 29%;
+    padding: 8px;
+    width: 29%;
   }
-  
-  
-  }  
- 
+}
+
+@media (max-width: 767px) {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px; /* Remove gap to avoid overflow */
+    margin: 0;
+    padding: 0;
+  }
+
+  .col-md-6 {
+    flex-basis: 100%;
+    max-width: 100%; /* Ensure full width */
+    margin: 0; /* Remove margin to prevent overflow */
+    padding: 0;
+  }
+
+  .doctor-item {
+    width: 100%; /* Ensure full width */
+    height: auto;
+    flex-direction: column;
+    margin: 0; /* Remove margin to prevent overflow */
+    padding: 10px; /* Adjust padding as needed */
+  }
+
+  .doctorHome {
+    width: 97%;
+    padding: 0 1rem; /* Adjust padding as needed */
+  }
+
+  .doctor-details {
+    padding: 10px; /* Adjust padding as needed */
+    margin-left: 0; /* Remove margin to prevent overflow */
+  }
+  .doctor-experience {
+    padding: 2.5rem;
+  }
+
+  .carousel-container {
+    width: 100%; /* Ensure full width */
+    margin: 0; /* Remove margin to prevent overflow */
+    padding: 0;
+  }
+
+  .carousel-images {
+    width: 100%; /* Ensure full width */
+    height: auto;
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .carousel-slide {
+    width: 100%; /* Ensure full width */
+    height: auto;
+    margin: 0;
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: 31%;
+  }
+
+  .carousel-dots {
+    bottom: 3%; /* Adjust as needed */
+  }
+}

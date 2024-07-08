@@ -45,8 +45,8 @@
 }
 
 .doctor-item img {
-  max-width: 6vh;
-  min-height: 7vh;
+  width: 62px;
+  height: 62px;
   padding: 10px;
 }
 

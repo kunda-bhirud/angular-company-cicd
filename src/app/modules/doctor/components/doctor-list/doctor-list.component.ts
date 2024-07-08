@@ -204,4 +204,8 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
+
+  navigateToMapView(address: string): void {
+    this.router.navigate(['/map-view'], { queryParams: { address } });
+  }
 }
