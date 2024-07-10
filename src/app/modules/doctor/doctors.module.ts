@@ -9,13 +9,17 @@ import { DoctorListComponent } from './components/doctor-list/doctor-list.compon
 import { DoctorDetailsComponent } from './components/doctor-details/doctor-details.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { MapViewComponent } from './components/map-view/map-view.component';
+
+
 
 
 @NgModule({
   declarations: [
     DoctorHomeComponent,
     DoctorListComponent,
-    DoctorDetailsComponent
+    DoctorDetailsComponent,
+    MapViewComponent
   ],
   imports: [
     CommonModule,

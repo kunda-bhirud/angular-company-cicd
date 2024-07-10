@@ -1,3 +1,4 @@
+<!-- doctor-list.component.html -->
 <div class="doctorHome" *ngIf="displayedDoctorsList && displayedDoctorsList.length">
   <div class="row">
     <div class="col-md-6" *ngFor="let doctor of displayedDoctorsList">
@@ -62,10 +63,16 @@
             <i class="fa-solid fa-phone"></i>&nbsp;
             Contact
           </button>
-          <button class="location-button" (click)="navigateToMapView(doctor.address)">
+          <!-- <button class="location-button" (click)="navigateToMapView(doctor.address)">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;
+            Get Direction
+          </button> -->
+          <button mat-raised-button class="location-button" (click)="onGetDirection(doctor.address)">
             <i class="fa-solid fa-location-dot"></i>&nbsp;
             Get Direction
           </button>
+          
+          
         </div>
       </div>
     </div>

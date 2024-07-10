@@ -1,7 +1,6 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
@@ -19,11 +18,11 @@
       "ES2022",
       "dom"
     ],
-    "module": "esnext", // or "commonjs" depending on your setup
+    "module": "esnext",
     "target": "es5",
     "moduleResolution": "node",
     "esModuleInterop": true,
-    "types": ["googlemaps"]
+    "types": ["google.maps"]
   },
   "include": ["src/**/*.ts"],
   "angularCompilerOptions": {
@@ -32,7 +31,5 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true
-  },
-  
+  }
 }
-

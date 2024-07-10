@@ -148,15 +148,12 @@ export class DoctorListComponent implements OnInit, OnDestroy {
       const endIndex = Math.min(page * this.pageSize, this.doctorsList.length);
       const pageData = this.doctorsList.slice(startIndex, endIndex);
       
-      // Initially, replace displayedDoctorsList with the first page data
       if (page === 1) {
         this.displayedDoctorsList = pageData;
       } else {
-        // Append subsequent pages to displayedDoctorsList
         this.displayedDoctorsList = [...this.displayedDoctorsList, ...pageData];
       }
   
-      // Track loaded pages
       this.loadedPages.add(page);
     }
   }
@@ -168,7 +165,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   
     if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
       this.currentPage++;
-      this.loading = true; // Set loading to true to show spinner
+      this.loading = true; 
       this.loadPage(this.currentPage);
   
       setTimeout(() => {
@@ -199,13 +196,44 @@ export class DoctorListComponent implements OnInit, OnDestroy {
 
   isWeekday(day: string): boolean {
     const date = new Date();
-    const dayOfWeek = date.getDay();
+        const dayOfWeek = date.getDay();
     const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
-
-  navigateToMapView(address: string): void {
+  
+  // navigateToMapView(address: string): void {
+  //   if (navigator.geolocation) {
+  //     navigator.geolocation.getCurrentPosition(
+  //       (position) => {
+  //         const latitude = position.coords.latitude;
+  //         const longitude = position.coords.longitude;
+  //         const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${encodeURIComponent(address)}&travelmode=driving`;
+  //         window.open(googleMapsUrl, '_blank');
+  //       },
+  //       (error) => {
+  //         console.error('Error getting current location:', error);
+  //         this.errorMessage = 'Error getting current location. Please try again later.';
+  //         this.showErrorDialog(this.errorMessage);
+  //       }
+  //     );
+  //   } else {
+  //     this.errorMessage = 'Geolocation is not supported by this browser.';
+  //     this.showErrorDialog(this.errorMessage);
+  //   }
+  // }
+  // navigateToMapView(address: string): void {
+  //   this.router.navigate(['/map-view'], { queryParams: { address } });
+  // }
+  onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
+  }
+
+  onMouseOver() {
+    this.isShaking = true;
+  }
+
+  onMouseOut() {
+    this.isShaking = false;
   }
 }

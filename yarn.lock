@@ -160,7 +160,7 @@
     symbol-observable "4.0.0"
     yargs "17.7.2"
 
-"@angular/common@^16.0.0 || ^17.0.0", "@angular/common@^17.3.3", "@angular/common@>=13.0.0", "@angular/common@17.3.3":
+"@angular/common@^16.0.0 || ^17.0.0", "@angular/common@^17.3.3", "@angular/common@^18.0.0 || ^19.0.0", "@angular/common@>=13.0.0", "@angular/common@17.3.3":
   version "17.3.3"
   resolved "https://registry.npmjs.org/@angular/common/-/common-17.3.3.tgz"
   integrity sha512-GwlKetNpfWKiG2j4S6bYTi6PA2iT4+eln7o8owo44xZWdQnWQjfxnH39vQuCyhi6OOQL1dozmae+fVXgQsV6jQ==
@@ -188,7 +188,7 @@
   dependencies:
     tslib "^2.3.0"
 
-"@angular/core@^16.0.0 || ^17.0.0", "@angular/core@^17.3.3", "@angular/core@>=13.0.0", "@angular/core@17.3.3":
+"@angular/core@^16.0.0 || ^17.0.0", "@angular/core@^17.3.3", "@angular/core@^18.0.0 || ^19.0.0", "@angular/core@>=13.0.0", "@angular/core@17.3.3":
   version "17.3.3"
   resolved "https://registry.npmjs.org/@angular/core/-/core-17.3.3.tgz"
   integrity sha512-O/jr3aFJMCxF6Jmymjx4jIigRHJfqM/ALIi60y2LVznBVFkk9xyMTsAjgWQIEHX+2muEIzgfKuXzpL0y30y+wA==
@@ -200,6 +200,14 @@
   resolved "https://registry.npmjs.org/@angular/forms/-/forms-17.3.3.tgz"
   integrity sha512-wqn+eAggbOZY91hr7oDjv5qdflszVOC9SZMcWJUoZTGn+8eoV6v6728GDFuDDwYkKQ9G9eQbX4IZmYoVw3TVjQ==
   dependencies:
+    tslib "^2.3.0"
+
+"@angular/google-maps@^18.0.6":
+  version "18.0.6"
+  resolved "https://registry.npmjs.org/@angular/google-maps/-/google-maps-18.0.6.tgz"
+  integrity sha512-R+h0G5an8g60X+HoFfC64usmvAYaOQOj8KPOF13pxh3gEc2MLH4x/yj/otcqidUIm3UQTB97A5ezuQLxZ4MUZw==
+  dependencies:
+    "@types/google.maps" "^3.54.10"
     tslib "^2.3.0"
 
 "@angular/material@^16.0.0":
@@ -2348,7 +2356,7 @@
     "@types/qs" "*"
     "@types/serve-static" "*"
 
-"@types/google.maps@^3.55.11":
+"@types/google.maps@^3.54.10", "@types/google.maps@^3.55.11":
   version "3.55.11"
   resolved "https://registry.npmjs.org/@types/google.maps/-/google.maps-3.55.11.tgz"
   integrity sha512-F3VuPtjKj4UGuyym75pqmgPBOHbT/i7I6/D+4DdtSzbeu2aWZG1ENwpbZOd46uO+PSAz9flJEhxxi+b4MVb4gQ==
