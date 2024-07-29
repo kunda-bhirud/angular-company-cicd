@@ -114,15 +114,14 @@
 
 @media (min-width: 1025px) {
   .search-bar input {
-    padding: 15px;
+    padding: 15px; 
   }
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
   .search-bar {
-    width: calc(80% - 40px);
+    width: calc(80% - 40px); 
   }
-
   .location input,
   .search-bar input,
   .location button,
@@ -133,28 +132,28 @@
 
 @media (max-width: 767px) {
   .combined-search {
-    width: 84%;
-    flex-direction: column;
-    gap: 10px;
+    width: 100%;
+    flex-direction: row;
+    gap: 5px; 
   }
 
   .search-bar, .location {
-    width: 100%;
+    width: 47%; 
   }
 
   .location button {
-    width: 100%;
-    padding: 12px;
+    width: 100%; 
+    padding: 12px; 
   }
 
   .search-icons {
-    right: 10px;
+    right: -6px;
   }
 
   .location input,
   .search-bar input,
   .location button,
   .search-bar button {
-    font-size: 14px;
+    font-size: 12px;
   }
 }

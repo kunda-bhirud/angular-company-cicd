@@ -1,159 +1,106 @@
-<div class="restaurantHome" *ngIf="restaurantList && restaurantList.length">
-  
+<!-- doctor-list.component.html -->
+<div class="restaurantHome" *ngIf="displayedRestaurantList && displayedRestaurantList.length">
   <div class="row">
-    <!-- First Column -->
-    <div class="col-md-6">
-      <ng-container *ngFor="let restaurant of restaurantList.slice(0, restaurantList.length / 2) 
-      | paginate:{itemsPerPage: pSize,currentPage:currentPage}; 
-      let i = index">
-          <div class="restaurant-item"[routerLink]="['/restaurant', restaurant.id]">
-          
-          <div class="carousel-container">
-            <div class="carousel-images" (scroll)="scrollHandler($event)">
-              <img
-                *ngFor="let image of images; let j = index"
-                [src]="image.url"
-                [class.active]="j === currentIndex"
-                class="carousel-slide"
-              />
-            </div>
-            <div class="carousel-dots">
-              <span
-                class="dot"
-                [class.active]="j === currentIndex"
-                *ngFor="let image of images; let j = index"
-                (click)="goToImage(j)"
-              ></span>
-            </div>
+    <div class="col-md-6" *ngFor="let restaurant of displayedRestaurantList">
+      <div class="restaurant-item" [routerLink]="['/restaurant', restaurant.id]">
+        <div class="carousel-container">
+          <div class="carousel-images">
+            <img
+              class="carousel-slide-container"
+              *ngFor="let image of images; let j = index"
+              [src]="image.url"
+              [class.active]="j === currentIndex"
+              class="carousel-slide"
+            />
           </div>
-
-
-
-          <div class="restaurant-details">
-            
-            <h5><b>{{ restaurant.restaurant_name }}</b></h5>
-            
-            <p>{{ restaurant.address }}</p>
-
-          <p><strong>Experience:</strong> {{ restaurant.experience }}</p>
-          
-          <p class="specialities">
-            <strong>Specialities:</strong>
-            <span class="icon">{{ restaurant.speciality1 }}</span>
-            <span class="icon">{{ restaurant.speciality2 }}</span>
-            <span class="icon">{{ restaurant.speciality3 }}</span>
-          </p>
-          <p>
-            <span style="color: green">Available from:&nbsp;</span>
-            <span>{{ restaurant.opening_time }}</span>
-            <span style="color: green"> - </span>
-            <span>{{ restaurant.closing_time }}</span>
-        </p>
-
-          <p *ngIf="isWeekday(restaurant.closing_day)" class="closing-day">
-            Closing Day: {{ restaurant.closing_day }}
-          </p>
-        <p>
-          <button
-          class="whatsapp-button"
-          (click)="openWhatsAppChat(restaurant.whatsapp_number)"
-        >
-          WhatsApp
-        </button>
-
-        <button
-          class="contact-button"
-          (click)="makePhoneCall(restaurant.contact_number1)"
-        >
-          Contact
-        </button>
-
+          <div class="carousel-dots">
+            <span
+              class="dot"
+              [class.active]="j === currentIndex"
+              *ngFor="let image of images; let j = index"
+              (click)="goToImage(j)"
+            ></span>
           </div>
         </div>
-      </ng-container>
-    </div>
-    
-    <!-- Second Column -->
-    <div class="col-md-6">
-      <ng-container *ngFor="let restaurant of restaurantList.slice(restaurantList.length / 2)
-      | paginate:{itemsPerPage: pSize,currentPage:currentPage};
-       let i = index">
-        <div class="restaurant-item">
-          
-          <div class="carousel-container">
-            <div class="carousel-images" (scroll)="scrollHandler($event)">
-              <img
-                *ngFor="let image of images; let j = index"
-                [src]="image.url"
-                [class.active]="j === currentIndex"
-                class="carousel-slide"
-              />
-            </div>
-            <div class="carousel-dots">
-              <span
-                class="dot"
-                [class.active]="j === currentIndex"
-                *ngFor="let image of images; let j = index"
-                (click)="goToImage(j)"
-              ></span>
-            </div>
+     
+        <div class="restaurant-details">
+          <div class="restaurant-name">
+              <h4>{{ restaurant.restaurant_name }}</h4>
+              <!-- <h6 class="restaurant-name">
+                  <img src="../../../../assets/user3.png" alt="User Icon" class="icon-image" />&nbsp;{{restaurant.restaurant_name }}
+              </h6> -->
           </div>
-
-
-          <div class="restaurant-details">
-           
-            <h5><b>{{ restaurant.restaurant_name }}</b></h5>
-            
-            <p>{{ restaurant.address }}</p>
-
-          <p><strong>Experience:</strong> {{ restaurant.experience }}</p>
-          
-          <p class="specialities">
-            <strong>Specialities:</strong>
-            <span class="icon">{{ restaurant.speciality1 }}</span>
-            <span class="icon">{{ restaurant.speciality2 }}</span>
-            <span class="icon">{{ restaurant.speciality3 }}</span>
-          </p>
-          <p>
-            <span style="color: green">Available from:&nbsp;</span>
-            <span>{{ restaurant.opening_time }}</span>
-            <span style="color: green"> - </span>
-            <span>{{ restaurant.closing_time }}</span>
-        </p>
-
-          <p *ngIf="isWeekday(restaurant.closing_day)" class="closing-day">
-            Closing Day: {{ restaurant.closing_day }}
-          </p>
-        <p>
-          <button
-          class="whatsapp-button"
-          (click)="openWhatsAppChat(restaurant.whatsapp_number)"
-        >
-          WhatsApp
-        </button>
-
-        <button
-          class="contact-button"
-          (click)="makePhoneCall(restaurant.contact_number1)"
-        >
-          Contact
-        </button>
-
-
-
-
+      
+          <div class="qualification-timing">
+              <p class="Education-details">
+                   <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+                 <!-- Qualification: &nbsp;{{restaurant.qualification }}&nbsp;&nbsp;&nbsp; -->
+                  <span class="restaurant-experience">Experience: &nbsp;{{ restaurant.experience }}&nbsp;</span>
+              </p>
+              <p class="timing-details">
+                  <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+                  <span class="timing">OpensAt:&nbsp;</span>
+                  <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ restaurant.opening_time }}</span>
+                  <span class="timing">&nbsp;&nbsp;ClosesAt:&nbsp;&nbsp;</span>
+                  <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ restaurant.closing_time }}</span>
+              </p>
+              <p *ngIf="isWeekday(restaurant.closing_day)" class="closing-day">
+                  <img src="../../../../assets/padlock.png" alt="Clock Icon" class="icon-image" />&nbsp;
+                  ClosedOn:&nbsp;&nbsp;<span style="color: red;font-size: 20px;">{{ restaurant.closing_day }}</span>
+                  
+              </p>
+              <div class="restaurant-specialities">
+                <span>
+                  <img src="../../../../assets/padlock.png" alt="Clock Icon" class="icon-image" />&nbsp;
+                  <span>Specialities 1: {{ restaurant.speciality1 }}</span>&nbsp;&nbsp;
+                </span>
+                <span>
+                  <img src="../../../../assets/padlock.png" alt="Clock Icon" class="icon-image" />&nbsp;
+                  <span>Specialities 2: {{ restaurant.speciality2 }}</span>
+                </span>
+                <p>
+                  <img src="../../../../assets/padlock.png" alt="Clock Icon" class="icon-image" />&nbsp;
+                  <span>Specialities 3: {{ restaurant.speciality3 }}</span>
+                </p>
+                
+              </div>
           </div>
+      
+          <div class="address-details">
+              <address>
+                  <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp; {{ restaurant.address }}
+              </address>
+          </div>
+          <button class="whatsapp-button" (click)="openWhatsAppChat(restaurant.whatsapp_number)">
+            <i class="fa-brands fa-whatsapp"></i>&nbsp;
+            WhatsApp
+          </button>
+          <button class="contact-button" (click)="makePhoneCall(restaurant.contact_number1)">
+            <i class="fa-solid fa-phone"></i>&nbsp;
+            Contact
+          </button>
+         
+          <button mat-raised-button class="location-button" (click)="onGetDirection(restaurant.address)">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;
+            Get Direction
+          </button>
+          
+          
         </div>
-      </ng-container>
+      </div>
     </div>
   </div>
 
-  <div class="paginate"> 
-    <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
   </div>
 
-  
-</div>
-<div *ngIf="loading" class="spinner-overlay">
-  <div class="spinner"></div>
+  <ng-template #errorDialog>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeErrorDialog()">&times;</span>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </div>
+  </ng-template>
 </div>

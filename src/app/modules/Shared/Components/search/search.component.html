@@ -1,6 +1,6 @@
 <div class="combined-search">
   <div class="location">
-    <button *ngIf="!locationClicked" (click)="getCurrentLocation()">Current Location</button>
+    <button class="current-location" *ngIf="!locationClicked" (click)="getCurrentLocation()">Current Location</button>
     <input *ngIf="locationClicked" type="text" [(ngModel)]="currentLocation" placeholder="Current Location" [disabled]="loading">
   </div>
 
