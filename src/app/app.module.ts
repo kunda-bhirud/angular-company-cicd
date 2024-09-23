@@ -38,7 +38,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 
 import { BusinessSelectionComponent } from './shared/components/business-selection/business-selection.component';
 
-
+import { ElectricalRoutingModule } from './modules/electrical/electrical-routing.module';
+import { SchoolRoutingModule } from './modules/school/school-routing.module';
 @NgModule({
   declarations: [
     AppComponent,
@@ -79,7 +80,8 @@ import { BusinessSelectionComponent } from './shared/components/business-selecti
     MatRadioModule, 
     MatProgressSpinnerModule,
     MatSnackBarModule,
-    MatDialogModule // Ensure MatDialogModule is imported
+    MatDialogModule, // Ensure MatDialogModule is imported
+    ElectricalRoutingModule,SchoolRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

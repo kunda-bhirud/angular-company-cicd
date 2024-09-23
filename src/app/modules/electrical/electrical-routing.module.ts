@@ -1,8 +1,23 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
-const routes: Routes = [];
-
+import { ElectricalDetailsComponent } from './components/electrical-details/electrical-details.component';
+import { ElectricalHomeComponent } from './components/electrical-home/electrical-home.component';
+import { ElectricalListComponent } from './components/electrical-list/electrical-list.component';
+const routes: Routes =  [
+  {
+    path: '', component: ElectricalHomeComponent, pathMatch:'full'
+  },
+  {
+    path: 'electrical-home', component: ElectricalHomeComponent 
+ },
+ {
+  path: 'electrical-list/:specializationId',
+  component: ElectricalListComponent
+},
+  {
+    path: 'electrical/:id', component: ElectricalDetailsComponent
+  }
+];
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
