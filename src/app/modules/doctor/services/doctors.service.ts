@@ -25,7 +25,7 @@ export class DoctorsService {
   private hospitalDetailsCache: { [key: number]: any } = {};
 
   constructor(private http: HttpClient) { }
-
+  
   getDoctors(): Observable<any> {
     return this.http.get<any>(this.doctorsUrl, { headers: this.headers }).pipe(
       tap((data: any) => {
