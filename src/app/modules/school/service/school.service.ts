@@ -2,14 +2,17 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
+
 @Injectable({
   providedIn: 'root'
 })
 export class SchoolService {
-  private schoolsUrl = "https://jjpty5y8f3.execute-api.us-east-1.amazonaws.com/devStage/getSpecialization";
+   
+  private SchoolUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'xzHachJqBw1QfLqjanC8eGvAagry8vW8G2CHmCcd',
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
+
   private schoolInfoUrl = "https://7an35j28de.execute-api.us-east-1.amazonaws.com/devStage/getHospitalInfo?Specialization_id=";
   private schoolKey = new HttpHeaders({
     'x-api-key': 'Qu26keZtFV5Denwn7olEu2seDjGwxHW623tBa1tW',
@@ -20,39 +23,38 @@ export class SchoolService {
   });
   private schoolDetailsCache: { [key: number]: any } = {};
   constructor(private http: HttpClient) { }
-  getSchools(): Observable<any> {
-    return this.http.get<any>(this.schoolsUrl, { headers: this.headers }).pipe(
+  getSchool(): Observable<any> {
+    return this.http.get<any>(this.SchoolUrl, { headers: this.headers }).pipe(
       tap((data: any) => {
-        console.log('Schools data:', data); 
+        console.log('School data:', data); 
       }),
       catchError(error => {
-        console.error('Error fetching schools:', error);
+        console.error('Error fetching school:', error);
         return throwError(error);
       })
     );
   }
-  
-  getSchoolsBySpecialization(specializationId: number): Observable<any> {
+  getSchoolBySpecialization(specializationId: number): Observable<any> {
     const url = `${this.schoolInfoUrl}${specializationId}`;
     return this.http.get<any>(url, { headers: this.schoolKey }).pipe(
-      tap(data => console.log('Schools by specialization:', data)), // Log the response
+      tap(data => console.log('School by specialization:', data)), 
       catchError(error => {
-        console.error('Error fetching schools by specialization:', error);
+        console.error('Error fetching school by specialization:', error);
         return throwError(error);
       })
     );
   }
   
-  getSchoolDetails(schoolDetailsId: number): Observable<any> {
-    // Check if the details are already cached
-    if (this.schoolDetailsCache[schoolDetailsId]) {
-      return of(this.schoolDetailsCache[schoolDetailsId]);
+  getSchoolDetails(schoolId: number): Observable<any> {
+
+    if (this.schoolDetailsCache[schoolId]) {
+      return of(this.schoolDetailsCache[schoolId]);
     }
-    // If not cached, make the HTTP request
-    const url = `${this.schoolDetailsUrl}${schoolDetailsId}`;
+
+    const url = `${this.schoolDetailsUrl}${schoolId}`;
     return this.http.get<any>(url, { headers: this.schoolDetailsKey }).pipe(
       tap(data => {
-        this.schoolDetailsCache[schoolDetailsId] = data; // Cache the data
+        this.schoolDetailsCache[schoolId] = data; 
       }),
       catchError(error => {
         console.error('Error fetching school details:', error);
@@ -60,16 +62,46 @@ export class SchoolService {
       })
     );
   }
+
+    // New method to get more schools for pagination
+    getMoreSchool(startIndex: number, limit: number): Observable<any> {
+      const url = `${this.SchoolUrl}?start=${startIndex}&limit=${limit}`;
+      return this.http.get<any>(url, { headers: this.headers }).pipe(
+        tap(data => console.log('More school data:', data)),
+        catchError(error => {
+          console.error('Error fetching more school:', error);
+          return throwError(error);
+        })
+      );
+    }
+
+
+  // private schoolDetailsCache: { [key: number]: any } = {};
+
+ 
+    }
+
   
-  // New method to get more schools for pagination
-  getMoreSchools(startIndex: number, limit: number): Observable<any> {
-    const url = `${this.schoolsUrl}?start=${startIndex}&limit=${limit}`;
-    return this.http.get<any>(url, { headers: this.headers }).pipe(
-      tap(data => console.log('More schools data:', data)),
-      catchError(error => {
-        console.error('Error fetching more schools:', error);
-        return throwError(error);
-      })
-    );
-  }
-}
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

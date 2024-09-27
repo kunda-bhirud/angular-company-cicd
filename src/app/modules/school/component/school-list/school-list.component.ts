@@ -78,7 +78,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
       this.dataLoaded = true;
       this.loadPage(1);
     } else {
-      this.schoolService.getSchools().subscribe(
+      this.schoolService.getSchool().subscribe(
         (data) => {
           this.schoolList = data;
           localStorage.setItem('schoolList', JSON.stringify(this.schoolList));
@@ -107,7 +107,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
       this.dataLoaded = true;
       this.loadPage(1);
     } else {
-      this.schoolService.getSchoolsBySpecialization(specializationId).subscribe(
+      this.schoolService.getSchoolBySpecialization(specializationId).subscribe(
         (data) => {
           this.schoolList = data.body;
           localStorage.setItem('schoolList', JSON.stringify(this.schoolList));

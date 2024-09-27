@@ -11,11 +11,11 @@ const routes: Routes =  [
     path: 'electrical-home', component: ElectricalHomeComponent 
  },
  {
-  path: 'electrical-list/:specializationId',
+  path: 'electrical-list/:specialization_id',
   component: ElectricalListComponent
 },
   {
-    path: 'electrical/:id', component: ElectricalDetailsComponent
+    path: 'electrical-details/:id', component: ElectricalDetailsComponent
   }
 ];
 @NgModule({

@@ -11,9 +11,12 @@ declare var annyang: any; // Declare annyang globally
 })
 export class SearchComponent implements OnInit, OnDestroy {
 
-                // Variable declaration
+  // Variable declaration
   @Input() doctorsList!: any[];
+  @Input() schoolList!: any[]; // New input for the school list
+
   @Input() filteredDoctorsList: any[] = [];
+  @Input() filteredSchoolList: any[] = []; // Filtered school list
   @Input() filteredItems!: any[];
 
   locationClicked = false;
@@ -27,8 +30,7 @@ export class SearchComponent implements OnInit, OnDestroy {
 
   constructor(private http: HttpClient, private ngZone: NgZone, private router: Router) {}
 
-              // Code for working of Microphone
-
+  // Code for working with the microphone
   ngOnInit(): void {
     if (annyang) {
       const commands = {
@@ -74,8 +76,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     this.isListening = false;
   }
 
-
-                    // Code for searching the location
+  // Code for searching the location
   getCurrentLocation() {
     if (navigator.geolocation) {
       this.loading = true;
@@ -128,7 +129,17 @@ export class SearchComponent implements OnInit, OnDestroy {
     );
   }
 
+  // Code for filtering doctors and schools based on the search query
   onServiceSearch() {
+    this.filteredDoctorsList = this.doctorsList.filter(doctor => 
+      doctor.name.toLowerCase().includes(this.serviceSearchQuery.toLowerCase())
+    );
+    
+    this.filteredSchoolList = this.schoolList.filter(school => 
+      school.name.toLowerCase().includes(this.serviceSearchQuery.toLowerCase())
+    );
+
+    // Emit the search query
     this.searchTextChanged.emit(this.serviceSearchQuery);
   }
 }

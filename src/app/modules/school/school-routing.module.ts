@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { SchoolHomeComponent } from './component/school-home/school-home.component';
 import { SchoolListComponent } from './component/school-list/school-list.component';
 import { SchoolDetailsComponent } from './component/school-details/school-details.component';
-
 const routes: Routes =  [
   {
     path: '', 
@@ -23,7 +22,6 @@ const routes: Routes =  [
     component: SchoolDetailsComponent
   }
 ];
-
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
