@@ -22,13 +22,13 @@
 .col-md-6 {
   flex-basis: calc(50% - 1rem); /* 50% width minus gap for two columns */
   box-sizing: border-box; /* Ensure padding does not affect column width */
-  padding: 0.5rem; /* Add padding to all sides */
+  padding: 0; /* Add padding to all sides */
 }
 
 
 .restaurant-item {
   width: 99%;
-  height: 80%;
+  height: 97%;
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
