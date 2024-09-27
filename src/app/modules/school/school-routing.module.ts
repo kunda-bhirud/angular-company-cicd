@@ -6,17 +6,21 @@ import { SchoolDetailsComponent } from './component/school-details/school-detail
 
 const routes: Routes =  [
   {
-    path: '', component: SchoolHomeComponent, pathMatch:'full'
+    path: '', 
+    component: SchoolHomeComponent, 
+    pathMatch: 'full'
   },
   {
-    path: 'school-home', component: SchoolHomeComponent 
- },
- {
-  path: 'school-list/:specializationId',
-  component: SchoolListComponent
-},
+    path: 'school-home', 
+    component: SchoolHomeComponent 
+  },
   {
-    path: 'school/:id', component: SchoolDetailsComponent
+    path: 'school-list/:specializationId',
+    component: SchoolListComponent
+  },
+  {
+    path: 'school/:id', 
+    component: SchoolDetailsComponent
   }
 ];
 

@@ -35,7 +35,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialogModule } from '@angular/material/dialog';
 
-
 import { BusinessSelectionComponent } from './shared/components/business-selection/business-selection.component';
 
 import { ElectricalRoutingModule } from './modules/electrical/electrical-routing.module';

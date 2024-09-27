@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 import { SchoolRoutingModule } from './school-routing.module';
 import { SchoolDetailsComponent } from './component/school-details/school-details.component';
@@ -12,7 +13,8 @@ import { SchoolListComponent } from './component/school-list/school-list.compone
     SchoolRoutingModule,
     SchoolDetailsComponent,
     SchoolHomeComponent,
-    SchoolListComponent
+    SchoolListComponent,
+    RouterModule
   ]
 })
 export class SchoolModule { }
