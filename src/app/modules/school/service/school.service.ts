@@ -13,9 +13,9 @@ export class SchoolService {
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
-  private schoolInfoUrl = "https://7an35j28de.execute-api.us-east-1.amazonaws.com/devStage/getHospitalInfo?Specialization_id=";
+  private schoolInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolInfo?specialization_id=1";
   private schoolKey = new HttpHeaders({
-    'x-api-key': 'Qu26keZtFV5Denwn7olEu2seDjGwxHW623tBa1tW',
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
   private schoolDetailsUrl = "https://z6ejcqi447.execute-api.us-east-1.amazonaws.com/devStage/getHospitalDetails?id=";
   private schoolDetailsKey = new HttpHeaders({

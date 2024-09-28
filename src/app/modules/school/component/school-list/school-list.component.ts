@@ -108,8 +108,10 @@ export class SchoolListComponent implements OnInit, OnDestroy {
       this.loadPage(1);
     } else {
       this.schoolService.getSchoolBySpecialization(specializationId).subscribe(
+       
         (data) => {
           this.schoolList = data.body;
+          console.log('schoollistdatafetch');
           localStorage.setItem('schoolList', JSON.stringify(this.schoolList));
           localStorage.setItem('specializationId', specializationId.toString());
           this.loading = false;

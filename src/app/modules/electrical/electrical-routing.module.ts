@@ -14,9 +14,10 @@ const routes: Routes =  [
   path: 'electrical-list/:specialization_id',
   component: ElectricalListComponent
 },
-  {
-    path: 'electrical-details/:id', component: ElectricalDetailsComponent
-  }
+{
+  path: 'electrical-details/:id', 
+  component: ElectricalDetailsComponent
+}
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],
