@@ -20,10 +20,7 @@ export class SchoolService {
   });
 
 
-  private schoolDetailsUrl = "https://example-api-url.com/getSchoolDetails?id="; // replace with actual API URL
-  private schoolDetailsHeaders = new HttpHeaders({
-    'x-api-key': 'your-school-details-api-key', // replace with actual API key
-  });
+
 
   private schoolDetailsCache: { [key: number]: any } = {};
 
@@ -54,34 +51,11 @@ export class SchoolService {
   }
 
 
-  getSchoolDetails(schoolId: number): Observable<any> {
+ 
 
-    if (this.schoolDetailsCache[schoolId]) {
-      return of(this.schoolDetailsCache[schoolId]);
-    }
 
-    const url = `${this.schoolDetailsUrl}${schoolId}`;
-    return this.http.get<any>(url, { headers: this.schoolDetailsHeaders }).pipe(
-      tap(data => {
-        this.schoolDetailsCache[schoolId] = data; 
-      }),
-      catchError(error => {
-        console.error('Error fetching school details:', error);
-        return throwError(error);
-      })
-    );
-  }
-
-  getMoreSchool(startIndex: number, limit: number): Observable<any> {
-    const url = `${this.SchoolUrl}?start=${startIndex}&limit=${limit}`;
-    return this.http.get<any>(url, { headers: this.headers }).pipe(
-      tap(data => console.log('More school data:', data)),
-      catchError(error => {
-        console.error('Error fetching more school:', error);
-        return throwError(error);
-      })
-    );
-  }
+    
+  
 }
   
 
