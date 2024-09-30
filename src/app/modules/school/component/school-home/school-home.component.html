@@ -2,28 +2,23 @@
 <div class="school-cover-image">
   <img [src]="images[0]" alt="school-cover-image">
 </div>
-
 <!-- Search Component -->
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-
 <!-- Display Filtered Search Category -->
 <div class="search-category" *ngIf="showSearchCategory">
   {{ filterData.category }}
 </div>
-
 <!-- School Grid Layout -->
 <div class="schoolHome">
-  <div *ngFor="let school of schoolList" class="school-item" (click)="loadSchool(school.Specialization_id)">
+  <div *ngFor="let school of schoolList" class="school-item" (click)="loadSchool(school.specialization_id)">
     <img *ngIf="school.icon" [src]="school.icon" alt="{{ school.name }}">
     <p>{{ school.name }}</p>
   </div>
 </div>
-
 <!-- Spinner for Loading State -->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
-
 <!-- Error Dialog Modal -->
 <ng-template #errorDialog>
   <div class="modal">
@@ -42,18 +37,14 @@
 
 
 
-
 <!-- <div class="school-cover-image">
     <img [src]="images[0]" alt="school-cover-image">
   </div>
-
   <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-
   <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
   </div>
   
-
   <div class="school-category-grid">
     <div *ngFor="let category of schoolCategories" class="category-item"   >
         <img [src]="category.logo" alt="{{ category.viewValue }} logo" class="category-logo">
@@ -62,8 +53,3 @@
     </div>
   </div>
    -->
-
-
-
-
-  

@@ -1,0 +1,510 @@
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+  }
+  
+  .container h4 {
+    font-weight: 400;
+    color: #007bff;
+    padding: 25px 0 10px 0;
+  }
+  
+  .image-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  
+  .image-container img {
+    width: 45%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 2.5%;
+  }
+  
+  .more-photo-upload {
+    display: block;
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .upload-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2f70d0;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .upload-label i {
+    margin-right: 5px;
+  }
+  
+  .more-photo-upload input[type="file"] {
+    display: none;
+  }
+ 
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.main img {
+  width: 100%;
+  height: auto;
+  max-width: 100%; 
+}
+
+.details {
+  margin-top: 10px;
+}
+
+.location {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.side-container {
+  max-width: 100%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  gap: 20px; 
+}
+
+.side-container > div {
+  margin-bottom: 20px;
+  flex: 1; /* Make both address and email divs take up equal space */
+}
+
+.side-container h4 {
+  margin-bottom: 10px;
+}
+
+.side-container a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.side-container a:hover {
+  background-color: #0056b3;
+}
+
+/* Details Section */
+.container-details {
+  max-width: 100%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.Details {
+  background-color: #f9f9f9;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.Details h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.section {
+  flex: 1;
+  margin-right: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 5px;
+}
+
+.sections-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.section p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.additional-details {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.additional-details h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.additional-details p {
+  margin: 0;
+}
+
+.additional-details a {
+  display: block;
+  width: 70%;
+  margin-top: 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.additional-details a:hover {
+  text-decoration: underline;
+} 
+.enquiry-link {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.enquiry-link:hover {
+  background-color: #0056b3;
+}
+
+.section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.section ul li {
+  padding-left: 20px;
+  position: relative;
+}
+
+.section ul li:before {
+  content: "\2713";
+  color: green;
+  font-size: 1.2em;
+  position: absolute;
+  left: 0;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.main img {
+  max-width: 100%;
+  height: auto;
+}
+
+.details {
+  margin-top: 10px;
+}
+
+.location {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.location img {
+  width: 20px;
+  height: auto;
+  margin-right: 5px;
+}
+.timing-container,
+.fees-container {
+  margin-bottom: 20px;
+  border: 1px solid #ccc; /* Ensures visible border */
+  border-radius: 8px;
+}
+
+.timing,
+.fees {
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.timing h3,
+.fees h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.timing p,
+.fees p {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.timing p:last-child,
+.fees p:last-child {
+  margin-bottom: 0;
+}
+
+.timing-container {
+  margin-right: 20px;
+}
+
+.fees-container {
+  margin-left: 20px;
+}
+.whatsapp-button {
+  background-color: #1ea21e;  /* WhatsApp green color */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  display: inline-block;  /* Ensures button stays in-line with other content */
+}
+
+.contact-button {
+  background-color: #2f70d0;  /* Blue for contact */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 15px;
+  margin-top: 15px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  display: inline-block;  /* Same as WhatsApp button */
+}
+
+.whatsapp-button:hover {
+  background-color: darkgreen;  /* Darker green on hover */
+  transform: translateY(-3px);  /* Lift button slightly on hover */
+}
+
+.contact-button:hover {
+  background-color: darkblue;  /* Darker blue on hover */
+  transform: translateY(-3px);  /* Lift button slightly on hover */
+}
+.timing p {
+  color: gray;
+}
+
+.timing h3 {
+  color: red;
+}
+
+.fees p {
+  color: gray;
+}
+
+.fees h3 {
+  color: green;
+}
+
+  @media (max-width: 768px) {
+    .upload-label {
+        padding: 8px 16px;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .upload-label {
+        padding: 6px 12px;
+    }
+  }
+  
+  @media only screen and (min-width: 768px) {
+    .image-container img {
+        width: 100%;
+        max-width: 335px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        display: block;
+        margin: 0 10px;
+    }
+  }
+  
+  
+  @media only screen and (min-width: 768px) {
+    .side-container {
+      flex-direction: row; /* Change to row for desktop view */
+    }
+  }
+  @media only screen and (min-width: 768px) {
+    .additional-details a {
+        width: 46%;
+    }
+  }
+  
+  @media only screen and (min-width: 768px) {
+    .main {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+        width: 96%;
+        margin-left: 28px;
+    }
+  
+    .main img {
+        max-width: 50%;
+        margin-right: 20px;
+    }
+  
+    .details {
+        margin-top: 0;
+        padding: 20px;
+    }
+  
+    .location {
+        margin-top: 10px;
+    }
+  }
+  
+  @media only screen and (min-width: 1024px) {
+    .main img {
+        max-width: 100%;
+        margin-right: 0;
+    }
+  }
+  
+  .sections-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  @media only screen and (min-width: 768px) {
+  }
+  
+  @media only screen and (min-width: 1024px) {
+    
+  }
+  
+  .sub-container {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  @media only screen and (min-width: 768px) {
+    .sub-container {
+        flex-direction: row;
+    }
+  }
+  
+
+@media only screen and (max-width: 768px) {
+  .timing-container,
+  .fees-container {
+    width: 100%; 
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .sub-container {
+    flex-direction: column;
+  }
+}
+
+/* Desktop View: Place timing and fees side by side */
+@media only screen and (min-width: 768px) {
+  .sub-container {
+    display: flex;
+    flex-direction: row; 
+  }
+
+  .timing-container,
+  .fees-container {
+    width: 50%; 
+    margin-right: 10px; 
+  }
+
+  .fees-container {
+    margin-left: 10px; 
+  }
+}
+
+  @media (max-width: 768px) {
+    .whatsapp-button,
+    .contact-button {
+      padding: 8px 16px;  
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .whatsapp-button,
+    .contact-button {
+      padding: 6px 12px;  
+      margin-left: 10px;    
+    }
+  }
+ 
+  @media only screen and (min-width: 768px) {
+    .main {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      width: 96%;
+      margin-left: 28px;
+    }
+  
+    .main img {
+      width: 45%; 
+      margin-right: 20px;
+    }
+  
+    .details {
+      margin-top: 0;
+      padding: 20px;
+      flex-grow: 1; 
+    }
+  }
+  
+  @media only screen and (min-width: 1024px) {
+    .main img {
+      width: 40%; 
+    }
+  }
+  

@@ -7,25 +7,22 @@ import { catchError, tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class SchoolService {
-  
+   
   private SchoolUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolSpecialization";
   private headers = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
-
-  private schoolInfoUrl = "https://example-api-url.com/getSchoolInfo?Specialization_id="; // replace with actual API URL
-  private schoolInfoHeaders = new HttpHeaders({
-    'x-api-key': 'your-school-info-api-key', // replace with actual API key
+  private schoolInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolInfo?specialization_id=1";
+  private schoolKey = new HttpHeaders({
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
 
 
 
   private schoolDetailsCache: { [key: number]: any } = {};
-
   constructor(private http: HttpClient) { }
-
   getSchool(): Observable<any> {
     return this.http.get<any>(this.SchoolUrl, { headers: this.headers }).pipe(
       tap((data: any) => {
@@ -37,11 +34,9 @@ export class SchoolService {
       })
     );
   }
-
-  
   getSchoolBySpecialization(specializationId: number): Observable<any> {
     const url = `${this.schoolInfoUrl}${specializationId}`;
-    return this.http.get<any>(url, { headers: this.schoolInfoHeaders }).pipe(
+    return this.http.get<any>(url, { headers: this.schoolKey }).pipe(
       tap(data => console.log('School by specialization:', data)), 
       catchError(error => {
         console.error('Error fetching school by specialization:', error);
@@ -51,11 +46,18 @@ export class SchoolService {
   }
 
 
- 
-
-
-    
   
+
+  getMoreSchool(startIndex: number, limit: number): Observable<any> {
+    const url = `${this.SchoolUrl}?start=${startIndex}&limit=${limit}`;
+    return this.http.get<any>(url, { headers: this.headers }).pipe(
+      tap(data => console.log('More school data:', data)),
+      catchError(error => {
+        console.error('Error fetching more school:', error);
+        return throwError(error);
+      })
+    );
+  }
 }
   
 

@@ -2,7 +2,6 @@ import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@a
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { SchoolService } from '../../service/school.service';
-
 @Component({
   selector: 'app-school-home',
   templateUrl: './school-home.component.html',
@@ -14,21 +13,17 @@ export class SchoolHomeComponent implements OnInit {
   originalSchoolList: any;
   showSearchCategory: boolean = false;
   loading: boolean = true; 
-
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
-
   constructor(
     private schoolService: SchoolService, 
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
-
   ngOnInit(): void {
     this.getSchool();
   }
-
   getSchool(): void {
     const cachedSchool = localStorage.getItem('schoolsData');
     if (cachedSchool) {
@@ -40,7 +35,6 @@ export class SchoolHomeComponent implements OnInit {
       this.fetchSchoolFromServer();
     }
   }
-
   fetchSchoolFromServer(): void {
     this.loading = true; 
     this.cdr.detectChanges();
@@ -63,7 +57,6 @@ export class SchoolHomeComponent implements OnInit {
       }
     );
   }
-
   filterSchool(): void {
     if (this.filterData.searchTerm.trim() !== '') {
       this.schoolList = this.originalSchoolList.filter((school: { name: string }) =>
@@ -76,43 +69,22 @@ export class SchoolHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
-
   onSearchServiceEntered(searchvalue: string): void {
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterSchool();
   }
-
-  loadSchool(Specialization_id: number): void {
-    this.loading = true; // Show spinner
-    this.cdr.detectChanges();
-    this.schoolService.getSchoolBySpecialization(Specialization_id).subscribe(
-      data => {
-        if (data.body && data.body.length > 0) {
-          this.loading = false; // Hide spinner
-          this.cdr.detectChanges();
-          this.router.navigate(['/schoollist', Specialization_id]);
-        } else {
-          this.showErrorDialog('No data found');
-        }
-      },
-      error => {
-        console.error('Error fetching schools by specialization:', error);
-        this.showErrorDialog('Error fetching data');
-      }
-    );
-  }
-
+  loadSchool(specialization_id: number): void {
+      this.router.navigate(['/school-list', specialization_id]); 
+     }
   showErrorDialog(message: string): void {
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
-
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
-
   images: string[] = [
     '../../../../../assets/school img.jpg', 
   ];
