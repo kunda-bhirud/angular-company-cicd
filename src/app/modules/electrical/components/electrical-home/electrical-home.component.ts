@@ -33,11 +33,9 @@ export class ElectricalHomeComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
-
   ngOnInit(): void {
     this.getElectricians();
   }
-
   getElectricians(): void {
     const cachedElectricians = localStorage.getItem('electriciansData');
     if (cachedElectricians) {
@@ -49,7 +47,6 @@ export class ElectricalHomeComponent implements OnInit {
       this.fetchElectriciansFromServer();
     }
   }
-
   fetchElectriciansFromServer(): void {
     this.loading = true;
     this.cdr.detectChanges();
@@ -70,7 +67,6 @@ export class ElectricalHomeComponent implements OnInit {
       }
     );
   }
-
   filterElectricians(): void {
     if (this.filterData.searchTerm.trim() !== '') {
       this.electriciansList = this.originalElectriciansList.filter((electrician: { name: string }) =>
@@ -83,33 +79,17 @@ export class ElectricalHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
-
+  
+  loadElectricians(specialization_id: number): void {
+    this.router.navigate(['/electrical-list', specialization_id]); 
+  }
+  
   onSearchServiceEntered(searchValue: string): void {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterElectricians();
   }
 
-  loadElectricians(specialization_id: number): void {
-    // Check if specialization_id is a valid number before proceeding
-    if (specialization_id) {
-      this.loading = true;
-      this.electricalService.getElectriciansBySpecialization(specialization_id).subscribe(
-        data => {
-          if (data.body && data.body.length > 0) {
-            this.loading = false;
-            this.router.navigate(['/electrical-list', specialization_id]); // Ensure navigation is correct
-          } else {
-            this.showErrorDialog('No data found');
-          }
-        },
-        error => {
-          this.showErrorDialog('Error fetching data');
-        }
-      );
-    } else {
-      console.error('Specialization ID is undefined or invalid');
-    }
-  }
+ 
 
   showErrorDialog(message: string): void {
     this.loading = false;

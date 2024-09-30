@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { electricalService } from '../../services/electrical.service'; // Update the service import
+import { ElectricalService } from '../../services/electrical.service'; // Update the service import
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -43,7 +43,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private electricalService: electricalService, // Update the service
+    private electricalService: ElectricalService, // Update the service
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
@@ -65,7 +65,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
       this.nextImage();
     }, 3000);
 
-    window.addEventListener('scroll', this.scrollHandler.bind(this));
+    // window.addEventListener('scroll', this.scrollHandler.bind(this));
   }
  
   getElectricals(): void {
@@ -134,7 +134,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
     if (this.routeSubscription) {
       this.routeSubscription.unsubscribe();
     }
-    window.removeEventListener('scroll', this.scrollHandler.bind(this));
+    // window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
   goToImage(index: number) {
@@ -165,21 +165,21 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
     }
   }
 
-  scrollHandler(): void {
-    const scrollThreshold = 100;
-    const scrollPosition = window.pageYOffset + window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
+  // scrollHandler(): void {
+  //   const scrollThreshold = 100;
+  //   const scrollPosition = window.pageYOffset + window.innerHeight;
+  //   const documentHeight = document.documentElement.scrollHeight;
   
-    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.loading = true; 
-      this.loadPage(this.currentPage);
+  //   if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
+  //     this.currentPage++;
+  //     this.loading = true; 
+  //     this.loadPage(this.currentPage);
   
-      setTimeout(() => {
-        this.loading = false; 
-      }, 1000); 
-    }
-  }
+  //     setTimeout(() => {
+  //       this.loading = false; 
+  //     }, 1000); 
+  //   }
+  // }
 
   openWhatsAppChat(whatsappNumber: string): void {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
@@ -222,7 +222,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
   }
   
   navigateToElectricalList(specializationId: number): void {
-    this.router.navigate(['/electrical', specializationId]);
+    this.router.navigate(['/electrical-details', specializationId]);
   }
 
 }
