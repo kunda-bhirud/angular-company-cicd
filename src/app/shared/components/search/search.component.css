@@ -7,12 +7,10 @@
   padding: 1.3rem 0px;
   gap: 10px;
 }
-
 .search-bar {
   width: 38%;
   position: relative;
 }
-
 .search-bar input {
   width: 100%;
   padding: 15px;
@@ -22,11 +20,9 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s ease;
 }
-
 .location {
   position: relative;
 }
-
 .location button {
   padding: 15px;
   border: 1px solid #ccc;
@@ -36,20 +32,16 @@
   text-align: left;
   width: 15rem;
 }
-
 .location button:hover {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
-
 .location button:focus {
   outline: none;
 }
-
 .search-bar input:hover,
 .location input:hover {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
-
 .location input,
 .search-bar input {
   width: 100%;
@@ -59,7 +51,6 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s ease;
 }
-
 .search-icons {
   position: absolute;
   top: 50%;
@@ -70,11 +61,9 @@
 .search-icons .iconName{
   margin-right: 20px;
 }
-
 .search-icons i {
   margin-right: 3vh;
 }
-
 
 .autocomplete {
   position: absolute;
@@ -88,21 +77,17 @@
   width: auto;
   z-index: 1;
 }
-
 .autocomplete li {
   padding: 8px 16px;
   cursor: pointer;
 }
-
 .autocomplete li:hover {
   background-color: #f0f0f0;
 }
-
 .active {
   color: red;
   animation: pulse 1s infinite alternate;
 }
-
 @keyframes pulse {
   from {
     transform: scale(1);
@@ -111,13 +96,11 @@
     transform: scale(1.2);
   }
 }
-
 @media (min-width: 1025px) {
   .search-bar input {
     padding: 15px; 
   }
 }
-
 @media (min-width: 768px) and (max-width: 1024px) {
   .search-bar {
     width: calc(80% - 40px); 
@@ -129,27 +112,22 @@
     font-size: 14px;
   }
 }
-
 @media (max-width: 767px) {
   .combined-search {
     width: 100%;
     flex-direction: row;
     gap: 5px; 
   }
-
   .search-bar, .location {
     width: 47%; 
   }
-
   .location button {
     width: 100%; 
     padding: 12px; 
   }
-
   .search-icons {
     right: -6px;
   }
-
   .location input,
   .search-bar input,
   .location button,
