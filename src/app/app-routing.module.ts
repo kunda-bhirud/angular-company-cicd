@@ -37,7 +37,11 @@ const routes: Routes = [
   {
   path: 'school',
   loadChildren: () => import('./modules/school/school.module').then(m => m.SchoolModule)
-},
+}, 
+ {
+  path: 'studio',
+  loadChildren: () => import('./modules/studio/studio.module').then(m => m.StudioModule)
+  },
   {
     path: 'add-business',
     component: AddBusinessComponent
