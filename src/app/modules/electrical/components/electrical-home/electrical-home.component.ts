@@ -5,7 +5,7 @@ import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@a
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
-import { electricalService } from '../../services/electrical.service';
+import { ElectricalService } from '../../services/electrical.service';
 
 @Component({
   selector: 'app-electrical-home',
@@ -24,7 +24,7 @@ export class ElectricalHomeComponent implements OnInit {
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
   constructor(
-    private electricalService: electricalService,
+    private electricalService: ElectricalService,
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
@@ -75,13 +75,38 @@ export class ElectricalHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
+  loadElectricians(Specialization_id: number): void {
+    this.loading = true; // Show spinner
+    this.cdr.detectChanges();
+    this.electricalService.getElectricalBySpecialization(Specialization_id).subscribe(
+      data => {
+        if (data.body && data.body.length > 0) {
+          this.loading = false; // Hide spinner
+          this.cdr.detectChanges();
+          this.router.navigate(['/electrical-list', Specialization_id]);
+        } else {
+          this.showErrorDialog('No data found');
+        }
+      },
+      error => {
+        console.error('Error fetching electrician by specialization:', error);
+        this.showErrorDialog('Error fetching data');
+        
+      }
+    );
+  }
+  
+  // loadElectricians(specialization_id: number): void {
+  //   this.router.navigate(['/electrical-list', specialization_id]); 
+  // }
+  
   onSearchServiceEntered(searchValue: string): void {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterElectricians();
   }
-  loadElectricians(specialization_id: number): void {
-   this.router.navigate(['/electrical-list', specialization_id]); 
-  }
+
+ 
+
   showErrorDialog(message: string): void {
     this.loading = false;
     this.cdr.detectChanges();

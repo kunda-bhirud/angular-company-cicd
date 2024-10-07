@@ -5,18 +5,24 @@ import { catchError, tap } from 'rxjs/operators';
 @Injectable({
   providedIn: 'root'
 })
-export class electricalService {
+export class ElectricalService {
   
-  
-  private electricalInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsInfo?specialization_id=1&sub_specialization_id=5";
-  private electricalInfokey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
-  });
   private electriciansUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsSpecialization";
   private headers = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
+  private electricalInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsInfo?specialization_id=1&sub_specialization_id=5";
+  private electricalInfokey = new HttpHeaders({
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+  });
+  private elctricianDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsDetails?id=11";
+  private elctricianDetailskey = new HttpHeaders({
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+  });
+  
+ 
+  private electricalCache: { [key: string]: any } = {}; // Cache for electrical details
   
   constructor(private http: HttpClient) {}
  
@@ -29,6 +35,9 @@ export class electricalService {
       })
     );
   }
+
+  
+  // Method to fetch electrical information by specialization and subspecialization IDs
   getElectricalBySpecialization(specialization_id: number): Observable<any> {
     const url = `${this.electricalInfoUrl}${specialization_id}`;
     return this.http.get<any>(url, { headers: this.electricalInfokey }).pipe(
@@ -39,4 +48,27 @@ export class electricalService {
       })
     );
   }
+  
+ 
+
+// Method to fetch electrician details by ID
+getElectricianDetails(electricianDetailsId: number): Observable<any> {
+  // Check if the details are already cached
+  if (this.electricalCache[electricianDetailsId]) {
+    return of(this.electricalCache[electricianDetailsId]);
   }
+
+  // Form the URL with the electricianDetailsId
+  const url = `${this.elctricianDetailsUrl}?id=${electricianDetailsId}`; // Use query parameter
+  return this.http.get<any>(url, { headers: this.elctricianDetailskey }).pipe(
+    tap(data => {
+      this.electricalCache[electricianDetailsId] = data; // Cache the data
+    }),
+    catchError(error => {
+      console.error('Error fetching electrician details:', error);
+      return throwError(error);
+    })
+  );
+}
+
+}

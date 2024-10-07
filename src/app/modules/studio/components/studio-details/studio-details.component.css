@@ -21,7 +21,7 @@
 
   .sub, .sub-1 {
     display: flex;
-    gap: 20px;
+    gap: 10px;
   }
   .section p {
     font-weight: bold;
@@ -505,4 +505,21 @@
     background-color: darkblue;
     transform: translateY(-3px);
   }
-  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

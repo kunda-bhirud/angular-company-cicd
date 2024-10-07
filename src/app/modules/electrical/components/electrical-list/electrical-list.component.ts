@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { electricalService } from '../../services/electrical.service'; // Update the service import
+import { ElectricalService } from '../../services/electrical.service'; // Update the service import
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -22,13 +22,13 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10; // Number of items to load per page
-  totalPages = 3; // Total number of pages based on data length
+  totalPages = 2; // Total number of pages based on data length
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
-    { url: 'https://img.freepik.com/premium-photo/electrical-image1.jpg' },
-    { url: 'https://img.freepik.com/premium-photo/electrical-image2.jpg' },
-    { url: 'https://img.freepik.com/premium-photo/electrical-image3.jpg' }
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
   currentIndex = 0;
   autoSwipeInterval: any;
@@ -37,7 +37,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private electricalService: electricalService, // Update the service
+    private electricalService: ElectricalService, // Update the service
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
@@ -54,7 +54,8 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
-    window.addEventListener('scroll', this.scrollHandler.bind(this));
+
+   
   }
   getElectricalCategory(categoryId: number): void {
     this.loading = true;
@@ -84,90 +85,106 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
       );
     }
   }
-    
-    ngOnDestroy(): void {
-      if (this.autoSwipeInterval) {
-        clearInterval(this.autoSwipeInterval);
-      }
-      if (this.routeSubscription) {
-        this.routeSubscription.unsubscribe();
-      }
-      window.removeEventListener('scroll', this.scrollHandler.bind(this));
+  
+ 
+  
+  ngOnDestroy(): void {
+    if (this.autoSwipeInterval) {
+      clearInterval(this.autoSwipeInterval);
     }
-    goToImage(index: number) {
-      this.currentIndex = index;
+    if (this.routeSubscription) {
+      this.routeSubscription.unsubscribe();
     }
-    nextImage() {
-      this.currentIndex = (this.currentIndex + 1) % this.images.length;
-    }
-    prevImage() {
-      this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-    }
-    loadPage(page: number): void {
-      if (page <= this.totalPages && !this.loadedPages.has(page)) {
-        const startIndex = (page - 1) * this.pageSize;
-        const endIndex = Math.min(page * this.pageSize, this.electricalList.length);
-        const pageData = this.electricalList.slice(startIndex, endIndex);
-        
-        if (page === 1) {
-          this.displayedElectricalList = pageData;
-        } else {
-          this.displayedElectricalList = [...this.displayedElectricalList, ...pageData];
-        }
-    
-        this.loadedPages.add(page);
-      }
-    }
-    scrollHandler(): void {
-      const scrollThreshold = 100;
-      const scrollPosition = window.pageYOffset + window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-    
-      if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
-        this.currentPage++;
-        this.loading = true; 
-        this.loadPage(this.currentPage);
-    
-        setTimeout(() => {
-          this.loading = false; 
-        }, 1000); 
-      }
-    }
-    openWhatsAppChat(whatsappNumber: string): void {
-      const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
-      window.open(whatsappUrl, '_blank');
-    }
-    makePhoneCall(contactNumber: string): void {
-      const phoneUrl = `tel:${contactNumber}`; // Update the URL
-      window.location.href = phoneUrl;
-    }
-    showErrorDialog(errorMessage: string): void {
-      this.dialog.open(this.errorDialog, {
-        data: { message: errorMessage },
-      });
-    }
-    closeErrorDialog(): void {
-      this.dialog.closeAll();
-    }
-    isWeekday(day: string): boolean {
-      const date = new Date();
-      const dayOfWeek = date.getDay();
-      const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const today = daysOfWeek[dayOfWeek];
-      return today !== 'Sunday';
-    }
-    onGetDirection(address: string): void {
-      this.router.navigate(['/map-view'], { queryParams: { address } });
-    }
-    onMouseOver() {
-      this.isShaking = true;
-    }
-    onMouseOut() {
-      this.isShaking = false;
-    }
-    
-    navigateToElectricalList(id: number): void {
-      this.router.navigate(['/electrical-details', id]);
-    }
-    
+    window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
+
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+  }
+
+  loadPage(page: number): void {
+    if (page <= this.totalPages && !this.loadedPages.has(page)) {
+      const startIndex = (page - 1) * this.pageSize;
+      const endIndex = Math.min(page * this.pageSize, this.electricalList.length);
+      const pageData = this.electricalList.slice(startIndex, endIndex);
+      
+      if (page === 1) {
+        this.displayedElectricalList = pageData;
+      } else {
+        this.displayedElectricalList = [...this.displayedElectricalList, ...pageData];
+      }
+  
+      this.loadedPages.add(page);
+    }
+  }
+
+  scrollHandler(): void {
+    const scrollThreshold = 100;
+    const scrollPosition = window.pageYOffset + window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+  
+    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.loading = true; 
+      this.loadPage(this.currentPage);
+  
+      setTimeout(() => {
+        this.loading = false; 
+      }, 1000); 
+    }
+  }
+
+  openWhatsAppChat(whatsappNumber: string): void {
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
+    window.open(whatsappUrl, '_blank');
+  }
+
+  makePhoneCall(contactNumber: string): void {
+    const phoneUrl = `tel:${contactNumber}`; // Update the URL
+    window.location.href = phoneUrl;
+  }
+
+  showErrorDialog(errorMessage: string): void {
+    this.dialog.open(this.errorDialog, {
+      data: { message: errorMessage },
+    });
+  }
+
+  closeErrorDialog(): void {
+    this.dialog.closeAll();
+  }
+
+  isWeekday(day: string): boolean {
+    const date = new Date();
+    const dayOfWeek = date.getDay();
+    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const today = daysOfWeek[dayOfWeek];
+    return today !== 'Sunday';
+  }
+
+  onGetDirection(address: string): void {
+    this.router.navigate(['/map-view'], { queryParams: { address } });
+  }
+
+  onMouseOver() {
+    this.isShaking = true;
+  }
+
+  onMouseOut() {
+    this.isShaking = false;
+  }
+  
+  navigateToElectricalList(specializationId: number): void {
+    this.router.navigate(['/electrical-details', specializationId]);
+    this.loading = true;
+  }
+ 
+}

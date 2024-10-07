@@ -5,7 +5,6 @@ import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
-
 @Component({
   selector: 'app-school-list',
   standalone: true,
@@ -13,6 +12,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './school-list.component.html',
   styleUrl: './school-list.component.css'
 })
+
 export class SchoolListComponent implements OnInit, OnDestroy {
   schoolList: any[] = [];
   displayedSchoolList: any[] = [];
@@ -38,7 +38,6 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   autoSwipeInterval: any;
   loadedPages: Set<number> = new Set();
-
   specializationId: number = 1;
   
   constructor(
@@ -48,86 +47,30 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
-
+  
   ngOnInit(): void {
-    this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.schoolId = params.get('specializationId');
-      this.currentPage = 1;
-      this.schoolList = [];
-      this.loadedPages.clear();
-      if (this.schoolId) {
-        this.getSpecialization(parseInt(this.schoolId));
-      } else {
-        this.getSchools();
+   this.loadSchoolInfo(1);
+  }
+
+  loadSchoolInfo(specializationId: number): void {
+    this.loading = true; // Start loading spinner
+    this.schoolService.getSchoolInfo(specializationId).subscribe(
+      (response: any) => {
+        console.log('School Information:', response);
+        this.schoolList = response.body || response;
+        this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); // Load initial data
+        this.loading = false; // Stop loading spinner
+        this.dataLoaded = true; // Mark data as loaded
+      },
+      (error) => {
+        console.error('Error fetching school information:', error);
+        this.errorMessage = 'Error loading school data';
+        this.loading = false; // Stop loading spinner on error
+        this.showErrorDialog(this.errorMessage); // Show error dialog
       }
-    });
-
-    this.autoSwipeInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-
-    window.addEventListener('scroll', this.scrollHandler.bind(this));
+    );
   }
-
-  getSchools(): void {
-    this.loading = true;
-    const cachedData = localStorage.getItem('schoolList');
-    if (cachedData) {
-      this.schoolList = JSON.parse(cachedData);
-      this.loading = false;
-      this.dataLoaded = true;
-      this.loadPage(1);
-    } else {
-      this.schoolService.getSchool().subscribe(
-        (data) => {
-          this.schoolList = data;
-          localStorage.setItem('schoolList', JSON.stringify(this.schoolList));
-          this.loading = false;
-          this.dataLoaded = true;
-          this.loadPage(1);
-        },
-        (error) => {
-          console.error('Error fetching schools:', error);
-          this.errorMessage = 'Error fetching schools. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
-      );
-    }
-  }
-
-  getSpecialization(specializationId: number): void {
-    this.loading = true;
-    const cachedSpecializationId = localStorage.getItem('specializationId');
-    const cachedData = localStorage.getItem('schoolList');
-
-    if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
-      this.schoolList = JSON.parse(cachedData);
-      this.loading = false;
-      this.dataLoaded = true;
-      this.loadPage(1);
-    } else {
-      this.schoolService.getSchoolBySpecialization(specializationId).subscribe(
-       
-        (data) => {
-          this.schoolList = data.body;
-          console.log('schoollistdatafetch');
-          localStorage.setItem('schoolList', JSON.stringify(this.schoolList));
-          localStorage.setItem('specializationId', specializationId.toString());
-          this.loading = false;
-          this.dataLoaded = true;
-          this.loadPage(1);
-        },
-        (error) => {
-          console.error('Error fetching schools by specialization:', error);
-          this.errorMessage = 'Error fetching schools by specialization. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
-      );
-    }
-  }
-
+  
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
@@ -137,25 +80,22 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     }
     window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
-
   goToImage(index: number) {
     this.currentIndex = index;
   }
-
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
-
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
-
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
+      this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.schoolList.length);
       const pageData = this.schoolList.slice(startIndex, endIndex);
-      
+  
       if (page === 1) {
         this.displayedSchoolList = pageData;
       } else {
@@ -163,6 +103,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
       }
   
       this.loadedPages.add(page);
+      this.loading = false; // Stop spinner when page load is complete
     }
   }
   
@@ -181,27 +122,22 @@ export class SchoolListComponent implements OnInit, OnDestroy {
       }, 1000); 
     }
   }
-
   openWhatsAppChat(whatsappNumber: string): void {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
-
   makePhoneCall(contactNumber: string): void {
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
-
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
-
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
-
   isWeekday(day: string): boolean {
     const date = new Date();
     const dayOfWeek = date.getDay();
@@ -209,21 +145,25 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
-
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
-
   onMouseOver() {
     this.isShaking = true;
   }
-
   onMouseOut() {
     this.isShaking = false;
   }
   navigateToSchool(specializationId: number) {
     this.router.navigate(['/school', specializationId]);
   }
+  truncateAddress(address: string, wordLimit: number): string {
+    const words = address.split(' ');
+    if (words.length > wordLimit) {
+      return words.slice(0, wordLimit).join(' ') + '...';
+    }
+    return address;
+  }
   
-
+  
 }

@@ -15,8 +15,8 @@
   <div class="main">
     <img src="https://images.squarespace-cdn.com/content/v1/5b6a682125bf02f85e285689/1546478840771-HG0TE1RQUIZGUHHY2TKW/edited.jpg" alt="">
     <div class="details">
-      <h3>{{ hospitalDetails[0]?.name }}</h3>
-      <span>Opens {{ hospitalDetails[0]?.another_opening_time }} to {{ hospitalDetails[0]?.another_closing_time }}</span><br>
+      <h3>{{ studioDetails[0]?.name }}</h3>
+      <span>Opens {{ studioDetails[0]?.another_opening_time }} to {{ studioDetails[0]?.another_closing_time }}</span><br>
       <span>Closing Day: Sunday</span>
       <div class="location">
         <i class="fa-solid fa-location-dot"></i>
@@ -41,8 +41,8 @@
 
     <div class="additional-details">
       <h4>Email</h4>
-      <p>{{ hospitalDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ hospitalDetails[0]?.gmail }}" class="enquiry-link">
+      <p>{{ studioDetails[0]?.gmail }}</p>
+      <a href="mailto:{{ studioDetails[0]?.gmail }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
       </a>
     </div>
@@ -51,63 +51,54 @@
   <div class="container-details">
     <div class="sub-container">
       <div class="timing">
-        <h3>Timing</h3>
-        <p>Opening Time: {{ hospitalDetails[0]?.another_opening_time }}</p>
-        <p>Closing Time: {{ hospitalDetails[0]?.another_closing_time }}</p>
+        <h3>Event Information</h3>
+        <p>Event: {{ studioDetails[0]?.event }}</p>
+        <p>Advertising: {{ studioDetails[0]?.advertising }}</p>
       </div>
-
+  
       <div class="fees">
-        <h3>Fees</h3>
-        <p>One click: {{ hospitalDetails[0]?.first_visiting_fees }}</p>
-        <p>Second Visiting Fees: {{ hospitalDetails[0]?.second_visiting_fees }}</p>
+        <h3>Offered Services</h3>
+        <p>Services: {{ studioDetails[0]?.offered_services }}</p>
+        <p>Website: <a href="{{ studioDetails[0]?.studio_website }}" target="_blank">{{ studioDetails[0]?.studio_website }}</a></p>
       </div>
     </div>
-
+  
     <h4>Quick Information</h4>
     <div class="sections-container">
       <div class="sub">
         <div class="section">
           <p>Offered Services:</p>
           <ul>
-            <li *ngFor="let service of parseServices(hospitalDetails[0]?.offered_services)">{{ service }}</li>
+            <li *ngFor="let service of parseServices(studioDetails[0]?.offered_services)">{{ service }}</li>
           </ul>
         </div>
-
+  
         <div class="section">
-          <p>Facilities:</p>
+          <p>Events:</p>
           <ul>
-            <li *ngFor="let facility of parseServices(hospitalDetails[0]?.facilities)">{{ facility }}</li>
+            <li *ngFor="let event of parseServices(studioDetails[0]?.event)">{{ event }}</li>
           </ul>
         </div>
       </div>
     </div>
-
-
-      
-
-     
-
+  
     <div class="sub-1">
       <div class="section">
-        <p>Treatments:</p>
-        <ul>
-          <li *ngFor="let treatment of parseServices(hospitalDetails[0]?.treatments)">{{ treatment }}</li>
-        </ul>
+        <p>Studio ID:</p>
+        <p>{{ studioDetails[0]?.studio_details_id }}</p>
       </div>
-
+  
       <div class="section">
-        <p>Surgeries:</p>
-        <ul>
-          <li *ngFor="let surgery of parseServices(hospitalDetails[0]?.surgeries)">{{ surgery }}</li>
-        </ul>
+        <p>Studio Website:</p>
+        <p><a href="{{ studioDetails[0]?.studio_website }}" target="_blank">{{ studioDetails[0]?.studio_website }}</a></p>
       </div>
     </div>
-
+  
     <div class="soide">
       <p>Modes of Payment:</p>
       <ul>
-        <li *ngFor="let payment of parseServices(hospitalDetails[0]?.mode_of_payment)">{{ payment }}</li>
+        <li *ngFor="let payment of parseServices(studioDetails[0]?.mode_of_payment)">{{ payment }}</li>
       </ul>
     </div>
   </div>
-</div>
+  

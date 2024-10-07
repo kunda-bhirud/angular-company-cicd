@@ -1,17 +1,17 @@
-<!-- school-list.component.html -->
-<div class="schoolHome" *ngIf="displayedSchoolList && displayedSchoolList.length">
+<div class="electricalHome" *ngIf="displayedSchoolList && displayedSchoolList.length"></div>
   <div class="row">
-    <div class="col-md-6" *ngFor="let school of displayedSchoolList">
-      <div class="school-item" (click)="navigateToSchool(school.id)">
+    <div class="col-md-6" *ngFor="let school of schoolList">
+      <div class="electrical-item" (click)="navigateToSchool(12)">
         <div class="carousel-container">
           <div class="carousel-images">
+            
             <img
               class="carousel-slide-container"
               *ngFor="let image of [school.image1, school.image2, school.image3]; let j = index"
               [src]="image"
               [class.active]="j === currentIndex"
               class="carousel-slide"
-              alt="School Image"
+              alt="{{ school.school_name }}"
             />
           </div>
           <div class="carousel-dots">
@@ -23,54 +23,63 @@
             ></span>
           </div>
         </div>
-
-        <div class="school-details">
-          <div class="institution-school-name">
+  
+        <div class="electrical-details">
+          <div class="electrical-name">
             <h4>{{ school.school_name }}</h4>
-            <h6>Established in: {{ school.year_of_establishment }}</h6>
-          </div>
-
-          <div class="timing-details">
-            <p>
-              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-              Opens At:&nbsp;<span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ school.opening_time }}</span>
-              &nbsp;&nbsp;Closes At:&nbsp;&nbsp;<span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ school.closing_time }}</span>
+            
+           </div>
+  
+          <div class="qualification-timing">
+            <p class="Education-details">
+              <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+              <span class="electrical-experience">Established in: &nbsp;{{ school.year_of_establishment }}&nbsp;</span>
             </p>
-            <p *ngIf="school.closing_day">
+            
+
+            
+            <p class="timing-details">
+              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+              <span class="timing">Opens At:&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ school.opening_time }}</span>
+              <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ school.closing_time }}</span>
+            </p>
+            <p *ngIf="isWeekday(school.closing_day)" class="closing-day">
               <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
               Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ school.closing_day }}</span>
             </p>
             <p>
               <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-              Curriculum: {{ school.curriculum }}
+              <span class="timing">Curriculum: {{ school.curriculum }}</span> 
             </p>
           </div>
-
+          
           <div class="address-details">
             <address>
-              <img src="../../../../assets/location2.png" alt="Location Icon" class="icon-image" />&nbsp;
-              {{ school.address }}
+              <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;
+              {{ truncateAddress(school.address, 5) }}
             </address>
           </div>
-
-          <button class="whatsapp-button" *ngIf="school.whatsapp_number" (click)="openWhatsAppChat(school.whatsapp_number)">
+          
+          
+          <button class="whatsapp-button" (click)="openWhatsAppChat(school.whatsapp_number)">
             <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
           </button>
-          <button class="contact-button" *ngIf="school.contact_number1" (click)="makePhoneCall(school.contact_number1)">
+          <button class="contact-button" (click)="makePhoneCall(school.contact_number1)">
             <i class="fa-solid fa-phone"></i>&nbsp; Contact
           </button>
-          <button class="location-button" (click)="onGetDirection(school.address)">
+          <button mat-raised-button class="location-button" (click)="onGetDirection(school.address)">
             <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
           </button>
+        
         </div>
       </div>
     </div>
   </div>
-
   <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
   </div>
-
   <ng-template #errorDialog>
     <div class="modal">
       <div class="modal-content">
@@ -79,4 +88,3 @@
       </div>
     </div>
   </ng-template>
-</div>
