@@ -1,0 +1,113 @@
+<div class="container">
+  <div class="image-container">
+    <img src="https://i.pinimg.com/originals/c0/4c/77/c04c77758dcc9836e223da575d6ca68d.jpg" alt="Image 1">
+    <img src="https://editaphotography.in/wp-content/uploads/2020/08/Baby_photo_shoot_baby_boy_Edita_photography_005.jpg" alt="Image 2">
+    <img src="https://www.photojaanic.com/blog/wp-content/uploads/sites/2/2017/08/inspiring-indian-photography-communities.jpg" alt="Image 3">
+    <img src="https://www.myweddingentrance.com/wp-content/uploads/2018/10/shutterstock_765194452.jpg" alt="Image 4">
+    <div class="more-photo-upload">
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
+      <label for="morePhotoUpload" class="upload-label">
+        <i class="fas fa-upload"></i> Upload More Photos
+      </label>
+    </div>
+  </div>
+
+  <div class="main">
+    <img src="https://images.squarespace-cdn.com/content/v1/5b6a682125bf02f85e285689/1546478840771-HG0TE1RQUIZGUHHY2TKW/edited.jpg" alt="">
+    <div class="details">
+      <h3>{{ hospitalDetails[0]?.name }}</h3>
+      <span>Opens {{ hospitalDetails[0]?.another_opening_time }} to {{ hospitalDetails[0]?.another_closing_time }}</span><br>
+      <span>Closing Day: Sunday</span>
+      <div class="location">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>123 Street Name, City, Country</span>
+      </div>
+      <button class="whatsapp-button"> <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+      <button class="contact-button"> <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+    </div>
+  </div>
+
+  <div class="side-container">
+    <div class="address">
+      <h4>Address</h4>
+      <p>Shree Photo Studio</p>
+      <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
+      <p>jalgone- 400062 (Opposite Lane Of Shabri Restaurant)</p>
+      <div class="direction-mode">
+        <p class="left">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank"> <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+      </div>
+    </div>
+
+    <div class="additional-details">
+      <h4>Email</h4>
+      <p>{{ hospitalDetails[0]?.gmail }}</p>
+      <a href="mailto:{{ hospitalDetails[0]?.gmail }}" class="enquiry-link">
+        <i class="fas fa-envelope"></i> Send Enquiry by Email
+      </a>
+    </div>
+  </div>
+
+  <div class="container-details">
+    <div class="sub-container">
+      <div class="timing">
+        <h3>Timing</h3>
+        <p>Opening Time: {{ hospitalDetails[0]?.another_opening_time }}</p>
+        <p>Closing Time: {{ hospitalDetails[0]?.another_closing_time }}</p>
+      </div>
+
+      <div class="fees">
+        <h3>Fees</h3>
+        <p>One click: {{ hospitalDetails[0]?.first_visiting_fees }}</p>
+        <p>Second Visiting Fees: {{ hospitalDetails[0]?.second_visiting_fees }}</p>
+      </div>
+    </div>
+
+    <h4>Quick Information</h4>
+    <div class="sections-container">
+      <div class="sub">
+        <div class="section">
+          <p>Offered Services:</p>
+          <ul>
+            <li *ngFor="let service of parseServices(hospitalDetails[0]?.offered_services)">{{ service }}</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <p>Facilities:</p>
+          <ul>
+            <li *ngFor="let facility of parseServices(hospitalDetails[0]?.facilities)">{{ facility }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+      
+
+     
+
+    <div class="sub-1">
+      <div class="section">
+        <p>Treatments:</p>
+        <ul>
+          <li *ngFor="let treatment of parseServices(hospitalDetails[0]?.treatments)">{{ treatment }}</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <p>Surgeries:</p>
+        <ul>
+          <li *ngFor="let surgery of parseServices(hospitalDetails[0]?.surgeries)">{{ surgery }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="soide">
+      <p>Modes of Payment:</p>
+      <ul>
+        <li *ngFor="let payment of parseServices(hospitalDetails[0]?.mode_of_payment)">{{ payment }}</li>
+      </ul>
+    </div>
+  </div>
+</div>
