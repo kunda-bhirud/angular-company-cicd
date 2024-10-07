@@ -8,13 +8,21 @@ import { StudioDetailsComponent } from './components/studio-details/studio-detai
 
 
 @NgModule({
-  declarations: [],
+  declarations: [
+    StudioDetailsComponent 
+  ],
   imports: [
     CommonModule,
     StudioRoutingModule,
     StudioHomeComponent,
-    StudioListComponent,
-    StudioDetailsComponent
+    StudioListComponent
+  ],
+
+  exports: [
+    StudioDetailsComponent  // Export if you need to use it outside this module
   ]
+
+
+
 })
 export class StudioModule { }
