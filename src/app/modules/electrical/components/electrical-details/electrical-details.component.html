@@ -6,13 +6,20 @@
     <img src="https://expresselectricalservices.com/wp-content/uploads/2021/10/How-to-Make-Electrical-Plan.jpeg" alt="Image 3">
     <img src="https://images.edrawmax.com/images/knowledge/electrical-plan/light-bulb.jpg" alt="Image 4">
     <div class="more-photo-upload">
-      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
         <i class="fas fa-upload"></i> Upload More Photos </label>
     </div>
-    
+
+    <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+      
+      <div class="image-list">
+        <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+      </div>
+    </div>
   </div>
-  
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}
+  </div> <!-- Success message -->
   <div class="main">
     <img src="https://img.freepik.com/free-photo/male-electrician-works-switchboard-with-electrical-connecting-cable_169016-15207.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" alt="">
     <div class="details">

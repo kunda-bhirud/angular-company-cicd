@@ -16,6 +16,7 @@ export class ElectricalService {
   private electricalInfokey = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
+  
   private elctricianDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsDetails?id=11";
   private elctricianDetailskey = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',

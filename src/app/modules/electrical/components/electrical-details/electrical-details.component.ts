@@ -19,6 +19,9 @@ export class ElectricalDetailsComponent implements OnInit {
   dialog: any;
   loading: boolean = true;
 
+  uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
+  successMessage: string = ''; // Message to display upon successful upload
+
   constructor(private route: ActivatedRoute, private electricalService: ElectricalService) {}
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
@@ -56,5 +59,23 @@ export class ElectricalDetailsComponent implements OnInit {
 
   closeErrorDialog(): void {
     this.dialog.closeAll();
+  }
+   // This method handles the file input change event
+   onFileChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files) {
+      const files = Array.from(input.files);
+      this.uploadedImages = []; // Clear the array for new uploads
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e: any) => {
+          this.uploadedImages.push(e.target.result); // Add the uploaded image URL to the array
+          this.successMessage = 'Photo uploaded successfully!'; // Set success message
+        };
+        reader.readAsDataURL(file); // Convert the file to base64 string
+      });
+    }
   }
 }

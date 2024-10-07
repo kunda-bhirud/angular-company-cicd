@@ -43,6 +43,10 @@ const routes: Routes = [
   loadChildren: () => import('./modules/studio/studio.module').then(m => m.StudioModule)
   },
   {
+    path: 'plywood',
+    loadChildren: () => import('./modules/plywood/plywood.module').then(m => m.PlywoodModule)
+    },
+  {
     path: 'add-business',
     component: AddBusinessComponent
   },

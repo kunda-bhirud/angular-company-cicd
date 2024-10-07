@@ -390,6 +390,8 @@
   .timing-container{
     flex: 1;
     margin-bottom: 20px;
+    margin-left: 10px;
+
   }
   
   .timing {
@@ -601,3 +603,25 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+/*Upload more photos*/
+
+
+.uploaded-images {
+  margin-top: 20px;
+}
+
+.success-message {
+  color: rgb(24, 27, 24);
+  font-weight: bold;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* Space between images */
+}
+
+

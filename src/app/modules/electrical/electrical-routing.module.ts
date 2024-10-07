@@ -18,6 +18,7 @@ const routes: Routes =  [
   path: 'electrical-details/:id', 
   component: ElectricalDetailsComponent
 }
+
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],
