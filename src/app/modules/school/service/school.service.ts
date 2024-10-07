@@ -1,60 +1,56 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of, throwError } from 'rxjs';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class SchoolService {
-   
-  private SchoolUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolSpecialization";
+
+  // API URLs and headers
+  private schoolUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolSpecialization";
+  private schoolDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolDetails";
+  private schoolApiUrl = 'https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolInfo';
   private headers = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm'
   });
 
-  private schoolInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolInfo?specialization_id=1";
-  private schoolKey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
-  });
-  private schoolDetailsUrl = "https://z6ejcqi447.execute-api.us-east-1.amazonaws.com/devStage/getHospitalDetails?id=";
-  private schoolDetailsKey = new HttpHeaders({
-    'x-api-key': 'J84A8nxPTM7KDvLl5vHuwfKFfwBN7R11G7Nlt570',
-  });
-  private schoolDetailsCache: { [key: number]: any } = {};
   constructor(private http: HttpClient) { }
+
+  // Method to fetch school specialization
   getSchool(): Observable<any> {
-    return this.http.get<any>(this.SchoolUrl, { headers: this.headers }).pipe(
+    return this.http.get<any>(this.schoolUrl, { headers: this.headers }).pipe(
       tap((data: any) => {
-        console.log('School data:', data); 
+        console.log('School specialization data:', data);
       }),
       catchError(error => {
-        console.error('Error fetching school:', error);
+        console.error('Error fetching school specialization:', error);
         return throwError(error);
       })
     );
   }
-  getSchoolBySpecialization(specializationId: number): Observable<any> {
-    const url = `${this.schoolInfoUrl}${specializationId}`;
-    return this.http.get<any>(url, { headers: this.schoolKey }).pipe(
-      tap(data => console.log('School by specialization:', data)), 
+
+  // Method to fetch school info by specialization ID
+  getSchoolInfo(specializationId: number): Observable<any> {
+    const params = new HttpParams().set('specialization_id', specializationId.toString());
+    return this.http.get<any>(this.schoolApiUrl, { headers: this.headers, params }).pipe(
+      tap((data: any) => {
+        console.log('School info:', data);
+      }),
       catchError(error => {
-        console.error('Error fetching school by specialization:', error);
+        console.error('Error fetching school info:', error);
         return throwError(error);
       })
     );
   }
-  
+
+  // Method to fetch school details by school ID
   getSchoolDetails(schoolId: number): Observable<any> {
-
-    if (this.schoolDetailsCache[schoolId]) {
-      return of(this.schoolDetailsCache[schoolId]);
-    }
-
-    const url = `${this.schoolDetailsUrl}${schoolId}`;
-    return this.http.get<any>(url, { headers: this.schoolDetailsKey }).pipe(
-      tap(data => {
-        this.schoolDetailsCache[schoolId] = data; 
+    const params = new HttpParams().set('id', schoolId.toString());
+    return this.http.get<any>(this.schoolDetailsUrl, { headers: this.headers, params }).pipe(
+      tap((data: any) => {
+        console.log('School details:', data);
       }),
       catchError(error => {
         console.error('Error fetching school details:', error);
@@ -62,46 +58,4 @@ export class SchoolService {
       })
     );
   }
-
-    // New method to get more schools for pagination
-    getMoreSchool(startIndex: number, limit: number): Observable<any> {
-      const url = `${this.SchoolUrl}?start=${startIndex}&limit=${limit}`;
-      return this.http.get<any>(url, { headers: this.headers }).pipe(
-        tap(data => console.log('More school data:', data)),
-        catchError(error => {
-          console.error('Error fetching more school:', error);
-          return throwError(error);
-        })
-      );
-    }
-
-
-  // private schoolDetailsCache: { [key: number]: any } = {};
-
- 
-    }
-
-  
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+}

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { SchoolService } from '../../service/school.service';  // School service import
-import { ActivatedRoute, Router } from '@angular/router';
+import { SchoolService } from '../../service/school.service';
+import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,37 +8,44 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './school-details.component.html',
-  styleUrl: './school-details.component.css'
+  styleUrls: ['./school-details.component.css']
 })
 export class SchoolDetailsComponent implements OnInit {
-  schoolDetails: any[] = [];  // Renamed to 'schoolDetails'
-  pagedSections: any[] = []; 
+  schoolDetails: any[] = [];
   bookingFormVisible: boolean = false;
+  loading: boolean = true; // Add loading variable for spinner
 
-  constructor(private route: ActivatedRoute, private schoolService: SchoolService) { }  // Using SchoolService
+  constructor(
+    private route: ActivatedRoute,
+    private schoolService: SchoolService
+  ) { }
 
   parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
+    return servicesString ? servicesString.split(',') : [];
   }
 
   ngOnInit(): void {
-    this.getSchoolDetails(1);  // Updated method call to fetch school details
+    const schoolId = 1;  // You can change this to fetch dynamically if needed
+    this.getSchoolDetails(schoolId);
+  }
+
+  getSchoolDetails(schoolId: number): void {
+    this.loading = true;  // Show spinner before data load
+    this.schoolService.getSchoolDetails(schoolId).subscribe(
+      (data: { body: any }) => {
+        this.schoolDetails = data.body || [];
+        localStorage.setItem('SchoolDetails', JSON.stringify(this.schoolDetails));  // Store data in localStorage
+        this.loading = false;  // Hide spinner after data is loaded
+        console.log('School Details:', this.schoolDetails);
+      },
+      (error: any) => {
+        console.error('Error fetching school details:', error);
+        this.loading = false;  // Hide spinner on error
+      }
+    );
   }
 
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
-  }
-
-  getSchoolDetails(schoolId: number): void {  // Renamed method to 'getSchoolDetails'
-    this.schoolService.getSchoolDetails(schoolId).subscribe(  // Calling SchoolService to fetch school details
-      (data: { body: any; }) => {
-        this.schoolDetails = data.body || [];
-        localStorage.setItem('SchoolDetails', JSON.stringify(this.schoolDetails));  // Store school details in localStorage
-        console.log('School Details:', this.schoolDetails[0]?.offered_services);
-      },
-      (error: any) => {
-        console.error('Error fetching school details:', error);
-      }
-    );
   }
 }
