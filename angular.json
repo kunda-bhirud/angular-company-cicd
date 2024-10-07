@@ -39,7 +39,7 @@
           },
           "configurations": {
             "production": {
-              "budgets": [
+            "budgets": [
                 {
                   "type": "initial",
                   "maximumWarning": "2mb",

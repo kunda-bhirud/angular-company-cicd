@@ -36,6 +36,7 @@
 
 .electrician-item:hover {
   transform: scale(1.03);
+  
 }
 
 .electrician-item p {

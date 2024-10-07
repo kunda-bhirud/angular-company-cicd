@@ -1,44 +1,60 @@
-
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { ElectricalService } from '../../services/electrical.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+
 @Component({
   selector: 'app-electrical-details',
   standalone: true,
-  imports: [CommonModule,],
+  imports: [CommonModule],
   templateUrl: './electrical-details.component.html',
-  styleUrl: './electrical-details.component.css'
+  styleUrls: ['./electrical-details.component.css']
 })
-export class ElectricalDetailsComponent  implements OnInit{
-    hospitalDetails: any[] = [];  // Initialize as an empty array
-    pagedSections: any[] = []; 
-    bookingFormVisible: boolean = false;
-  
-    constructor(private route: ActivatedRoute, private electricalService: ElectricalService) { }
-  
-    parseServices(servicesString: string): string[] {
-      return JSON.parse(servicesString);
-    }
-  
-     ngOnInit(): void {
-      this.getHospitalDetails(1);
-     }
-  
-    toggleBookingFormVisibility(): void {
-      this.bookingFormVisible = !this.bookingFormVisible;
-    }
-  
-    getHospitalDetails(hospitalId: number): void {
-      this.electricalService.getHospitalDetails(hospitalId).subscribe(
-        (data: { body: any; }) => {
-          this.hospitalDetails = data.body || [];
-          localStorage.setItem('HospitalDetails', JSON.stringify(this.hospitalDetails));
-          console.log('Hospital Details:', this.hospitalDetails[0]?.offered_services);
-        },
-        (error: any) => {
-          console.error('Error fetching hospital details:', error);
-        }
-      );
-    }
+export class ElectricalDetailsComponent implements OnInit {
+  electricianDetails: any[] = [];  // Initialize as an empty array
+  pagedSections: any[] = []; 
+  bookingFormVisible: boolean = false;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  errorMessage: string = '';
+  dialog: any;
+  loading: boolean = true;
+
+  constructor(private route: ActivatedRoute, private electricalService: ElectricalService) {}
+  parseServices(servicesString: string): string[] {
+    return JSON.parse(servicesString);
   }
+
+  ngOnInit(): void {
+    this.getElectricianDetails(1);
+  }
+
+  toggleBookingFormVisibility(): void {
+    this.bookingFormVisible = !this.bookingFormVisible;
+  }
+  getElectricianDetails(electricianId: number): void {
+    this.electricalService.getElectricianDetails(electricianId).subscribe(
+      (data: { body: any; }) => {
+        this.electricianDetails = data.body || [];
+        localStorage.setItem('electricianDetails', JSON.stringify(this.electricianDetails));
+        console.log('Electrician Details:', this.electricianDetails[0]?.offered_services);
+        this.loading = false;
+      },
+      (error: any) => {
+        console.error('Error fetching electrical services by category:', error);
+          this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
+          this.loading = false;
+          this.showErrorDialog(this.errorMessage);
+        }
+    );
+  }
+  showErrorDialog(errorMessage: string): void {
+    this.dialog.open(this.errorDialog, {
+      data: { message: errorMessage },
+    });
+  }
+ 
+
+  closeErrorDialog(): void {
+    this.dialog.closeAll();
+  }
+}
