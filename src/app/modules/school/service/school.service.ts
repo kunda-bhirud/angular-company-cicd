@@ -8,7 +8,7 @@ import { catchError, tap } from 'rxjs/operators';
 })
 export class SchoolService {
 
-  // API URLs and headers
+  
   private schoolUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolSpecialization";
   private schoolDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolDetails";
   private schoolApiUrl = 'https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getSchoolInfo';
@@ -18,7 +18,7 @@ export class SchoolService {
 
   constructor(private http: HttpClient) { }
 
-  // Method to fetch school specialization
+  
   getSchool(): Observable<any> {
     return this.http.get<any>(this.schoolUrl, { headers: this.headers }).pipe(
       tap((data: any) => {
@@ -31,7 +31,7 @@ export class SchoolService {
     );
   }
 
-  // Method to fetch school info by specialization ID
+  
   getSchoolInfo(specializationId: number): Observable<any> {
     const params = new HttpParams().set('specialization_id', specializationId.toString());
     return this.http.get<any>(this.schoolApiUrl, { headers: this.headers, params }).pipe(
@@ -45,7 +45,7 @@ export class SchoolService {
     );
   }
 
-  // Method to fetch school details by school ID
+
   getSchoolDetails(schoolId: number): Observable<any> {
     const params = new HttpParams().set('id', schoolId.toString());
     return this.http.get<any>(this.schoolDetailsUrl, { headers: this.headers, params }).pipe(

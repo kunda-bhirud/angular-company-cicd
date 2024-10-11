@@ -45,7 +45,12 @@ const routes: Routes = [
   {
     path: 'plywood',
     loadChildren: () => import('./modules/plywood/plywood.module').then(m => m.PlywoodModule)
-    },
+  },
+  {
+    path: 'hotel',
+    loadChildren: () => import('./modules/hotel/hotel.module').then(m => m.HotelModule)
+  },
+
   {
     path: 'add-business',
     component: AddBusinessComponent

@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { StudioService } from '../../services/studio.service'; // Adjusted for the correct path
+import { StudioService } from '../../services/studio.service';
+import { ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-studio-details',
