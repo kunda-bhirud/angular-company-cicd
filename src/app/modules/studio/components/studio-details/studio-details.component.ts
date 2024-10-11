@@ -1,54 +1,40 @@
 import { Component, OnInit } from '@angular/core';
-import { StudioService } from '../../services/studio.service';
-import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
-
+import { StudioService } from '../../services/studio.service'; // Adjusted for the correct path
 
 @Component({
   selector: 'app-studio-details',
   templateUrl: './studio-details.component.html',
   styleUrls: ['./studio-details.component.css']
 })
-
 export class StudioDetailsComponent implements OnInit {
-  studioDetails: any[] = []; // Assuming studioDetails is an array
-  errorMessage: string = '';
-
-  constructor(
-    private studioService: StudioService,
-    private route: ActivatedRoute
-  ) {}
+advertising: any;
+parseServices(arg0: any): any {
+throw new Error('Method not implemented.');
+}
+  studioDetails: any;
+  studioDetailsId: number = 1; // You can change this as needed
   
+  error: string | null = null;
+  loading: boolean = true; 
 
-
+  constructor(private studioService: StudioService) {}
   ngOnInit(): void {
-    const studioDetailsId = +this.route.snapshot.paramMap.get('id')!; // Use the correct parameter name
-    this.loadStudioDetails(studioDetailsId);
+    this.fetchStudioDetails();
   }
-
-
-  loadStudioDetails(studioDetailsId: number): void {
-    this.studioService.getStudioDetails(studioDetailsId).subscribe({
-      next: (data) => {
-        this.studioDetails = data; // Assuming data is an array
+  fetchStudioDetails(): void {
+    this.loading = true; 
+    
+    this.studioService.getStudioDetails(this.studioDetailsId).subscribe(
+      (data: any) => {
+        this.studioDetails = data.body[0]; // Assuming the API response structure
+        this.loading = false;
       },
-      error: (err) => {
-        this.errorMessage = 'Error loading studio details';
-        this.showErrorDialog(this.errorMessage); // Assuming you have this method
+      (error: any) => {
+        this.error = 'Failed to fetch studio details';
+        console.error(error);
+        this.loading = false;
+       
       }
-    });
-  }
-
-  parseServices(servicesString: string | undefined): string[] {
-    if (!servicesString) return [];
-    return servicesString.split(',').map(service => service.trim());
-  }
-
-  showErrorDialog(message: string): void {
-    // Implement the logic to show the error dialog
-    console.error(message); // For now, just log it
+    );
   }
 }
-  
-
- 

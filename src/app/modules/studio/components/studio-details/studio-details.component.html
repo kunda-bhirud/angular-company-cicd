@@ -15,9 +15,9 @@
   <div class="main">
     <img src="https://images.squarespace-cdn.com/content/v1/5b6a682125bf02f85e285689/1546478840771-HG0TE1RQUIZGUHHY2TKW/edited.jpg" alt="">
     <div class="details">
-      <h3>{{ studioDetails[0]?.name }}</h3>
-      <span>Opens {{ studioDetails[0]?.another_opening_time }} to {{ studioDetails[0]?.another_closing_time }}</span><br>
-      <span>Closing Day: Sunday</span>
+      <h3>Shree Photos</h3>
+      <span>Opens 6Am To 7Pm</span><br>
+        <span>Closing Day:- Sunday</span>
       <div class="location">
         <i class="fa-solid fa-location-dot"></i>
         <span>123 Street Name, City, Country</span>
@@ -38,67 +38,75 @@
         <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank"> <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
       </div>
     </div>
+</div>
 
-    <div class="additional-details">
-      <h4>Email</h4>
-      <p>{{ studioDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ studioDetails[0]?.gmail }}" class="enquiry-link">
-        <i class="fas fa-envelope"></i> Send Enquiry by Email
-      </a>
-    </div>
+
+
+  
+
+
+<div class="container-details"> 
+ <h4>Quick Information</h4>
+
+    <!-- Spinner -->
+    <div *ngIf="loading" class="spinner-container">
+    <div class="spinner" ></div>
   </div>
 
-  <div class="container-details">
-    <div class="sub-container">
-      <div class="timing">
-        <h3>Event Information</h3>
-        <p>Event: {{ studioDetails[0]?.event }}</p>
-        <p>Advertising: {{ studioDetails[0]?.advertising }}</p>
+    <!-- Error message -->
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+
+    
+  
+    <div class="sections-container" *ngIf="!loading && studioDetails">
+    <div class="sub">
+      <div class="section">
+        <p>offered_services:</p> 
+        <ul>
+        <li *ngFor="let offered_services of studioDetails.offered_services.split(',')">
+          {{ offered_services.trim() }} 
+        </li>
+      </ul>
       </div>
-  
-      <div class="fees">
-        <h3>Offered Services</h3>
-        <p>Services: {{ studioDetails[0]?.offered_services }}</p>
-        <p>Website: <a href="{{ studioDetails[0]?.studio_website }}" target="_blank">{{ studioDetails[0]?.studio_website }}</a></p>
-      </div>
-    </div>
-  
-    <h4>Quick Information</h4>
-    <div class="sections-container">
-      <div class="sub">
-        <div class="section">
-          <p>Offered Services:</p>
-          <ul>
-            <li *ngFor="let service of parseServices(studioDetails[0]?.offered_services)">{{ service }}</li>
-          </ul>
-        </div>
-  
-        <div class="section">
-          <p>Events:</p>
-          <ul>
-            <li *ngFor="let event of parseServices(studioDetails[0]?.event)">{{ event }}</li>
-          </ul>
-        </div>
+    
+      <div class="section">
+        <p>Advertising:</p> 
+        <ul>
+        <li *ngFor="let ad of studioDetails.advertising.split(',')">
+          {{ ad.trim() }} 
+        </li>
+      </ul>
       </div>
     </div>
-  
     <div class="sub-1">
       <div class="section">
-        <p>Studio ID:</p>
-        <p>{{ studioDetails[0]?.studio_details_id }}</p>
+        <p><strong>Events Offered:</strong></p>
+        <ul>
+          <li *ngFor="let event of studioDetails.event.split(',')">
+            {{ event.trim() }} 
+          </li>
+        </ul>
       </div>
+    
+    
   
-      <div class="section">
-        <p>Studio Website:</p>
-        <p><a href="{{ studioDetails[0]?.studio_website }}" target="_blank">{{ studioDetails[0]?.studio_website }}</a></p>
-      </div>
-    </div>
-  
-    <div class="soide">
-      <p>Modes of Payment:</p>
-      <ul>
-        <li *ngFor="let payment of parseServices(studioDetails[0]?.mode_of_payment)">{{ payment }}</li>
-      </ul>
-    </div>
+
+  <div class="section">
+    <p>Website:</p>
+    <ul>
+      <li><a href="{{ studioDetails.studio_website }}" target="_blank">
+        {{  studioDetails.studio_website }}
+      </a></li>
+    </ul>
   </div>
+ </div>
+  </div>
+  </div>
+
   
+  
+
+ 
+
+

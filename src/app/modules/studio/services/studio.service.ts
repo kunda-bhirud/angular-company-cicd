@@ -12,18 +12,17 @@ export class StudioService {
   private studioDetailskey = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
+  
 
-  private studioCache: { [key: string]: any } = {}; 
-
+  private studioCache: { [key: string]: any } = {}; // Cache for electrical details
+  
   constructor(private http: HttpClient) {}
 
   getStudioDetails(studioDetailsId: number): Observable<any> {
-    // Check if the details are already cached
     if (this.studioCache[studioDetailsId]) {
       return of(this.studioCache[studioDetailsId]);
     }
-  
-    // Form the URL with the electricianDetailsId
+
     const url = `${this.studioDetailsUrl}?id=${studioDetailsId}`; // Use query parameter
     return this.http.get<any>(url, { headers: this.studioDetailskey }).pipe(
       tap(data => {
@@ -35,6 +34,4 @@ export class StudioService {
       })
     );
   }
-  
-
 }
