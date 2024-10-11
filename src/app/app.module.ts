@@ -40,6 +40,7 @@ import { BusinessSelectionComponent } from './shared/components/business-selecti
 import { ElectricalRoutingModule } from './modules/electrical/electrical-routing.module';
 import { SchoolRoutingModule } from './modules/school/school-routing.module';
 import { StudioRoutingModule } from './modules/studio/studio-routing.module';
+import { PlywoodRoutingModule } from './modules/plywood/plywood-routing.module';
 
 @NgModule({
   declarations: [
@@ -83,7 +84,7 @@ import { StudioRoutingModule } from './modules/studio/studio-routing.module';
     MatSnackBarModule,
     MatDialogModule, // Ensure MatDialogModule is imported
     ElectricalRoutingModule,SchoolRoutingModule,
-    StudioRoutingModule
+    StudioRoutingModule,PlywoodRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]
