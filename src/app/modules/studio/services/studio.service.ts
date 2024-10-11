@@ -2,21 +2,16 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-
 @Injectable({
   providedIn: 'root'
 })
 export class StudioService {
-
   private studioDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getStudioDetails";
   private studioDetailskey = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
-
   private studioCache: { [key: string]: any } = {}; 
-
   constructor(private http: HttpClient) {}
-
   getStudioDetails(studioDetailsId: number): Observable<any> {
     // Check if the details are already cached
     if (this.studioCache[studioDetailsId]) {
@@ -36,5 +31,4 @@ export class StudioService {
     );
   }
   
-
 }

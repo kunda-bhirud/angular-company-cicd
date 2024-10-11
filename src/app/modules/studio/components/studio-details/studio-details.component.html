@@ -11,7 +11,6 @@
       </label>
     </div>
   </div>
-
   <div class="main">
     <img src="https://images.squarespace-cdn.com/content/v1/5b6a682125bf02f85e285689/1546478840771-HG0TE1RQUIZGUHHY2TKW/edited.jpg" alt="">
     <div class="details">
@@ -26,7 +25,6 @@
       <button class="contact-button"> <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
     </div>
   </div>
-
   <div class="side-container">
     <div class="address">
       <h4>Address</h4>
@@ -38,7 +36,6 @@
         <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank"> <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
       </div>
     </div>
-
     <div class="additional-details">
       <h4>Email</h4>
       <p>{{ studioDetails[0]?.gmail }}</p>
@@ -47,7 +44,6 @@
       </a>
     </div>
   </div>
-
   <div class="container-details">
     <div class="sub-container">
       <div class="timing">
@@ -62,21 +58,20 @@
         <p>Website: <a href="{{ studioDetails[0]?.studio_website }}" target="_blank">{{ studioDetails[0]?.studio_website }}</a></p>
       </div>
     </div>
-  
     <h4>Quick Information</h4>
     <div class="sections-container">
       <div class="sub">
         <div class="section">
           <p>Offered Services:</p>
           <ul>
-            <li *ngFor="let service of parseServices(studioDetails[0]?.offered_services)">{{ service }}</li>
+            <li *ngFor="let service of parseServices(studioDetails[0]?.offered_services)">{{service }}</li>
           </ul>
         </div>
   
         <div class="section">
           <p>Events:</p>
           <ul>
-            <li *ngFor="let event of parseServices(studioDetails[0]?.event)">{{ event }}</li>
+            <li *ngFor="let event of parseServices(studioDetails[0]?.event)">{{event }}</li>
           </ul>
         </div>
       </div>
@@ -85,20 +80,19 @@
     <div class="sub-1">
       <div class="section">
         <p>Studio ID:</p>
-        <p>{{ studioDetails[0]?.studio_details_id }}</p>
+        <p>{{studioDetails[0]?.studio_details_id }}</p>
       </div>
   
       <div class="section">
         <p>Studio Website:</p>
-        <p><a href="{{ studioDetails[0]?.studio_website }}" target="_blank">{{ studioDetails[0]?.studio_website }}</a></p>
+        <p><a href="{{studioDetails[0]?.studio_website }}" target="_blank">{{studioDetails[0]?.studio_website }}</a></p>
       </div>
     </div>
   
     <div class="soide">
       <p>Modes of Payment:</p>
       <ul>
-        <li *ngFor="let payment of parseServices(studioDetails[0]?.mode_of_payment)">{{ payment }}</li>
+        <li *ngFor="let payment of parseServices(studioDetails[0]?.mode_of_payment)">{{payment }}</li>
       </ul>
     </div>
   </div>
-  

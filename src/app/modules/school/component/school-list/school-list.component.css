@@ -147,7 +147,7 @@ body, html {
   .contact-button {
     background-color: #2f70d0;
     margin-left: 10px;
-    width: 25%;
+    width: 27%;
   }
   
   .contact-button:hover {
@@ -158,7 +158,7 @@ body, html {
   .location-button {
     background-color: #164fb0;
     margin-left: 10px;
-    width: 32%;
+    width: 35%;
   }
   
   .location-button:hover {
@@ -168,7 +168,7 @@ body, html {
   
   .whatsapp-button {
     background-color: #1ea21e;
-    width: 27%;
+    width: 30%;
   }
   
   .whatsapp-button:hover {

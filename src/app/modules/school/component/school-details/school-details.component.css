@@ -14,17 +14,17 @@
   .image-container {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap; 
     margin-bottom: 20px;
     position: relative;
   }
   
   .image-container img {
-    width: 40%;
+    width: 22%; 
     max-width: 100%;
-    height: 200px; 
+    height: 200px;
     object-fit: cover;
-    margin: 0 2.5%;
+    margin: 0 1%; 
   }
   
   .more-photo-upload {
@@ -538,11 +538,17 @@
   }
   
   .spinner-container {
+    position: fixed;       
+    top: 0;                
+    left: 0;               
+    width: 100%;           
+    height: 100%;          
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
   }
+  
   
   .spinner {
     border: 4px solid #f3f3f3; /* Light grey */
