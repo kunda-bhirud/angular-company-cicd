@@ -72,4 +72,5 @@ getElectricianDetails(electricianDetailsId: number): Observable<any> {
   );
 }
 
+
 }

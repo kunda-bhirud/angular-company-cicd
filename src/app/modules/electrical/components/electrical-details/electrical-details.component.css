@@ -80,7 +80,7 @@
   }
   
   .side-container {
-    max-width: 100%;
+    max-width: 96.5%;
     margin: 10px auto;
     display: flex;
     flex-direction: column;
@@ -90,6 +90,7 @@
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     border: 1px solid #ccc;
+    margin-left: 20px;
 
   }
   
@@ -173,11 +174,13 @@
   }
   
   .Details {
+    max-width: 96.5%;
     background-color: #f9f9f9;
     padding: 20px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     border: 1px solid #ccc;
+    margin-left: 20px;
   }
   
   .Details h2 {
@@ -310,12 +313,13 @@
   }
   
   .main img {
-    max-width: 250%;
+   width: 200%;
     height: auto;
   }
   
   .details {
     margin-top: 10px;
+    margin-left: -20px;
   }
   
 
@@ -431,13 +435,7 @@
     color: red;
   }
   
-  .fees p {
-    color: gray;
-  }
   
-  .fees h3 {
-    color: green;
-  }
   
   @media only screen and (min-width: 1024px) {
     .timing-container {

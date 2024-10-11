@@ -1,1 +1,29 @@
-<p><a routerLink="/plywood-list"></a>plywood-home works!</p>
+<div class="plywood-cover-image">
+    <img [src]="images[0]" alt="plywood-cover-image">
+</div>
+
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
+<div class="search-category" *ngIf="showSearchCategory">
+    {{ filterData.category }}
+</div>
+
+<div class="plywoodHome">
+    <div *ngFor="let plywood of plywoodList" class="plywood-item" (click)="loadPlywood(plywood.specialization_id)">
+        <img *ngIf="plywood.icon" [src]="plywood.icon" alt="{{ plywood.name }}">
+        <p>{{ plywood.name }}</p>
+    </div>
+</div>
+
+<div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+</div>
+
+<ng-template #errorDialog>
+    <div class="modal">
+        <div class="modal-content">
+            <span class="close" (click)="closeErrorDialog()">&times;</span>
+            <p>{{ errorMessage }}</p>
+        </div>
+    </div>
+</ng-template>

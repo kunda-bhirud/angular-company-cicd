@@ -42,6 +42,7 @@ import { SchoolRoutingModule } from './modules/school/school-routing.module';
 import { StudioRoutingModule } from './modules/studio/studio-routing.module';
 import { HotelRoutingModule } from './modules/hotel/hotel-routing.module';
 
+import { PlywoodRoutingModule } from './modules/plywood/plywood-routing.module';
 
 @NgModule({
   declarations: [
@@ -86,7 +87,8 @@ import { HotelRoutingModule } from './modules/hotel/hotel-routing.module';
     MatDialogModule, // Ensure MatDialogModule is imported
     ElectricalRoutingModule,SchoolRoutingModule,
     StudioRoutingModule,
-    HotelRoutingModule
+    HotelRoutingModule,
+    PlywoodRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]
