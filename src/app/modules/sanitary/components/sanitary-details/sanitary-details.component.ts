@@ -47,5 +47,5 @@ export class SanitaryDetailsComponent implements OnInit { // Updated class name
 
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
-  }
+}
 }
