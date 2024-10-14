@@ -50,6 +50,14 @@ const routes: Routes = [
     path: 'hotel',
     loadChildren: () => import('./modules/hotel/hotel.module').then(m => m.HotelModule)
   },
+  {
+    path: 'sanitary',
+    loadChildren: () => import('./modules/sanitary/sanitary.module').then(m => m.SanitaryModule)
+  },
+  {
+    path: 'furniture',
+    loadChildren: () => import('./modules/furniture/furniture.module').then(m => m.FurnitureModule)
+  },
 
   {
     path: 'add-business',

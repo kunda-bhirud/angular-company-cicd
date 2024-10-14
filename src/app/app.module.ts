@@ -43,6 +43,8 @@ import { StudioRoutingModule } from './modules/studio/studio-routing.module';
 import { HotelRoutingModule } from './modules/hotel/hotel-routing.module';
 
 import { PlywoodRoutingModule } from './modules/plywood/plywood-routing.module';
+import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.module';
+import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
 
 @NgModule({
   declarations: [
@@ -88,7 +90,9 @@ import { PlywoodRoutingModule } from './modules/plywood/plywood-routing.module';
     ElectricalRoutingModule,SchoolRoutingModule,
     StudioRoutingModule,
     HotelRoutingModule,
-    PlywoodRoutingModule
+    PlywoodRoutingModule,
+    SanitaryRoutingModule,
+    FurnitureRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

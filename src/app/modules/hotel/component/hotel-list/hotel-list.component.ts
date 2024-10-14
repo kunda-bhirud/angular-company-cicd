@@ -49,28 +49,40 @@ export class HotelListComponent implements OnInit, OnDestroy {
   ) {}
   
   ngOnInit(): void {
+    this.loading = true; // Show the spinner initially
     this.loadHotelInfo(1);
     this.startAutoScroll();
   }
-
+  
   loadHotelInfo(specializationId: number): void {
-    this.loading = true; // Start loading spinner
-    this.hotelService.getHotelInfo(specializationId).subscribe(
-      (response: any) => {
-        console.log('Hotel Information:', response);
-        this.hotelList = response.body || response;
-        this.displayedHotelList = this.hotelList.slice(0, this.pageSize); // Load initial data
-        this.loading = false; 
-        this.dataLoaded = true; // Mark data as loaded
-      },
-      (error) => {
-        console.error('Error fetching hotel information:', error);
-        this.errorMessage = 'Error loading hotel data';
-        this.loading = false; 
-        this.showErrorDialog(this.errorMessage); // Show error dialog
-      }
-    );
+    const cachedHotel = localStorage.getItem('hotelInfo');
+    if (cachedHotel) {
+      // If data is available in local storage, use it and hide the spinner
+      this.hotelList = JSON.parse(cachedHotel);
+      this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
+      this.loading = false; // Stop the spinner since the data is already available
+      this.dataLoaded = true;
+    } else {
+      // If no data in local storage, fetch from the server
+      this.hotelService.getHotelInfo(specializationId).subscribe(
+        (response: any) => {
+          console.log('Hotel Information:', response);
+          this.hotelList = response.body || response;
+          this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
+          localStorage.setItem('hotelInfo', JSON.stringify(this.hotelList));
+          this.loading = false; // Stop the spinner after data is fetched
+          this.dataLoaded = true;
+        },
+        (error) => {
+          console.error('Error fetching hotel information:', error);
+          this.errorMessage = 'Error loading hotel data';
+          this.loading = false; // Stop the spinner in case of error
+          this.showErrorDialog(this.errorMessage); // Show error dialog
+        }
+      );
+    }
   }
+  
   
   ngOnDestroy(): void {
     this.clearAutoScroll();
