@@ -50,7 +50,10 @@ const routes: Routes = [
     path: 'hotel',
     loadChildren: () => import('./modules/hotel/hotel.module').then(m => m.HotelModule)
   },
-
+  {
+    path: 'traders',
+    loadChildren: () => import('./modules/traders/traders.module').then(m => m.TradersModule)
+  },
   {
     path: 'add-business',
     component: AddBusinessComponent
