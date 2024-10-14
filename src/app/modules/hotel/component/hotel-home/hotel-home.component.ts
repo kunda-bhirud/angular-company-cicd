@@ -31,21 +31,22 @@ export class HotelHomeComponent implements OnInit {
   ngOnInit(): void {
     this.getHotel();
   }
-
+  
   getHotel(): void {
+    this.loading = true; // Start the spinner before checking local storage
     const cachedHotel = localStorage.getItem('hotelsData');
     if (cachedHotel) {
       this.hotelList = JSON.parse(cachedHotel);
       this.originalHotelList = this.hotelList;
-      this.cdr.detectChanges();
+      this.loading = false; // Stop the spinner since data is already available
+      this.cdr.detectChanges(); // Update the view
     } else {
-      this.fetchHotelFromServer();
-       this.loading = false; 
+      this.fetchHotelFromServer(); // Fetch from server if data is not in local storage
     }
   }
-
+  
   fetchHotelFromServer(): void {
-    this.loading = true; 
+    this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
     this.hotelService.getHotel().subscribe(
       (data: any) => {
@@ -53,19 +54,22 @@ export class HotelHomeComponent implements OnInit {
           this.hotelList = data.body;
           this.originalHotelList = data.body;
           console.log('Hotel data fetched:', this.hotelList); 
-          localStorage.setItem('hotelData', JSON.stringify(this.hotelList));
+          localStorage.setItem('hotelsData', JSON.stringify(this.hotelList));
         } else {
           this.showErrorDialog('No data found');
         }
-        this.loading = false; 
+        this.loading = false; // Stop the spinner after the fetch is complete
         this.cdr.detectChanges();
       },
       (error: any) => {
         console.error('Error fetching hotel:', error);
         this.showErrorDialog('Error fetching data');
+        this.loading = false; // Stop the spinner on error
+        this.cdr.detectChanges();
       }
     );
   }
+  
 
   filterHotel(): void {
     if (this.filterData.searchTerm.trim() !== '') {

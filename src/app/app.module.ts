@@ -46,6 +46,9 @@ import { PaintRoutingModule } from './modules/paint/paint-routing.module';
 
 
 
+import { TradersRoutingModule } from './modules/traders/traders-routing.module';
+import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.module';
+import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
 
 @NgModule({
   declarations: [
@@ -92,9 +95,12 @@ import { PaintRoutingModule } from './modules/paint/paint-routing.module';
     StudioRoutingModule,
     HotelRoutingModule,
     PlywoodRoutingModule,
-    PaintRoutingModule
+    PaintRoutingModule,
     
     
+    TradersRoutingModule,
+    SanitaryRoutingModule,
+    FurnitureRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

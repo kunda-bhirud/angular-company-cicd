@@ -1,2 +1,34 @@
-<p (click)="negivateStudioListPage(1)">studio-home works!</p>
+<!-- <p (click)="negivateStudioListPage(1)">studio-home works!</p>
+ -->
 
+ <!-- Studio Cover Image -->
+ <div class="studio-cover-image">
+    <img [src]="images[0]" alt="studio-cover-image">
+  </div>
+  <!-- Search Component -->
+  <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+  <!-- Display Filtered Search Category -->
+  <div class="search-category" *ngIf="showSearchCategory">
+    {{ filterData.category }}
+  </div>
+  <!-- Studio Grid Layout -->
+  <div class="studioHome">
+    <div *ngFor="let studio of studioList" class="studio-item" (click)="loadStudio(studio.specialization_id)">
+      <img *ngIf="studio.icon" [src]="studio.icon" alt="{{ studio.name }}">
+      <p>{{ studio.name }}</p>
+    </div>
+  </div>
+  <!-- Spinner for Loading State -->
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+  </div>
+  <!-- Error Dialog Modal -->
+  <ng-template #errorDialog>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeErrorDialog()">&times;</span>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </div>
+  </ng-template>
+  

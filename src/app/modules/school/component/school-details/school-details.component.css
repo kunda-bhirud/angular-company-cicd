@@ -86,7 +86,7 @@
 }
 
 .side-container {
-  max-width: 100%;
+  max-width: 96.5%;
   margin: 10px auto;
   display: flex;
   flex-direction: column;
@@ -124,7 +124,7 @@
 
 /* Details Section */
 .container-details {
-  max-width: 100%;
+  max-width: 96.5%;
   margin: 10px auto;
   display: flex;
   flex-direction: column;
