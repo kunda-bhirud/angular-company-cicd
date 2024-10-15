@@ -1,0 +1,118 @@
+<div class="electcontainer">
+    <div class="electimage-container">
+  
+    <img src="https://assets.isu.pub/document-structure/221101061251-d1bbe819965695a10c722acff4022e9d/v1/7cc8b137e5157113e3d850fe5c2f48ff.jpeg" alt="Image 1">
+      <img src="https://img.freepik.com/premium-photo/painters-urban-masterpiece_506134-10340.jpg" alt="Image 2">
+      <img src="https://www.manilatimes.net/manilatimes/uploads/images/2023/05/26/196199.jpg" alt="Image 3">
+      <img src="https://i.pinimg.com/originals/75/58/93/755893fe990674b36cb58a1f4c80f873.jpg" alt="Image 4">
+      <div class="more-photo-upload">
+        <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+        <label for="morePhotoUpload" class="upload-label">
+          <i class="fas fa-upload"></i> Upload More Photos </label>
+      </div>
+  
+      <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+        
+        <div class="image-list">
+          <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+        </div>
+      </div>
+    </div>
+    <div *ngIf="successMessage" class="success-message">{{ successMessage }}
+    </div> <!-- Success message -->
+    <div class="main">
+      <img src="https://cdn-p300.americantowns.com/img/article/ms-painters-1.jpg"style="width: 500px; height:300px;" alt="">
+      <div class="details">
+        <!-- <h3>RAKA Painting</h3>
+        <p>krisha satpute</p> -->
+      
+        
+          <h3>Jay Gajanan Electrical</h3>
+          <p>Satish Patil</p>
+          <span>Qualification: ITI Electrician</span>&nbsp;
+          <span>Experience: 7 Years</span><br>
+          <span>Opening Time: {{ electricianDetails[0]?.another_opening_time }}</span><br>
+          <span>Closing Time: {{ electricianDetails[0]?.another_closing_time }}</span><br>
+          <span>Closing Day: Tuesday</span>
+            <div class="location">
+                <i class="fa-solid fa-location-dot"></i>&nbsp;
+                <span>123 Street Name, City, Country</span>
+            </div>
+            <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+    <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+    
+        </div>
+      </div>
+      
+      <div class="side-container" *ngIf="electricianDetails.length > 0">
+        <div class="address">
+          <h4>Address</h4>
+          <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
+          <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+          <div class="direction-mode">
+            <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+              <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+          </div>
+        </div>
+      
+        <div class="additional-details">
+          <h4>Email</h4>
+          <p>{{ electricianDetails[0]?.gmail }}</p>
+          <a href="mailto:{{ electricianDetails[0]?.gmail }}" class="enquiry-link">
+            <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
+          </a>
+        </div>
+      </div>
+      
+      <div class="container-details" *ngIf="electricianDetails.length > 0">
+        <div class="Details">
+          <div class="sub-container">
+            <div class="timing-container">
+              <div class="timing">
+                <h3>Timing</h3>
+                <p>Opening Time: {{ electricianDetails[0]?.another_opening_time }}</p>
+                <p>Closing Time: {{ electricianDetails[0]?.another_closing_time }}</p>
+              </div>
+            </div>
+      
+            
+          </div>
+      
+          <h4>Quick Information</h4>
+          <div class="main-container">
+          <div class="sections-container">
+            <div class="sub">
+              <div class="section">
+                <p>Modes of Payment:</p>
+                <ul>
+                  <li *ngFor="let service of(electricianDetails[0]?.offered_services)">{{ service }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+      
+          
+      
+          <div class="soide">
+            <p>Modes of Payment:</p>
+            <ul>
+              <li *ngFor="let payment of (electricianDetails[0]?.mode_of_payment)">{{ payment }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+      <div *ngIf="loading" class="spinner-overlay">
+        <div class="spinner">
+      </div>
+      <ng-template #errorDialog>
+        <div class="modal">
+          <div class="modal-content">
+            <span class="close" (click)="closeErrorDialog()">&times;</span>
+            <p>{{ errorMessage }}</p>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+    
+    

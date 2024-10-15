@@ -55,7 +55,21 @@ const routes: Routes = [
     path: 'stainless-steel',
     loadChildren: () => import('./modules/stainless-steel/stainless-steel.module').then(m => m.StainlessSteelModule)
   },
-
+  {
+    path: 'paint',
+    loadChildren: () => import('./modules/paint/paint.module').then(m => m.PaintModule )
+  },
+    {
+    path: 'traders',
+    loadChildren: () => import('./modules/traders/traders.module').then(m => m.TradersModule)
+  },
+   { path: 'sanitary',
+    loadChildren: () => import('./modules/sanitary/sanitary.module').then(m => m.SanitaryModule)
+  },
+  {
+    path: 'furniture',
+    loadChildren: () => import('./modules/furniture/furniture.module').then(m => m.FurnitureModule)
+  },
 
   {
     path: 'add-business',

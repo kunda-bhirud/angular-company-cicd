@@ -1,0 +1,114 @@
+<div class="traderscontainer">
+   <div class="tradersimage-container">
+        <img src="https://img.freepik.com/free-photo/man-using-tablet-work-connect-with-others_23-2149369110.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" alt="Image 1">
+        <img src="https://img.freepik.com/free-photo/beautiful-cryptocurrency-hologram-design_23-2149250220.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" alt="Image 2">
+        <img src="https://img.freepik.com/free-photo/yes-i-did-it-successful-stock-broker-made-good-business-deal-online-excited-freelance-woman-buying-stocks-celebrating-victory-work_662251-706.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" alt="Image 3">
+        <img src="https://img.freepik.com/free-photo/business-person-futuristic-business-environment_23-2150970201.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" alt="Image 4">
+                 
+      <div class="more-photo-upload">
+        <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+        <label for="morePhotoUpload" class="upload-label">
+          <i class="fas fa-upload"></i> Upload More Photos </label>
+      </div>
+  
+      <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+        <div class="image-list">
+          <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+        </div>
+      </div>
+    </div>
+    <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
+
+    <div class="main">
+      <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt="">
+      <div class="details">
+        <div *ngIf="selectedTrader">
+          <h3>{{ selectedTrader.shop_name }}</h3>
+          <p>Experience: {{ selectedTrader.experience }}</p>
+          <p>Opens at: {{ selectedTrader.opening_time }}</p>
+          <p>Closes at: {{ selectedTrader.closing_time }}</p>
+          
+          <!-- Add more fields as needed -->
+        
+        <div class="location">
+          <i class="fa-solid fa-location-dot"></i>&nbsp;
+          <span>Address: {{ selectedTrader.address }}</span>
+        </div>
+        </div>
+        <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+        <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+      </div>
+    </div>
+    
+    <div class="side-container" *ngIf="traderDetails.length > 0">
+      <div class="address">
+        <h4>Address</h4>
+        <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
+        <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+        <div class="direction-mode">
+          <p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+              <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
+            </a>
+          </p>
+        </div>
+      </div>
+    
+      <div class="additional-details">
+        <h4>Email</h4>
+        <p>{{ traderDetails[0]?.gmail }}</p>
+        <a href="mailto:{{ traderDetails[0]?.gmail }}" class="enquiry-link">
+          <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
+        </a>
+      </div>
+    </div>
+    
+    <div class="container-details" *ngIf="traderDetails.length > 0">
+      <div class="Details">
+        <div class="sub-container">
+          <div class="timing-container">
+            <div class="timing">
+              <h3>Timing</h3>
+              <p>Opening Time: {{ traderDetails[0]?.another_opening_time }}</p>
+              <p>Closing Time: {{ traderDetails[0]?.another_closing_time }}</p>
+            </div>
+          </div>
+        </div>
+    
+        <h4>Quick Information</h4>
+        <div class="main-container">
+          <div class="sections-container">
+            <div class="sub">
+              <div class="section">
+                <p>Offered Services:</p>
+                <ul>
+                  <li *ngFor="let service of(traderDetails[0]?.offered_services)">{{ service }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+    
+          <div class="soide">
+            <p>Modes of Payment:</p>
+            <ul>
+              <li *ngFor="let payment of (traderDetails[0]?.mode_of_payment)">{{ payment }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div *ngIf="loading" class="spinner-overlay">
+      <div class="spinner"></div>
+    </div>
+    
+    <ng-template #errorDialog>
+      <div class="modal">
+        <div class="modal-content">
+          <span class="close" (click)="closeErrorDialog()">&times;</span>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  

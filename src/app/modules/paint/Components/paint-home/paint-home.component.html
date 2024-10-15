@@ -1,0 +1,28 @@
+<div class="electrician-cover-image">
+    <img [src]="images[0]" alt="electrician-cover-image">
+  </div>
+ 
+  <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
+  <div class="search-category" *ngIf="showSearchCategory">
+    {{ filterData.category }}
+  </div>
+
+  <div class="electricianHome">
+    <div *ngFor="let electrician of electriciansList" class="electrician-item" 
+         (click)="loadElectricians(electrician.specialization_id)"> <!-- Ensure the correct property is used -->
+      <img *ngIf="electrician.icon" [src]="electrician.icon" alt="{{ electrician.name }}">
+      <p>{{ electrician.name }}</p>
+    </div>
+  </div>
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+  </div>
+  <ng-template #errorDialog>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeErrorDialog()">&times;</span>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </div>
+  </ng-template>

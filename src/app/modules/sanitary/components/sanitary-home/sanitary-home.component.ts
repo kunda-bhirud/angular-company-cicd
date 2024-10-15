@@ -1,0 +1,112 @@
+import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
+import { SanitaryService } from '../../services/sanitary.service';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { CommonModule } from '@angular/common';
+import { SearchComponent } from 'src/app/Components/searchBarComponet/search.component'; // Ensure the path is correct
+
+@Component({
+  selector: 'app-sanitary-home',
+  // standalone: true, 
+  // imports: [CommonModule, searchComponent], 
+  templateUrl: './sanitary-home.component.html',
+  styleUrls: ['./sanitary-home.component.css'] // Fixed property name from styleUrl to styleUrls
+})
+export class SanitaryHomeComponent implements OnInit {
+  filterData = { searchTerm: '', category: '' };
+  sanitaryList: any;
+  originalSanitaryList: any;
+  showSearchCategory: boolean = false;
+  loading: boolean = true; 
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  errorMessage: string = '';
+
+  constructor(
+    private sanitaryService: SanitaryService, 
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    public dialog: MatDialog
+  ) {}
+
+  ngOnInit(): void {
+    this.getSanitarySpecialization();
+  }
+  
+  getSanitarySpecialization(): void {
+    this.loading = true; // Start the spinner before checking local storage
+    const cachedSanitary = localStorage.getItem('sanitaryData');
+    if (cachedSanitary) {
+      this.sanitaryList = JSON.parse(cachedSanitary);
+      this.originalSanitaryList = this.sanitaryList;
+      this.loading = false; // Stop the spinner since data is already available
+      this.cdr.detectChanges(); // Update the view
+    } else {
+      this.fetchSanitarySpecializationFromServer(); // Fetch from server if data is not in local storage
+    }
+  }
+  
+  fetchSanitarySpecializationFromServer(): void {
+    this.loading = true; // Ensure the spinner is running while fetching
+    this.cdr.detectChanges();
+    this.sanitaryService.getSanitarySpecialization().subscribe(
+      (data: any) => {
+        if (data.body && data.body.length > 0) {
+          this.sanitaryList = data.body;
+          this.originalSanitaryList = data.body;
+          console.log('Sanitary data fetched:', this.sanitaryList); 
+          localStorage.setItem('sanitaryData', JSON.stringify(this.sanitaryList));
+        } else {
+          this.showErrorDialog('No data found');
+        }
+        this.loading = false; // Stop the spinner after the fetch is complete
+        this.cdr.detectChanges();
+      },
+      (error: any) => {
+        console.error('Error fetching sanitary specialization:', error);
+        this.showErrorDialog('Error fetching data');
+        this.loading = false; // Stop the spinner on error
+        this.cdr.detectChanges();
+      }
+    );
+  }
+  
+  
+
+  filterSanitary(): void {
+    if (this.filterData.searchTerm.trim() !== '') {
+      this.sanitaryList = this.originalSanitaryList.filter((sanitary: { name: string }) =>
+        sanitary.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
+      );
+      this.showSearchCategory = true;
+    } else {
+      this.sanitaryList = this.originalSanitaryList;
+      this.showSearchCategory = false;
+    }
+    this.cdr.detectChanges();
+  }
+
+  onSearchServiceEntered(searchvalue: string): void {
+    this.filterData.searchTerm = searchvalue.toLowerCase();
+    this.filterSanitary();
+  }
+  
+
+  loadSanitary(specialization_id: number): void {
+    this.router.navigate(['/sanitary-list', specialization_id]); 
+  }
+
+  showErrorDialog(message: string): void {
+    this.loading = false; // Hide spinner
+    this.cdr.detectChanges();
+    this.errorMessage = message;
+    this.dialog.open(this.errorDialog);
+  }
+
+  closeErrorDialog(): void {
+    this.dialog.closeAll();
+  }
+
+  images: string[] = [
+    'https://thumbs.dreamstime.com/z/cleaning-service-horizontal-composition-cleaning-service-professional-duties-offer-flat-horizontal-composition-floor-washing-145166493.jpg',
+  ];
+}

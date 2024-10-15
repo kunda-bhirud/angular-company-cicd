@@ -41,9 +41,15 @@ import { ElectricalRoutingModule } from './modules/electrical/electrical-routing
 import { SchoolRoutingModule } from './modules/school/school-routing.module';
 import { StudioRoutingModule } from './modules/studio/studio-routing.module';
 import { HotelRoutingModule } from './modules/hotel/hotel-routing.module';
-
 import { PlywoodRoutingModule } from './modules/plywood/plywood-routing.module';
 import { StainlessSteelRoutingModule } from './modules/stainless-steel/stainless-steel-routing.module';
+import { PaintRoutingModule } from './modules/paint/paint-routing.module';
+
+
+
+import { TradersRoutingModule } from './modules/traders/traders-routing.module';
+import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.module';
+import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
 
 @NgModule({
   declarations: [
@@ -90,8 +96,14 @@ import { StainlessSteelRoutingModule } from './modules/stainless-steel/stainless
     StudioRoutingModule,
     HotelRoutingModule,
     PlywoodRoutingModule,
-    StainlessSteelRoutingModule
+    StainlessSteelRoutingModule,
 
+    PaintRoutingModule,
+    
+    
+    TradersRoutingModule,
+    SanitaryRoutingModule,
+    FurnitureRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

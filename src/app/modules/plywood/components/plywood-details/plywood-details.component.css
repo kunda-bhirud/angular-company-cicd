@@ -175,17 +175,8 @@
     
   }
   
-  .Details {
-    max-width: 100%;
-    background-color: #f9f9f9;
-    padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    
-  }
   
-  .Details h2 {
+    .Details h2 {
     font-size: 24px;
     margin-bottom: 20px;
   }
@@ -396,11 +387,14 @@
   margin-left: 10px;
 }
   
-  .timing {
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
+.timing {
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: white;
+  border: 1px solid #ccc;
+  
+}
   
   .timing h3 {
     font-size: 20px;

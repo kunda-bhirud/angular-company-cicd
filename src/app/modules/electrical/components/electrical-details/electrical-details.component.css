@@ -160,8 +160,8 @@
   
   
   /* Details Section */
-  .electcontainer-details {
-    max-width: 100%;
+  .container-details {
+    max-width: 96.5%;
     margin: 10px auto;
     display: flex;
     flex-direction: column;
@@ -171,17 +171,10 @@
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     border: 1px solid #ccc;
-  }
-  
-  .Details {
-    max-width: 96.5%;
-    background-color: #f9f9f9;
-    padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    border: 1px solid #ccc;
     margin-left: 20px;
   }
+  
+ 
   
   .Details h2 {
     font-size: 24px;
@@ -402,6 +395,9 @@
     padding: 20px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    border: 1px solid #ccc;
+    
   }
   
   .timing h3 {
