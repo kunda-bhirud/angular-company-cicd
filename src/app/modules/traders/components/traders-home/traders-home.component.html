@@ -1,0 +1,32 @@
+
+<div class="traders-cover-image">
+    <img [src]="images[0]" alt="traders-cover-image">
+  </div>
+  
+  <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+  
+  <div class="search-category" *ngIf="showSearchCategory">
+    {{ filterData.category }}
+  </div>
+  
+  <div class="tradersHome">
+    <div *ngFor="let trader of tradersList" class="trader-item" 
+         (click)="loadTraders(trader.specialization_id)">
+      <img *ngIf="trader.icon" [src]="trader.icon" alt="{{ trader.name }}">
+      <p>{{ trader.name }}</p>
+    </div>
+  </div>
+  
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+  </div>
+  
+  <ng-template #errorDialog>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeErrorDialog()">&times;</span>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </div>
+  </ng-template>
+  
