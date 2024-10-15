@@ -15,7 +15,7 @@ const routes: Routes =  [
   component: TradersListComponent
 },
 {
-  path: 'traders-details/:specialization_id', 
+  path: 'traders-details', 
   component: TradersDetailsComponent
 }
 

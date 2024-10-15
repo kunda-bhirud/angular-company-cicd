@@ -18,7 +18,7 @@ export class TradersDetailsComponent implements OnInit {
   errorMessage: string = '';
   dialog: any;
   loading: boolean = true;
-
+  selectedTrader: any;
   uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
   successMessage: string = ''; // Message to display upon successful upload
 
@@ -30,7 +30,9 @@ export class TradersDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getTraderDetails(1);
-    
+    this.tradersService.selectedTrader$.subscribe((trader) => {
+      this.selectedTrader = trader;
+    });
   }
 
   toggleBookingFormVisibility(): void {

@@ -2,25 +2,25 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TradersService {
 
-  private tradersUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsSpecialization";
+  private tradersUrl = "https://ul3bltm4j4.execute-api.us-east-1.amazonaws.com/devStage/getTraderSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': '6bC4PCABHl8mUMPsoSG74mGH5Vkh4nS4A23ggUw7',
   });
 
-  private traderInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsInfo?specialization_id=1&sub_specialization_id=5";
+  private traderInfoUrl = "https://h9uwors8e4.execute-api.us-east-1.amazonaws.com/devStage/getTraderInfo?specialization_id=1";
   private traderInfokey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'Mx4K99h7fk8Ld9jBM3kNY6AU0PuNpjNy1TM4ieBC',
   });
-  
-  private traderDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getPlywoodDetails?id=11";
+  private traderDetailsUrl = "https://rafsjw26zg.execute-api.us-east-1.amazonaws.com/devStage/getTraderDetails?id=1";
   private traderDetailskey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'USPQ73Uv904Dwcsota3pg39Nmk2Fl6D05nO7eZYR',
   });
 
   private tradersCache: { [key: string]: any } = {}; // Cache for traders details
@@ -38,16 +38,23 @@ export class TradersService {
   }
 
   // Method to fetch trader information by specialization and subspecialization IDs
-  getTradersBySpecialization(specialization_id: number): Observable<any> {
-    const url = `${this.traderInfoUrl}${specialization_id}`;
-    return this.http.get<any>(url, { headers: this.traderInfokey }).pipe(
-      tap(data => console.log('Traders by specialization:', data)), // Log the response
-      catchError(error => {
-        console.error('Error fetching traders by specialization:', error);
-        return throwError(error);
-      })
-    );
-  }
+getTradersBySpecialization(specialization_id: number): Observable<any> {
+  const url = `${this.traderInfoUrl}/${specialization_id}`; // Ensure slash between base URL and ID
+  return this.http.get<any>(url, { headers: this.traderInfokey }).pipe(
+    tap(data => {
+      if (!data || data.length === 0) {
+        console.log('No traders found for the given specialization.');
+        // Handle no data scenario here
+      } else {
+        console.log('Traders by specialization:', data);
+      }
+    }),
+    catchError(error => {
+      console.error('Error fetching traders by specialization:', error);
+      return throwError(error);
+    })
+  );
+}
 
   // Method to fetch trader details by ID
   getTraderDetails(traderDetailsId: number): Observable<any> {
@@ -68,5 +75,19 @@ export class TradersService {
       })
     );
   }
+// Other methods and HTTP logic as you've already implemented
 
+  // BehaviorSubject to hold the selected trader's data
+  private selectedTraderSource = new BehaviorSubject<any>(null);
+  selectedTrader$ = this.selectedTraderSource.asObservable();
+
+  // Method to update the selected trader
+  setSelectedTrader(trader: any): void {
+    this.selectedTraderSource.next(trader);
+  }
+
+  // Method to clear the selected trader
+  clearSelectedTrader(): void {
+    this.selectedTraderSource.next(null);
+  }
 }
