@@ -9,6 +9,7 @@ import { SanitaryDetailsComponent } from './components/sanitary-details/sanitary
 import { SharedModule } from '../Shared/Components/shared/shared.module';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { HttpClientModule } from '@angular/common/http';
 
 
 @NgModule({
@@ -23,7 +24,9 @@ import { MatPaginatorModule } from '@angular/material/paginator';
     FormsModule,
     SharedModule,
     NgxPaginationModule,
-    MatPaginatorModule
+    MatPaginatorModule,
+    HttpClientModule,
+    SanitaryDetailsComponent
   ]
 })
 export class SanitaryModule { }

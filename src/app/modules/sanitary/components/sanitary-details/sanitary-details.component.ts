@@ -1,23 +1,24 @@
 import { Component, OnInit } from '@angular/core';
-import { SanitaryService } from '../../services/sanitary.service'; // Updated service import
+import { SanitaryService } from '../../services/sanitary.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-sanitary-details', // Updated selector name
+  selector: 'app-sanitary-details',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './sanitary-details.component.html', // Update template name
-  styleUrls: ['./sanitary-details.component.css'] // Update style name
+  templateUrl: './sanitary-details.component.html',
+  styleUrls: ['./sanitary-details.component.css']
 })
-export class SanitaryDetailsComponent implements OnInit { // Updated class name
-  sanitaryDetails: any[] = []; // Updated variable name
+export class SanitaryDetailsComponent implements OnInit {
+  sanitaryDetails: any[] = [];
   bookingFormVisible: boolean = false;
   loading: boolean = true; // Add loading variable for spinner
+  errorMessage: string = ''; // Define errorMessage as a string property
 
   constructor(
     private route: ActivatedRoute,
-    private sanitaryService: SanitaryService // Updated service variable
+    private sanitaryService: SanitaryService
   ) { }
 
   parseServices(servicesString: string): string[] {
@@ -25,27 +26,59 @@ export class SanitaryDetailsComponent implements OnInit { // Updated class name
   }
 
   ngOnInit(): void {
-    const sanitaryId = 4; // You can change this to fetch dynamically if needed
-    this.getSanitaryDetails(sanitaryId); // Updated method call
+    this.route.params.subscribe(params => {
+      const sanitaryId = +params['id']; // Get the 'id' parameter from the route
+      this.getSanitaryDetails(sanitaryId); // Fetch details using the ID
+    });
   }
 
-  getSanitaryDetails(sanitaryId: number): void { // Updated method name
+  getSanitaryDetails(sanitaryId: number): void {
     this.loading = true; // Show spinner before data load
-    this.sanitaryService.getSanitaryDetails(sanitaryId).subscribe( // Updated service method
-      (data: { body: any }) => {
-        this.sanitaryDetails = data.body || []; // Updated variable name
-        localStorage.setItem('SanitaryDetails', JSON.stringify(this.sanitaryDetails)); // Store data in localStorage
+    this.sanitaryService.getSanitaryDetails(sanitaryId).subscribe(
+      (response: { body: any }) => {
+        if (response && response.body) {
+          this.sanitaryDetails = response.body.map((item: any) => {
+            return {
+              ...item,
+              offered_services: Array.isArray(item.offered_services)
+                ? item.offered_services
+                : JSON.parse(item.offered_services || '[]'),  // Parse offered_services
+              mode_of_payment: Array.isArray(item.mode_of_payment)
+                ? item.mode_of_payment
+                : JSON.parse(item.mode_of_payment || '[]'),     // Parse mode_of_payment
+              gmail: item.gmail ? item.gmail.replace(/"/g, '') : '' // Remove extra quotes from gmail
+            };
+          });
+  
+          // Store the details in localStorage
+          localStorage.setItem('sanitaryDetails', JSON.stringify(this.sanitaryDetails));
+          console.log('Sanitary Details:', this.sanitaryDetails[0]?.offered_services); // Log the details
+        } else {
+          console.error('No data found');
+        }
         this.loading = false; // Hide spinner after data is loaded
-        console.log('Sanitary Details:', this.sanitaryDetails); // Updated console log
       },
       (error: any) => {
-        console.error('Error fetching sanitary details:', error); // Updated error log
+        console.error('Error fetching sanitary details:', error); // Log error if any
+        this.errorMessage = 'Error fetching sanitary details. Please try again later.'; // Set the error message
         this.loading = false; // Hide spinner on error
+        this.showErrorDialog(this.errorMessage); // Display error dialog
       }
     );
+  }
+  
+  
+
+  setErrorMessage(errorMessage: string): void {
+    this.errorMessage = errorMessage; // Set the error message string
+  }
+
+  showErrorDialog(errorMessage: string): void {
+    // Implementation for displaying the error dialog
+    console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
   }
 
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
-}
+  }
 }

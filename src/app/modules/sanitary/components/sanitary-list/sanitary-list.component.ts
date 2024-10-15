@@ -12,7 +12,6 @@ import { CommonModule } from '@angular/common';
   templateUrl: './sanitary-list.component.html',
   styleUrl: './sanitary-list.component.css'
 })
-
 export class SanitaryListComponent implements OnInit, OnDestroy {
   sanitaryList: any[] = [];
   displayedSanitaryList: any[] = [];
@@ -20,26 +19,24 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
-  private routeSubscription!: Subscription;
 
+  
+  private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10; // Number of items to load per page
   totalPages = 3; // Total number of pages based on data length
-
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
-
   @Input() images: { url: string }[] = [
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
   ];
-
   currentIndex = 0;
   autoScrollInterval: any;
   loadedPages: Set<number> = new Set();
   specializationId: number = 1;
-
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -50,69 +47,65 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   
   ngOnInit(): void {
     this.loading = true; // Show the spinner initially
-    this.loadSanitaryInfo(1);
+    const subSpecializationId = 0; // You can change this to the appropriate value as needed
+    this.loadSanitaryInfo(1, subSpecializationId);
     this.startAutoScroll();
-  }
+}
+
   
-  loadSanitaryInfo(specializationId: number): void {
+  loadSanitaryInfo(specializationId: number, subSpecializationId: number): void {
     const cachedSanitary = localStorage.getItem('sanitaryInfo');
     if (cachedSanitary) {
-      // If data is available in local storage, use it and hide the spinner
-      this.sanitaryList = JSON.parse(cachedSanitary);
-      this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
-      this.loading = false; // Stop the spinner since the data is already available
-      this.dataLoaded = true;
+        // If data is available in local storage, use it and hide the spinner
+        this.sanitaryList = JSON.parse(cachedSanitary);
+        this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
+        this.loading = false; // Stop the spinner since the data is already available
+        this.dataLoaded = true;
     } else {
-      // If no data in local storage, fetch from the server
-      this.sanitaryService.getSanitaryInfo(specializationId).subscribe(
-        (response: any) => {
-          console.log('Sanitary Information:', response);
-          this.sanitaryList = response.body || response;
-          this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
-          localStorage.setItem('sanitaryInfo', JSON.stringify(this.sanitaryList));
-          this.loading = false; // Stop the spinner after data is fetched
-          this.dataLoaded = true;
-        },
-        (error) => {
-          console.error('Error fetching sanitary information:', error);
-          this.errorMessage = 'Error loading sanitary data';
-          this.loading = false; // Stop the spinner in case of error
-          this.showErrorDialog(this.errorMessage); // Show error dialog
-        }
-      );
+        // If no data in local storage, fetch from the server
+        this.sanitaryService.getSanitaryInfo(specializationId, subSpecializationId).subscribe(
+            (response: any) => {
+                console.log('Sanitary Information:', response);
+                this.sanitaryList = response.body || response;
+                this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
+                localStorage.setItem('sanitaryInfo', JSON.stringify(this.sanitaryList));
+                this.loading = false; // Stop the spinner after data is fetched
+                this.dataLoaded = true;
+            },
+            (error) => {
+                console.error('Error fetching sanitary information:', error);
+                this.errorMessage = 'Error loading sanitary data';
+                this.loading = false; // Stop the spinner in case of error
+                this.showErrorDialog(this.errorMessage); // Show error dialog
+            }
+        );
     }
-  }
-  
-  ngOnDestroy(): void {
+}
+
+   ngOnDestroy(): void {
     this.clearAutoScroll();
   }
-
   startAutoScroll(): void {
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
   }
-
   clearAutoScroll(): void {
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
   }
-
   goToImage(index: number) {
     this.clearAutoScroll(); // Clear interval to prevent interference
     this.currentIndex = index;
     this.startAutoScroll(); // Restart interval after manual change
   }
-
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
-
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
-
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
@@ -122,7 +115,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   
       if (page === 1) {
         this.displayedSanitaryList = pageData;
-      } else {
+      }else {
         this.displayedSanitaryList = [...this.displayedSanitaryList, ...pageData];
       }
   
@@ -156,7 +149,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   }
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
+      data: {message: errorMessage },
     });
   }
   closeErrorDialog(): void {
@@ -170,7 +163,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     return today !== 'Sunday';
   }
   onGetDirection(address: string): void {
-    this.router.navigate(['/map-view'], { queryParams: { address } });
+    this.router.navigate(['/map-view'], {queryParams: {address }});
   }
   onMouseOver() {
     this.isShaking = true;
@@ -179,8 +172,11 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   navigateToSanitary(specializationId: number) {
+    console.log('Navigating to sanitary-details with ID:', specializationId);
     this.router.navigate(['/sanitary-details', specializationId]);
   }
+  
+  
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
     if (words.length > wordLimit) {

@@ -1,1 +1,80 @@
-<p>furniture-list works!</p>
+<div class="furnitureHome" *ngIf="displayedFurnitureList && displayedFurnitureList.length"></div>
+<div class="row">
+  <div class="col-md-6" *ngFor="let furniture of furnitureList">
+    <div class="furniture-item" (click)="navigateToFurniture(furniture.id)">
+      <div class="carousel-container">
+        <div class="carousel-images">
+          <img
+            class="carousel-slide-container"
+            *ngFor="let image of [furniture.image1, furniture.image2, furniture.image3]; let j = index"
+            [src]="image"
+            [class.active]="j === currentIndex"
+            class="carousel-slide"
+            alt="{{ furniture.shop_name }}"
+          />
+        </div>
+        <div class="carousel-dots">
+          <span
+            class="dot"
+            [class.active]="j === currentIndex"
+            *ngFor="let image of [furniture.image1, furniture.image2, furniture.image3]; let j = index"
+            (click)="goToImage(j)"
+          ></span>
+        </div>
+      </div>
+
+      <div class="furniture-details">
+        <div class="furniture-name">
+          <h3>{{ furniture.shop_name }}</h3>
+        </div>
+
+        <div class="qualification-timing">
+          <p class="education-details">
+            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+            <span class="furniture-experience">Experience: &nbsp;{{ furniture.experience }}&nbsp;</span>
+          </p>
+
+          <p class="timing-details">
+            <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+            <span class="timing">Opens At:&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ furniture.opening_time }}</span>
+            <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ furniture.closing_time }}</span>
+          </p>
+          <p *ngIf="isWeekday(furniture.closing_day)" class="closing-day">
+            <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+            Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ furniture.closing_day }}</span>
+          </p>&nbsp;
+        </div>
+
+        <div class="address-details">
+          <address>
+            <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;
+            <span>{{ truncateAddress(furniture.address, 5) }}</span>
+          </address>
+        </div>
+
+        <button class="whatsapp-button" (click)="openWhatsAppChat(furniture.whatsapp_number)">
+          <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+        </button>
+        <button class="contact-button" (click)="makePhoneCall(furniture.contact_number1)">
+          <i class="fa-solid fa-phone"></i>&nbsp; Contact
+        </button>
+        <button mat-raised-button class="location-button" (click)="onGetDirection(furniture.address)">
+          <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
+    </div>
+  </div>
+</ng-template>
