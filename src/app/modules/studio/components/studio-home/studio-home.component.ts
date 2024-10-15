@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@a
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { StudioService } from '../../services/studio.service';
+
 @Component({
   selector: 'app-studio-home',
   templateUrl: './studio-home.component.html',
@@ -12,56 +13,56 @@ export class StudioHomeComponent implements OnInit {
   studioList: any;
   originalStudioList: any;
   showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  loading: boolean = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
-  
+
   constructor(
-    private studioService: StudioService, 
+    private studioService: StudioService,
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    this.getStudio();
+    this.getStudios();
   }
 
-  getStudio(): void {
-    const cachedStudio = localStorage.getItem('studiosData');
-    if (cachedStudio) {
-      this.studioList = JSON.parse(cachedStudio);
+  getStudios(): void {
+    const cachedStudios = localStorage.getItem('studiosData');
+    if (cachedStudios) {
+      this.studioList = JSON.parse(cachedStudios);
       this.originalStudioList = this.studioList;
-      this.loading = false; 
+      this.loading = false;
       this.cdr.detectChanges();
     } else {
-      this.fetchStudioFromServer();
+      this.fetchStudiosFromServer();
     }
   }
 
-  fetchStudioFromServer(): void {
-    this.loading = true; 
+  fetchStudiosFromServer(): void {
+    this.loading = true;
     this.cdr.detectChanges();
     this.studioService.getStudio().subscribe(
-      (data: any) => {
+      data => {
         if (data.body && data.body.length > 0) {
           this.studioList = data.body;
           this.originalStudioList = data.body;
-          localStorage.setItem('studioData', JSON.stringify(this.studioList));
+          localStorage.setItem('studiosData', JSON.stringify(this.studioList));
         } else {
           this.showErrorDialog('No data found');
         }
-        this.loading = false; 
+        this.loading = false;
         this.cdr.detectChanges();
       },
-      (error: any) => {
-        console.error('Error fetching studio:', error);
+      error => {
         this.showErrorDialog('Error fetching data');
+        console.error('Error fetching studio data:', error);
       }
     );
   }
 
-  filterStudio(): void {
+  filterStudios(): void {
     if (this.filterData.searchTerm.trim() !== '') {
       this.studioList = this.originalStudioList.filter((studio: { name: string }) =>
         studio.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -74,13 +75,29 @@ export class StudioHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
-  onSearchServiceEntered(searchvalue: string): void {
-    this.filterData.searchTerm = searchvalue.toLowerCase();
-    this.filterStudio();
+  loadStudio(Specialization_id: number): void {
+    this.loading = true;
+    this.cdr.detectChanges();
+    this.studioService.getStudioBySpecialization(Specialization_id).subscribe(
+      data => {
+        if (data.body && data.body.length > 0) {
+          this.loading = false;
+          this.cdr.detectChanges();
+          this.router.navigate(['/studio-list', Specialization_id]);
+        } else {
+          this.showErrorDialog('No data found');
+        }
+      },
+      error => {
+        this.showErrorDialog('Error fetching data');
+        console.error('Error fetching studio by specialization:', error);
+      }
+    );
   }
 
-  loadStudio(specialization_id: number): void {
-    this.router.navigate(['/studio-list', specialization_id]); 
+  onSearchServiceEntered(searchValue: string): void {
+    this.filterData.searchTerm = searchValue.toLowerCase();
+    this.filterStudios();
   }
 
   showErrorDialog(message: string): void {
@@ -95,6 +112,6 @@ export class StudioHomeComponent implements OnInit {
   }
 
   images: string[] = [
-    '../../../../../assets/studio-cover-img.jpg', 
+    '../../../../../assets/studio-cover-img.jpg',
   ];
 }
