@@ -29,10 +29,10 @@ export class SanitaryHomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.getSanitary();
+    this.getSanitarySpecialization();
   }
   
-  getSanitary(): void {
+  getSanitarySpecialization(): void {
     this.loading = true; // Start the spinner before checking local storage
     const cachedSanitary = localStorage.getItem('sanitaryData');
     if (cachedSanitary) {
@@ -41,14 +41,14 @@ export class SanitaryHomeComponent implements OnInit {
       this.loading = false; // Stop the spinner since data is already available
       this.cdr.detectChanges(); // Update the view
     } else {
-      this.fetchSanitaryFromServer(); // Fetch from server if data is not in local storage
+      this.fetchSanitarySpecializationFromServer(); // Fetch from server if data is not in local storage
     }
   }
   
-  fetchSanitaryFromServer(): void {
+  fetchSanitarySpecializationFromServer(): void {
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
-    this.sanitaryService.getSanitary().subscribe(
+    this.sanitaryService.getSanitarySpecialization().subscribe(
       (data: any) => {
         if (data.body && data.body.length > 0) {
           this.sanitaryList = data.body;
@@ -62,13 +62,14 @@ export class SanitaryHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: any) => {
-        console.error('Error fetching sanitary:', error);
+        console.error('Error fetching sanitary specialization:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false; // Stop the spinner on error
         this.cdr.detectChanges();
       }
     );
   }
+  
   
 
   filterSanitary(): void {

@@ -61,7 +61,10 @@ export class TradersListComponent implements OnInit, OnDestroy {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('tradersList');
+  
+    // Check if cached data is being used
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
+      console.log('Using cached data:', cachedData); // Add this for debugging
       this.tradersList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
@@ -69,12 +72,24 @@ export class TradersListComponent implements OnInit, OnDestroy {
     } else {
       this.tradersService.getTradersBySpecialization(categoryId).subscribe(
         (data: any) => {
-          this.tradersList = data.body;
-          localStorage.setItem('tradersList', JSON.stringify(this.tradersList));
-          localStorage.setItem('categoryId', categoryId.toString());
-          this.loading = true;
-          this.dataLoaded = true;
-          this.loadPage(1);
+          this.displayedTradersList = data.traders;
+          console.log('Traders Data:', this.displayedTradersList); // Check if data is correct
+          // Log the response to see what is being returned
+          console.log('Fetched data from API:', data);
+          
+          if (data && data.body && data.body.length > 0) {
+            this.tradersList = data.body;
+            localStorage.setItem('tradersList', JSON.stringify(this.tradersList));
+            localStorage.setItem('categoryId', categoryId.toString());
+            this.loading = false;
+            this.dataLoaded = true;
+            this.loadPage(1);
+          } else {
+            // Handle case where no data is returned
+            this.errorMessage = 'No traders found for the selected category.';
+            this.loading = false;
+            this.showErrorDialog(this.errorMessage);
+          }
         },
         (error: any) => {
           console.error('Error fetching traders services by category:', error);
@@ -85,6 +100,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
       );
     }
   }
+  
 
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
@@ -180,8 +196,9 @@ export class TradersListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   
-  navigateToTradersList(specializationId: number): void {
-    this.router.navigate(['/traders-details', specializationId]);
-    this.loading = true;
+  navigateToTraderDetails(trader: any): void {
+    this.tradersService.setSelectedTrader(trader); // Set the selected trader in the service
+    this.router.navigate(['/traders-details']); // Navigate to the trader details page
+   this.loading = true;
   }
 }
