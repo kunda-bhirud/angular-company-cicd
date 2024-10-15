@@ -1,1 +1,30 @@
-<p>furniture-home works!</p>
+<!-- Furniture Cover Image -->
+<div class="furniture-cover-image">
+    <img [src]="images[0]" alt="furniture-cover-image">
+</div>
+<!-- Search Component -->
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+<!-- Display Filtered Search Category -->
+<div class="search-category" *ngIf="showSearchCategory">
+    {{ filterData.category }}
+</div>
+<!-- Furniture Grid Layout -->
+<div class="furnitureHome">
+    <div *ngFor="let furniture of furnitureList" class="furniture-item" (click)="loadFurniture(furniture.specialization_id)">
+        <img *ngIf="furniture.icon" [src]="furniture.icon" alt="{{ furniture.name }}">
+        <p>{{ furniture.name }}</p>
+    </div>
+</div>
+<!-- Spinner for Loading State -->
+<div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+</div>
+<!-- Error Dialog Modal -->
+<ng-template #errorDialog>
+    <div class="modal">
+        <div class="modal-content">
+            <span class="close" (click)="closeErrorDialog()">&times;</span>
+            <p>{{ errorMessage }}</p>
+        </div>
+    </div>
+</ng-template>
