@@ -26,9 +26,9 @@ export class PaintListComponent implements OnInit, OnDestroy {
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
-    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
-    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
   currentIndex = 0;
   autoSwipeInterval: any;

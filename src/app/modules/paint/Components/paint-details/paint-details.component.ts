@@ -11,7 +11,6 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./paint-details.component.css']
 })
 export class PaintDetailsComponent implements OnInit {
-
   electricianDetails: any[] = [];  // Initialize as an empty array
   pagedSections: any[] = []; 
   bookingFormVisible: boolean = false;
@@ -20,39 +19,52 @@ export class PaintDetailsComponent implements OnInit {
   dialog: any;
   loading: boolean = true;
 
-
   uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
   successMessage: string = ''; // Message to display upon successful upload
-electrical: any;
-paint: any;
-
+  electrical: any;
   constructor(private route: ActivatedRoute, private paintService: PaintService) {}
-  parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
-  }
+ 
 
   ngOnInit(): void {
     this.getElectricianDetails(1);
+    this.route.queryParams.subscribe(params => {
+      this.electrical = {
+        shop_name: params['shop_name'],
+        experience: params['experience'],
+        opening_time: params['opening_time'],
+        closing_time: params['closing_time'],
+        closing_day: params['closing_day'],
+        address: params['address'],
+        whatsapp_number: params['whatsapp_number'],
+        contact_number1: params['contact_number1']
+      };
+    });
   }
 
-  toggleBookingFormVisibility(): void {
-    this.bookingFormVisible = !this.bookingFormVisible;
-  }
+ 
   getElectricianDetails(electricianId: number): void {
     this.paintService.getElectricianDetails(electricianId).subscribe(
       (data: { body: any; }) => {
-        this.electricianDetails = data.body || [];
+        if (data.body && data.body.length > 0) {
+          this.electricianDetails = data.body.map((detail: any) => {
+            return {
+              ...detail,
+              mode_of_payment: JSON.parse(detail.mode_of_payment),
+              offered_services: JSON.parse(detail.offered_services),
+            };
+          });
+        }
         localStorage.setItem('electricianDetails', JSON.stringify(this.electricianDetails));
-        console.log('Electrician Details:', this.electricianDetails[0]?.offered_services);
+        console.log('Electrician Details:', this.electricianDetails);
+  
         this.loading = false;
-        this.electrical = this.electricianDetails[0]; 
       },
       (error: any) => {
         console.error('Error fetching electrical services by category:', error);
-          this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
+        this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
+        this.loading = false;
+        this.showErrorDialog(this.errorMessage);
+      }
     );
   }
   showErrorDialog(errorMessage: string): void {
@@ -85,3 +97,4 @@ paint: any;
   }
 }
 
+ 

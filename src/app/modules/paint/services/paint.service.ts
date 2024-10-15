@@ -9,19 +9,19 @@ import { catchError, tap } from 'rxjs/operators';
 export class PaintService {
 
     
-  private electriciansUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsSpecialization";
+  private paintUrl = "https://s5i1m616j0.execute-api.us-east-1.amazonaws.com/devStage/getPaintSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'O0TpYAIuhI8Zp0w5SnG49ayXFnj6B1cqvA5VX3kd',
   });
 
-  private electricalInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsInfo?specialization_id=1&sub_specialization_id=5";
+  private electricalInfoUrl = "https://93gx73sybe.execute-api.us-east-1.amazonaws.com/devStage/getPaintInfo?specialization_id=1";
   private electricalInfokey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'KvqqlGETKg6yo3Q3nqAeX2bEllhGyZRu9ydni8kc',
   });
   
-  private elctricianDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsDetails?id=11";
+  private elctricianDetailsUrl = "https://ayospvim4m.execute-api.us-east-1.amazonaws.com/devStage/getPaintDetails?id=1";
   private elctricianDetailskey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'BRwKR6hC2H3KaobZhzSSH9slMUGDelTV7jClmKa9',
   });
   
  
@@ -30,8 +30,8 @@ export class PaintService {
   constructor(private http: HttpClient) {}
  
   getElectricians(): Observable<any> {
-    return this.http.get<any>(this.electriciansUrl, { headers: this.headers }).pipe(
-      tap((data: any) => console.log('Electricians data:', data)),
+    return this.http.get<any>(this.paintUrl, { headers: this.headers }).pipe(
+      tap((data: any) => console.log('Paint data:', data)),
       catchError(error => {
         console.error('Error fetching electricians:', error);
         return throwError(error);
