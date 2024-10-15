@@ -42,6 +42,7 @@ import { SchoolRoutingModule } from './modules/school/school-routing.module';
 import { StudioRoutingModule } from './modules/studio/studio-routing.module';
 import { HotelRoutingModule } from './modules/hotel/hotel-routing.module';
 import { PlywoodRoutingModule } from './modules/plywood/plywood-routing.module';
+import { StainlessSteelRoutingModule } from './modules/stainless-steel/stainless-steel-routing.module';
 import { PaintRoutingModule } from './modules/paint/paint-routing.module';
 
 
@@ -95,6 +96,8 @@ import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.mo
     StudioRoutingModule,
     HotelRoutingModule,
     PlywoodRoutingModule,
+    StainlessSteelRoutingModule,
+
     PaintRoutingModule,
     
     

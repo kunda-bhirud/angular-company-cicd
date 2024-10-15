@@ -1,0 +1,238 @@
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.stainlessSteelHome {
+  width: 98%;
+  min-height: auto;
+  margin-top: 1rem;
+  margin-left: 0.5rem;
+  padding: 0 1rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem; 
+}
+
+.col-md-6 {
+  flex-basis: calc(50% - 0.5rem);
+  margin: 0; 
+  padding: 0;
+}
+
+.stainless-steel-item {
+  width: 99%;
+  height: auto; /* Changed to auto for better responsiveness */
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  background-color: white;
+  padding: 15px; 
+  box-sizing: border-box;
+  margin: 0.3rem 1rem; 
+}
+
+.stainless-steel-details {
+  flex: 1;
+  padding: 16px 5px;
+  animation: fadeIn 0.5s ease;
+}
+
+.stainless-steel-details h4 {
+  font-size: 2rem; /* Adjusted for better responsiveness */
+  color: #001;
+  margin-bottom: 18px; 
+}
+
+.stainless-steel-name {
+  font-size: 1.5rem; /* Adjusted for better responsiveness */
+  font-weight: 500;
+  margin-top: -12px;
+}
+
+.stainless-steel-details address,
+.Education-details {
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  color: #001;
+}
+
+.timing {
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  color: #001;
+}
+
+.stainless-steel-details p {
+  line-height: 1.5;
+}
+
+.stainless-steel-details .icon-image {
+  width: 25px;
+  height: 25px;
+  margin: 2px 5px 2px 0; 
+}
+
+.qualification-timing {
+  margin-top: 1.5rem; /* Decreased margin */
+  gap: 5px; /* Decreased gap */
+}
+
+.Education-details,
+.timing-details,
+.closing-day {
+  margin-bottom: 0.5rem; /* Decreased margin */
+}
+
+.stainless-steel-details p {
+  line-height: 1.2; /* Adjust line height to reduce space between lines */
+}
+
+.address-details {
+  margin-top: 1.2rem;
+}
+
+.closing-day {
+  color: #001;
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
+}
+
+.closing-day:hover {
+  color: greenyellow;
+}
+
+.contact-button,
+.location-button,
+.whatsapp-button {
+  color: white;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 1rem; /* Base font size for buttons */
+  font-weight: 500;
+}
+
+.contact-button {
+  background-color: #2f70d0;
+  margin-left: 10px;
+  width: 22%;
+}
+
+.contact-button:hover {
+  background-color: darkblue;
+  transform: translateY(-3px);
+}
+
+.location-button {
+  background-color: #164fb0;
+  margin-left: 10px;
+  width: 30%;
+}
+
+.location-button:hover {
+  background-color: darkblue;
+  transform: translateY(-3px);
+}
+
+.whatsapp-button {
+  background-color: #1ea21e;
+  width: 25%;
+}
+
+.whatsapp-button:hover {
+  background-color: darkgreen;
+  transform: translateY(-3px);
+}
+
+.whatsapp-number {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.whatsapp-number img.icon {
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+}
+
+@keyframes shake {
+  0% {
+      transform: translateX(0);
+  }
+
+  25% {
+      transform: translateX(-5px);
+  }
+
+  50% {
+      transform: translateX(5px);
+  }
+
+  75% {
+      transform: translateX(-5px);
+  }
+
+  100% {
+      transform: translateX(0);
+  }
+}
+
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid #ffffff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+      transform: rotate(0deg);
+  }
+
+  100% {
+      transform: rotate(360deg);
+  }
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 20px;
+}

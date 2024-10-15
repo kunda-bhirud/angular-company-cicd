@@ -10,6 +10,7 @@ import { BusinessSelectionComponent } from './shared/components/business-selecti
 import { RestaurantRegistrationComponent } from './shared/components/restaurant-registration/restaurant-registration.component';
 import { BeautySpaRegistrationComponent } from './shared/components/beauty-spa-registration/beauty-spa-registration.component';
 import { SalonRegistrationComponent } from './shared/components/salon-registration/salon-registration.component';
+import { StainlessSteelModule } from './modules/stainless-steel/stainless-steel.module';
 
 
 
@@ -49,6 +50,10 @@ const routes: Routes = [
   {
     path: 'hotel',
     loadChildren: () => import('./modules/hotel/hotel.module').then(m => m.HotelModule)
+  },
+  {
+    path: 'stainless-steel',
+    loadChildren: () => import('./modules/stainless-steel/stainless-steel.module').then(m => m.StainlessSteelModule)
   },
   {
     path: 'paint',

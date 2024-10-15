@@ -1,0 +1,140 @@
+.stainless-steel-cover-image img {
+    width: 100%;
+    height: 45vh;
+    object-fit: cover;
+    padding: 30px 65px 0px;
+    text-align: center;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.stainless-steel-cover-image {
+    max-width: 100%;
+    height: auto;
+    margin-left: 40px;
+}
+
+.stainlessSteelHome {
+    width: 90%;
+    min-height: auto;
+    margin: 0px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 2rem 0px;
+}
+
+.stainless-steel-item {
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    transition: transform 0.1s ease-in-out;
+}
+
+.stainless-steel-item:hover {
+    transform: scale(1.03);
+}
+
+.stainless-steel-item p {
+    margin: 1rem 0px !important;
+    padding: 0px 10px;
+    font-size: 18px;
+    color: #001;
+}
+
+.stainless-steel-item img {
+    width: 62px;
+    height: 62px;
+    padding: 10px;
+}
+
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 4px solid #401eba;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.modal {
+    display: block;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 8px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@media (max-width: 430px) and (max-height: 932px) {
+    .stainlessSteelHome {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 8px;
+        padding: 1.5rem 0px 3rem 0px !important;
+    }
+
+    .stainless-steel-cover-image img {
+        width: 100%;
+        height: 22vh;
+        padding: 0px 10px;
+        border-radius: 20px;
+        margin-left: -30px;
+        margin-right: -15px;
+    }
+
+    .stainless-steel-item {
+        padding-left: 8px;
+    }
+
+    .stainless-steel-item p {
+        font-size: 16px;
+    }
+}
