@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { SchoolService } from '../../service/school.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -14,6 +14,7 @@ export class SchoolDetailsComponent implements OnInit {
   schoolDetails: any[] = [];
   bookingFormVisible: boolean = false;
   loading: boolean = true; // Add loading variable for spinner
+  selectedSchool: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -27,6 +28,8 @@ export class SchoolDetailsComponent implements OnInit {
   ngOnInit(): void {
     const schoolId = 1;  // You can change this to fetch dynamically if needed
     this.getSchoolDetails(schoolId);
+    this.schoolService.selectedSchool$.subscribe((school: any) => { 
+      this.selectedSchool = school;});
   }
 
   getSchoolDetails(schoolId: number): void {
@@ -47,5 +50,20 @@ export class SchoolDetailsComponent implements OnInit {
 
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
+  }
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+  ];
+  currentIndex = 0;
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

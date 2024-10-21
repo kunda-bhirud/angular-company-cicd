@@ -179,8 +179,9 @@ export class HotelListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  navigateToHotel(specializationId: number) {
-    this.router.navigate(['/hotel', specializationId]);
+  navigateToHotelDetails(hotel: any): void {
+    this.hotelService.setSelectedHotel(hotel); // Set the selected trader in the service
+    this.router.navigate(['/hotel-details']); // Navigate to the trader details page
   }
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');

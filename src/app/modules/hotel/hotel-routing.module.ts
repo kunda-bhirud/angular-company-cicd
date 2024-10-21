@@ -19,7 +19,7 @@ const routes: Routes =  [
     component: HotelListComponent
   },
   {
-    path: 'hotel/:id', 
+    path: 'hotel-details', 
     component: HotelDetailsComponent
   }
 ];

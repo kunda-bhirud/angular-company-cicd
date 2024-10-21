@@ -12,16 +12,38 @@
     </div>
   </div>
   <div class="main">
-    <img src="https://goinggreencs.com/wp-content/uploads/2020/03/AdobeStock_199161361-Cleaning-services-header-image-Resize.jpg" style="width: 400px; height:300px; " alt="">
+    <div class="carousel-container">
+      <div class="carousel-images">
+        <img
+          class="carousel-slide-container"
+          *ngFor="let image of [selectedSanitary.image1,selectedSanitary.image2, selectedSanitary.image3]; let j = index"
+          [src]="image"style="width: 500px; height:350px;"
+          [class.active]="j === currentIndex"
+          class="carousel-slide"
+          alt="{{ selectedSanitary.shop_name }}"
+        />
+      </div>
+      <div class="carousel-dots">
+        <span
+          class="dot"
+          [class.active]="j === currentIndex"
+          *ngFor="let image of [selectedSanitary.image1,selectedSanitary.image2, selectedSanitary.image3]; let j = index"
+          (click)="goToImage(j)"
+        ></span>
+      </div>
+    </div>
+    <!-- <img src="https://goinggreencs.com/wp-content/uploads/2020/03/AdobeStock_199161361-Cleaning-services-header-image-Resize.jpg" style="width: 400px; height:300px; " alt=""> -->
     <div class="details">
-        <h3>Shining Stars Sanitary</h3>
-        <span>Owner:&nbsp;Kanji &nbsp;Lal</span><br>
-        <span>Five Star Sanitary</span><br> 
-        <span>Opens: 8AM To 3PM</span><br>
-        <span>Closing Day: Sunday</span>
+      <div *ngIf="selectedSanitary">
+        <h2>{{ selectedSanitary.shop_name }}</h2>
+        <p>Experience: {{ selectedSanitary.experience }}</p>
+        <p>Opens at: {{ selectedSanitary.opening_time }}</p>
+        <p>Closes at: {{ selectedSanitary.closing_time }}</p>
+       
+      </div>
         <div class="location">
             <i class="fa-solid fa-location-dot"></i>
-            <span>123 Street Name, City, Country</span>
+            <span>Address: {{ selectedSanitary.address }}</span>
         </div>
       
             <div class="button-container">

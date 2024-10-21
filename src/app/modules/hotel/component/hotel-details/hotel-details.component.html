@@ -14,17 +14,39 @@
     </div>
   
     <div class="main">
-      <img src="http://wallpapercave.com/wp/wp1846099.jpg" style="width: 400px; height:300px; " alt="">
+      <div class="carousel-container">
+        <div class="carousel-images">
+          <img
+            class="carousel-slide-container"
+            *ngFor="let image of [selectedHotel.image1,selectedHotel.image2, selectedHotel.image3]; let j = index"
+            [src]="image"style="width: 500px; height:350px;"
+            [class.active]="j === currentIndex"
+            class="carousel-slide"
+            alt="{{ selectedHotel.shop_name }}"
+          />
+        </div>
+        <div class="carousel-dots">
+          <span
+            class="dot"
+            [class.active]="j === currentIndex"
+            *ngFor="let image of [selectedHotel.image1,selectedHotel.image2, selectedHotel.image3]; let j = index"
+            (click)="goToImage(j)"
+          ></span>
+        </div>
+      </div>
+      <!-- <img src="http://wallpapercave.com/wp/wp1846099.jpg" style="width: 400px; height:300px; " alt=""> -->
+
       <div class="details">
-          <h3>Shining Stars Hotel</h3>
-  
-          <span>Owner:&nbsp;Kanji &nbsp;Lal</span><br>
-          <span>Five Star Hotel</span><br> 
-          <span>Opens: 8AM To 3PM</span><br>
-          <span>Closing Day: Sunday</span>
+        <div *ngIf="selectedHotel">
+          <h2>{{ selectedHotel.hotel_name }}</h2>
+          <p>Experience: {{ selectedHotel.experience }}</p>
+          <p>Opens at: {{ selectedHotel.opening_time }}</p>
+          <p>Closes at: {{ selectedHotel.closing_time }}</p>
+         
+        </div>
           <div class="location">
               <i class="fa-solid fa-location-dot"></i>
-              <span>123 Street Name, City, Country</span>
+              <span>Address: {{ selectedHotel.address }}</span>
           </div>
         
               <div class="button-container">

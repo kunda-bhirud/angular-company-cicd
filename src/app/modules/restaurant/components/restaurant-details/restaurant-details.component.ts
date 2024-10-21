@@ -1,57 +1,102 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
 import { ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-restaurant-details',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './restaurant-details.component.html',
   styleUrls: ['./restaurant-details.component.css']
 })
 export class RestaurantDetailsComponent implements OnInit {
-  salon: any = {
-    image: "https://hotelshauryawadalonavala.com/wp-content/uploads/2023/07/IMG_3155-1024x683.jpg",
-    name: "Shouryawada Hotel",
-    experience: "3 Years",
-    address: "Near Bus Stand Bhusawal",
-    specialities: "Chicken Mutton Non-veg"
-  };
-  closingDay: string = "Sunday";
-  closingDayColor: string = "red";
-  restaurantDetails: any[] = [];  // Initialize as an empty array
-  pagedSections: any[] = [];
+  restaurantDetails: any[] = [];
+  bookingFormVisible: boolean = false;
+  loading: boolean = true; // Add loading variable for spinner
+  errorMessage: string = ''; // Define errorMessage as a string property
+  selectedRestaurant: any;
 
-  dineInImageUrl: string = "https://media-cdn.tripadvisor.com/media/photo-s/16/1c/50/3c/dine-in-pics.jpg";
-  indoorSeatingImageUrl: string = "https://www.mashed.com/img/gallery/fast-food-restaurants-like-mcdonalds-continue-to-ditch-indoor-seating/intro-1684196827.jpg";
-  OutdoorSeatingImageUrl: string = "https://cdn.mos.cms.futurecdn.net/hiXVSG3FJup8z2RBnbKZAc.jpg";
-
-  constructor(private route: ActivatedRoute, private restaurantService: RestaurantService) { }
+  constructor(
+    private route: ActivatedRoute,
+    private restaurantService: RestaurantService
+  ) { }
 
   parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
+    return servicesString ? servicesString.split(',') : [];
   }
 
   ngOnInit(): void {
     this.getRestaurantDetails(1);
+    this.restaurantService.selectedRestaurant$.subscribe((restaurant) => { this.selectedRestaurant = restaurant; });
   }
 
   getRestaurantDetails(restaurantId: number): void {
-    this.restaurantService.getRestaurantDetails(1).subscribe(
-      (data) => {
-        this.restaurantDetails = data.body || [];
-        localStorage.setItem('RestaurantDetails', JSON.stringify(this.restaurantDetails));
-        console.log('Restaurant Details:', this.restaurantDetails[0]?.offered_services);
+    this.loading = true; // Show spinner before data load
+    this.restaurantService.getRestaurantDetails(restaurantId).subscribe(
+      (response: { body: any }) => {
+        if (response && response.body) {
+          this.restaurantDetails = response.body.map((item: any) => {
+            return {
+              ...item,
+              offered_services: Array.isArray(item.offered_services)
+                ? item.offered_services
+                : JSON.parse(item.offered_services || '[]'),  // Parse offered_services
+              mode_of_payment: Array.isArray(item.mode_of_payment)
+                ? item.mode_of_payment
+                : JSON.parse(item.mode_of_payment || '[]'),     // Parse mode_of_payment
+              facilities: Array.isArray(item.facilities)
+                ? item.facilities
+                : JSON.parse(item.facilities || '[]'),          // Parse facilities
+              seating_type: Array.isArray(item.seating_type)
+                ? item.seating_type
+                : JSON.parse(item.seating_type || '[]'),        // Parse seating_type
+              gmail: item.gmail ? item.gmail.replace(/"/g, '') : '' // Remove extra quotes from gmail
+            };
+          });
+
+          // Store the details in localStorage
+          localStorage.setItem('restaurantDetails', JSON.stringify(this.restaurantDetails));
+          console.log('Restaurant Details:', this.restaurantDetails[0]?.offered_services); // Log the details
+        } else {
+          console.error('No data found');
+        }
+        this.loading = false; // Hide spinner after data is loaded
       },
-      (error) => {
-        console.error('Error fetching restaurant details:', error);
+      (error: any) => {
+        console.error('Error fetching restaurant details:', error); // Log error if any
+        this.errorMessage = 'Error fetching restaurant details. Please try again later.'; // Set the error message
+        this.loading = false; // Hide spinner on error
+        this.showErrorDialog(this.errorMessage); // Display error dialog
       }
     );
   }
 
-  openWhatsApp(number: string) {
-    window.open(`https://wa.me/${number}`, '_blank');
+  setErrorMessage(errorMessage: string): void {
+    this.errorMessage = errorMessage; // Set the error message string
   }
 
-  contact(number: string) {
-    window.open(`tel:${number}`, '_blank');
+  showErrorDialog(errorMessage: string): void {
+    // Implementation for displaying the error dialog
+    console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
+  }
+
+  toggleBookingFormVisibility(): void {
+    this.bookingFormVisible = !this.bookingFormVisible;
+  }
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+  ];
+  currentIndex = 0;
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

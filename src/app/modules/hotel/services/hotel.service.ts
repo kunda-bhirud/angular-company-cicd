@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class HotelService {
+  selectedhotel$: any;
   getHotelBySpecialization(specializationId: number) {
     throw new Error('Method not implemented.');
   }
@@ -57,4 +58,18 @@ export class HotelService {
       })
     );
   }
+  // BehaviorSubject to hold the selected hotel's data
+private selectedHotelSource = new BehaviorSubject<any>(null);
+selectedHotel$ = this.selectedHotelSource.asObservable();
+
+// Method to update the selected hotel
+setSelectedHotel(hotel: any): void {
+    this.selectedHotelSource.next(hotel);
+}
+
+// Method to clear the selected hotel
+clearSelectedHotel(): void {
+    this.selectedHotelSource.next(null);
+}
+
 }
