@@ -3,7 +3,7 @@ import { DoctorsService } from '../../services/doctors.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-doctor-list',
   templateUrl: './doctor-list.component.html',
@@ -235,5 +235,10 @@ export class DoctorListComponent implements OnInit, OnDestroy {
 
   onMouseOut() {
     this.isShaking = false;
+  }
+  navigateTodoctorDetails(doctor: any): void {
+    this.doctorService.  setSelectedDoctor(doctor); // Set the selected trader in the service
+    this.router.navigate(['/doctors-details']); // Navigate to the trader details page
+   this.loading = true;
   }
 }

@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-
+import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -68,4 +68,20 @@ export class plywoodService {
       })
     );
   }
+ // Other methods and HTTP logic as you've already implemented
+
+// BehaviorSubject to hold the selected plywood's data
+private selectedPlywoodSource = new BehaviorSubject<any>(null);
+selectedPlywood$ = this.selectedPlywoodSource.asObservable();
+
+// Method to update the selected plywood
+setSelectedPlywood(plywood: any): void {
+  this.selectedPlywoodSource.next(plywood);
+}
+
+// Method to clear the selected plywood
+clearSelectedPlywood(): void {
+  this.selectedPlywoodSource.next(null);
+}
+
 }

@@ -1,7 +1,7 @@
 <div class="electricalHome" *ngIf="displayedElectricalList && displayedElectricalList.length">
   <div class="row">
     <div class="col-md-6" *ngFor="let electrical of displayedElectricalList">
-      <div class="electrical-item" (click)="navigateToElectricalList(12)">
+      <div class="electrical-item" (click)="navigateToElectricalDetails(electrical)">
         <div class="carousel-container">
           <div class="carousel-images">
             <img

@@ -1,7 +1,7 @@
 <div class="furnitureHome" *ngIf="displayedFurnitureList && displayedFurnitureList.length"></div>
 <div class="row">
   <div class="col-md-6" *ngFor="let furniture of furnitureList">
-    <div class="furniture-item" (click)="navigateToFurniture(furniture.id)">
+    <div class="furniture-item" (click)="navigateToFurniture(furniture)">
       <div class="carousel-container">
         <div class="carousel-images">
           <img
