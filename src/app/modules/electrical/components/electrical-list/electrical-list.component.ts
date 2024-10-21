@@ -182,9 +182,9 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   
-  navigateToElectricalList(specializationId: number): void {
-    this.router.navigate(['/electrical-details', specializationId]);
-    this.loading = true;
-  }
  
+  navigateToElectricalDetails(electrical: any): void {
+    this.electricalService.setSelectedElectrical(electrical); // Set the selected trader in the service
+    this.router.navigate(['/electrical-details']); // Navigate to the trader details page
+  }
 }

@@ -117,12 +117,13 @@
   transition: background-color 0.3s ease;
   font-size: 1rem; /* Base font size for buttons */
   font-weight: 500;
+  width: 22%;
 }
 
 .contact-button {
   background-color: #2f70d0;
   margin-left: 10px;
-  width: 22%;
+  
 }
 
 .contact-button:hover {

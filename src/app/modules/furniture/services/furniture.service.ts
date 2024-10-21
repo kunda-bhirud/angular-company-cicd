@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-
+import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -64,5 +64,20 @@ export class FurnitureService {
         return throwError(error);
       })
     );
+  }
+  // Other methods and HTTP logic as you've already implemented
+
+  // BehaviorSubject to hold the selected trader's data
+  private selectedFurnitureSource = new BehaviorSubject<any>(null);
+  selectedFurniture$ = this.selectedFurnitureSource.asObservable();
+
+  // Method to update the selected trader
+  setSelectedFurniture(Furniture: any): void {
+    this.selectedFurnitureSource.next(Furniture);
+  }
+
+  // Method to clear the selected trader
+  clearSelectedFurniture(): void {
+    this.selectedFurnitureSource.next(null);
   }
 }

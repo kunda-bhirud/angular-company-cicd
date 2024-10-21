@@ -183,14 +183,14 @@ export class FurnitureListComponent implements OnInit, OnDestroy { // Updated cl
     this.isShaking = false;
   }
 
-  navigateToFurniture(specializationId: number) { // Updated method name
-    if (typeof specializationId === 'number' && specializationId > 0) {
-      console.log('Navigating to furniture-details with ID:', specializationId); // Updated log message
-      this.router.navigate(['/furniture-details', specializationId]); // Updated route
-    } else {
-      console.error('Invalid specializationId:', specializationId);
-    }
-  }
+  // navigateToFurniture(specializationId: number) { // Updated method name
+  //   if (typeof specializationId === 'number' && specializationId > 0) {
+  //     console.log('Navigating to furniture-details with ID:', specializationId); // Updated log message
+  //     this.router.navigate(['/furniture-details', specializationId]); // Updated route
+  //   } else {
+  //     console.error('Invalid specializationId:', specializationId);
+  //   }
+  // }
 
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
@@ -198,5 +198,10 @@ export class FurnitureListComponent implements OnInit, OnDestroy { // Updated cl
       return words.slice(0, wordLimit).join(' ') + '...';
     }
     return address;
+  }
+  navigateToFurniture(furniture: any): void {
+    this.furnitureService.setSelectedFurniture(furniture); // Set the selected trader in the service
+    this.router.navigate(['/furniture-details']); // Navigate to the trader details page
+   this.loading = true;
   }
 }

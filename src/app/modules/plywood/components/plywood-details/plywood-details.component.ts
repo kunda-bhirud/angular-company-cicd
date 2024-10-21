@@ -1,8 +1,8 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { plywoodService } from '../../services/plywood.service'; // Update the service import
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-plywood-details',
   standalone: true,
@@ -18,7 +18,7 @@ export class PlywoodDetailsComponent implements OnInit {
   errorMessage: string = '';
   dialog: any;
   loading: boolean = true;
-
+  selectedPlywood: any;
   uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
   successMessage: string = ''; // Message to display upon successful upload
 
@@ -30,6 +30,9 @@ export class PlywoodDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getPlywoodDetails(1); // Update method call
+    this.plywoodService.selectedPlywood$.subscribe((plywood) => {
+      this.selectedPlywood = plywood;
+    });
   }
 
   toggleBookingFormVisibility(): void {
@@ -93,4 +96,22 @@ export class PlywoodDetailsComponent implements OnInit {
       });
     }
   }
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+  ];
+  currentIndex = 0;
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+  }
+
 }

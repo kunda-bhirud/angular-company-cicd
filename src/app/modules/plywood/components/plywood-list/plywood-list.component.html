@@ -1,7 +1,7 @@
 <div class="plyHome" *ngIf="displayedPlywoodList && displayedPlywoodList.length">
     <div class="row">
       <div class="col-md-6" *ngFor="let plywood of displayedPlywoodList">
-        <div class="plywood-item" (click)="navigateToPlywoodlList(12)">
+        <div class="plywood-item" (click)="navigateToPlywoodDetails(plywood)">
           <div class="carousel-container">
             <div class="carousel-images">
               <img

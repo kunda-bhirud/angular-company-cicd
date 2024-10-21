@@ -12,7 +12,7 @@ export class DoctorDetailsComponent implements OnInit {
   hospitalDetails: any[] = [];  // Initialize as an empty array
   pagedSections: any[] = []; 
   bookingFormVisible: boolean = false;
-
+  selectedDoctor: any;
   constructor(private route: ActivatedRoute, private doctorsService: DoctorsService) { }
 
   parseServices(servicesString: string): string[] {
@@ -21,6 +21,9 @@ export class DoctorDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getHospitalDetails(1);
+    this.doctorsService.selectedDoctor$.subscribe((doctor) => {
+      this.selectedDoctor = doctor;
+    });
   }
 
   toggleBookingFormVisibility(): void {

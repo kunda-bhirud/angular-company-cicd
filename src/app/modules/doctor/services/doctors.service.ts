@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-
+import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -78,5 +78,20 @@ export class DoctorsService {
         return throwError(error);
       })
     );
+  }
+  // Other methods and HTTP logic as you've already implemented
+
+  // BehaviorSubject to hold the selected DoctorS's data
+  private selectedDoctorSource = new BehaviorSubject<any>(null);
+  selectedDoctor$ = this.selectedDoctorSource.asObservable();
+
+  // Method to update the selected Doctor
+  setSelectedDoctor(Doctor: any): void {
+    this.selectedDoctorSource.next(Doctor);
+  }
+
+  // Method to clear the selected Doctor
+  clearSelectedDoctor(): void {
+    this.selectedDoctorSource.next(null);
   }
 }

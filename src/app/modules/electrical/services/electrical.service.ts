@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
@@ -71,6 +72,20 @@ getElectricianDetails(electricianDetailsId: number): Observable<any> {
     })
   );
 }
+// Other methods and HTTP logic as you've already implemented
 
+  // BehaviorSubject to hold the selected trader's data
+  private selectedElectricalSource = new BehaviorSubject<any>(null);
+  selectedElectrical$ = this.selectedElectricalSource.asObservable();
+
+  // Method to update the selected trader
+  setSelectedElectrical(electrical: any): void {
+    this.selectedElectricalSource.next(electrical);
+  }
+
+  // Method to clear the selected trader
+  clearSelectedElectrical(): void {
+    this.selectedElectricalSource.next(null);
+  }
 
 }

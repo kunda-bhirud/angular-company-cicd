@@ -1,8 +1,8 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { ElectricalService } from '../../services/electrical.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
+import { BehaviorSubject } from 'rxjs';
 @Component({
   selector: 'app-electrical-details',
   standalone: true,
@@ -21,7 +21,8 @@ export class ElectricalDetailsComponent implements OnInit {
 
   uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
   successMessage: string = ''; // Message to display upon successful upload
-
+  selectedElectrical: any;
+  
   constructor(private route: ActivatedRoute, private electricalService: ElectricalService) {}
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
@@ -29,7 +30,11 @@ export class ElectricalDetailsComponent implements OnInit {
 
   ngOnInit(): void {
     this.getElectricianDetails(1);
+    this.electricalService.selectedElectrical$.subscribe((electrical) => {
+      this.selectedElectrical = electrical;
+    });
   }
+  
 
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
@@ -77,5 +82,22 @@ export class ElectricalDetailsComponent implements OnInit {
         reader.readAsDataURL(file); // Convert the file to base64 string
       });
     }
+  }
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+  ];
+  currentIndex = 0;
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

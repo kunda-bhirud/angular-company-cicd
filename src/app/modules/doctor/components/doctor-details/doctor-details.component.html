@@ -13,21 +13,25 @@
   </div>
   
   <div class="main">
-    <img src="https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph" alt="">
+    <img src="{{selectedDoctor.image1 }}" style="width: 500px; height:340px;" alt=""> 
+    <!-- <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt=""> -->
     <div class="details">
-        <h3>Omkar Ayurvedic Hospital</h3>
-        <p>Vishal Patil</p>
-        <span>Qualification:-BHMS</span>&nbsp;
-        <span>Experience:-7 Year</span><br>
-        <span>Opens 6Am To 7Pm</span><br>
-        <span>Closing Day:- Sunday</span>
-        <div class="location">
-            <i class="fa-solid fa-location-dot"></i>
-            <span>123 Street Name, City, Country</span>
-        </div>
-        <button class="whatsapp-button">WhatsApp</button>
-<button class="contact-button">Contact</button>
-
+      <div *ngIf=" selectedDoctor">
+        <h2>{{  selectedDoctor.hospital_name  }}</h2>
+        <h6>{{ selectedDoctor.doctor_name }}</h6>&nbsp;
+        <p>Experience:&nbsp;{{  selectedDoctor.experience }}</p>
+        <p>Opens at:&nbsp;<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time"> {{  selectedDoctor.opening_time }}</span></p>
+        <p>Closes at:&nbsp;<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{  selectedDoctor.closing_time }}</span></p>
+        <p>Closed on :&nbsp;<span style="color: red; font-size: 16px;">{{  selectedDoctor.closing_day }}</span></p>
+        <!-- Add more fields as needed -->
+      
+      <div class="location">
+        <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
+        <span>Address: {{  selectedDoctor.address }}</span>
+      </div>
+      </div>
+      <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+      <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
     </div>
   </div>
   
@@ -38,7 +42,7 @@
       <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
       <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
       <div class="direction-mode">
-        <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">Get Directions</a></p>
+        <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank"><i class="fa-solid fa-location-dot"></i>&nbsp;Get Directions</a></p>
       </div>
     </div>
   
@@ -52,7 +56,7 @@
   </div>
   
   <div class="container-details" *ngIf="hospitalDetails.length > 0">
-    <div class="Details">
+    
       <div class="sub-container">
         <div class="timing-container">
           <div class="timing">

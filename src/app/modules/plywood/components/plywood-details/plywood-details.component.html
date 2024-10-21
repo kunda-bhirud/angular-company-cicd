@@ -21,24 +21,54 @@
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}
     </div> <!-- Success message -->
     <div class="main">
-      <img src="https://img.freepik.com/free-photo/light-falling-wooden-abstract-design_53876-95420.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" style="width: 500px; height:300px; " alt="">
+      <!-- <div class="carousel-container">
+        <div class="carousel-images">
+          <img
+            class="carousel-slide-container"
+            *ngFor="let image of [selectedPlywood.image1, selectedPlywood.image2, selectedPlywood.image3]; let j = index"
+            [src]="image" style="width: 500px; height:350px;"
+            [class.active]="j === currentIndex"
+            class="carousel-slide"
+            alt="{{ selectedPlywood.shop_name }}"
+          />
+        </div>
+        <div class="carousel-dots">
+          <span
+            class="dot"
+            [class.active]="j === currentIndex"
+            *ngFor="let image of [selectedPlywood.image1, selectedPlywood.image2, selectedPlywood.image3]; let j = index"
+            (click)="goToImage(j)"
+          ></span>
+        </div>
+      </div> -->
+        <img src="{{ selectedPlywood.image1 }}" style="width: 500px; height:300px;" alt="">
+      
+
+      <!-- <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt=""> -->
       <div class="details">
-        <h3>Jay Gajanan Plywood</h3>
-        <p>Swaraj Patil</p>
-        <span>Qualification: ITI Electrician</span>&nbsp;
-        <span>Experience: 7 Years</span><br>
-        <span>Opens 9AM to 10PM</span><br>
-        <span>Closing Day: Tuesday</span>
+        <div *ngIf="selectedPlywood">
+          <h3>{{ selectedPlywood.shop_name }}</h3>
+          <p>Experience: {{ selectedPlywood.experience }}</p>
+          <p>Opens at:<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">
+              {{ selectedPlywood.opening_time }}
+            </span></p>
+          
+          <p>Closes at:<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{ selectedPlywood.closing_time }}
+            </span></p>
+          <p>Closed on : <span style="color: red; font-size: 16px;">{{ selectedPlywood.closing_day }}</span></p>
+          <!-- Add more fields as needed -->
           <div class="location">
-              <i class="fa-solid fa-location-dot"></i>&nbsp;
-              <span>123 Street Name, City, Country</span>
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
+            <span>Address: {{ selectedPlywood.address }}</span>
           </div>
-          <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-  <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
-  
-      </div>
-    </div>
+        </div>
+      
     
+    
+          <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+           <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+      </div>
+      </div>
     <div class="side-container" *ngIf="plywoodDetails.length > 0">
       <div class="address">
         <h4>Address</h4>

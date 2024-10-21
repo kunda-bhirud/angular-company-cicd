@@ -16,7 +16,7 @@ const routes: Routes = [
     component: FurnitureListComponent
   },
   {
-    path: 'furniture-details/:id', 
+    path: 'furniture-details', 
     component: FurnitureDetailsComponent
   }
   

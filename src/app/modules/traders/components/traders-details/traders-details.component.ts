@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { TradersService } from '../../services/traders.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -96,13 +96,6 @@ export class TradersDetailsComponent implements OnInit {
       });
     }
   }
-  trader = {
-    shop_name: '',
-    experience: '',
-    opening_time: '',
-    closing_time: '',
-    closing_day: '',
-    address: ''
-  };
+  
  
 }

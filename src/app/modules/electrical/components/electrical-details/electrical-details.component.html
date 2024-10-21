@@ -21,18 +21,43 @@
   <div *ngIf="successMessage" class="success-message">{{ successMessage }}
   </div> <!-- Success message -->
   <div class="main">
-    <img src="../../../../assets/hardware.jpg" style="width: 500px; height:300px;" alt="">
+    <!-- <div class="carousel-container">
+      <div class="carousel-images">
+        <img
+          class="carousel-slide-container"
+          *ngFor="let image of [selectedElectrical.image1, selectedElectrical.image2, selectedElectrical.image3]; let j = index"
+          [src]="image" style="width: 500px; height:350px;"
+          [class.active]="j === currentIndex"
+          class="carousel-slide"
+          alt="{{ selectedElectrical.shop_name }}"
+        />
+      </div>
+      <div class="carousel-dots">
+        <span
+          class="dot"
+          [class.active]="j === currentIndex"
+          *ngFor="let image of [selectedElectrical.image1, selectedElectrical.image2, selectedElectrical.image3]; let j = index"
+          (click)="goToImage(j)"
+        ></span>
+      </div> 
+    </div>-->
+      <img src="{{ selectedElectrical.image1 }}" style="width: 500px; height:300px;" alt="">
+    
+    
     <div class="details">
-      <h3>Jay Gajanan Electrical</h3>
-      <p>Satish Patil</p>
-      <span>Qualification: ITI Electrician</span>&nbsp;
-      <span>Experience: 7 Years</span><br>
-      <span>Opens 9AM to 10PM</span><br>
-      <span>Closing Day: Tuesday</span>
+      <div *ngIf="selectedElectrical">
+        <h3>{{ selectedElectrical.shop_name }}</h3>
+        <p>Experience: {{ selectedElectrical.experience }}</p>
+        <p>Opens at: <span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{ selectedElectrical.opening_time }}</span></p>
+        <p>Closes at: <span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{ selectedElectrical.closing_time }}</span></p>
+        <p>Closed on: <span style="color: red; font-size: 16px;">{{ selectedElectrical.closing_day }}</span></p>
+        
         <div class="location">
-            <i class="fa-solid fa-location-dot"></i>&nbsp;
-            <span>123 Street Name, City, Country</span>
+          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
+          <span>Address: {{ selectedElectrical.address }}</span>
         </div>
+      </div>
+     
         <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
 <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
 
