@@ -171,9 +171,9 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  navigateToSanitary(specializationId: number) {
-    console.log('Navigating to sanitary-details with ID:', specializationId);
-    this.router.navigate(['/sanitary-details', specializationId]);
+  navigateToSanitaryDetails(sanitary: any): void {
+    this.sanitaryService.setSelectedSanitary(sanitary); // Set the selected trader in the service
+    this.router.navigate(['/sanitary-details']); // Navigate to the trader details page
   }
   
   

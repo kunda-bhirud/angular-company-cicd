@@ -15,7 +15,7 @@ const routes: Routes =  [
   component: ElectricalListComponent
 },
 {
-  path: 'electrical-details/:id', 
+  path: 'electrical-details', 
   component: ElectricalDetailsComponent
 }
 

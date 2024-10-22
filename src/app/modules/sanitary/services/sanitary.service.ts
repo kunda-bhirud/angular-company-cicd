@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -64,5 +65,20 @@ export class SanitaryService {
         return throwError(error);
       })
     );
+  }
+   
+
+  // BehaviorSubject to hold the selected trader's data
+  private selectedSanitarySource = new BehaviorSubject<any>(null);
+  selectedSanitary$ = this.selectedSanitarySource.asObservable();
+
+  // Method to update the selected trader
+  setSelectedSanitary(sanitary: any): void {
+    this.selectedSanitarySource.next(sanitary);
+  }
+
+  // Method to clear the selected trader
+  clearSelectedSanitary(): void {
+    this.selectedSanitarySource.next(null);
   }
 }

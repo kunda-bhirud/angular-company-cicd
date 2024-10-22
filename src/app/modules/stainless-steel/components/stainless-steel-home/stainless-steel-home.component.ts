@@ -134,6 +134,6 @@ export class StainlessSteelHomeComponent implements OnInit {
   }
 
   images: string[] = [
-    'https://www.shutterstock.com/shutterstock/photos/2477485045/display_1500/stock-photo-flat-steel-pipe-product-group-square-pipe-construction-steel-products-such-as-black-steel-pipes-2477485045.jpg' // Placeholder image URL for stainless steel
+    'https://img.freepik.com/premium-photo/stack-metal-rods-factory_1001175-24296.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid' // Placeholder image URL for stainless steel
   ];
 }

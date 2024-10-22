@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { SanitaryService } from '../../services/sanitary.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-sanitary-details',
@@ -15,6 +16,7 @@ export class SanitaryDetailsComponent implements OnInit {
   bookingFormVisible: boolean = false;
   loading: boolean = true; // Add loading variable for spinner
   errorMessage: string = ''; // Define errorMessage as a string property
+  selectedSanitary: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -26,10 +28,8 @@ export class SanitaryDetailsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      const sanitaryId = +params['id']; // Get the 'id' parameter from the route
-      this.getSanitaryDetails(sanitaryId); // Fetch details using the ID
-    });
+      this.getSanitaryDetails(2);
+      this.sanitaryService.selectedSanitary$.subscribe((sanitary) => { this.selectedSanitary = sanitary;});
   }
 
   getSanitaryDetails(sanitaryId: number): void {
@@ -41,11 +41,12 @@ export class SanitaryDetailsComponent implements OnInit {
             return {
               ...item,
               offered_services: Array.isArray(item.offered_services)
-                ? item.offered_services
-                : JSON.parse(item.offered_services || '[]'),  // Parse offered_services
+                 ? item.offered_services
+                 : JSON.parse(item.offered_services || '[]'),  // Parse offered_services as an array or return an empty array
+  
               mode_of_payment: Array.isArray(item.mode_of_payment)
-                ? item.mode_of_payment
-                : JSON.parse(item.mode_of_payment || '[]'),     // Parse mode_of_payment
+                 ? item.mode_of_payment
+                 : JSON.parse(item.mode_of_payment || '[]'),   // Parse mode_of_payment as an array or return an empty array
               gmail: item.gmail ? item.gmail.replace(/"/g, '') : '' // Remove extra quotes from gmail
             };
           });
@@ -80,5 +81,20 @@ export class SanitaryDetailsComponent implements OnInit {
 
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
+  }
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+  ];
+  currentIndex = 0;
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

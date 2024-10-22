@@ -78,7 +78,7 @@
 }
 
 .side-container {
-  max-width: 100%;
+  max-width: 96.6%;
   margin: 10px auto;
   display: flex;
   flex-direction: column;
@@ -88,6 +88,7 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   border: 1px solid #ccc;
+  margin-left: 22px;
 }
 
 .side-container > div {
@@ -109,12 +110,52 @@
 }
 
 .side-container a:hover {
+  background-color: rgb(3, 3, 75);
+  transform: translateY(-3px);
+}
+.side-container .address {
+  margin-bottom: 10px; /* Added margin to separate the address and directions */
+}
+
+.side-container .direction-mode {
+  display: flex;
+  justify-content: left;
+}
+
+.side-container .direction-mode a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.side-container .direction-mode a:hover {
   background-color: #0056b3;
 }
+/* For larger screens, keep address and direction mode in a column */
+@media only screen and (min-width: 768px) {
+  .side-container {
+    flex-direction: column; /* Keep the elements stacked */
+    align-items: flex-start;
+  }
+  
+  .address,
+  .direction-mode {
+    width: 100%;
+  }
+  .sections-container {
+    grid-template-columns: 1fr 1fr;
+}
+
+}
+
 
 /* Details Section */
 .container-details {
-  max-width: 100%;
+  max-width: 96.6%;
   margin: 10px auto;
   display: flex;
   flex-direction: column;
@@ -124,6 +165,7 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   border: 1px solid #ccc;
+  margin-left: 22px;
 }
 
 .Details {
@@ -132,31 +174,74 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   border: 1px solid #ccc;
+  
 }
 
 .Details h2 {
   font-size: 24px;
   margin-bottom: 20px;
+  margin-top: 0;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between; /* Ensures the two sections are placed on the left and right */
+  flex-wrap: wrap; /* Ensures responsiveness, allowing items to wrap on smaller screens */
+}
+
+.sub {
+  display: flex;
+  justify-content: space-between; /* Places the sections on the left and right */
+  flex-wrap: wrap; /* Allows wrapping in case of smaller screen sizes */
+  margin-bottom: 20px;
+ 
+}
+.sub-1 {
+  display: flex;
+  justify-content: space-between; /* Places the sections on the left and right */
+  flex-wrap: wrap; /* Allows wrapping in case of smaller screen sizes */
+  margin-bottom: 20px;
+  
 }
 
 .section {
   flex: 1;
   margin-right: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 5px;
+  margin-bottom: -8px;
+  max-width: calc(50% - 10px); /* Ensures each section takes 50% of the row */
+}
+
+
+@media (max-width: 768px) {
+  .section {
+    max-width: 100%; /* Stack sections vertically on smaller screens */
+  }
+}
+
+.sections-container {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.section p, .soide p {
+  font-weight: bold;
+  margin-bottom: 10px;
+  padding-left: 10px;
+  margin-top: 10px;
+}
+.soide{
+  flex: 1;
+  margin-right: 18px;
   margin-bottom: 20px;
   border: 1px solid #ccc;
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   margin: 5px;
-}
-
-.sections-container {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.section p {
-  font-weight: bold;
-  margin-bottom: 10px;
 }
 
 .additional-details {
@@ -214,7 +299,8 @@
 }
 
 .section ul li {
-  padding-left: 20px;
+  padding-top: 5px;
+  padding-left: 30px;
   position: relative;
 }
 
@@ -224,6 +310,7 @@
   font-size: 1.2em;
   position: absolute;
   left: 0;
+  padding-left: 10px;
 }
 
 .main {
@@ -243,13 +330,17 @@
 }
 
 .details {
-  margin-top: 10px;
+  margin-top: 6px;
+  font-size: 1.2rem; /* Adjusted for better responsiveness */
+    color: #001;
 }
 
 .location {
   margin-top: 5px;
   display: flex;
   align-items: center;
+  font-size: 1.2rem; /* Adjusted for better responsiveness */
+  color: #001;
 }
 
 .location img {
@@ -257,7 +348,25 @@
   height: auto;
   margin-right: 5px;
 }
+.details p{
+  font-size: 1rem; /* Adjusted for better responsiveness */
+    color: #001;
+    margin-bottom: 2px;
+}
+.details h6{
+  margin-bottom: -8px;
 
+}
+.location span{
+  font-size: 1rem; /* Adjusted for better responsiveness */
+    color: #001;
+    margin-bottom: 2px;
+}
+
+.location span{
+  font-size: 1rem; /* Adjusted for better responsiveness */
+    color: #001;
+}
 @media only screen and (min-width: 768px) {
   .main {
       flex-direction: row;
@@ -276,6 +385,7 @@
       margin-top: 0;
       padding: 20px;
   }
+  
 
   .location {
       margin-top: 10px;

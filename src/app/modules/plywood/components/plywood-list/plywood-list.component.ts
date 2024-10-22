@@ -180,10 +180,14 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  
-  navigateToPlywoodlList(specializationId: number): void {
-    this.router.navigate(['/plywood-details', specializationId]);
-    this.loading = true;
+  navigateToPlywoodDetails(plywood: any): void {
+    this.plywoodService.setSelectedPlywood(plywood); // Set the selected Plywood in the service
+    this.router.navigate(['/plywood-details']); // Navigate to the Plywood details page
+   this.loading = true;
   }
+  // navigateToPlywoodlList(specializationId: number): void {
+  //   this.router.navigate(['/plywood-details', specializationId]);
+  //   this.loading = true;
+  // }
  
 }

@@ -16,7 +16,7 @@ const routes: Routes =  [
   component: PlywoodListComponent
 },
 {
-  path: 'plywood-details/:id', 
+  path: 'plywood-details', 
   component:PlywoodDetailsComponent
 }
 ]

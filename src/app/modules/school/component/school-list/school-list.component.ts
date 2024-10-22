@@ -49,27 +49,39 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   ) {}
   
   ngOnInit(): void {
+    this.loading=true;
    this.loadSchoolInfo(1);
   }
 
   loadSchoolInfo(specializationId: number): void {
-    this.loading = true; // Start loading spinner
-    this.schoolService.getSchoolInfo(specializationId).subscribe(
-      (response: any) => {
-        console.log('School Information:', response);
-        this.schoolList = response.body || response;
-        this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); // Load initial data
-        this.loading = false; // Stop loading spinner
-        this.dataLoaded = true; // Mark data as loaded
-      },
-      (error) => {
-        console.error('Error fetching school information:', error);
-        this.errorMessage = 'Error loading school data';
-        this.loading = false; // Stop loading spinner on error
-        this.showErrorDialog(this.errorMessage); // Show error dialog
-      }
-    );
+    const cachedSchool = localStorage.getItem('schoolInfo');
+    if (cachedSchool) {
+      // If data is available in local storage, use it and hide the spinner
+      this.schoolList = JSON.parse(cachedSchool);
+      this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); // Load initial data
+      this.loading = false; // Stop the spinner since the data is already available
+      this.dataLoaded = true; // Mark data as loaded
+    } else {
+      // If no data in local storage, fetch from the server
+      this.schoolService.getSchoolInfo(specializationId).subscribe(
+        (response: any) => {
+          console.log('School Information:', response);
+          this.schoolList = response.body || response;
+          this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); // Load initial data
+          localStorage.setItem('schoolInfo', JSON.stringify(this.schoolList)); // Store data in local storage
+          this.loading = false; // Stop loading spinner after data is fetched
+          this.dataLoaded = true; // Mark data as loaded
+        },
+        (error) => {
+          console.error('Error fetching school information:', error);
+          this.errorMessage = 'Error loading school data';
+          this.loading = false; // Stop loading spinner in case of error
+          this.showErrorDialog(this.errorMessage); // Show error dialog
+        }
+      );
+    }
   }
+
   
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
@@ -154,8 +166,9 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  navigateToSchool(specializationId: number) {
-    this.router.navigate(['/school', specializationId]);
+  navigateToSchoolDetails(school: any): void {
+    this.schoolService.setSelectedSchool(school); // Set the selected trader in the service
+    this.router.navigate(['/school-details']); // Navigate to the trader details page
   }
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');

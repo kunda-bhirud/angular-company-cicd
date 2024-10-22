@@ -1,1 +1,113 @@
-<p>furniture-details works!</p>
+<div class="container">
+    <div class="image-container">
+      <img src="https://img.freepik.com/free-photo/mid-century-modern-living-room-interior-design-with-monstera-tree_53876-129803.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" alt="Image 1">
+      <img src="https://img.freepik.com/premium-photo/living-room-with-couch-coffee-table-bookshelf_1301203-1459.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" alt="Image 2">
+      <img src="https://img.freepik.com/premium-photo/elegant-furniture-chair-design-stylish-room-setting-modern-interior-inspiration_947814-117604.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" alt="Image 3">
+      <img src="https://img.freepik.com/free-photo/scandinavian-vintage-wood-cabinet-with-chair-by-dark-blue-wall_53876-98164.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" alt="Image 4">
+  
+      <div class="more-photo-upload">
+        <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+        <label for="morePhotoUpload" class="upload-label">
+          <i class="fas fa-upload"></i> Upload More Photos </label>
+      </div>
+  
+      <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+        <div class="image-list">
+          <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+        </div>
+      </div>
+    </div>
+    <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
+
+    <div class="main">
+      <img src="{{ selectedFurniture.image1 }}" style="width: 500px; height:300px;" alt=""> 
+      <div class="details">
+        <div *ngIf="selectedFurniture">
+          <h3>{{ selectedFurniture.shop_name }}</h3>
+          <p>Experience: {{ selectedFurniture.experience }}</p>
+          <p>Opens at:<span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time"> {{ selectedFurniture.opening_time }}</span></p>
+          <p>Closes at: <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ selectedFurniture.closing_time }}</span></p>
+          <p>Closed on :<span style="color: red; font-size: 18px;">{{ selectedFurniture.closing_day }}</span></p>
+  
+          <div class="location">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
+            <span>Address: {{ selectedFurniture.address }}</span>
+          </div>
+        </div>
+        <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+        <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+      </div>
+    </div>
+  
+    <div class="side-container" *ngIf="furnitureDetails.length > 0">
+      <div class="address">
+        <h4>Address</h4>
+        <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
+        <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+        <div class="direction-mode">
+          <p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+              <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
+            </a>
+          </p>
+        </div>
+      </div>
+  
+      <div class="additional-details">
+        <h4>Email</h4>
+        <p>{{ furnitureDetails[0]?.gmail }}</p>
+        <a href="mailto:{{ furnitureDetails[0]?.gmail }}" class="enquiry-link">
+          <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
+        </a>
+      </div>
+    </div>
+  
+    <div class="container-details" *ngIf="furnitureDetails.length > 0">
+      <div class="Details">
+        <div class="sub-container">
+          <div class="timing-container">
+            <div class="timing">
+              <h3>Timing</h3>
+              <p>Opening Time: {{ furnitureDetails[0]?.another_opening_time }}</p>
+              <p>Closing Time: {{ furnitureDetails[0]?.another_closing_time }}</p>
+            </div>
+          </div>
+        </div>
+  
+        <h4>Quick Information</h4>
+        <div class="main-container">
+          <div class="sections-container">
+            <div class="sub">
+              <div class="section">
+                <p>Offered Services:</p>
+                <ul>
+                  <li *ngFor="let service of(furnitureDetails[0]?.offered_services)">{{ service }}</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+  
+          <div class="soide">
+            <p>Modes of Payment:</p>
+            <ul>
+              <li *ngFor="let payment of (furnitureDetails[0]?.mode_of_payment)">{{ payment }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div *ngIf="loading" class="spinner-overlay">
+      <div class="spinner"></div>
+    </div>
+  
+    <ng-template #errorDialog>
+      <div class="modal">
+        <div class="modal-content">
+          <span class="close" (click)="closeErrorDialog()">&times;</span>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  
