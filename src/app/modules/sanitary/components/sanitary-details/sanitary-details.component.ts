@@ -28,7 +28,7 @@ export class SanitaryDetailsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-      this.getSanitaryDetails(1);
+      this.getSanitaryDetails(2);
       this.sanitaryService.selectedSanitary$.subscribe((sanitary) => { this.selectedSanitary = sanitary;});
   }
 
@@ -41,11 +41,12 @@ export class SanitaryDetailsComponent implements OnInit {
             return {
               ...item,
               offered_services: Array.isArray(item.offered_services)
-                ? item.offered_services
-                : JSON.parse(item.offered_services || '[]'),  // Parse offered_services
+                 ? item.offered_services
+                 : JSON.parse(item.offered_services || '[]'),  // Parse offered_services as an array or return an empty array
+  
               mode_of_payment: Array.isArray(item.mode_of_payment)
-                ? item.mode_of_payment
-                : JSON.parse(item.mode_of_payment || '[]'),     // Parse mode_of_payment
+                 ? item.mode_of_payment
+                 : JSON.parse(item.mode_of_payment || '[]'),   // Parse mode_of_payment as an array or return an empty array
               gmail: item.gmail ? item.gmail.replace(/"/g, '') : '' // Remove extra quotes from gmail
             };
           });

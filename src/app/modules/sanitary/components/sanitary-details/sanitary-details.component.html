@@ -89,25 +89,24 @@
     </div>
   
     <h4>Quick Information</h4>
-    <div class="sections-container">
-      <div class="sub">
-        <div class="section">
-          <p>Offered Services:</p>
-          <ul>
-            <li *ngFor="let service of sanitaryDetails[0]?.offered_services">
-              {{ service }}
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    
-    <div class="soide">
-      <p>Mode Of Payments:</p>
-      <ul>
-        <li *ngFor="let payment of sanitaryDetails[0]?.mode_of_payment">
-          {{ payment }}
-        </li>
-      </ul>
-    </div>
+<div class="main-container">
+  <div class="section">
+    <p>Offered Services:</p>
+    <ul>
+      <li *ngFor="let service of sanitaryDetails[0]?.offered_services">
+        {{ service }}
+      </li>
+    </ul>
+  </div>
+
+  <div class="soide">
+    <p>Mode Of Payments:</p>
+    <ul>
+      <li *ngFor="let payment of sanitaryDetails[0]?.mode_of_payment">
+        {{ payment }}
+      </li>
+    </ul>
+  </div>
+</div>
+
     
