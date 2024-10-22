@@ -3,191 +3,189 @@
   display: table;
   clear: both;
 }
-.beautyspaHome {
+
+.electricalHome {
   width: 98%;
   min-height: auto;
-  margin: 0 auto;
-  padding: 1rem 0;
-  background-color: #faf7f7;
+  margin-top: 1rem;
+  margin-left: 0.5rem;
+  padding: 0 1rem;
 }
+
 .row {
   display: flex;
   flex-wrap: wrap;
-  max-width: 100%;
+  gap: .5rem; 
 }
 
 .col-md-6 {
-  flex-basis: calc(50% - 20px);
-  margin-left: 15px;
+  flex-basis: calc(50% - 0.5rem);
+  margin: 0; 
   padding: 0;
 }
-.spa-item {
-  width: 100%;
-  height: auto;
+
+.electrical-item {
+  width: 99%;
+  height: auto; /* Changed to auto for better responsiveness */
   display: flex;
   flex-direction: row;
-  border: 1px solid #ddd;
+  border: 1px solid #ccc;
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   position: relative;
-  margin-top: 10px;
   background-color: white;
-  backdrop-filter: 0 5px 5px black;
+  padding: 15px; 
+  box-sizing: border-box;
+  margin: 0.3rem 1rem; 
 }
-  .spa-item:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-  }
-  .spa-item {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  
-  .spa-details {
-    flex: 1;
-    padding:1rem ;
-    margin-top: 12px;
-    animation: fadeIn 0.5s ease;
-  }
-  .spa-details b{
-    font-weight: 500;
-    color: #41464b;
-  }
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .icon {
-    width: 25px;
-    height: 25px;
-    margin: 2px 10px 2px 2px;
-    }
-    .closing-day {
-      color: red;
-    }
-  .closing-day:hover {
-    color: greenyellow;
-  }
-  .contact-button {
-    background-color: #2f70d0;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    margin-left: 10px;
-  }
-  
-  .contact-button:hover {
-    background-color: darkblue;
-    transform: translateY(-3px);
-  }
-  .whatsapp-button {
-    background-color: #1ea21e;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .whatsapp-button:hover {
-    background-color: darkgreen;
-    transform: translateY(-3px);
-  }
-  .whatsapp-number {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px; 
-  }
-  
-  .whatsapp-number img.icon {
-    width: 25px;
-    height: 25px;
-    margin-right: 10px;
-  }
-  
-  @keyframes shake {
-    0% { transform: translateX(0); }
-    25% { transform: translateX(-5px); }
-    50% { transform: translateX(5px); }
-    75% { transform: translateX(-5px); }
-    100% { transform: translateX(0); }
-  }
-  
-  @media (min-width: 768px) and (max-width: 1024px) {
-    .spa-item {
-      width: 100%;
-      flex-direction: column;
-      height: auto;
-      left: 0;
-    }
-    .beautyspaHome{
-      width: 90%;
-    }
-    .col-md-6 {
-      min-width: 98%;
-    }
-    .spa-details{
-      padding-left: 1.1rem;
-      margin-left: 15px;
-    }
-    .carousel-container {
-      min-width: 95%; 
-      left: 11px;
-    }
-  
-    .carousel-dots {
-      bottom: 3%;  
-    }
-    .carousel-images{
-      margin-top: 0;
-    }
-  }
-  
-  @media (max-width: 767px) {
-    .col-md-6 {
-      flex-basis: 100%;
-      max-width: 98%;
-      margin: 0 15px;
-    }
-    .spa-item {
-      height: auto;
-      flex-direction: column;
-      left: 0;
-      width: 95%;
-    }
-    .beautyspaHome{
-      width: 100%;
-    }
-  
-    .spa-details{
-      padding: 10px;
-      margin-left: 1.5rem;
-    }
-    .carousel-container {
-      min-width: 96%; 
-    }
-  
-    .carousel-dots {
-      bottom: 15%; 
-    }
-    .carousel-images {
-      margin-top: 0;
-    }
-  }
-  /* spa-list.component.css */
- /* Add spinner and popup styles */
 
- .spinner-overlay {
+.electrical-details {
+  flex: 1;
+  padding: 16px 5px;
+  animation: fadeIn 0.5s ease;
+}
+
+.electrical-details h4 {
+  font-size: 2rem; /* Adjusted for better responsiveness */
+  color: #001;
+  margin-bottom: 18px; 
+}
+
+.electrical-name {
+  font-size: 1.5rem; /* Adjusted for better responsiveness */
+  font-weight: 500;
+  margin-top: -12px;
+}
+
+.electrical-details address,
+.Education-details {
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  color: #001;
+}
+
+.timing {
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  color: #001;
+}
+
+.electrical-details p {
+  line-height: 1.5;
+}
+
+.electrical-details .icon-image {
+  width: 25px;
+  height: 25px;
+  margin: 2px 5px 2px 0; 
+}
+
+.qualification-timing {
+  margin-top: 1.5rem; /* Decreased margin */
+  gap: 5px; /* Decreased gap */
+}
+
+.Education-details,
+.timing-details,
+.closing-day {
+  margin-bottom: 0.5rem; /* Decreased margin */
+}
+
+.electrical-details p {
+  line-height: 1.2; /* Adjust line height to reduce space between lines */
+}
+
+.address-details {
+  margin-top: 1.2rem;
+}
+
+.closing-day {
+  color: #001;
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
+}
+
+.closing-day:hover {
+  color: greenyellow;
+}
+
+.contact-button,
+.location-button,
+.whatsapp-button {
+  color: white;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 1rem; /* Base font size for buttons */
+  font-weight: 500;
+}
+
+.contact-button {
+  background-color: #2f70d0;
+  margin-left: 10px;
+  width: 22%;
+}
+
+.contact-button:hover {
+  background-color: darkblue;
+  transform: translateY(-3px);
+}
+
+.location-button {
+  background-color: #164fb0;
+  margin-left: 10px;
+  width: 30%;
+}
+
+.location-button:hover {
+  background-color: darkblue;
+  transform: translateY(-3px);
+}
+
+.whatsapp-button {
+  background-color: #1ea21e;
+  width: 25%;
+}
+
+.whatsapp-button:hover {
+  background-color: darkgreen;
+  transform: translateY(-3px);
+}
+
+.whatsapp-number {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.whatsapp-number img.icon {
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.spinner-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -210,8 +208,13 @@
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .error-popup {
@@ -237,49 +240,37 @@
   border-radius: 4px;
 }
 
-
-  
-.spa-details p.qualification,
-.spa-details p.experience {
-  color: #333;
-}
-.spa-details p.opens-at,
-.spa-details p.closes-at {
-  color: #666;
-}
 .carousel-container {
   position: relative;
-  width: 40%;
+  width: 35%;
   overflow: hidden;
-  height: 300px;
+  height: auto;
+  margin-right: 15px;
+  box-sizing: border-box;
 }
+
 .carousel-images {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.5s ease;
   height: 100%;
-}
-.carousel-slide {
-  flex: 0 0 auto;
-  width: 100%;
-  transition: opacity 0.5s ease;
-  height: 40vh;
-  object-fit: fill;
-  border-radius: 25px;
-  margin: 10px 15px 0px 25px;
-  padding: 15px;
+  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
 }
 
-.carousel-slide:hover {
-  opacity: 0.8; 
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
 }
+
 .carousel-dots {
   position: absolute;
-  bottom: 25%;
+  bottom: 8%;
   left: 50%;
   transform: translateX(-50%);
 }
+
 .dot {
   height: 10px;
   width: 10px;
@@ -290,49 +281,145 @@
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
+
 .dot.active {
   background-color: #333;
 }
+
 .dot:hover {
-  background-color: #555; 
-} 
-p {
-  line-height: 1; 
-}
-.spa-item:hover .carousel-slide {
-  transform: scale(1.1); /* Scale the images on hover */
-}
-/* Add transition for smooth scaling */
-.carousel-slide {
-  transition: transform 0.3s ease;
+  background-color: #555;
 }
 
-/* Style for the paginator container */
-.paginate {
-  text-align: center; 
-  margin-top: 20px; 
-  position: relative;
-  z-index: 1;
+.electrical-details p {
+  line-height: 1;
 }
 
-/* Style for the pagination controls */
-.pagination-controls {
-  display: inline-block; 
+/* Responsive Styles */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .electrical-item {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .electricalHome {
+    width: 90%;
+  }
+
+  .col-md-6 {
+    min-width: 48%; /* Adjust for spacing */
+  }
+
+  .electrical-details {
+    padding-left: 1.1rem;
+    margin-left: 15px;
+  }
+
+  .carousel-container {
+    min-width: 95%; 
+    left: 11px;
+  }
+
+  .carousel-dots {
+    bottom: 3%;  
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    font-size: 1rem; /* Adjust font size */
+    padding: 8px;
+    width: 29%;
+  }
 }
 
-/* Style for individual pagination buttons */
-.pagination-controls button {
-  background-color: #007bff; 
-  color: #fff; 
-  border: none; 
-  padding: 8px 12px; 
-  margin: 0 3px; 
-  cursor: pointer; 
-  border-radius: 5px; 
-  transition: background-color 0.3s ease;
+@media (max-width: 767px) {
+  .row {
+    gap: 12px; /* Adjust gap to avoid overflow */
+    margin: 0;
+    padding: 0;
+  }
+
+  .col-md-6 {
+    flex-basis: 100%;
+    max-width: 100%;
+    margin: 0; 
+    padding: 0;
+  }
+
+  .electrical-item {
+    width: 100%;
+    flex-direction: column;
+    margin: 0; 
+    padding: 10px; 
+  }
+
+  .electricalHome {
+    width: 97%;
+    padding: 0 1rem; 
+  }
+
+  .electrical-details {
+    padding: 10px; 
+    margin-left: 0; 
+  }
+
+  .carousel-container {
+    width: 100%; 
+    margin: 0; 
+    height: auto;
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    font-size: 1rem; /* Base font size */
+    padding: 8px; 
+    width: 30%; 
+  }
+
+  .carousel-dots {
+    bottom: 2.5%; 
+  }
+}
+@media (max-width: 500px) and (min-width: 400px) {
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+      width: 100%; /* Make buttons full width */
+      font-size: 14px; /* Adjust font size */
+      padding: 10px; /* Adjust padding for better touch targets */
+  }
+
+  .electrical-item {
+      padding: 15px; /* Ensure the item has adequate padding */
+  }
+
+  .electrical-details {
+      padding: 10px; /* Adjust padding to keep consistency */
+  }
+
+  .contact-button {
+      margin: 5px 0; /* Add some vertical margin between buttons */
+  }
+
+  .location-button {
+      margin: 5px 0; /* Add some vertical margin between buttons */
+  }
+
+  .whatsapp-button {
+      margin: 5px 0; /* Add some vertical margin between buttons */
+  }
+}
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
 }
 
-/* Style for pagination button on hover */
-.pagination-controls button:hover {
-  background-color: #0056b3; 
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

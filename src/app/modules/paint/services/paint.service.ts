@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
+import { BehaviorSubject } from 'rxjs';
+
 
 @Injectable({
   providedIn: 'root'
@@ -14,67 +16,84 @@ export class PaintService {
     'x-api-key': 'O0TpYAIuhI8Zp0w5SnG49ayXFnj6B1cqvA5VX3kd',
   });
 
-  private electricalInfoUrl = "https://93gx73sybe.execute-api.us-east-1.amazonaws.com/devStage/getPaintInfo?specialization_id=1";
-  private electricalInfokey = new HttpHeaders({
+  private paintInfoUrl = "https://93gx73sybe.execute-api.us-east-1.amazonaws.com/devStage/getPaintInfo?specialization_id=1";
+  private paintInfokey = new HttpHeaders({
     'x-api-key': 'KvqqlGETKg6yo3Q3nqAeX2bEllhGyZRu9ydni8kc',
   });
   
-  private elctricianDetailsUrl = "https://ayospvim4m.execute-api.us-east-1.amazonaws.com/devStage/getPaintDetails?id=1";
-  private elctricianDetailskey = new HttpHeaders({
+  private paintDetailsUrl = "https://ayospvim4m.execute-api.us-east-1.amazonaws.com/devStage/getPaintDetails?id=1";
+  private paintDetailskey = new HttpHeaders({
     'x-api-key': 'BRwKR6hC2H3KaobZhzSSH9slMUGDelTV7jClmKa9',
   });
   
  
-  private electricalCache: { [key: string]: any } = {}; // Cache for electrical details
+  private paintCache: { [key: string]: any } = {}; // Cache for electrical details
+  selectedPanint$: any;
   
   constructor(private http: HttpClient) {}
  
-  getElectricians(): Observable<any> {
+  getPaint(): Observable<any> {
     return this.http.get<any>(this.paintUrl, { headers: this.headers }).pipe(
       tap((data: any) => console.log('Paint data:', data)),
       catchError(error => {
-        console.error('Error fetching electricians:', error);
+        console.error('Error fetching paint:', error);
         return throwError(error);
       })
     );
   }
 
-  
-  // Method to fetch electrical information by specialization and subspecialization IDs
-  getElectricalBySpecialization(specialization_id: number): Observable<any> {
-    const url = `${this.electricalInfoUrl}${specialization_id}`;
-    return this.http.get<any>(url, { headers: this.electricalInfokey }).pipe(
-      tap(data => console.log('Electrical by specialization:', data)), // Log the response
-      catchError(error => {
-        console.error('Error fetching electrical by specialization:', error);
-        return throwError(error);
-      })
-    );
-  }
-  
- 
 
-// Method to fetch electrician details by ID
-getElectricianDetails(electricianDetailsId: number): Observable<any> {
-  // Check if the details are already cached
-  if (this.electricalCache[electricianDetailsId]) {
-    return of(this.electricalCache[electricianDetailsId]);
-  }
-
-  // Form the URL with the electricianDetailsId
-  const url = `${this.elctricianDetailsUrl}?id=${electricianDetailsId}`; // Use query parameter
-  return this.http.get<any>(url, { headers: this.elctricianDetailskey }).pipe(
+  getPaintBySpecialization(specialization_id: number): Observable<any> {
+ const url = `${this.paintInfoUrl}/${specialization_id}`; 
+  return this.http.get<any>(url, { headers: this.paintInfokey }).pipe(
     tap(data => {
-      this.electricalCache[electricianDetailsId] = data; // Cache the data
+      if (!data || data.length === 0) {
+        console.log('No traders found for the given specialization.');
+        
+      } else {
+        console.log('Traders by specialization:', data);
+      }
     }),
     catchError(error => {
-      console.error('Error fetching electrician details:', error);
+      console.error('Error fetching traders by specialization:', error);
       return throwError(error);
     })
   );
 }
+  
+ 
 
-
+getPaintDetails(paintDetailsId: number): Observable<any> {
+  if (this.paintCache[paintDetailsId]) {
+  return of(this.paintCache[paintDetailsId]);
 }
+
+
+const url = `${this.paintDetailsUrl}?id=${paintDetailsId}`; // Use query parameter
+return this.http.get<any>(url, { headers: this.paintDetailskey }).pipe(
+  tap(data => {
+    this.paintCache[paintDetailsId] = data; // Cache the data
+  }),
+  catchError(error => {
+    console.error('Error fetching trader details:', error);
+    return throwError(error);
+  })
+);
+}
+
+private selectedPaintSource = new BehaviorSubject<any>(null);
+selectedPaint$ = this.selectedPaintSource.asObservable();
+
+
+setSelectedPaint(paint: any): void {
+this.selectedPaintSource.next(paint);
+}
+
+
+clearSelectedTrader(): void {
+this.selectedPaintSource.next(null);
+}
+}
+
 
 
