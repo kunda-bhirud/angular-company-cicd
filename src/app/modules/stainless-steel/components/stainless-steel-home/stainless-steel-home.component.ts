@@ -92,7 +92,7 @@ export class StainlessSteelHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
-
+  
   loadStainlessSteel(specializationId: number): void {
     // Load stainless steel services based on specialization
     this.loading = true; // Show spinner

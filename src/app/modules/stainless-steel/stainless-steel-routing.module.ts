@@ -16,7 +16,7 @@ const routes: Routes = [
     component: StainlessSteelListComponent
   },
   { 
-    path: 'stainless-steel-details/:id', 
+    path: 'stainless-steel-details', 
     component: StainlessSteelDetailsComponent
   }
 ];
@@ -27,3 +27,4 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class StainlessSteelRoutingModule { }
+  

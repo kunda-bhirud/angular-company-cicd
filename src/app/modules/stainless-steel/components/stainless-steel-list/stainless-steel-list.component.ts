@@ -4,7 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
-
+import { FormsModule } from '@angular/forms';
+import { BehaviorSubject } from 'rxjs';
 @Component({
   selector: 'app-stainless-steel-list',
   standalone: true,
@@ -34,6 +35,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   autoSwipeInterval: any;
   loadedPages: Set<number> = new Set();
+  steel: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -181,8 +183,9 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
 
-  navigateToStainlessSteelList(specializationId: number): void {
-    this.router.navigate(['/stainless-steel-details', specializationId]);
-    this.loading = true;
+  navigateToStainlessSteelDetails(stainlessSteel: any): void {
+    this.stainlessSteelService.setSelectedStainlessSteel(stainlessSteel); // Set the selected trader in the service
+    this.router.navigate(['/stainless-steel-details']); // Navigate to the trader details page
   }
+  
 }

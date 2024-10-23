@@ -1,7 +1,8 @@
 <div class="stainlessSteelHome" *ngIf="displayedStainlessSteelList && displayedStainlessSteelList.length">
     <div class="row">
       <div class="col-md-6" *ngFor="let stainlessSteel of displayedStainlessSteelList">
-        <div class="stainless-steel-item" (click)="navigateToStainlessSteelList(12)">
+        <div class="stainless-steel-item" (click)=" navigateToStainlessSteelDetails(stainlessSteel)">
+
           <div class="carousel-container">
             <div class="carousel-images">
               <img
