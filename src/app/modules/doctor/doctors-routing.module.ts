@@ -16,7 +16,7 @@ const routes: Routes = [
   },
   { path: 'map-view', component: MapViewComponent },
   {
-     path: 'doctors/:id', component: DoctorDetailsComponent ,
+     path: 'doctors-details', component: DoctorDetailsComponent ,
   },
 ];
 @NgModule({

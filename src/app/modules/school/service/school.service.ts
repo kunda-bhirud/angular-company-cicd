@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 
 @Injectable({
@@ -58,4 +58,18 @@ export class SchoolService {
       })
     );
   }
+  // BehaviorSubject to hold the selected school's data
+private selectedSchoolSource = new BehaviorSubject<any>(null);
+selectedSchool$ = this.selectedSchoolSource.asObservable();
+
+// Method to update the selected school
+setSelectedSchool(school: any): void {
+    this.selectedSchoolSource.next(school);
+}
+
+// Method to clear the selected school
+clearSelectedSchool(): void {
+    this.selectedSchoolSource.next(null);
+}
+
 }

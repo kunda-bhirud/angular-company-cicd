@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { PaintService } from '../../services/paint.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -11,62 +11,66 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./paint-details.component.css']
 })
 export class PaintDetailsComponent implements OnInit {
-  electricianDetails: any[] = [];  // Initialize as an empty array
+  paintDetails: any[] = [];  // Initialize as an empty array
   pagedSections: any[] = []; 
   bookingFormVisible: boolean = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
   dialog: any;
   loading: boolean = true;
-
   uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
   successMessage: string = ''; // Message to display upon successful upload
-  electrical: any;
+  selectedPaint: any;
+  
   constructor(private route: ActivatedRoute, private paintService: PaintService) {}
- 
+  parseServices(servicesString: string): string[] {
+    return JSON.parse(servicesString);
+  }
 
+  
   ngOnInit(): void {
-    this.getElectricianDetails(1);
-    this.route.queryParams.subscribe(params => {
-      this.electrical = {
-        shop_name: params['shop_name'],
-        experience: params['experience'],
-        opening_time: params['opening_time'],
-        closing_time: params['closing_time'],
-        closing_day: params['closing_day'],
-        address: params['address'],
-        whatsapp_number: params['whatsapp_number'],
-        contact_number1: params['contact_number1']
-      };
+    this.getPaintDetails(1);
+    this.paintService.selectedPaint$.subscribe((paint) => {
+        this.selectedPaint = paint;
     });
+}
+
+  toggleBookingFormVisibility(): void {
+    this.bookingFormVisible = !this.bookingFormVisible;
   }
 
  
-  getElectricianDetails(electricianId: number): void {
-    this.paintService.getElectricianDetails(electricianId).subscribe(
-      (data: { body: any; }) => {
-        if (data.body && data.body.length > 0) {
-          this.electricianDetails = data.body.map((detail: any) => {
+  getPaintDetails(paintId: number): void {
+    this.paintService.getPaintDetails(paintId).subscribe(
+      (response: { body: any; }) => {
+        if (response && response.body) {
+          this.paintDetails = response.body.map((item: any) => {
+            // Parse JSON string fields like offered_services and mode_of_payment
             return {
-              ...detail,
-              mode_of_payment: JSON.parse(detail.mode_of_payment),
-              offered_services: JSON.parse(detail.offered_services),
+              ...item,
+              offered_services: JSON.parse(item.offered_services),  // Parse offered_services
+              mode_of_payment: JSON.parse(item.mode_of_payment)      // Parse mode_of_payment
             };
           });
+          localStorage.setItem('paintDetails', JSON.stringify(this.paintDetails));  // Store in localStorage
+          console.log('Paint Details:', this.paintDetails[0]?.offered_services);
+        } else {
+          console.error('No data found');
         }
-        localStorage.setItem('electricianDetails', JSON.stringify(this.electricianDetails));
-        console.log('Electrician Details:', this.electricianDetails);
-  
         this.loading = false;
       },
       (error: any) => {
-        console.error('Error fetching electrical services by category:', error);
-        this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
+        console.error('Error fetching trader services by category:', error);
+        this.errorMessage = 'Error fetching trader services by category. Please try again later.';
         this.loading = false;
         this.showErrorDialog(this.errorMessage);
       }
     );
   }
+
+
+
+
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
@@ -95,6 +99,30 @@ export class PaintDetailsComponent implements OnInit {
       });
     }
   }
-}
+  paint = {
+    shop_name: '',
+    experience: '',
+    opening_time: '',
+    closing_time: '',
+    closing_day: '',
+    address: ''
+  };
 
- 
+
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+  ];
+  currentIndex = 0;
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+  }
+
+}

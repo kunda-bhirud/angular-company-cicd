@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { HotelService } from '../../services/hotel.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -14,6 +14,7 @@ export class HotelDetailsComponent implements OnInit { // Update class name
   hotelDetails: any[] = []; // Update variable name
   bookingFormVisible: boolean = false;
   loading: boolean = true; // Add loading variable for spinner
+  selectedHotel: any;
 
   constructor(
     private route: ActivatedRoute,
@@ -27,6 +28,8 @@ export class HotelDetailsComponent implements OnInit { // Update class name
   ngOnInit(): void {
     const hotelId = 4; // You can change this to fetch dynamically if needed
     this.getHotelDetails(hotelId); // Update method call
+    this.hotelService.selectedHotel$.subscribe((hotel: any) => { 
+      this.selectedHotel = hotel;});
   }
 
   getHotelDetails(hotelId: number): void { // Update method name
@@ -48,4 +51,21 @@ export class HotelDetailsComponent implements OnInit { // Update class name
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+  ];
+  currentIndex = 0;
+  goToImage(index: number) {
+    this.currentIndex = index;
+  }
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+  }
 }
+
+

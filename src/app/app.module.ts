@@ -50,6 +50,8 @@ import { PaintRoutingModule } from './modules/paint/paint-routing.module';
 import { TradersRoutingModule } from './modules/traders/traders-routing.module';
 import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.module';
 import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
+import { BikeServicesRoutingModule } from './modules/bike-services/bike-services-routing.module';
+import { CarservicesRoutingModule } from './modules/carservices/carservices-routing.module';
 
 @NgModule({
   declarations: [
@@ -103,7 +105,9 @@ import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.mo
     
     TradersRoutingModule,
     SanitaryRoutingModule,
-    FurnitureRoutingModule
+    FurnitureRoutingModule,
+    BikeServicesRoutingModule,
+    CarservicesRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -7,8 +7,8 @@
 .doctorHome {
   width: 98%;
   min-height: auto;
-  margin-top: 2rem;
-  margin-left: .5rem;
+  margin-top: 1rem;
+  margin-left: 0.5rem;
   padding: 0 1rem;
 }
 
@@ -19,14 +19,14 @@
 }
 
 .col-md-6 {
-  flex-basis: calc(50% - .5rem);
+  flex-basis: calc(50% - 0.5rem);
   margin: 0; 
   padding: 0;
 }
 
 .doctor-item {
   width: 99%;
-  height: 97%;
+  height: auto;
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
@@ -34,12 +34,11 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   position: relative;
   background-color: white;
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
   padding: 15px; 
   box-sizing: border-box;
-  margin: 0 1rem; 
+  margin: 0.3rem 1rem; 
 }
+
 .doctor-details {
   flex: 1;
   padding: 16px 5px;
@@ -47,31 +46,29 @@
 }
 
 .doctor-details h4 {
-  font-size: 35px;
+  font-size: 2rem;
   color: #001;
   margin-bottom: 18px; 
 }
 
 .doctor-name {
-  font-size: 25px;
+  font-size: 1.5rem;
   font-weight: 500;
   margin-top: -12px;
 }
 
-.doctor-details address, .Education-details {
-  font-size: 20px;
+.doctor-details address,
+.Education-details {
+  font-size: 1.25rem;
   color: #001;
- 
 }
 
 .timing {
-  font-size: 20px;
+  font-size: 1.25rem;
   color: #001;
- 
 }
 
 .doctor-details p {
-  
   line-height: 1.5;
 }
 
@@ -82,45 +79,50 @@
 }
 
 .qualification-timing {
-  margin-top: 1.5rem; /* Decreased margin */
-  gap: 5px; /* Decreased gap */
+  margin-top: 1.5rem;
+  gap: 5px;
 }
 
 .Education-details,
 .timing-details,
 .closing-day {
-  margin-bottom: 0.5rem; /* Decreased margin */
+  margin-bottom: 0.5rem;
 }
 
 .doctor-details p {
-  line-height: 1.2; /* Adjust line height to reduce space between lines */
+  line-height: 1.2;
 }
-.address-details{
+
+.address-details {
   margin-top: 1.2rem;
 }
 
-
 .closing-day {
   color: #001;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .closing-day:hover {
   color: greenyellow;
 }
 
-.contact-button {
-  background-color: #2f70d0;
+.contact-button,
+.location-button,
+.whatsapp-button {
   color: white;
   border: none;
   padding: 12px 10px;
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  margin-left: 10px;
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 500;
   width: 22%;
+}
+
+.contact-button {
+  background-color: #2f70d0;
+  margin-left: 10px;
 }
 
 .contact-button:hover {
@@ -130,15 +132,7 @@
 
 .location-button {
   background-color: #164fb0;
-  color: white;
-  border: none;
-  padding: 12px 10px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
   margin-left: 10px;
-  font-size: 18px;
-  font-weight: 500;
   width: 30%;
 }
 
@@ -149,15 +143,7 @@
 
 .whatsapp-button {
   background-color: #1ea21e;
-  color: white;
-  border: none;
-  padding: 12px 10px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  font-size: 18px;
-  font-weight: 500;
-  width: 22%;
+  width: 25%;
 }
 
 .whatsapp-button:hover {
@@ -268,10 +254,11 @@
   align-items: center;
   justify-content: center;
   height: 100%;
+  transition: transform 0.5s ease-in-out;
 }
 
 .carousel-slide {
-  flex: 0 0 auto;
+  flex: 0 0 100%;
   width: 98%;
   height: 98%;
   object-fit: cover;
@@ -307,23 +294,26 @@
   line-height: 1;
 }
 
+/* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
   .doctor-item {
-    width: 100%;
     flex-direction: column;
     height: auto;
-    left: 0;
   }
+
   .doctorHome {
     width: 90%;
   }
+
   .col-md-6 {
-    min-width: 98%;
+    min-width: 48%;
   }
+
   .doctor-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }
+
   .carousel-container {
     min-width: 95%; 
     left: 11px;
@@ -332,13 +322,11 @@
   .carousel-dots {
     bottom: 3%;  
   }
-  .carousel-images {
-    margin-top: 0;
-  }
+
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 14px;
+    font-size: 1rem;
     padding: 8px;
     width: 29%;
   }
@@ -346,67 +334,94 @@
 
 @media (max-width: 767px) {
   .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px; /* Remove gap to avoid overflow */
+    gap: 12px;
     margin: 0;
     padding: 0;
   }
 
   .col-md-6 {
     flex-basis: 100%;
-    max-width: 100%; /* Ensure full width */
-    margin: 0; /* Remove margin to prevent overflow */
+    max-width: 100%;
+    margin: 0;
     padding: 0;
   }
 
   .doctor-item {
-    width: 100%; /* Ensure full width */
-    height: auto;
+    width: 100%;
     flex-direction: column;
-    margin: 0; /* Remove margin to prevent overflow */
-    padding: 10px; /* Adjust padding as needed */
+    margin: 0;
+    padding: 10px;
   }
 
   .doctorHome {
     width: 97%;
-    padding: 0 1rem; /* Adjust padding as needed */
+    padding: 0 1rem;
   }
 
   .doctor-details {
-    padding: 10px; /* Adjust padding as needed */
-    margin-left: 0; /* Remove margin to prevent overflow */
-  }
-  .doctor-experience {
-    padding: 2.5rem;
+    padding: 10px;
+    margin-left: 0;
   }
 
   .carousel-container {
-    width: 100%; /* Ensure full width */
-    margin: 0; /* Remove margin to prevent overflow */
-    padding: 0;
-  }
-
-  .carousel-images {
-    width: 100%; /* Ensure full width */
-    height: auto;
-    margin-top: 0;
-    padding: 0;
-  }
-
-  .carousel-slide {
-    width: 100%; /* Ensure full width */
-    height: auto;
+    width: 100%;
     margin: 0;
+    height: auto;
   }
 
   .whatsapp-button,
   .contact-button,
   .location-button {
-    width: 31%;
+    font-size: 1rem;
+    padding: 8px;
+    width: 30%;
   }
 
   .carousel-dots {
-    bottom: 3%; /* Adjust as needed */
+    bottom: 2.5%;
   }
+}
+
+@media (max-width: 500px) and (min-width: 400px) {
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+      width: 100%;
+      font-size: 14px;
+      padding: 10px;
+  }
+
+  .doctor-item {
+      padding: 15px;
+  }
+
+  .doctor-details {
+      padding: 10px;
+  }
+
+  .contact-button {
+      margin: 5px 0;
+  }
+
+  .location-button {
+      margin: 5px 0;
+  }
+
+  .whatsapp-button {
+      margin: 5px 0;
+  }
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

@@ -9,10 +9,10 @@
   </div>
 
   <div class="electricianHome">
-    <div *ngFor="let electrician of electriciansList" class="electrician-item" 
-         (click)="loadElectricians(electrician.specialization_id)"> <!-- Ensure the correct property is used -->
-      <img *ngIf="electrician.icon" [src]="electrician.icon" alt="{{ electrician.name }}">
-      <p>{{ electrician.name }}</p>
+    <div *ngFor="let paint of paintList" class="electrician-item" 
+         (click)="loadPaint(paint.specialization_id)"> <!-- Ensure the correct property is used -->
+      <img *ngIf="paint.icon" [src]="paint.icon" alt="{{ paint.name }}">
+      <p>{{ paint.name }}</p>
     </div>
   </div>
   <div *ngIf="loading" class="spinner-overlay">

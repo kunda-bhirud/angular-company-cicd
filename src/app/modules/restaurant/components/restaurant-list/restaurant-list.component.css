@@ -1,34 +1,54 @@
-.clearfix::after {
-  content: "";
-  display: table;
-  clear: both;
+body, html {
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .restaurantHome {
-  width: 98%;
+  width: 100%;
   min-height: auto;
   margin-top: 2rem;
-  margin-left: .5rem;
+  margin-left: 0.5rem;
   padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.restaurant-item {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+  padding: 15px;
+  box-sizing: border-box;
+  margin: 1rem 0;
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem; /* Use gap for equal spacing between rows and columns */
-  margin: 0 -0.5rem; /* Negative margin to offset column padding */
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: -2rem;
 }
 
 .col-md-6 {
-  flex-basis: calc(50% - 1rem); /* 50% width minus gap for two columns */
-  box-sizing: border-box; /* Ensure padding does not affect column width */
-  padding: 0; /* Add padding to all sides */
+  flex-basis: calc(50% - 0.5rem);
+  margin: 0;
+  padding: 0;
 }
 
+@media (max-width: 768px) {
+  .col-md-6 {
+    flex-basis: 100%;
+  }
+}
 
 .restaurant-item {
   width: 99%;
-  height: 97%;
+  height: auto; 
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
@@ -36,12 +56,12 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   position: relative;
   background-color: white;
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
   padding: 15px; 
   box-sizing: border-box;
-  margin: 0 1rem; 
+  margin: 1rem 1rem -0.5rem; 
+  margin-left: 1.3rem;
 }
+
 .restaurant-details {
   flex: 1;
   padding: 16px 5px;
@@ -49,31 +69,29 @@
 }
 
 .restaurant-details h4 {
-  font-size: 35px;
+  font-size: 2rem; 
   color: #001;
   margin-bottom: 18px; 
 }
 
 .restaurant-name {
-  font-size: 25px;
+  font-size: 1.5rem; 
   font-weight: 500;
   margin-top: -12px;
 }
 
-.restaurant-details address, .Education-details, .restaurant-specialities {
-  font-size: 20px;
+.restaurant-details address,
+.Education-details {
+  font-size: 1.25rem; 
   color: #001;
- 
 }
 
 .timing {
-  font-size: 20px;
+  font-size: 1.25rem; 
   color: #001;
- 
 }
 
 .restaurant-details p {
-  
   line-height: 1.5;
 }
 
@@ -84,45 +102,57 @@
 }
 
 .qualification-timing {
-  margin-top: 1.5rem; /* Decreased margin */
-  gap: 5px; /* Decreased gap */
+  margin-top: 1.5rem; 
+  gap: 5px; 
+}
+.qualification-timing p {
+  font-size: 1.3rem; 
+  color: #001;
+}
+.qualification-timing .education-details,
+.qualification-timing .timing-details {
+  margin-bottom: 0.2rem; /* Adjust this value as needed */
 }
 
-.Education-details,
-.timing-details,
 .closing-day {
-  margin-bottom: 0.5rem; /* Decreased margin */
+  margin-bottom: 0.5rem; /* Keep original margin for the closing-day */
 }
 
 .restaurant-details p {
-  line-height: 1.2; /* Adjust line height to reduce space between lines */
-}
-.address-details{
-  margin-top: 1.2rem;
+  line-height: 1.2; 
 }
 
+.address-details {
+  margin-top: -10px;
+  margin-bottom: 3vh;
+}
 
 .closing-day {
   color: #001;
-  font-size: 20px;
+  font-size: 1.25rem; 
 }
 
 .closing-day:hover {
   color: greenyellow;
 }
 
-.contact-button {
-  background-color: #2f70d0;
+.contact-button,
+.location-button,
+.whatsapp-button {
   color: white;
   border: none;
   padding: 12px 10px;
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  margin-left: 10px;
-  font-size: 18px;
+  font-size: 1rem; 
   font-weight: 500;
-  width: 22%;
+}
+
+.contact-button {
+  background-color: #2f70d0;
+  margin-left: 10px;
+  width: 27%;
 }
 
 .contact-button:hover {
@@ -132,16 +162,8 @@
 
 .location-button {
   background-color: #164fb0;
-  color: white;
-  border: none;
-  padding: 12px 10px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
   margin-left: 10px;
-  font-size: 18px;
-  font-weight: 500;
-  width: 30%;
+  width: 34%;
 }
 
 .location-button:hover {
@@ -151,15 +173,7 @@
 
 .whatsapp-button {
   background-color: #1ea21e;
-  color: white;
-  border: none;
-  padding: 12px 10px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  font-size: 18px;
-  font-weight: 500;
-  width: 22%;
+  width: 29%;
 }
 
 .whatsapp-button:hover {
@@ -183,19 +197,15 @@
   0% {
     transform: translateX(0);
   }
-
   25% {
     transform: translateX(-5px);
   }
-
   50% {
     transform: translateX(5px);
   }
-
   75% {
     transform: translateX(-5px);
   }
-
   100% {
     transform: translateX(0);
   }
@@ -227,7 +237,6 @@
   0% {
     transform: rotate(0deg);
   }
-
   100% {
     transform: rotate(360deg);
   }
@@ -260,23 +269,29 @@
   position: relative;
   width: 35%;
   overflow: hidden;
-  height: auto;
+  height: 300px; /* Set a fixed height for the carousel */
   margin-right: 15px;
   box-sizing: border-box;
 }
 
 .carousel-images {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  width: 100%;
   height: 100%;
 }
 
 .carousel-slide {
-  flex: 0 0 auto;
-  width: 98%;
-  height: 98%;
-  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  width: 100%; /* Ensure the slide takes full width */
+  height: 100%; /* Ensure the slide takes full height */
+  object-fit: cover; /* Maintain aspect ratio and fill the container */
+}
+
+.carousel-slide.active {
+  opacity: 1;
 }
 
 .carousel-dots {
@@ -305,42 +320,33 @@
   background-color: #555;
 }
 
-.restaurant-details p {
-  line-height: 1;
-}
-
+/* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
   .restaurant-item {
-    width: 100%;
     flex-direction: column;
     height: auto;
-    left: 0;
   }
   .restaurantHome {
     width: 90%;
   }
   .col-md-6 {
-    min-width: 98%;
+    min-width: 48%;
   }
   .restaurant-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }
   .carousel-container {
-    min-width: 95%; 
+    min-width: 95%;
     left: 11px;
   }
-
   .carousel-dots {
-    bottom: 3%;  
-  }
-  .carousel-images {
-    margin-top: 0;
+    bottom: 3%;
   }
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 14px;
+    font-size: 1rem;
     padding: 8px;
     width: 29%;
   }
@@ -348,67 +354,41 @@
 
 @media (max-width: 767px) {
   .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px; /* Remove gap to avoid overflow */
+    gap: 12px;
     margin: 0;
     padding: 0;
   }
-
   .col-md-6 {
     flex-basis: 100%;
-    max-width: 100%; /* Ensure full width */
-    margin: 0; /* Remove margin to prevent overflow */
+    max-width: 100%;
+    margin: 0;
     padding: 0;
   }
-
   .restaurant-item {
-    width: 100%; /* Ensure full width */
-    height: auto;
+    width: 100%;
     flex-direction: column;
-    margin: 0; /* Remove margin to prevent overflow */
-    padding: 10px; /* Adjust padding as needed */
+    margin: 0;
+    padding: 10px;
   }
-
   .restaurantHome {
     width: 97%;
-    padding: 0 1rem; /* Adjust padding as needed */
+    padding: 0 1rem;
   }
-
   .restaurant-details {
-    padding: 10px; /* Adjust padding as needed */
-    margin-left: 0; /* Remove margin to prevent overflow */
+    padding: 10px;
+    margin-left: 0;
   }
-  .restaurant-experience {
-    padding: 2.5rem;
-  }
-
   .carousel-container {
-    width: 100%; /* Ensure full width */
-    margin: 0; /* Remove margin to prevent overflow */
-    padding: 0;
-  }
-
-  .carousel-images {
-    width: 100%; /* Ensure full width */
-    height: auto;
-    margin-top: 0;
-    padding: 0;
-  }
-
-  .carousel-slide {
-    width: 100%; /* Ensure full width */
-    height: auto;
+    width: 100%;
     margin: 0;
+    height: auto;
   }
-
   .whatsapp-button,
   .contact-button,
   .location-button {
-    width: 31%;
-  }
-
-  .carousel-dots {
-    bottom: 3%; /* Adjust as needed */
+    font-size: 1rem;
+    padding: 8px;
+    width: 95%;
+    margin: 5px 0;
   }
 }

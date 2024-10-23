@@ -20,18 +20,19 @@
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
 
     <div class="main">
-      <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt="">
+      <img src="{{ selectedTrader.image1 }}" style="width: 500px; height:300px;" alt=""> 
+      <!-- <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt=""> -->
       <div class="details">
         <div *ngIf="selectedTrader">
           <h3>{{ selectedTrader.shop_name }}</h3>
           <p>Experience: {{ selectedTrader.experience }}</p>
-          <p>Opens at: {{ selectedTrader.opening_time }}</p>
-          <p>Closes at: {{ selectedTrader.closing_time }}</p>
-          
+          <p>Opens at:<span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time"> {{ selectedTrader.opening_time }}</span></p>
+          <p>Closes at: <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ selectedTrader.closing_time }}</span></p>
+          <p>Closed on :<span style="color: red; font-size: 18px;">{{ selectedTrader.closing_day }}</span></p>
           <!-- Add more fields as needed -->
         
         <div class="location">
-          <i class="fa-solid fa-location-dot"></i>&nbsp;
+          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
           <span>Address: {{ selectedTrader.address }}</span>
         </div>
         </div>

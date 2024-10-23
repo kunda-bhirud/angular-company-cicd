@@ -2,7 +2,7 @@
 <div class="doctorHome" *ngIf="displayedDoctorsList && displayedDoctorsList.length">
   <div class="row">
     <div class="col-md-6" *ngFor="let doctor of displayedDoctorsList">
-      <div class="doctor-item" [routerLink]="['/doctors', doctor.id]">
+      <div class="doctor-item" (click)="navigateTodoctorDetails(doctor)">
         <div class="carousel-container">
           <div class="carousel-images">
             <img
