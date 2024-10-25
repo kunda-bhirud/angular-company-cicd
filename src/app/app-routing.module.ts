@@ -14,6 +14,7 @@ import { StainlessSteelModule } from './modules/stainless-steel/stainless-steel.
 
 
 
+
 const routes: Routes = [
   {
     path: 'doctors',
@@ -71,12 +72,24 @@ const routes: Routes = [
     loadChildren: () => import('./modules/furniture/furniture.module').then(m => m.FurnitureModule)
   },
   {
+    path: 'goldshop',
+    loadChildren: () => import('./modules/goldshop/goldshop.module').then(m => m.GoldshopModule)
+  },
+  {
+    path: 'bike-services',
+    loadChildren: () => import('./modules/bike-services/bike-services.module').then(m => m.BikeServicesModule)
+  },
+  {
     path: 'carservices',
     loadChildren: () => import('./modules/carservices/carservices.module').then(m => m.CarservicesModule)
   },
   {
     path: 'chartered-accountant',
     loadChildren: () => import('./modules/chartered-accountant/chartered-accountant.module').then(m => m.CharteredAccountantModule)
+  },
+  {
+    path: 'courierService',
+    loadChildren: () => import('./modules/courier-service/courier-service.module').then(m => m.CourierServiceModule)
   },
 
   {

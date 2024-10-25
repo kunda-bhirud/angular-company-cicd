@@ -15,9 +15,12 @@ import { ReactiveFormsModule } from '@angular/forms';
   styleUrls: ['./paint-home.component.css']
 })
 export class PaintHomeComponent implements OnInit {
+// loadPaint(arg0: any) {
+// throw new Error('Method not implemented.');
+// }
   filterData = { searchTerm: '', category: '' };
-  electriciansList: any;
-  originalElectriciansList: any;
+  paintList: any;
+  originalPaintList: any;
   showSearchCategory: boolean = false;
   loading: boolean = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
@@ -29,28 +32,28 @@ export class PaintHomeComponent implements OnInit {
     public dialog: MatDialog
   ) { }
   ngOnInit(): void {
-    this.getElectricians();
+    this.getPaint();
   }
-  getElectricians(): void {
-    const cachedElectricians = localStorage.getItem('electriciansData');
-    if (cachedElectricians) {
-      this.electriciansList = JSON.parse(cachedElectricians);
-      this.originalElectriciansList = this.electriciansList;
+  getPaint(): void {
+    const cachedPaint = localStorage.getItem('paintData');
+    if (cachedPaint) {
+      this.paintList = JSON.parse(cachedPaint);
+      this.originalPaintList = this.paintList;
       this.loading = false;
       this.cdr.detectChanges();
     } else {
-      this.fetchElectriciansFromServer();
+      this.fetchPaintFromServer();
     }
   }
-  fetchElectriciansFromServer(): void {
+  fetchPaintFromServer(): void {
     this.loading = true;
     this.cdr.detectChanges();
-    this.paintService.getElectricians().subscribe(
+    this.paintService.getPaint().subscribe(
       data => {
         if (data.body && data.body.length > 0) {
-          this.electriciansList = data.body;
-          this.originalElectriciansList = data.body;
-          localStorage.setItem('electriciansData', JSON.stringify(this.electriciansList));
+          this.paintList = data.body;
+          this.originalPaintList = data.body;
+          localStorage.setItem('electriciansData', JSON.stringify(this.paintList));
         } else {
           this.showErrorDialog('No data found');
         }
@@ -62,22 +65,22 @@ export class PaintHomeComponent implements OnInit {
       }
     );
   }
-  filterElectricians(): void {
+  filterPaint(): void {
     if (this.filterData.searchTerm.trim() !== '') {
-      this.electriciansList = this.originalElectriciansList.filter((electrician: { name: string }) =>
-        electrician.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
+      this.paintList = this.originalPaintList.filter((paint: { name: string }) =>
+        paint.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
       );
       this.showSearchCategory = true;
     } else {
-      this.electriciansList = this.originalElectriciansList;
+      this.paintList = this.originalPaintList;
       this.showSearchCategory = false;
     }
     this.cdr.detectChanges();
   }
-  loadElectricians(Specialization_id: number): void {
+  loadPaint(Specialization_id: number): void {
     this.loading = true; // Show spinner
     this.cdr.detectChanges();
-    this.paintService.getElectricalBySpecialization(Specialization_id).subscribe(
+    this.paintService.getPaintBySpecialization(Specialization_id).subscribe(
       data => {
         if (data.body && data.body.length > 0) {
           this.loading = false; // Hide spinner

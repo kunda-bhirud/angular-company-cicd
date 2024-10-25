@@ -1,154 +1,85 @@
-<div class="beautyspaHome"   
- *ngIf="beautySpaList && beautySpaList.length ">
-  <div class="row">
-    <div class="col-md-6">
-      <ng-container *ngFor="let parlour of beautySpaList
-      | paginate:{itemsPerPage: pSize,currentPage:currentPage} ;
-       let i=index">
-      <div class="spa-item"  
-      [routerLink]="['/beauty-spa', parlour.id]">
-        
-      <div class="carousel-container">
-        <div class="carousel-images" (scroll)="scrollHandler($event)">
-          <img
-            *ngFor="let image of images; let j = index"
-            [src]="image.url"
-            [class.active]="j === currentIndex"
-            class="carousel-slide"
-          />
-        </div>
-        <div class="carousel-dots">
-          <span
-            class="dot"
-            [class.active]="j === currentIndex"
-            *ngFor="let image of images; let j = index"
-            (click)="goToImage(j)"
-          ></span>
-        </div>
-      </div>
-      
-      
 
-        <div class="spa-details">
-          <h5><b>{{ parlour.parlour_name }}</b></h5>
-
-          <p>{{ parlour.address }}</p>
-
-          <p><strong>Experience:</strong> {{ parlour.experience }}</p>
-        
-          <p>
-            <span style="color: green">Available from:&nbsp;</span>
-            <span>{{ parlour.opening_time }}</span>
-            <span style="color: green"> - </span>
-            <span>{{ parlour.closing_time }}</span>
-        </p>
-          
-        <p *ngIf="isWeekday(parlour.closing_day)" class="closing-day">
-          Closing Day: {{ parlour.closing_day }}
-        </p>
-      <p>
-
-        <button
-        class="whatsapp-button"
-        (click)="openWhatsAppChat(parlour.whatsapp_number)"
-      >
-        WhatsApp
-        </button>
-
-        <button
-        class="contact-button"
-        (click)="makePhoneCall(parlour.contact_number1)"
-      >
-        Contact
-      </button>
-
-
-          
-          </div>
-        </div>
-      </ng-container>
-      </div>
-    
-
-
-      <div class="col-md-6">
-        <ng-container *ngFor="let parlour of beautySpaList
-        | paginate:{itemsPerPage: pSize,currentPage:currentPage} ;
-         let i=index">
-        <div class="spa-item" 
-         [routerLink]="['/beauty-spa', parlour.id]">
-          
-         <div class="carousel-container">
-          <div class="carousel-images" (scroll)="scrollHandler($event)">
-            <img
-              *ngFor="let image of images; let j = index"
-              [src]="image.url"
-              [class.active]="j === currentIndex"
-              class="carousel-slide"
-            />
-          </div>
-          <div class="carousel-dots">
-            <span
-              class="dot"
-              [class.active]="j === currentIndex"
-              *ngFor="let image of images; let j = index"
-              (click)="goToImage(j)"
-            ></span>
-          </div>
-        </div>
-        
-        
   
-          <div class="spa-details">
-            <h5><b>{{ parlour.parlour_name }}</b></h5>
-  
-            <p>{{ parlour.address }}</p>
-  
-            <p><strong>Experience:</strong> {{ parlour.experience }}</p>
-          
-            <p>
-              <span style="color: green">Available from:&nbsp;</span>
-              <span>{{ parlour.opening_time }}</span>
-              <span style="color: green"> - </span>
-              <span>{{ parlour.closing_time }}</span>
-          </p>
-            
-          <p *ngIf="isWeekday(parlour.closing_day)" class="closing-day">
-            Closing Day: {{ parlour.closing_day }}
-          </p>
-        <p>
-  
-          <button
-          class="whatsapp-button"
-          (click)="openWhatsAppChat(parlour.whatsapp_number)"
-        >
-          WhatsApp
-          </button>
-  
-          <button
-          class="contact-button"
-          (click)="makePhoneCall(parlour.contact_number1)"
-        >
-          Contact
-        </button>
-  
-  
-            
+      <div class="electricalHome" *ngIf="displayedBeautyspaList && displayedBeautyspaList.length">
+    <div class="row">
+      <div class="col-md-6" *ngFor="let beautyspa of displayedBeautyspaList">
+        <div class="electrical-item" (click)="navigateToBeautyspaDetails(beautyspa)">
+          <div class="carousel-container">
+            <div class="carousel-images">
+              <img
+                class="carousel-slide-container"
+                *ngFor="let image of [beautyspa.image1, beautyspa.image2, beautyspa.image3]; let j = index"
+                [src]="image"
+                [class.active]="j === currentIndex"
+                class="carousel-slide"
+                alt="{{ beautyspa.shop_name }}"
+              />
+            </div>
+            <div class="carousel-dots">
+              <span
+                class="dot"
+                [class.active]="j === currentIndex"
+                *ngFor="let image of [beautyspa.image1, beautyspa.image2, beautyspa.image3]; let j = index"
+                (click)="goToImage(j)"
+              ></span>
             </div>
           </div>
-        </ng-container>
+    
+          <div class="electrical-details">
+            <div class="electrical-name">
+              <h4>{{ beautyspa.parlour_name }}</h4>
+            </div>
+    
+            <div class="qualification-timing">
+              <p class="Education-details">
+                <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+                <span class="electrical-experience">Experience: &nbsp;{{ beautyspa.experience }}&nbsp;</span>
+              </p>
+              <p class="timing-details">
+                <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+                <span class="timing">Opens At:&nbsp;</span>
+                <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ beautyspa.opening_time }}</span>
+                <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+                <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ beautyspa.closing_time }}</span>
+              </p>
+              <p *ngIf="isWeekday(beautyspa.closing_day)" class="closing-day">
+                <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+                Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ beautyspa.closing_day }}</span>
+              </p>
+            </div>
+            
+            <div class="address-details">
+              <address>
+                <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;{{ beautyspa.address }}
+              </address>
+            </div>
+            
+            <button class="whatsapp-button" (click)="openWhatsAppChat(beautyspa.whatsapp_number)">
+              <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+            </button>
+            <button class="contact-button" (click)="makePhoneCall(beautyspa.contact_number1)">
+              <i class="fa-solid fa-phone"></i>&nbsp; Contact
+            </button>
+            <button mat-raised-button class="location-button" (click)="onGetDirection(beautyspa.address)">
+              <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+            </button>
+          
+          </div>
         </div>
-
-
+      </div>
     </div>
-
-    <div class="paginate"> 
-      <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+    <div *ngIf="loading" class="spinner-overlay">
+      <div class="spinner">
     </div>
-
+    <ng-template #errorDialog>
+      <div class="modal">
+        <div class="modal-content">
+          <span class="close" (click)="closeErrorDialog()">&times;</span>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
   </div>
 
 
-  <div *ngIf="loading" class="spinner-overlay">
-    <div class="spinner"></div>
-  </div>

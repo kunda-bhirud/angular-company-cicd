@@ -15,7 +15,7 @@ path: 'paint-list/:specialization_id',
 component: PaintListComponent
 },
 {
-path: 'paint-details/:id', 
+path: 'paint-details', 
 component: PaintDetailsComponent
 }];
 

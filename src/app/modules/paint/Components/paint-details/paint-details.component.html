@@ -21,30 +21,51 @@
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}
     </div> <!-- Success message -->
     <div class="main">
-      <img src="https://cdn-p300.americantowns.com/img/article/ms-painters-1.jpg"style="width: 500px; height:300px;" alt="">
+      <div class="carousel-container">
+        <div class="carousel-images">
+          <img
+            class="carousel-slide-container"
+            *ngFor="let image of [selectedPaint.image1, selectedPaint.image2, selectedPaint.image3]; let j = index"
+            [src]="image"
+            style="width: 500px; height:350px;"
+            [class.active]="j === currentIndex"
+            class="carousel-slide"
+            alt="{{ selectedPaint.shop_name }}"
+          />
+        </div>
+        <div class="carousel-dots">
+          <span
+            class="dot"
+            [class.active]="j === currentIndex"
+            *ngFor="let image of [selectedPaint.image1, selectedPaint.image2, selectedPaint.image3]; let j = index"
+            (click)="goToImage(j)"
+          ></span>
+        </div>
+      </div>
+      
+      <!-- <img src="https://cdn-p300.americantowns.com/img/article/ms-painters-1.jpg"style="width: 500px; height:300px;" alt=""> -->
       <div class="details">
         <!-- <h3>RAKA Painting</h3>
         <p>krisha satpute</p> -->
-      
+        <div *ngIf="selectedPaint">
         
-          <h3>Jay Gajanan Electrical</h3>
-          <p>Satish Patil</p>
-          <span>Qualification: ITI Electrician</span>&nbsp;
-          <span>Experience: 7 Years</span><br>
-          <span>Opening Time: {{ electricianDetails[0]?.another_opening_time }}</span><br>
-          <span>Closing Time: {{ electricianDetails[0]?.another_closing_time }}</span><br>
-          <span>Closing Day: Tuesday</span>
+          <h3>{{selectedPaint.shop_name}}</h3>
+          <p>Experience: {{ selectedPaint.experience }}</p>
+          <p>Opens at: {{ selectedPaint.opening_time }}</p>
+          <p>Closes at: {{ selectedPaint.closing_time }}</p>
+        
             <div class="location">
                 <i class="fa-solid fa-location-dot"></i>&nbsp;
-                <span>123 Street Name, City, Country</span>
+                <span>Address: {{ selectedPaint.address }}</span>
             </div>
             <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
     <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
     
         </div>
       </div>
+    </div>
       
-      <div class="side-container" *ngIf="electricianDetails.length > 0">
+      <div class="side-container" *ngIf="paintDetails.length > 0">
         <div class="address">
           <h4>Address</h4>
           <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
@@ -57,21 +78,21 @@
       
         <div class="additional-details">
           <h4>Email</h4>
-          <p>{{ electricianDetails[0]?.gmail }}</p>
-          <a href="mailto:{{ electricianDetails[0]?.gmail }}" class="enquiry-link">
+          <p>{{ paintDetails[0]?.gmail }}</p>
+          <a href="mailto:{{ paintDetails[0]?.gmail }}" class="enquiry-link">
             <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
           </a>
         </div>
       </div>
       
-      <div class="container-details" *ngIf="electricianDetails.length > 0">
+      <div class="container-details" *ngIf="paintDetails.length > 0">
         <div class="Details">
           <div class="sub-container">
             <div class="timing-container">
               <div class="timing">
                 <h3>Timing</h3>
-                <p>Opening Time: {{ electricianDetails[0]?.another_opening_time }}</p>
-                <p>Closing Time: {{ electricianDetails[0]?.another_closing_time }}</p>
+                <p>Opening Time: {{ paintDetails[0]?.another_opening_time }}</p>
+                <p>Closing Time: {{ paintDetails[0]?.another_closing_time }}</p>
               </div>
             </div>
       
@@ -85,7 +106,7 @@
               <div class="section">
                 <p>Modes of Payment:</p>
                 <ul>
-                  <li *ngFor="let service of(electricianDetails[0]?.offered_services)">{{ service }}</li>
+                  <li *ngFor="let service of(paintDetails[0]?.offered_services)">{{ service }}</li>
                 </ul>
               </div>
             </div>
@@ -96,7 +117,7 @@
           <div class="soide">
             <p>Modes of Payment:</p>
             <ul>
-              <li *ngFor="let payment of (electricianDetails[0]?.mode_of_payment)">{{ payment }}</li>
+              <li *ngFor="let payment of (paintDetails[0]?.mode_of_payment)">{{ payment }}</li>
             </ul>
           </div>
         </div>
@@ -114,5 +135,7 @@
         </div>
       </ng-template>
     </div>
+    </div>
+    
     
     

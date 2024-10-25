@@ -1,0 +1,31 @@
+
+<!-- Courier Services Cover Image -->
+<div class="courierservices-cover-image">
+    <img [src]="images[0]" alt="courierservices-cover-image">
+</div>
+<!-- Search Component -->
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+<!-- Display Filtered Search Category -->
+<div class="search-category" *ngIf="showSearchCategory">
+    {{ filterData.category }}
+</div>
+<!-- Courier Services Grid Layout -->
+<div class="courierservicesHome">
+    <div *ngFor="let courierService of courierServicesList" class="courierservices-item" (click)="loadCourierServices(courierService.specialization_id)">
+        <img *ngIf="courierService.icon" [src]="courierService.icon" alt="{{ courierService.name }}">
+        <p>{{ courierService.name }}</p>
+    </div>
+</div>
+<!-- Spinner for Loading State -->
+<div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+</div>
+<!-- Error Dialog Modal -->
+<ng-template #errorDialog>
+    <div class="modal">
+        <div class="modal-content">
+            <span class="close" (click)="closeErrorDialog()">&times;</span>
+            <p>{{ errorMessage }}</p>
+        </div>
+    </div>
+</ng-template>
