@@ -1,0 +1,85 @@
+<div class="goldshopHome" *ngIf="displayedGoldshopList && displayedGoldshopList.length">
+    <div class="row">
+      <div class="col-md-6" *ngFor="let goldshop of displayedGoldshopList">
+        <div class="goldshop-item" (click)="navigateToGoldshopDetails(goldshop)">
+          <div class="carousel-container">
+            <div class="carousel-images">
+              <img
+                class="carousel-slide-container"
+                *ngFor="let image of [goldshop.image1, goldshop.image2, goldshop.image3]; let j = index"
+                [src]="image"
+                [class.active]="j === currentIndex"
+                class="carousel-slide"
+                alt="{{ goldshop.shop_name }}"
+              />
+            </div>
+            <div class="carousel-dots">
+              <span
+                class="dot"
+                [class.active]="j === currentIndex"
+                *ngFor="let image of [goldshop.image1, goldshop.image2, goldshop.image3]; let j = index"
+                (click)="goToImage(j)"
+              ></span>
+            </div>
+          </div>
+  
+          <div class="goldshop-details">
+            <div class="goldshop-name">
+              <h4>{{ goldshop.shop_name }}</h4>
+            </div>
+  
+            <div class="qualification-timing">
+              <p class="Education-details">
+                <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+                <span class="goldshops-experience">Year of Establishment: &nbsp;{{ goldshop.year_of_establishment }}&nbsp;</span>
+              </p>
+              <p class="timing-details">
+                <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+                <span class="timing">Opens At:&nbsp;</span>
+                <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ goldshop.opening_time }}</span>
+                <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+                <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ goldshop.closing_time }}</span>
+              </p>
+              <p *ngIf="isWeekday(goldshop.closing_day)" class="closing-day">
+                <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+                Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ goldshop.closing_day }}</span>
+              </p>
+            </div>
+  
+            <div class="address-details">
+              <address>
+                <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;{{ goldshop.address }}
+              </address>
+            </div>
+  
+            <button class="whatsapp-button" (click)="openWhatsAppChat(goldshop.whatsapp_number)">
+              <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+            </button>
+            <button class="contact-button" (click)="makePhoneCall(goldshop.contact_number1)">
+              <i class="fa-solid fa-phone"></i>&nbsp; Contact
+            </button>
+            <button mat-raised-button class="location-button" (click)="onGetDirection(goldshop.address)">
+              <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+            </button>
+  
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Loading spinner -->
+    <div *ngIf="loading" class="spinner-overlay">
+      <div class="spinner"></div>
+    </div>
+  
+    <!-- Error modal -->
+    <ng-template #errorDialog>
+      <div class="modal">
+        <div class="modal-content">
+          <span class="close" (click)="closeErrorDialog()">&times;</span>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  

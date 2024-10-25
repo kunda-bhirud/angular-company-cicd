@@ -1,0 +1,103 @@
+<!-- Container for displaying the list of courier services -->
+<div class="courierservicesHome" *ngIf="displayedCarservicesList && displayedCarservicesList.length"></div>
+<!-- Row to display individual courier service items -->
+<div class="row">
+  <!-- Loop through each courier service in the list and create a card for it -->
+  <div class="col-md-6" *ngFor="let courierservice of courierservicesList">
+    <!-- Individual courier service item with click event for navigation -->
+    <div class="courierservices-item" (click)="navigateToCarservicesDetails(courierservice)">
+       <!-- Carousel container for displaying images of the courier service -->
+      <div class="carousel-container">
+        <div class="carousel-images">
+          <img
+            class="carousel-slide-container"
+            *ngFor="let image of [courierservice.image1, courierservice.image2, courierservice.image3]; let j = index"
+            [src]="image"
+            [class.active]="j === currentIndex"
+            class="carousel-slide"
+            alt="{{ courierservice.shop_name }}"
+          />
+        </div>
+
+         <!-- Carousel navigation dots -->
+        <div class="carousel-dots">
+         <!-- Generate dots for each image, allowing navigation when clicked -->
+          <span
+            class="dot"
+            [class.active]="j === currentIndex"
+            *ngFor="let image of [courierservice.image1, courierservice.image2, courierservice.image3]; let j = index"
+            (click)="goToImage(j)"
+          ></span>
+        </div>
+      </div>
+
+         <!-- Courier service details section -->
+      <div class="courierservices-details">
+        <div class="courierservices-name">
+          <h3>{{ courierservice.shop_name }}</h3>
+        </div>
+      
+        <!-- Qualification and timing information for the courier service -->
+        <div class="qualification-timing">
+          <p class="education-details">
+            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+            <span class="carservice-experience">Established in: &nbsp;{{ courierservice.year_of_establishment }}&nbsp;</span>
+          </p>
+          <!-- <p class="education-details">
+            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+            <span class="carservices-experience">Experience: &nbsp;{{ carservice.experience }}&nbsp;</span>
+          </p> -->
+
+          <!-- Opening and closing time information -->
+          <p class="timing-details">
+            <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+            <span class="timing">Opens At:&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ courierservice.opening_time }}</span>
+            <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ courierservice.closing_time }}</span>
+          </p>
+
+           <!-- Closed day information, displayed only if it's a weekday -->
+          <p *ngIf="isWeekday(courierservice.closing_day)" class="closing-day">
+            <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+            Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ courierservice.closing_day }}</span>
+          </p>&nbsp;
+        </div>
+
+        <!-- Address details for the courier service -->
+        <div class="address-details">
+          <address>
+            <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;
+            <span>{{ truncateAddress(courierservice.address, 5) }}</span>
+          </address>
+        </div>
+  
+         <!-- Action buttons for contacting and getting directions -->
+        <button class="whatsapp-button" (click)="openWhatsAppChat(courierservice.whatsapp_number)">
+          <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+        </button>
+        <button class="contact-button" (click)="makePhoneCall(courierservice.contact_number1)">
+          <i class="fa-solid fa-phone"></i>&nbsp; Contact
+        </button>
+        <button mat-raised-button class="location-button" (click)="onGetDirection(courierservice.address)">
+          <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Spinner overlay for loading indication -->
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Error dialog template for displaying errors -->
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
+    </div>
+  </div>
+</ng-template>

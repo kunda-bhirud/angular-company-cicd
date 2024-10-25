@@ -1,0 +1,114 @@
+<div class="goldshopcontainer"> <!-- Updated container class -->
+    <div class="goldshopimage-container"> <!-- Updated image container class -->
+      <img src="https://content.jdmagicbox.com/comp/pune/m1/020pxx20.xx20.151215190731.m9m1/catalogue/aps-jewellers-ganesh-peth-pune-imitation-jewellery-showrooms-j06hxlfgjq.jpg" alt="Image 1">
+      <img src="https://cdn.shopify.com/s/files/1/1559/9573/products/image_ab8b9048-7bed-4307-b3d1-f458931899ad_large.jpg?v=1571438805" alt="Image 2">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0kajqWUU1rIIsQ2_c07b7nItjNUiswTjeSOy-ilkpq8lZy2T_5XaeuWYFXkJ8DjXqiAk&usqp=CAU" alt="Image 3">
+      <img src="https://media.gettyimages.com/id/516154940/photo/bangalore-india-gold-jewelry-on-display-at-jewelers-shop-on-may-28-2015-in-bangalore-india.jpg?s=612x612&w=gi&k=20&c=JIdwG4YTbQadwWjRe8EzMtmp9Tg38SDZ7rG64hMy6I0=" alt="Image 4">
+      
+      <div class="more-photo-upload">
+        <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+        <label for="morePhotoUpload" class="upload-label">
+          <i class="fas fa-upload"></i> Upload More Photos
+        </label>
+      </div>
+  
+      <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+        <div class="image-list">
+          <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+        </div>
+      </div>
+    </div>
+  
+    <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
+  
+    <div class="main">
+      <img src="{{ selectedGoldshop.image1 }}" style="width: 500px; height: 300px;" alt="Goldshop Image"> <!-- Updated variable -->
+  
+      <div class="details">
+        <div *ngIf="selectedGoldshop"> <!-- Updated variable -->
+          <h3>{{ selectedGoldshop.shop_name }}</h3>
+          <p>Year of establishment: {{ selectedGoldshop.year_of_establishment}}</p>
+          <p>Opens at: <span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{ selectedGoldshop.opening_time }}</span></p>
+          <p>Closes at: <span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{ selectedGoldshop.closing_time }}</span></p>
+          <p>Closed on: <span style="color: red; font-size: 16px;">{{ selectedGoldshop.closing_day }}</span></p>
+          
+          <div class="location">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
+            <span>Address: {{ selectedGoldshop.address }}</span>
+          </div>
+        </div>
+       
+        <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+        <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+      </div>
+    </div>
+    
+    <div class="side-container" *ngIf="goldshopDetails.length > 0"> <!-- Updated variable -->
+      <div class="address">
+        <h4>Address</h4>
+        <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
+        <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+        <div class="direction-mode">
+          <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+        </div>
+      </div>
+    
+      <div class="additional-details">
+        <h4>Shop Website</h4>
+        <p>{{ goldshopDetails[0]?.shop_website}}</p> <!-- Updated variable -->
+        <a href="mailto:{{ goldshopDetails[0]?.gmail }}" class="enquiry-link">
+          <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
+        </a>
+      </div>
+    </div>
+    
+    <div class="container-details" *ngIf="goldshopDetails.length > 0"> <!-- Updated variable -->
+      <div class="details">
+        <div class="sub-container">
+          <!-- <div class="timing-container">
+            <div class="timing">
+              <h3>Timing</h3>
+              <p>Opening Time: {{ goldshopDetails[0]?.another_opening_time }}</p>
+              <p>Closing Time: {{ goldshopDetails[0]?.another_closing_time }}</p> 
+            </div>
+          </div> -->
+        </div>
+    
+        <h4>Quick Information</h4>
+        <div class="main-container">
+          <div class="sections-container">
+            <div class="sub">
+              <div class="section">
+                <p>Offered Services:</p>
+                <ul>
+                  <li *ngFor="let service of (goldshopDetails[0]?.offered_services)">{{ service }}</li> <!-- Updated variable -->
+                </ul>
+              </div>
+            </div>
+          </div>
+    
+          <div class="soide">
+            <p>Jwellery Type:</p>
+            <ul>
+              <li *ngFor="let type of (goldshopDetails[0]?.type)">{{ type }}</li> <!-- Updated variable -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div *ngIf="loading" class="spinner-overlay">
+      <div class="spinner"></div>
+    </div>
+  
+    <ng-template #errorDialog>
+      <div class="modal">
+        <div class="modal-content">
+          <span class="close" (click)="closeErrorDialog()">&times;</span>
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  

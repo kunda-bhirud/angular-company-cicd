@@ -72,6 +72,10 @@ const routes: Routes = [
     loadChildren: () => import('./modules/furniture/furniture.module').then(m => m.FurnitureModule)
   },
   {
+    path: 'goldshop',
+    loadChildren: () => import('./modules/goldshop/goldshop.module').then(m => m.GoldshopModule)
+  },
+  {
     path: 'bike-services',
     loadChildren: () => import('./modules/bike-services/bike-services.module').then(m => m.BikeServicesModule)
   },
@@ -83,6 +87,14 @@ const routes: Routes = [
   {
     path: 'gym',
     loadChildren: () => import('./modules/gym/gym.module').then(m => m.GymModule)
+  },
+  {
+    path: 'chartered-accountant',
+    loadChildren: () => import('./modules/chartered-accountant/chartered-accountant.module').then(m => m.CharteredAccountantModule)
+  },
+  {
+    path: 'courierService',
+    loadChildren: () => import('./modules/courier-service/courier-service.module').then(m => m.CourierServiceModule)
   },
 
   {
