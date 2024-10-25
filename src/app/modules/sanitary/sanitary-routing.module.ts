@@ -16,7 +16,7 @@ const routes: Routes = [
   component: SanitaryListComponent
 },
 {
-  path: 'sanitary-details/:id', 
+  path: 'sanitary-details', 
   component:SanitaryDetailsComponent
 }
 ];

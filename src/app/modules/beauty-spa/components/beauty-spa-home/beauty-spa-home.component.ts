@@ -1,24 +1,31 @@
-import { ChangeDetectorRef, Component, TemplateRef, ViewChild } from '@angular/core';
-import { BeautySpaService } from '../../services/beauty-spa.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { SharedModule } from "../../../Shared/Components/shared/shared.module";
+import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+import { BeautySpaService } from '../../services/beauty-spa.service';
+import { ReactiveFormsModule } from '@angular/forms';
+
 
 @Component({
   selector: 'app-beauty-spa-home',
+  standalone: true,
+  imports: [CommonModule, SharedModule],
   templateUrl: './beauty-spa-home.component.html',
   styleUrls: ['./beauty-spa-home.component.css']
 })
 export class BeautySpaHomeComponent {
-  beautySpaList: any;
+  filterData = { searchTerm: '', category: '' };
+ beautySpaList: any;
   originalBeautySpaList: any;
+  showSearchCategory: boolean = false;
   loading: boolean = true; // Use this flag for showing spinner
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
 
   constructor(
-    private route: ActivatedRoute, 
-    private router: Router, 
     private beautySpaService: BeautySpaService,
+    private router: Router, 
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
@@ -42,7 +49,7 @@ export class BeautySpaHomeComponent {
   fetchBeautySpaFromServer(): void {
     this.loading = true; // Show spinner while fetching from server
     this.cdr.detectChanges();
-    this.beautySpaService.getBeautySpaData().subscribe(
+    this.beautySpaService.getBeautySpaData(1).subscribe(
       data => {
         if (data.body && data.body.length > 0) {
           this.beautySpaList = data.body;
@@ -56,10 +63,22 @@ export class BeautySpaHomeComponent {
         this.cdr.detectChanges();
       },
       error => {
-        console.error('Error fetching beauty spas:', error);
+        
         this.showErrorDialog('Error fetching data');
       }
     );
+  }
+  filterbeautySpa(): void {
+    if (this.filterData.searchTerm.trim() !== '') {
+      this.beautySpaList = this.originalBeautySpaList.filter((parlour: { name: string }) =>
+        parlour.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
+      );
+      this.showSearchCategory = true;
+    } else {
+      this.beautySpaList = this.originalBeautySpaList;
+      this.showSearchCategory = false;
+    }
+    this.cdr.detectChanges();
   }
 
   loadBeautySpa(specializationId: any): void {
@@ -81,6 +100,11 @@ export class BeautySpaHomeComponent {
       }
     );
   }
+  onSearchServiceEntered(searchText: string) {
+    // Handle the search text here
+    console.log(searchText); // You can process or log the search text
+  }
+
 
   showErrorDialog(message: string): void {
     this.loading = false; // Hide spinner

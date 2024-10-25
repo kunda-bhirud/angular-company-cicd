@@ -13,9 +13,9 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./paint-list.component.css']
 })
 export class PaintListComponent implements OnInit, OnDestroy {
-  electricalList: any[] = []; // Rename doctorsList to electricalList
-  displayedElectricalList: any[] = []; // Rename displayedDoctorsList to displayedElectricalList
-  electricalId: any; // Update doctorId to specializationId
+  paintList: any[] = []; // Rename doctorsList to electricalList
+  displayedPaintList: any[] = []; // Rename displayedDoctorsList to displayedElectricalList
+  paintId: any; // Update doctorId to specializationId
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
@@ -43,12 +43,12 @@ export class PaintListComponent implements OnInit, OnDestroy {
   ) {}
   ngOnInit(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.electricalId = params.get('specialization_id');
+      this.paintId = params.get('specialization_id');
       this.currentPage = 1;
-      this.electricalList= [];
+      this.paintList= [];
       this.loadedPages.clear();
-      if (this.electricalId) {
-        this.getElectricalCategory(parseInt(this.electricalId));
+      if (this.paintId) {
+        this.getPaintCategory(parseInt(this.paintId));
       } 
     });
     this.autoSwipeInterval = setInterval(() => {
@@ -57,25 +57,45 @@ export class PaintListComponent implements OnInit, OnDestroy {
 
    
   }
-  getElectricalCategory(categoryId: number): void {
+
+  
+  
+  getPaintCategory(categoryId: number): void {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
-    const cachedData = localStorage.getItem('electricalList');
+    const cachedData = localStorage.getItem('paintList');
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      this.electricalList = JSON.parse(cachedData);
+      console.log('Using cached data:', cachedData);
+      this.paintList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
       this.loadPage(1);
     } else {
-      this.paintService.getElectricalBySpecialization(categoryId).subscribe(
+      this.paintService.getPaintBySpecialization(categoryId).subscribe(
         (data: any) => {
-          this.electricalList = data.body;
-          localStorage.setItem('electricalList', JSON.stringify(this.electricalList));
-          localStorage.setItem('categoryId', categoryId.toString());
-          this.loading = false;
-          this.dataLoaded = true;
-          this.loadPage(1);
+          this.displayedPaintList = data.paint;
+          
+          console.log('paint Data:', this.displayedPaintList); // Check if data is correct
+          // Log the response to see what is being returned
+
+          console.log('Fetched data from API:', data);
+
+          if (data && data.body && data.body.length > 0) {
+            this.paintList = data.body;
+            localStorage.setItem('paintList', JSON.stringify(this.paintList));
+            localStorage.setItem('categoryId', categoryId.toString());
+            this.loading = false;
+            this.dataLoaded = true;
+            this.loadPage(1);
+          } else {
+            // Handle case where no data is returned
+            this.errorMessage = 'No traders found for the selected category.';
+            this.loading = false;
+            this.showErrorDialog(this.errorMessage);
+          }
         },
+         
+        
         (error: any) => {
           console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
@@ -84,6 +104,7 @@ export class PaintListComponent implements OnInit, OnDestroy {
         }
       );
     }
+
   }
   
  
@@ -113,13 +134,13 @@ export class PaintListComponent implements OnInit, OnDestroy {
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
-      const endIndex = Math.min(page * this.pageSize, this.electricalList.length);
-      const pageData = this.electricalList.slice(startIndex, endIndex);
+      const endIndex = Math.min(page * this.pageSize, this.paintList.length);
+      const pageData = this.paintList.slice(startIndex, endIndex);
       
       if (page === 1) {
-        this.displayedElectricalList = pageData;
+        this.displayedPaintList = pageData;
       } else {
-        this.displayedElectricalList = [...this.displayedElectricalList, ...pageData];
+        this.displayedPaintList = [...this.displayedPaintList, ...pageData];
       }
   
       this.loadedPages.add(page);
@@ -182,8 +203,9 @@ export class PaintListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   
-  navigateToElectricalList(specializationId: number): void {
-    this.router.navigate(['/paint-details', specializationId]);
+  navigateToPaintDetails(paint: any): void {
+    this.paintService.setSelectedPaint(paint);
+    this.router.navigate(['/paint-details']);
     this.loading = true;
   }
  

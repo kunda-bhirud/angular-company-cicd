@@ -5,6 +5,7 @@ import { BeautySpaListComponent } from './components/beauty-spa-list/beauty-spa-
 import { BeautySpaDetailsComponent } from './components/beauty-spa-details/beauty-spa-details.component';
 import { BeautySpaHomeComponent } from './components/beauty-spa-home/beauty-spa-home.component';
 
+
 const routes: Routes =  [
   {
     path: '', component: BeautySpaHomeComponent, pathMatch:'full'
@@ -16,11 +17,10 @@ const routes: Routes =  [
   path: 'beauty-spa-list/:specializationId',
   component: BeautySpaListComponent
 },
-
-  {
-    path: 'beauty-spa/:id', component: BeautySpaDetailsComponent
-  }
-];
+{
+  path: 'beauty-spa-details',
+  component: BeautySpaDetailsComponent
+}];
 
 @NgModule({
   imports: [ RouterModule.forChild(routes)],

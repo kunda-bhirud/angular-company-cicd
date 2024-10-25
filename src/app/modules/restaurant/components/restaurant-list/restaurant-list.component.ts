@@ -3,11 +3,14 @@ import { RestaurantService } from '../../services/restaurant.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-restaurant-list',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './restaurant-list.component.html',
-  styleUrls: ['./restaurant-list.component.css'],
+  styleUrl: './restaurant-list.component.css'
 })
 export class RestaurantListComponent implements OnInit, OnDestroy {
   restaurantList: any[] = [];
@@ -16,27 +19,23 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
-  private routeSubscription!: Subscription;
 
+  private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10; // Number of items to load per page
   totalPages = 3; // Total number of pages based on data length
-
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
-
   @Input() images: { url: string }[] = [
-    { url: 'https://images.unsplash.com/photo-1613946069412-38f7f1ff0b65?ixid=M3wxMzcxOTN8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50c3xlbnwwfHx8fDE2ODQ0MDc3Njh8MA&ixlib=rb-4.0.3&fm=jpg&w=3024&h=4032&fit=max' },
-    { url: 'https://images.unsplash.com/photo-1613946069412-38f7f1ff0b65?ixid=M3wxMzcxOTN8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50c3xlbnwwfHx8fDE2ODQ0MDc3Njh8MA&ixlib=rb-4.0.3&fm=jpg&w=3024&h=4032&fit=max' },
-    { url: 'https://images.unsplash.com/photo-1613946069412-38f7f1ff0b65?ixid=M3wxMzcxOTN8MHwxfHNlYXJjaHw0fHxyZXN0YXVyYW50c3xlbnwwfHx8fDE2ODQ0MDc3Njh8MA&ixlib=rb-4.0.3&fm=jpg&w=3024&h=4032&fit=max' }
+    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
+    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
+    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
   ];
-
-
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoScrollInterval: any;
   loadedPages: Set<number> = new Set();
-salon: any;
-
+  specializationId: number = 1;
+  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -44,96 +43,63 @@ salon: any;
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
-
+  
   ngOnInit(): void {
-    this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.restaurantId = params.get('specializationId');
-      this.currentPage = 1;
-      this.restaurantList = [];
-      this.loadedPages.clear();
-      if (this.restaurantId) {
-        this.getSpecialization(parseInt(this.restaurantId));
-      } else {
-        this.getRestaurant();
-      }
-    });
-
-    this.autoSwipeInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-
-    window.addEventListener('scroll', this.scrollHandler.bind(this));
+    this.loading = true; // Show the spinner initially
+    const subSpecializationId = 0; // You can change this to the appropriate value as needed
+    this.loadRestaurantInfo(1, subSpecializationId);
+    this.startAutoScroll();
   }
 
-  getRestaurant(): void {
-    this.loading = true;
-    const cachedData = localStorage.getItem('restaurantList');
-    if (cachedData) {
-      this.restaurantList = JSON.parse(cachedData);
-      this.loading = false;
+  loadRestaurantInfo(specializationId: number, subSpecializationId: number): void {
+    const cachedRestaurant = localStorage.getItem('restaurantInfo');
+    if (cachedRestaurant) {
+      // If data is available in local storage, use it and hide the spinner
+      this.restaurantList = JSON.parse(cachedRestaurant);
+      this.displayedRestaurantList = this.restaurantList.slice(0, this.pageSize);
+      this.loading = false; // Stop the spinner since the data is already available
       this.dataLoaded = true;
-      this.loadPage(1);
     } else {
-      this.restaurantService.getRestaurantData().subscribe(
-        (data) => {
-          this.restaurantList = data;
-          localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
-          this.loading = false;
+      // If no data in local storage, fetch from the server
+      this.restaurantService.getRestaurantInfo(specializationId, subSpecializationId).subscribe(
+        (response: any) => {
+          console.log('Restaurant Information:', response);
+          this.restaurantList = response.body || response;
+          this.displayedRestaurantList = this.restaurantList.slice(0, this.pageSize);
+          localStorage.setItem('restaurantInfo', JSON.stringify(this.restaurantList));
+          this.loading = false; // Stop the spinner after data is fetched
           this.dataLoaded = true;
-          this.loadPage(1);
         },
         (error) => {
-          console.error('Error fetching restaurant:', error);
-          this.errorMessage = 'Error fetching restaurant. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
-      );
-    }
-  }
-
-  getSpecialization(specializationId: number): void {
-    this.loading = true;
-    const cachedSpecializationId = localStorage.getItem('specializationId');
-    const cachedData = localStorage.getItem('restaurantList');
-
-    if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
-      this.restaurantList = JSON.parse(cachedData);
-      this.loading = false;
-      this.dataLoaded = true;
-      this.loadPage(1);
-    } else {
-      this.restaurantService.getRestaurantSpecialization(specializationId).subscribe(
-        (data) => {
-          this.restaurantList = data.body;
-          localStorage.setItem('restaurantList', JSON.stringify(this.restaurantList));
-          localStorage.setItem('specializationId', specializationId.toString());
-          this.loading = false;
-          this.dataLoaded = true;
-          this.loadPage(1);
-        },
-        (error) => {
-          console.error('Error fetching restaurant by specialization:', error);
-          this.errorMessage = 'Error fetching restaurant by specialization. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
+          console.error('Error fetching restaurant information:', error);
+          this.errorMessage = 'Error loading restaurant data';
+          this.loading = false; // Stop the spinner in case of error
+          this.showErrorDialog(this.errorMessage); // Show error dialog
         }
       );
     }
   }
 
   ngOnDestroy(): void {
-    if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval);
+    this.clearAutoScroll();
+  }
+  
+  startAutoScroll(): void {
+    this.autoScrollInterval = setInterval(() => {
+      this.nextImage();
+    }, 3000); // Change image every 3 seconds
+  }
+
+  clearAutoScroll(): void {
+    if (this.autoScrollInterval) {
+      clearInterval(this.autoScrollInterval);
     }
-    if (this.routeSubscription) {
-      this.routeSubscription.unsubscribe();
-    }
-    window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
   goToImage(index: number) {
+    this.clearAutoScroll(); // Clear interval to prevent interference
     this.currentIndex = index;
+    this.startAutoScroll(); // Restart interval after manual change
   }
 
   nextImage() {
@@ -146,10 +112,11 @@ salon: any;
 
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
+      this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.restaurantList.length);
       const pageData = this.restaurantList.slice(startIndex, endIndex);
-      
+  
       if (page === 1) {
         this.displayedRestaurantList = pageData;
       } else {
@@ -157,9 +124,10 @@ salon: any;
       }
   
       this.loadedPages.add(page);
+      this.loading = false; // Stop spinner when page load is complete
     }
   }
-  
+
   scrollHandler(): void {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
@@ -198,35 +166,12 @@ salon: any;
 
   isWeekday(day: string): boolean {
     const date = new Date();
-        const dayOfWeek = date.getDay();
+    const dayOfWeek = date.getDay();
     const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
-  
-  // navigateToMapView(address: string): void {
-  //   if (navigator.geolocation) {
-  //     navigator.geolocation.getCurrentPosition(
-  //       (position) => {
-  //         const latitude = position.coords.latitude;
-  //         const longitude = position.coords.longitude;
-  //         const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${encodeURIComponent(address)}&travelmode=driving`;
-  //         window.open(googleMapsUrl, '_blank');
-  //       },
-  //       (error) => {
-  //         console.error('Error getting current location:', error);
-  //         this.errorMessage = 'Error getting current location. Please try again later.';
-  //         this.showErrorDialog(this.errorMessage);
-  //       }
-  //     );
-  //   } else {
-  //     this.errorMessage = 'Geolocation is not supported by this browser.';
-  //     this.showErrorDialog(this.errorMessage);
-  //   }
-  // }
-  // navigateToMapView(address: string): void {
-  //   this.router.navigate(['/map-view'], { queryParams: { address } });
-  // }
+
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
@@ -237,5 +182,18 @@ salon: any;
 
   onMouseOut() {
     this.isShaking = false;
+  }
+
+  navigateToRestaurantDetails(restaurant: any): void {
+    this.restaurantService.setSelectedRestaurant(restaurant); // Set the selected restaurant in the service
+    this.router.navigate(['/restaurant-details']); // Navigate to the restaurant details page
+  }
+
+  truncateAddress(address: string, wordLimit: number): string {
+    const words = address.split(' ');
+    if (words.length > wordLimit) {
+      return words.slice(0, wordLimit).join(' ') + '...';
+    }
+    return address;
   }
 }

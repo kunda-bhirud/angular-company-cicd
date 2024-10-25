@@ -1,31 +1,30 @@
+<!-- Restaurant Cover Image -->
 <div class="restaurant-cover-image">
-  <img [src]="images" alt="restaurant-cover-image">
+  <img [src]="images[0]" alt="restaurant-cover-image">
 </div>
-
+<!-- Search Component -->
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-
+<!-- Display Filtered Search Category -->
 <div class="search-category" *ngIf="showSearchCategory">
   {{ filterData.category }}
 </div>
-
-<div class="restaurantList" *ngIf="restaurantList">
-  <div *ngFor="let restaurant of restaurantList" class="restaurant-item">
-    <div class="restaurant-info" (click)="loadRestaurants(restaurant.specialization_id)">
-      <img *ngIf="restaurant?.icon" [src]="restaurant.icon" alt="Restaurant Icon" class="restaurant-icon">
-      <p class="restaurant-name">{{ restaurant.name }}</p>
-    </div>
+<!-- Restaurant Grid Layout -->
+<div class="restaurantHome">
+  <div *ngFor="let restaurant of restaurantList" class="restaurant-item" (click)="loadRestaurant(restaurant.specialization_id)">
+      <img *ngIf="restaurant.icon" [src]="restaurant.icon" alt="{{ restaurant.name }}">
+      <p>{{ restaurant.name }}</p>
   </div>
 </div>
-
+<!-- Spinner for Loading State -->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
-
+<!-- Error Dialog Modal -->
 <ng-template #errorDialog>
   <div class="modal">
-    <div class="modal-content">
-      <span class="close" (click)="closeErrorDialog()">&times;</span>
-      <p>{{ errorMessage }}</p>
-    </div>
+      <div class="modal-content">
+          <span class="close" (click)="closeErrorDialog()">&times;</span>
+          <p>{{ errorMessage }}</p>
+      </div>
   </div>
 </ng-template>

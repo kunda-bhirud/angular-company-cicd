@@ -13,8 +13,6 @@ import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   declarations: [
-    RestaurantListComponent,
-  RestaurantDetailsComponent,
   RestaurantHomeComponent
   ],
   imports: [
@@ -22,7 +20,9 @@ import { NgxPaginationModule } from 'ngx-pagination';
     RestaurantRoutingModule,
     SharedModule,
     MatPaginatorModule,
-    NgxPaginationModule
+    NgxPaginationModule,
+    RestaurantListComponent,
+    RestaurantDetailsComponent
 
   ],
   exports:

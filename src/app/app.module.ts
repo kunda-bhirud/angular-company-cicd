@@ -52,6 +52,8 @@ import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.modul
 import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
 import { GoldshopModule } from './modules/goldshop/goldshop.module';
 import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.module';
+import { BikeServicesRoutingModule } from './modules/bike-services/bike-services-routing.module';
+import { CarservicesRoutingModule } from './modules/carservices/carservices-routing.module';
 
 @NgModule({
   declarations: [
@@ -106,7 +108,9 @@ import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.modul
     TradersRoutingModule,
     SanitaryRoutingModule,
     FurnitureRoutingModule,
-    GoldshopRoutingModule
+    GoldshopRoutingModule,
+    BikeServicesRoutingModule,
+    CarservicesRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

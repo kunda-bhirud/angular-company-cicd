@@ -14,10 +14,10 @@ const routes: Routes = [
     path: 'restaurant-home',
     component: RestaurantHomeComponent
   },
-  { path: 'restaurantlist/:specializationId',
+  { path: 'restaurant-list/:specializationId',
    component: RestaurantListComponent },
   { 
-    path: 'restaurant/:id', 
+    path: 'restaurant-details', 
     component: RestaurantDetailsComponent 
   }
   

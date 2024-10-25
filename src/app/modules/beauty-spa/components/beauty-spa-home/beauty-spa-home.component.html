@@ -1,6 +1,7 @@
 <div class="beautySpa-cover-image">
   <img [src]="images" alt="beautySpa-cover-image">
 </div>
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
 
 <div class="spalistHome" *ngIf="beautySpaList && beautySpaList.length">
   <div *ngFor="let item of beautySpaList" class="spa-item" (click)="loadBeautySpa(item.specialization_id)">

@@ -18,6 +18,7 @@ import { SharedModule } from '../Shared/Components/shared/shared.module';
     StainlessSteelListComponent,
     StainlessSteelDetailsComponent,
     SharedModule,
+    
   ],
   exports:[
     CommonModule,
