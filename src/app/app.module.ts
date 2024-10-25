@@ -52,6 +52,7 @@ import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.modul
 import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
 import { BikeServicesRoutingModule } from './modules/bike-services/bike-services-routing.module';
 import { CarservicesRoutingModule } from './modules/carservices/carservices-routing.module';
+import { CourierServiceModule } from './modules/courier-service/courier-service.module';
 
 @NgModule({
   declarations: [
@@ -107,7 +108,8 @@ import { CarservicesRoutingModule } from './modules/carservices/carservices-rout
     SanitaryRoutingModule,
     FurnitureRoutingModule,
     BikeServicesRoutingModule,
-    CarservicesRoutingModule
+    CarservicesRoutingModule,
+    CourierServiceModule
   ],
   providers: [],
   bootstrap: [AppComponent]
