@@ -51,6 +51,7 @@ import { TradersRoutingModule } from './modules/traders/traders-routing.module';
 import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.module';
 import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
 import { CarservicesRoutingModule } from './modules/carservices/carservices-routing.module';
+import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 
 @NgModule({
   declarations: [
@@ -98,14 +99,12 @@ import { CarservicesRoutingModule } from './modules/carservices/carservices-rout
     HotelRoutingModule,
     PlywoodRoutingModule,
     StainlessSteelRoutingModule,
-
     PaintRoutingModule,
-    
-    
     TradersRoutingModule,
     SanitaryRoutingModule,
     FurnitureRoutingModule,
-    CarservicesRoutingModule
+    CarservicesRoutingModule,
+    CharteredAccountantRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]
