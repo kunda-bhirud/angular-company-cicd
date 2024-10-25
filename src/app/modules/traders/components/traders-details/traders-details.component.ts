@@ -39,20 +39,51 @@ export class TradersDetailsComponent implements OnInit {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
+  // getTraderDetails(traderId: number): void {
+  //   this.tradersService.getTraderDetails(traderId).subscribe(
+  //     (response: { body: any; }) => {
+  //       if (response && response.body) {
+  //         this.traderDetails = response.body.map((item: any) => {
+  //           // Parse JSON string fields like offered_services and mode_of_payment
+  //           return {
+  //             ...item,
+  //             offered_services: JSON.parse(item.offered_services),  // Parse offered_services
+  //             mode_of_payment: JSON.parse(item.mode_of_payment)      // Parse mode_of_payment
+  //           };
+  //         });
+  //         localStorage.setItem('traderDetails', JSON.stringify(this.traderDetails));  // Store in localStorage
+  //         console.log('Trader Details:', this.traderDetails[0]?.offered_services);
+  //       } else {
+  //         console.error('No data found');
+  //       }
+  //       this.loading = false;
+  //     },
+  //     (error: any) => {
+  //       console.error('Error fetching trader services by category:', error);
+  //       this.errorMessage = 'Error fetching trader services by category. Please try again later.';
+  //       this.loading = false;
+  //       this.showErrorDialog(this.errorMessage);
+  //     }
+  //   );
+  // }
+  
   getTraderDetails(traderId: number): void {
+    this.loading = true;
     this.tradersService.getTraderDetails(traderId).subscribe(
-      (response: { body: any; }) => {
-        if (response && response.body) {
-          this.traderDetails = response.body.map((item: any) => {
-            // Parse JSON string fields like offered_services and mode_of_payment
-            return {
-              ...item,
-              offered_services: JSON.parse(item.offered_services),  // Parse offered_services
-              mode_of_payment: JSON.parse(item.mode_of_payment)      // Parse mode_of_payment
-            };
-          });
-          localStorage.setItem('traderDetails', JSON.stringify(this.traderDetails));  // Store in localStorage
-          console.log('Trader Details:', this.traderDetails[0]?.offered_services);
+      (data: { body: any[] }) => {
+        if (data.body && data.body.length > 0) {
+          const item = data.body[0];
+  
+          // Parse and assign fields to traderDetails
+          this.traderDetails = [{
+            ...item,
+            offered_services: item.offered_services ? item.offered_services.replace(/"/g, '').split(/,\s*/) : [], // Split by comma and remove quotes
+            mode_of_payment: item.mode_of_payment ? item.mode_of_payment.replace(/"/g, '').split(/,\s*/) : [], // Split by comma and remove quotes
+          }];
+  
+          // Store details in localStorage and log for verification without double quotes
+          localStorage.setItem('traderDetails', JSON.stringify(this.traderDetails));
+          console.log('Trader Details (without quotes):', this.traderDetails[0]?.offered_services, this.traderDetails[0]?.mode_of_payment);
         } else {
           console.error('No data found');
         }
@@ -65,8 +96,9 @@ export class TradersDetailsComponent implements OnInit {
         this.showErrorDialog(this.errorMessage);
       }
     );
-  }
-  
+}
+
+
 
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {

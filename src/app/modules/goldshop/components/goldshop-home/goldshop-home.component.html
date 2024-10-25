@@ -1,0 +1,25 @@
+<div class="goldshop-cover-image">
+    <img [src]="images[0]" alt="goldshop-cover-image">
+  </div>
+  <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+  <div class="search-category" *ngIf="showSearchCategory">
+    {{ filterData.category }}
+  </div>
+  <div class="goldshopHome">
+    <div *ngFor="let goldshop of goldshopsList" class="goldshop-item" 
+         (click)="loadGoldshops(goldshop.specialization_id)"> <!-- Ensure the correct property is used -->
+      <img *ngIf="goldshop.icon" [src]="goldshop.icon" alt="{{ goldshop.name }}">
+      <p>{{ goldshop.name }}</p>
+    </div>
+  </div>
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner"></div>
+  </div>
+  <ng-template #errorDialog>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeErrorDialog()">&times;</span>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </div>
+  </ng-template>

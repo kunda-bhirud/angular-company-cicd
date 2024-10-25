@@ -50,6 +50,8 @@ import { PaintRoutingModule } from './modules/paint/paint-routing.module';
 import { TradersRoutingModule } from './modules/traders/traders-routing.module';
 import { SanitaryRoutingModule } from './modules/sanitary/sanitary-routing.module';
 import { FurnitureRoutingModule } from './modules/furniture/furniture-routing.module';
+import { GoldshopModule } from './modules/goldshop/goldshop.module';
+import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.module';
 import { BikeServicesRoutingModule } from './modules/bike-services/bike-services-routing.module';
 import { CarservicesRoutingModule } from './modules/carservices/carservices-routing.module';
 import { CourierServiceModule } from './modules/courier-service/courier-service.module';
@@ -107,6 +109,7 @@ import { CourierServiceModule } from './modules/courier-service/courier-service.
     TradersRoutingModule,
     SanitaryRoutingModule,
     FurnitureRoutingModule,
+    GoldshopRoutingModule,
     BikeServicesRoutingModule,
     CarservicesRoutingModule,
     CourierServiceModule
