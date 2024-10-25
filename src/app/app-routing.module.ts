@@ -72,13 +72,17 @@ const routes: Routes = [
     loadChildren: () => import('./modules/furniture/furniture.module').then(m => m.FurnitureModule)
   },
   {
-<<<<<<< HEAD
     path: 'bike-services',
     loadChildren: () => import('./modules/bike-services/bike-services.module').then(m => m.BikeServicesModule)
-=======
+  },
+  {
     path: 'carservices',
     loadChildren: () => import('./modules/carservices/carservices.module').then(m => m.CarservicesModule)
->>>>>>> 9dafed701c365fdbaa1fa3da67a1f51e2d2330f6
+  },
+
+  {
+    path: 'gym',
+    loadChildren: () => import('./modules/gym/gym.module').then(m => m.GymModule)
   },
 
   {

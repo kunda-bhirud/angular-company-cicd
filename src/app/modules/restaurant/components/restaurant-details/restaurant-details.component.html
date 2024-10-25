@@ -100,9 +100,9 @@
         </div>
       </div>
     </div>
-    
-    <div class="soide">
     <div class="facilities">
+  <div class="soide">
+    
       <p>Facilities:</p>
       <ul>
         <li *ngFor="let facility of restaurantDetails[0]?.facilities">
@@ -111,25 +111,27 @@
       </ul>
     </div>
   </div>
+  
 
-    <div class="soide">
-    <div class="seating-type">
-      <p>Seating Type:</p>
-      <ul>
-        <li *ngFor="let seating of restaurantDetails[0]?.seating_type">
-          {{ seating }}
-        </li>
-      </ul>
-    </div>
-  </div>
-
-    <div class="soide">
+    <div class="soide1">
       <p>Mode Of Payments:</p>
       <ul>
         <li *ngFor="let payment of restaurantDetails[0]?.mode_of_payment">
           {{ payment }}
         </li>
       </ul>
+    </div>
+
+    <div class="seating-type">
+      <div class="soide">
+      
+        <p>Seating Type:</p>
+        <ul>
+          <li *ngFor="let seating of restaurantDetails[0]?.seating_type">
+            {{ seating }}
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 

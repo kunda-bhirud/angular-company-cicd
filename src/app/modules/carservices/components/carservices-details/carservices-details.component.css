@@ -166,11 +166,12 @@
   margin: 5px;
   padding-left: 20px; 
   padding-top: 10px; 
+  width: 50%;
   
   }
   
   .sections-container {
-  width: 100%;
+  width: 45%;
   }
   .section p {
   font-weight: bold;
@@ -188,11 +189,11 @@
   
   .soide {
   margin-bottom: 20px;
-  margin-left: 4px;
-  margin-top: 10px;
+  margin-left: 850px;
+  margin-top: -153px;
   border: 1px solid #ccc;
   border-radius: 8px;
-  width: 100%; 
+  width: 50%; 
   padding: 10px;
   box-sizing: border-box;
   }
