@@ -52,6 +52,7 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
   }
 
   loadRestaurantInfo(specializationId: number, subSpecializationId: number): void {
+     // Check local storage for cached data to reduce server calls
     const cachedRestaurant = localStorage.getItem('restaurantInfo');
     if (cachedRestaurant) {
       // If data is available in local storage, use it and hide the spinner
@@ -84,12 +85,14 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     this.clearAutoScroll();
   }
   
+  // Start automatic scrolling through images at a set interval
   startAutoScroll(): void {
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
   }
 
+  // Clear interval to stop auto-scrolling, if active
   clearAutoScroll(): void {
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
@@ -102,6 +105,7 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     this.startAutoScroll(); // Restart interval after manual change
   }
 
+ // Move to the next image in the array
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
@@ -111,6 +115,7 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
   }
 
   loadPage(page: number): void {
+     // Check if the requested page is already loaded to prevent redundant processing
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
@@ -128,15 +133,16 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     }
   }
 
+  // Load additional data when user scrolls near the page bottom
   scrollHandler(): void {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
   
     if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
-      this.currentPage++;
+      this.currentPage++;// Increment page counter
       this.loading = true; 
-      this.loadPage(this.currentPage);
+      this.loadPage(this.currentPage);// Load next page
   
       setTimeout(() => {
         this.loading = false; 
@@ -163,7 +169,8 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
-
+  
+  // Determine if today is a weekday for conditional UI behavior
   isWeekday(day: string): boolean {
     const date = new Date();
     const dayOfWeek = date.getDay();
@@ -184,11 +191,13 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
 
+   // Navigate to detailed view of the selected restaurant
   navigateToRestaurantDetails(restaurant: any): void {
     this.restaurantService.setSelectedRestaurant(restaurant); // Set the selected restaurant in the service
     this.router.navigate(['/restaurant-details']); // Navigate to the restaurant details page
   }
 
+  // Truncate address to the specified word limit
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
     if (words.length > wordLimit) {

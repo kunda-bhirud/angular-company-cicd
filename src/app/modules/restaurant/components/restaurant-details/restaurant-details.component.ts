@@ -22,12 +22,13 @@ export class RestaurantDetailsComponent implements OnInit {
     private restaurantService: RestaurantService
   ) { }
 
+  // Helper function to parse services list from comma-separated string
   parseServices(servicesString: string): string[] {
     return servicesString ? servicesString.split(',') : [];
   }
 
   ngOnInit(): void {
-    this.getRestaurantDetails(1);
+    this.getRestaurantDetails(1);// Initial fetch for restaurant details
     this.restaurantService.selectedRestaurant$.subscribe((restaurant) => { this.selectedRestaurant = restaurant; });
   }
 
@@ -84,11 +85,14 @@ export class RestaurantDetailsComponent implements OnInit {
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
+
+  // List of image URLs for carousel display
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
+
   currentIndex = 0;
   goToImage(index: number) {
     this.currentIndex = index;

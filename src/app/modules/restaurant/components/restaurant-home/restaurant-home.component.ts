@@ -3,14 +3,12 @@ import { RestaurantService } from '../../services/restaurant.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
-import { SearchComponent } from 'src/app/Components/searchBarComponet/search.component'; // Ensure the path is correct
+import { SearchComponent } from 'src/app/Components/searchBarComponet/search.component'; 
 
 @Component({
   selector: 'app-restaurant-home',
-  // standalone: true, 
-  // imports: [CommonModule, SearchComponent], 
   templateUrl: './restaurant-home.component.html',
-  styleUrls: ['./restaurant-home.component.css'] // Fixed property name from styleUrl to styleUrls
+  styleUrls: ['./restaurant-home.component.css'] 
 })
 export class RestaurantHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
@@ -31,7 +29,8 @@ export class RestaurantHomeComponent implements OnInit {
   ngOnInit(): void {
     this.getRestaurantSpecialization();
   }
-  
+ 
+   // Method to fetch restaurant specialization data, with local storage caching
   getRestaurantSpecialization(): void {
     this.loading = true; // Start the spinner before checking local storage
     const cachedRestaurant = localStorage.getItem('restaurantData');
@@ -45,6 +44,7 @@ export class RestaurantHomeComponent implements OnInit {
     }
   }
   
+  // Method to fetch restaurant specialization data from server and handle the response
   fetchRestaurantSpecializationFromServer(): void {
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
@@ -70,6 +70,7 @@ export class RestaurantHomeComponent implements OnInit {
     );
   }
   
+  // Filters restaurants based on the search term entered by the user
   filterRestaurant(): void {
     if (this.filterData.searchTerm.trim() !== '') {
       this.restaurantList = this.originalRestaurantList.filter((restaurant: { name: string }) =>
@@ -83,15 +84,19 @@ export class RestaurantHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
+
+  // Called when search term is entered, updates filter data and triggers filter
   onSearchServiceEntered(searchValue: string): void {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterRestaurant();
   }
   
+  // Navigates to restaurant list page with the selected specialization ID
   loadRestaurant(specialization_id: number): void {
     this.router.navigate(['/restaurant-list', specialization_id]); 
   }
 
+  // Opens error dialog with provided message
   showErrorDialog(message: string): void {
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
@@ -99,6 +104,7 @@ export class RestaurantHomeComponent implements OnInit {
     this.dialog.open(this.errorDialog);
   }
 
+  // Closes all open error dialogs
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }

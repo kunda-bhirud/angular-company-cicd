@@ -124,6 +124,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     }
   }
   
+  
   scrollHandler(): void {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;

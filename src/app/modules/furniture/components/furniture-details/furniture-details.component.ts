@@ -40,24 +40,27 @@ export class FurnitureDetailsComponent implements OnInit { // Update class name
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  getFurnitureDetails(furnitureId: number): void { // Update method name
-    this.furnitureService.getFurnitureDetails(furnitureId).subscribe( // Update service call
+  getFurnitureDetails(furnitureId: number): void {
+    this.furnitureService.getFurnitureDetails(furnitureId).subscribe(
       (response: { body: any; }) => {
         if (response && response.body) {
           this.furnitureDetails = response.body.map((item: any) => {
-            // Parse JSON string fields like offered_services and mode_of_payment
             return {
               ...item,
+              // Convert comma-separated strings to arrays
               offered_services: Array.isArray(item.offered_services)
                 ? item.offered_services
-                : JSON.parse(item.offered_services || '[]'),  // Parse offered_services
+                : item.offered_services.replace(/"/g, '').split(',').map((s: string) => s.trim()),
+  
               mode_of_payment: Array.isArray(item.mode_of_payment)
                 ? item.mode_of_payment
-                : JSON.parse(item.mode_of_payment || '[]'),     // Parse mode_of_payment
-              gmail: item.gmail ? item.gmail.replace(/"/g, '') : '' // Remove extra quotes from gmail
+                : item.mode_of_payment.replace(/"/g, '').split(',').map((s: string) => s.trim()),
+  
+              gmail: item.gmail ? item.gmail.replace(/"/g, '') : ''
             };
           });
-          localStorage.setItem('furnitureDetails', JSON.stringify(this.furnitureDetails));  // Store in localStorage
+  
+          localStorage.setItem('furnitureDetails', JSON.stringify(this.furnitureDetails));
           console.log('Furniture Details:', this.furnitureDetails[0]?.offered_services);
         } else {
           console.error('No data found');
@@ -65,13 +68,15 @@ export class FurnitureDetailsComponent implements OnInit { // Update class name
         this.loading = false;
       },
       (error: any) => {
-        console.error('Error fetching furniture services by category:', error); // Update error message
-        this.errorMessage = 'Error fetching furniture services by category. Please try again later.'; // Update error message
+        console.error('Error fetching furniture services by category:', error);
+        this.errorMessage = 'Error fetching furniture services by category. Please try again later.';
         this.loading = false;
         this.showErrorDialog(this.errorMessage);
       }
     );
   }
+  
+  
 
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {

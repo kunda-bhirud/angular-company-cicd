@@ -8,16 +8,16 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class FurnitureService {
 
-  private homeFurnitureUrl = "https://l6wlnfrune.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareSpecialization";
-  private listFurnitureDetailsUrl = "https://xf9p9k06b3.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareDetails?id=2";
+  private homeFurnitureUrl = "https://rivlxxkh23.execute-api.us-east-1.amazonaws.com/devStage/getFurnitureSpecialization";
+  private listFurnitureDetailsUrl = "https://j7363zuh12.execute-api.us-east-1.amazonaws.com/devStage/getFurnitureDetails?id=1 ";
   private furnitureInfoUrl = "https://2yu4qi48ah.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareInfo?specialization_id=1&sub_specialization_id=7";
   
   private homeHeaders = new HttpHeaders({
-    'x-api-key': 'Gf7xnOMPEZKsJRfPI1W4aiChSYL7s1s89QcVOf4d'
+    'x-api-key': 'LDbb5nvJXJ4RnnoJ0thUxg4u6L66KUE6KRz1ulQ1'
   });
 
   private listHeaders = new HttpHeaders({
-    'x-api-key': 'rde5nBK8Rs3elhGbS1DIQ6flfRYVRnFi1G1CSLyu'
+    'x-api-key': '8S6cQ9xCIh9DANuUvxv9AaJUJbVzoUFV2EKhuUJW'
   });
 
   private detailsHeaders = new HttpHeaders({

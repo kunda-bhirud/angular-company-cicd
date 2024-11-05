@@ -2,12 +2,14 @@
 <div class="hotel-cover-image">
     <img [src]="images[0]" alt="hotel-cover-image">
   </div>
+
   <!-- Search Component -->
   <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
   <!-- Display Filtered Search Category -->
   <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
   </div>
+
   <!-- Hotel Grid Layout -->
   <div class="hotelHome">
     <div *ngFor="let hotel of hotelList" class="hotel-item" (click)="loadHotel(hotel.specialization_id)">
@@ -15,10 +17,12 @@
       <p>{{ hotel.name }}</p>
     </div>
   </div>
+
   <!-- Spinner for Loading State -->
   <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
   </div>
+  
   <!-- Error Dialog Modal -->
   <ng-template #errorDialog>
     <div class="modal">

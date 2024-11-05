@@ -218,9 +218,10 @@ border-radius: 8px;
 width: 49.5%; 
 padding: 10px;
 box-sizing: border-box;
-
 }
-
+.soide1 p{
+  font-weight: bold;
+}
 .seating-type{
   margin-left: 50%;
   margin-top: -150px;

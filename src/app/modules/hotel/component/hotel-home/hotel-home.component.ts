@@ -6,9 +6,7 @@ import { CommonModule } from '@angular/common';
 import { SearchComponent } from 'src/app/Components/searchBarComponet/search.component'; // Ensure the path is correct
 
 @Component({
-  selector: 'app-hotel-home',
-  // standalone: true, 
-  // imports: [CommonModule,searchComponent], 
+  selector: 'app-hotel-home', 
   templateUrl: './hotel-home.component.html',
   styleUrls: ['./hotel-home.component.css'] // Fixed property name from styleUrl to styleUrls
 })
@@ -29,9 +27,10 @@ export class HotelHomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.getHotel();
+    this.getHotel(); // Fetch hotel data when component initializes
   }
   
+  // Method to get hotels from local storage or server
   getHotel(): void {
     this.loading = true; // Start the spinner before checking local storage
     const cachedHotel = localStorage.getItem('hotelsData');
@@ -45,6 +44,7 @@ export class HotelHomeComponent implements OnInit {
     }
   }
   
+   // Method to fetch hotel data from the server
   fetchHotelFromServer(): void {
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
@@ -70,7 +70,7 @@ export class HotelHomeComponent implements OnInit {
     );
   }
   
-
+ // Method to filter hotels based on search criteria
   filterHotel(): void {
     if (this.filterData.searchTerm.trim() !== '') {
       this.hotelList = this.originalHotelList.filter((hotel: { name: string }) =>
@@ -84,16 +84,18 @@ export class HotelHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
+   // Method to handle search input from the search component
   onSearchServiceEntered(searchvalue: string): void {
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterHotel();
   }
   
-
+// Method to navigate to hotel list based on specialization ID
   loadHotel(specialization_id: number): void {
     this.router.navigate(['/hotel-list', specialization_id]); 
   }
 
+    // Method to show error dialog with a specific message
   showErrorDialog(message: string): void {
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
@@ -101,6 +103,7 @@ export class HotelHomeComponent implements OnInit {
     this.dialog.open(this.errorDialog);
   }
 
+   // Method to close the error dialog
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }

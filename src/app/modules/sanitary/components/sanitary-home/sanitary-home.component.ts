@@ -29,9 +29,10 @@ export class SanitaryHomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.getSanitarySpecialization();
+    this.getSanitarySpecialization();// Fetch sanitary specialization data on initialization
   }
   
+  //Gets sanitary specialization from local storage or fetches it from the server.
   getSanitarySpecialization(): void {
     this.loading = true; // Start the spinner before checking local storage
     const cachedSanitary = localStorage.getItem('sanitaryData');
@@ -45,6 +46,7 @@ export class SanitaryHomeComponent implements OnInit {
     }
   }
   
+  //Fetches sanitary specialization data from the server.
   fetchSanitarySpecializationFromServer(): void {
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
@@ -71,7 +73,7 @@ export class SanitaryHomeComponent implements OnInit {
   }
   
   
-
+//Filters the sanitary list based on the search term.
   filterSanitary(): void {
     if (this.filterData.searchTerm.trim() !== '') {
       this.sanitaryList = this.originalSanitaryList.filter((sanitary: { name: string }) =>
@@ -85,12 +87,13 @@ export class SanitaryHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
+  //Handles the input from the search bar component.
   onSearchServiceEntered(searchvalue: string): void {
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterSanitary();
   }
   
-
+//Navigates to the sanitary list page based on specialization ID.
   loadSanitary(specialization_id: number): void {
     this.router.navigate(['/sanitary-list', specialization_id]); 
   }
