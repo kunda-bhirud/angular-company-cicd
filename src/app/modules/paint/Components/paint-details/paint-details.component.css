@@ -1,17 +1,17 @@
-.electcontainer {
+.paintcontainer {
     max-width: 100%;
     margin: 0 auto;
     padding: 20px;
     background-color: #f8f9fa;
   }
   
-  .electcontainer h4 {
+  .paintcontainer h4 {
     font-weight: 400;
     color: #007bff;
     padding: 25px 0 10px 0;
   }
   
-  .electimage-container {
+  .paintimage-container {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -20,7 +20,7 @@
     
   }
   
-  .electimage-container img {
+  .paintimage-container img {
     width: 40%;
     max-width: 100%;
     height: 200px; /* Set your desired height */
@@ -69,7 +69,7 @@
   }
   
   @media only screen and (min-width: 768px) {
-    .electimage-container img {
+    .paintimage-container img {
         width: 100%;
         max-width: 335px;
         margin-bottom: 20px;
@@ -160,7 +160,7 @@
   
   
   /* Details Section */
-  .electcontainer-details {
+  .paintcontainer-details {
     max-width: 100%;
     margin: 10px auto;
     display: flex;
@@ -665,17 +665,17 @@
   background-color: #555;
 }
 @media (min-width: 768px) and (max-width: 1024px) {
-  .elect-item {
+  .paint-item {
     flex-direction: column;
     height: auto;
   }
-  .elect-Home {
+  .paint-Home {
     width: 90%;
   }
   .col-md-6 {
     min-width: 48%; 
   }
-  .elect-details {
+  .paint-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }

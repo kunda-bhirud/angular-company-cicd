@@ -1,39 +1,54 @@
 import { CommonModule } from '@angular/common';
-import { SharedModule } from "../../../Shared/Components/shared/shared.module";
 import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { GymService } from '../../services/gym.service';
 import { ReactiveFormsModule } from '@angular/forms';
 
+import { GymService } from '../../services/gym.service';
+import { SharedModule } from "../../../Shared/Components/shared/shared.module";
+import { GymApiResponse,GymUser } from '../../gym-interface';
 
 
+/**
+ * Component representing the Gym Home page.
+ * @class GymHomeComponent
+ */
 @Component({
   selector: 'app-gym-home',
   standalone: true,
-  imports: [CommonModule,
-    ReactiveFormsModule, SharedModule],
+  imports: [CommonModule,ReactiveFormsModule, SharedModule],
   templateUrl: './gym-home.component.html',
   styleUrls: ['./gym-home.component.css']
 })
-export class GymHomeComponent implements OnInit {
 
+export class GymHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  gymList: any;
-  originalGymList: any;
+  gymList: GymUser[] = [];
+  originalGymList: GymUser[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
+  images: string[] = [ '../../../../../assets/Gym_stor.jpg'];
+
+    /**
+   * Initializes a new instance of the GymHomeComponent.
+   * @param gymService Service to fetch gym data.
+   * @param router Angular router for navigation.
+   * @param cdr Change detector reference for manual change detection.
+   * @param dialog Material dialog service for modal dialogs.
+   */
   constructor(
     private gymService: GymService,
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
+
   ngOnInit(): void {
     this.getGym();
   }
+
   getGym(): void {
     const cachedGym = localStorage.getItem('gymData');
     if (cachedGym) {
@@ -45,6 +60,7 @@ export class GymHomeComponent implements OnInit {
       this.fetchGymFromServer();
     }
   }
+
   fetchGymFromServer(): void {
     this.loading = true;
     this.cdr.detectChanges();
@@ -60,7 +76,7 @@ export class GymHomeComponent implements OnInit {
         this.loading = false;
         this.cdr.detectChanges();
       },
-      error => {
+      () => {
         this.showErrorDialog('Error fetching data');
       }
     );
@@ -77,13 +93,14 @@ export class GymHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
+
   loadGym(Specialization_id: number): void {
-    this.loading = true; // Show spinner
+    this.loading = true; 
     this.cdr.detectChanges();
     this.gymService.getGymsBySpecialization(Specialization_id).subscribe(
       data => {
         if (data.body && data.body.length > 0) {
-          this.loading = false; // Hide spinner
+          this.loading = false; 
           this.cdr.detectChanges();
           this.router.navigate(['/gym-list', Specialization_id]);
         } else {
@@ -97,14 +114,13 @@ export class GymHomeComponent implements OnInit {
       }
     );
   }
-  
-
-
-
-
-  onSearchServiceEntered(searchText: string) {
-    // Handle the search text here
-    console.log(searchText); // You can process or log the search text
+  /**
+   * 
+   * @param searchText  Handle the search text here
+   * You can process or log the search text
+   */
+onSearchServiceEntered(searchText: string) {
+    console.log(searchText); 
   }
 
   showErrorDialog(message: string): void {
@@ -116,9 +132,7 @@ export class GymHomeComponent implements OnInit {
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
-  images: string[] = [
-    '../../../../../assets/Gym_stor.jpg'
-  ];
+ 
 
 }
 

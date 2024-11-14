@@ -1,9 +1,11 @@
-import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { GymService } from '../../services/gym.service';
+import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
+
+import { GymService } from '../../services/gym.service';
+import { GymUser, GymApiResponse } from '../../gym-interface';
 
 @Component({
   selector: 'app-gym-list',
@@ -13,17 +15,17 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./gym-list.component.css']
 })
 export class GymListComponent implements OnInit, OnDestroy {
-  gymList: any[] = []; // Rename doctorsList to electricalList
-  displayedGymList: any[] = []; // Rename displayedDoctorsList to displayedElectricalList
-  gymId: any; // Update doctorId to specializationId
+  gymList: GymUser[] = []; 
+  displayedGymList: GymUser[] = []; 
+  gymId: string | null = null;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 2; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  pageSize = 10; 
+  totalPages = 2; 
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
@@ -31,16 +33,16 @@ export class GymListComponent implements OnInit, OnDestroy {
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoSwipeInterval:number | undefined; 
   loadedPages: Set<number> = new Set();
  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private gymService: GymService, // Update the service
-    private cdr: ChangeDetectorRef,
+    private gymService: GymService, 
     public dialog: MatDialog
   ) {}
+
   ngOnInit(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.gymId = params.get('specialization_id');
@@ -72,12 +74,9 @@ export class GymListComponent implements OnInit, OnDestroy {
       this.loadPage(1);
     } else {
       this.gymService.getGymsBySpecialization(categoryId).subscribe(
-        (data: any) => {
-          this.displayedGymList = data.paint;
-          
-          console.log('paint Data:', this.displayedGymList); // Check if data is correct
-          // Log the response to see what is being returned
-
+        (data: GymApiResponse) => {
+          this.displayedGymList = data.gym;
+          console.log('paint Data:', this.displayedGymList);
           console.log('Fetched data from API:', data);
 
           if (data && data.body && data.body.length > 0) {
@@ -96,7 +95,7 @@ export class GymListComponent implements OnInit, OnDestroy {
         },
          
         
-        (error: any) => {
+        (error: GymApiResponse ) => {
           console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
@@ -184,12 +183,10 @@ export class GymListComponent implements OnInit, OnDestroy {
   }
 
   isWeekday(day: string): boolean {
-    const date = new Date();
-    const dayOfWeek = date.getDay();
-    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const today = daysOfWeek[dayOfWeek];
-    return today !== 'Sunday';
-  }
+    const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return weekdays.includes(day);
+}
+
 
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
@@ -203,7 +200,8 @@ export class GymListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   
-  navigateToGymDetails(gym: any): void {
+  navigateToGymDetails(gym: GymUser): void {
+    
     this.gymService.setSelectedGym(gym);
     this.router.navigate(['/gym-details']);
     this.loading = true;

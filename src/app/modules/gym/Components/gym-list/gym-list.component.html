@@ -52,10 +52,10 @@
               </address>
             </div>
             
-            <button class="whatsapp-button" (click)="openWhatsAppChat(gym.whatsapp_number)">
+            <button class="whatsapp-button" (click)="gym.whatsapp_number ? openWhatsAppChat(gym.whatsapp_number.toString()) : undefined">
               <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
             </button>
-            <button class="contact-button" (click)="makePhoneCall(gym.contact_number1)">
+            <button class="contact-button" (click)="makePhoneCall(gym.contact_number1 ? gym.contact_number1.toString() : '')">
               <i class="fa-solid fa-phone"></i>&nbsp; Contact
             </button>
             <button mat-raised-button class="location-button" (click)="onGetDirection(gym.address)">

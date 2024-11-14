@@ -1,5 +1,5 @@
-<div class="electrician-cover-image">
-    <img [src]="images[0]" alt="electrician-cover-image">
+<div class="gym-cover-image">
+    <img [src]="images[0]" alt="gym-cover-image">
   </div>
  
   <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
@@ -8,9 +8,10 @@
     {{ filterData.category }}
   </div>
 
-  <div class="electricianHome">
-    <div *ngFor="let gym of gymList" class="electrician-item" 
-         (click)="loadGym(gym.specialization_id)"> <!-- Ensure the correct property is used -->
+  <div class="gymHome">
+    <div *ngFor="let gym of gymList" class="gym-item" 
+    
+         (click)="loadGym(gym.specialization_id)"> 
       <img *ngIf="gym.icon" [src]="gym.icon" alt="{{ gym.name }}">
       <p>{{ gym.name }}</p>
     </div>

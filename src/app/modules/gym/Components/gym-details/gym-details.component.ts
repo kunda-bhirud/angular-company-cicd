@@ -1,7 +1,8 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { GymService } from '../../services/gym.service';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+
+import { GymUser, GymApiResponse } from '../../gym-interface';
+import { GymService } from '../../services/gym.service';
 
 
 @Component({
@@ -11,19 +12,20 @@ import { CommonModule } from '@angular/common';
   templateUrl: './gym-details.component.html',
   styleUrls: ['./gym-details.component.css']
 })
+
 export class GymDetailsComponent implements OnInit {
-  gymDetails: any[] = [];  // Initialize as an empty array
-  pagedSections: any[] = []; 
+  gymDetails: GymUser[] = []; 
+  pagedSections: GymUser[] = []; 
   bookingFormVisible: boolean = false;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
-  dialog: any;
   loading: boolean = true;
-  uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
-  successMessage: string = ''; // Message to display upon successful upload
-  selectedGym: any;
+  uploadedImages: string[] = []; 
+  successMessage: string = ''; 
+  selectedGym: GymUser|undefined = undefined;
   
-  constructor(private route: ActivatedRoute, private gymService: GymService) {}
+  
+  constructor(private gymService: GymService) {}
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
@@ -42,7 +44,7 @@ export class GymDetailsComponent implements OnInit {
 
   getGymDetails(gymId: number): void {
     this.gymService.getGymDetails(gymId).subscribe(
-      (response: { body: any; }) => {
+      (response: GymApiResponse) => {
         if (response && response.body) {
           this.gymDetails = response.body.map((item: any) => {
             return {
@@ -59,44 +61,32 @@ export class GymDetailsComponent implements OnInit {
         }
         this.loading = false;
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching trader services by category:', error);
         this.errorMessage = 'Error fetching trader services by category. Please try again later.';
         this.loading = false;
-        this.showErrorDialog(this.errorMessage);
+        // this.showErrorDialog(this.errorMessage);
       }
     );
   }
   
-
-
-
-
-  showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
-  }
- 
-
-  closeErrorDialog(): void {
-    this.dialog.closeAll();
-  }
-   // This method handles the file input change event
+  
    onFileChange(event: Event): void {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {
       const files = Array.from(input.files);
-      this.uploadedImages = []; // Clear the array for new uploads
+      this.uploadedImages = []; 
 
       files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.uploadedImages.push(e.target.result); // Add the uploaded image URL to the array
-          this.successMessage = 'Photo uploaded successfully!'; // Set success message
+        reader.onload = (e: ProgressEvent<FileReader>) => {
+          if (e.target && e.target.result) {
+            this.uploadedImages.push(e.target.result as string); 
+            this.successMessage = 'Photo uploaded successfully!'; 
+          }
         };
-        reader.readAsDataURL(file); // Convert the file to base64 string
+        reader.readAsDataURL(file); 
       });
     }
   }

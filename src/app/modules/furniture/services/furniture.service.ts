@@ -9,7 +9,7 @@ import { BehaviorSubject } from 'rxjs';
 export class FurnitureService {
 
   private homeFurnitureUrl = "https://l6wlnfrune.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareSpecialization";
-  private listFurnitureDetailsUrl = "https://xf9p9k06b3.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareDetails?id=2";
+  private listFurnitureDetailsUrl = "https://5dk7ovm7bg.execute-api.us-east-1.amazonaws.com/devStage/getFurnitureInfo?specialization_id=1";
   private furnitureInfoUrl = "https://2yu4qi48ah.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareInfo?specialization_id=1&sub_specialization_id=7";
   
   private homeHeaders = new HttpHeaders({
@@ -17,7 +17,7 @@ export class FurnitureService {
   });
 
   private listHeaders = new HttpHeaders({
-    'x-api-key': 'rde5nBK8Rs3elhGbS1DIQ6flfRYVRnFi1G1CSLyu'
+    'x-api-key': 'dtzan9DSVd4W3V2gZJ09V8iFJ8wK6ucv2oVbSDlA'
   });
 
   private detailsHeaders = new HttpHeaders({

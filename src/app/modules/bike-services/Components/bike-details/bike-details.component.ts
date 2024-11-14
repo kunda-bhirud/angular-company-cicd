@@ -1,7 +1,9 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { BikeService } from '../../Services/bike.service';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+
+import { BikeService } from '../../Services/bike.service';
+import {  IBikeUser, IApiResponse} from '../../bike-interfaces';
+
 
 @Component({
   selector: 'app-bike-details',
@@ -10,122 +12,142 @@ import { CommonModule } from '@angular/common';
   templateUrl: './bike-details.component.html',
   styleUrls: ['./bike-details.component.css']
 })
-export class BikeDetailsComponent implements OnInit {
-  paintDetails: any[] = [];  // Initialize as an empty array
-  pagedSections: any[] = []; 
-  bookingFormVisible: boolean = false;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
-  errorMessage: string = '';
-  dialog: any;
-  loading: boolean = true;
-  uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
-  successMessage: string = ''; // Message to display upon successful upload
-  selectedPaint: any;
-  
-  
-  constructor(private route: ActivatedRoute, private bikeService: BikeService) {}
-  parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
-  }
 
-  
-  ngOnInit(): void {
-    this.getPaintDetails(1);
-    this.bikeService.selectedPaint$.subscribe((paint) => {
-        this.selectedPaint = paint;
-    });
+/**
+ * BikeDetailsComponent displays details of a specific bike service provider.
+ * Fetches and displays data from the BikeService, with optional features like
+ * booking form visibility toggle, image carousel, and file upload for images.
+ */
+export class BikeDetailsComponent implements OnInit {
+bikeDetails: IBikeUser[] = [];  
+pagedSections: IBikeUser[] = []; 
+bookingFormVisible: boolean = false;
+@ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
+errorMessage: string = '';
+loading: boolean = true;
+uploadedImages: string[] = []; 
+successMessage: string = ''; 
+selectedBike: IBikeUser| undefined = undefined;
+
+  /**
+   * Initializes component dependencies.
+   * @param bikeService - Service to manage bike data fetching and updates
+   */
+constructor(private bikeService: BikeService) {}
+
+  /**
+   * Parses a string containing services and returns an array of service names.
+   * @param servicesString - String containing services data in JSON or CSV format
+   * @returns Array of service names
+   */
+parseServices(servicesString: string): string[] {
+  return JSON.parse(servicesString);
 }
 
-  toggleBookingFormVisibility(): void {
-    this.bookingFormVisible = !this.bookingFormVisible;
-  }
+ngOnInit(): void {
+  this.getBikeDetails(2);
+  this.bikeService.selectedBike$.subscribe((bike) => {
+      this.selectedBike = bike;
+  });
+}
 
-  getPaintDetails(paintId: number): void {
-    this.bikeService.getPaintDetails(paintId).subscribe(
-      (response: { body: any; }) => {
-        if (response && response.body) {
-          this.paintDetails = response.body.map((item: any) => {
-            return {
-              ...item,
-              offered_services: item.offered_services.split(','),  // Split by comma
-              facilities: item.facilities.split(',')  // Split by comma
-            };
-          });
-          localStorage.setItem('paintDetails', JSON.stringify(this.paintDetails));  // Store in localStorage
-          console.log('Paint Details:', this.paintDetails[0]?.offered_services);
-        } else {
-          console.error('No data found');
-        }
-        this.loading = false;
-      },
-      (error: any) => {
-        console.error('Error fetching trader services by category:', error);
-        this.errorMessage = 'Error fetching trader services by category. Please try again later.';
-        this.loading = false;
-        this.showErrorDialog(this.errorMessage);
+toggleBookingFormVisibility(): void {
+  this.bookingFormVisible = !this.bookingFormVisible;
+}
+
+ /**
+  * Fetches details for a specific bike service by category ID.
+ * @param paintId - Category ID of the bike service
+ */
+getBikeDetails(paintId: number): void {
+  this.bikeService.getBikeDetails(paintId).subscribe(
+    (response: IApiResponse) => {
+      if (response && response.body) {
+        this.bikeDetails = response.body.map((item) => {
+          return {
+            ...item,
+            offered_services: this.parseArray(item.offered_services),
+            facilities: this.parseArray(item.facilities),
+          };
+        });
+        
+        localStorage.setItem('bikeDetails', JSON.stringify(this.bikeDetails));  
+        console.log('bike Details:', this.bikeDetails[0]?.offered_services);
+      } else {
+        console.error('No data found');
       }
-    );
-  }
-  
+      this.loading = false;
+    },
+    (error: string) => {
+      console.error('Error fetching trader services by category:', error);
+      this.errorMessage = 'Error fetching trader services by category. Please try again later.';
+      this.loading = false;
+      
+    }
+  );
+}
 
-
-
-  showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
-  }
- 
-
-  closeErrorDialog(): void {
-    this.dialog.closeAll();
-  }
-   // This method handles the file input change event
-   onFileChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-
-    if (input.files) {
-      const files = Array.from(input.files);
-      this.uploadedImages = []; // Clear the array for new uploads
-
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.uploadedImages.push(e.target.result); // Add the uploaded image URL to the array
-          this.successMessage = 'Photo uploaded successfully!'; // Set success message
-        };
-        reader.readAsDataURL(file); // Convert the file to base64 string
-      });
+  /**
+   * Parses data as an array, handling both JSON and CSV formats.
+   * @param data - Data string to be parsed
+   * @returns Parsed array of data items
+   */
+parseArray(data: any): string[] {
+  if (Array.isArray(data)) {
+    return data;
+  } else if (typeof data === 'string') {
+    try {
+      return JSON.parse(data);
+    } catch {
+      return data.split(','); 
     }
   }
+  return []; 
+}
+onFileChange(event: Event): void {
+  const input = event.target as HTMLInputElement;
 
- 
+  if (input.files) {
+    const files = Array.from(input.files);
+    this.uploadedImages = []; // Clear the array for new uploads
 
-  paint = {
-    shop_name: '',
-    experience: '',
-    opening_time: '',
-    closing_time: '',
-    closing_day: '',
-    address: ''
-  };
-
-
-  @Input() images: { url: string }[] = [
-    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image1_1.jpg' },
-    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image2_1.jpg' },
-    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image3_1.jpg' }
-  ];
-  currentIndex = 0;
-  goToImage(index: number) {
-    this.currentIndex = index;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        // Ensure e.target.result is treated as a string, which is the base64 result
+        if (e.target && e.target.result) {
+          this.uploadedImages.push(e.target.result as string); 
+          this.successMessage = 'Photo uploaded successfully!'; 
+        }
+      };
+      reader.readAsDataURL(file); 
+    });
   }
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
+}
+bike = {
+  shop_name: '',
+  experience: '',
+  opening_time: '',
+  closing_time: '',
+  closing_day: '',
+  address: ''
+};
 
+
+@Input() images: { url: string }[] = [
+  { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+  { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+  { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+];
+currentIndex = 0;
+goToImage(index: number) {
+  this.currentIndex = index;
+}
+nextImage() {
+  this.currentIndex = (this.currentIndex + 1) % this.images.length;
+}
+prevImage() {
+  this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
 }
 
+}
