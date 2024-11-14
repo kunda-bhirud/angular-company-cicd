@@ -11,27 +11,10 @@
       </label>
     </div>
   </div>
+
   <div class="main">
-    <div class="carousel-container">
-      <div class="carousel-images">
-        <img
-          class="carousel-slide-container"
-          *ngFor="let image of [selectedRestaurant.image1, selectedRestaurant.image2, selectedRestaurant.image3]; let j = index"
-          [src]="image" style="width: 500px; height:350px;"
-          [class.active]="j === currentIndex"
-          class="carousel-slide"
-          alt="{{ selectedRestaurant.shop_name }}"
-        />
-      </div>
-      <div class="carousel-dots">
-        <span
-          class="dot"
-          [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedRestaurant.image1, selectedRestaurant.image2, selectedRestaurant.image3]; let j = index"
-          (click)="goToImage(j)"
-        ></span>
-      </div>
-    </div>
+    <img *ngIf="selectedRestaurant?.image1" [src]="selectedRestaurant?.image1" style="width: 500px; height:300px;" alt="Restaurant Image">
+    
     <div class="details">
       <div *ngIf="selectedRestaurant">
         <h2>{{ selectedRestaurant.restaurant_name }}</h2>
@@ -40,9 +23,9 @@
         <p>Closes at: {{ selectedRestaurant.closing_time }}</p>
       </div>
       <div class="location">
-        <i class="fa-solid fa-location-dot"></i>
-        <span>Address: {{ selectedRestaurant.address }}</span>
+        <span>Address: {{ selectedRestaurant?.address || 'No address available' }}</span>
       </div>
+
       <div class="button-container">
         <button class="whatsapp-button">
           <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
@@ -70,8 +53,8 @@
     </div>
     <div class="additional-details" *ngIf="restaurantDetails.length > 0">
       <h4>Email</h4>
-      <p>{{ restaurantDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ restaurantDetails[0]?.gmail }}" class="enquiry-link">
+      <p>{{ restaurantDetails[0].gmail }}</p>
+      <a href="mailto:{{ restaurantDetails[0].gmail }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
       </a>
     </div>
@@ -81,8 +64,8 @@
       <div class="timing-container">
         <div class="timing">
           <h3>Timing</h3>
-          <p>Opening Time: {{ restaurantDetails[0]?.another_opening_time }}</p>
-          <p>Closing Time: {{ restaurantDetails[0]?.another_closing_time }}</p>
+          <p>Opening Time: {{ restaurantDetails[0].another_opening_time }}</p>
+          <p>Closing Time: {{ restaurantDetails[0].another_closing_time }}</p>
         </div>
       </div>
     </div>
@@ -93,13 +76,14 @@
         <div class="section">
           <p>Offered Services:</p>
           <ul>
-            <li *ngFor="let service of restaurantDetails[0]?.offered_services">
+            <li *ngFor="let service of restaurantDetails[0]?.offered_services || []">
               {{ service }}
             </li>
           </ul>
         </div>
       </div>
     </div>
+  
     <div class="facilities">
   <div class="soide">
     
@@ -123,7 +107,7 @@
     </div>
 
     <div class="seating-type">
-      <div class="soide">
+      <div class="soide2">
       
         <p>Seating Type:</p>
         <ul>
@@ -137,18 +121,4 @@
 
   
 
-  <!-- <div class="booking-form" *ngIf="bookingFormVisible">
-    <h3>Booking Form</h3>
-    <form>
-      <label for="name">Name:</label>
-      <input type="text" id="name" name="name" required>
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required>
-      <label for="phone">Phone:</label>
-      <input type="tel" id="phone" name="phone" required>
-      <button type="submit">Book Now</button>
-    </form>
-    <button (click)="toggleBookingFormVisibility()">Close</button>
-  </div>
-  <button (click)="toggleBookingFormVisibility()">{{ bookingFormVisible ? 'Hide Booking Form' : 'Show Booking Form' }}</button>
-</div> -->
+

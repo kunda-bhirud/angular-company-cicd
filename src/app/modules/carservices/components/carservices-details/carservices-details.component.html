@@ -11,28 +11,9 @@
         </label>
       </div>
     </div>
+
     <div class="main">
-      <div class="carousel-container">
-        <div class="carousel-images">
-            <img
-            class="carousel-slide-container"
-            *ngFor="let image of [selectedCarServices.image1, selectedCarServices.image2, selectedCarServices.image3]; let j = index"
-            [src]="image" style="width: 500px; height:350px;"
-            [class.active]="j === currentIndex"
-            class="carousel-slide"
-            alt="{{ selectedCarServices.shop_name }}"
-          />
-          
-        </div>
-        <div class="carousel-dots">
-          <span
-            class="dot"
-            [class.active]="j === currentIndex"
-            *ngFor="let image of [selectedCarServices.image1, selectedCarServices.image2, selectedCarServices.image3]; let j = index"
-            (click)="goToImage(j)"
-          ></span>
-        </div>
-      </div>
+      <img *ngIf="selectedCarServices?.image1" [src]="selectedCarServices?.image1" style="width: 500px; height:300px;" alt="Hotel Image">
       <div class="details">
         <div *ngIf="selectedCarServices">
           <h2>{{ selectedCarServices.shop_name }}</h2>
@@ -42,7 +23,7 @@
         </div>
         <div class="location">
           <i class="fa-solid fa-location-dot"></i>
-          <span>Address: {{ selectedCarServices.address }}</span>
+          <span>Address: {{ selectedCarServices?.address || 'Address not available' }}</span>
         </div>
         <div class="button-container">
           <button class="whatsapp-button">
@@ -71,23 +52,14 @@
       </div>
       <div class="additional-details" *ngIf="carservicesDetails.length > 0">
         <h4>Email</h4>
-        <p>{{ carservicesDetails[0]?.email }}</p>
-        <a href="mailto:{{ carservicesDetails[0]?.email }}" class="enquiry-link">
+        <p>{{ carservicesDetails[0].email }}</p>
+        <a href="mailto:{{ carservicesDetails[0].email }}" class="enquiry-link">
           <i class="fas fa-envelope"></i> Send Enquiry by Email
         </a>
       </div>
     </div>
     <div class="container-details" *ngIf="carservicesDetails.length > 0">
-      <!-- <div class="sub-container">
-        <div class="timing-container">
-          <div class="timing">
-            <h3>Timing</h3>
-            <p>Opening Time: {{ carservicesDetails[0]?.another_opening_time }}</p>
-            <p>Closing Time: {{ carservicesDetails[0]?.another_closing_time }}</p>
-          </div>
-        </div>
-      </div> -->
-    
+   
       <h4>Quick Information</h4>
       <div class="sections-container">
         <div class="sub">

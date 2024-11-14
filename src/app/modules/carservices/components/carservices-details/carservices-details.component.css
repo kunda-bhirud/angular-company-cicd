@@ -14,17 +14,17 @@
   .image-container {
     display: flex;
     justify-content: center;
-    flex-wrap: nowrap; /* Change to nowrap to keep images in one row */
+    flex-wrap: nowrap; 
     margin-bottom: 20px;
     position: relative;
   }
   
   .image-container img {
-    width: 22%; /* Adjust width to fit four images in one row */
+    width: 22%; 
     max-width: 100%;
     height: 200px;
     object-fit: cover;
-    margin: 0 1%; /* Adjust margin to ensure proper spacing */
+    margin: 0 1%; 
   }
   
   
@@ -102,7 +102,7 @@
   
   .side-container > div {
   margin-bottom: 20px;
-  flex: 1; /* Make both address and email divs take up equal space */
+  flex: 1; 
   }
   
   .side-container h4 {
@@ -189,7 +189,7 @@
   
   .soide {
   margin-bottom: 20px;
-  margin-left: 850px;
+  margin-left: 685px;
   margin-top: -153px;
   border: 1px solid #ccc;
   border-radius: 8px;
@@ -315,6 +315,107 @@
   .dot:hover {
     background-color: #555;
   }
+  .main img {
+    max-width: 100%;
+    height: auto;
+    }
+    
+    .details {
+    margin-top: 10px;
+    }
+    
+    .location {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    }
+    
+    .location img {
+    width: 20px;
+    height: auto;
+    margin-right: 5px;
+    }
+    .timing-container{
+    flex: 1;
+    margin-bottom: 1px;
+    margin-left: 4px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    }
+    
+    .timing,
+    .fees {
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .timing h3,
+    .fees h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    }
+    
+    .timing p,
+    .fees p {
+    margin: 5px 0;
+    line-height: 1.4;
+    }
+    
+    .timing p:last-child,
+    .fees p:last-child {
+    margin-bottom: 0;
+    }
+    
+    .timing-container {
+    margin-right: 20px;
+    }
+    
+    .fees-container {
+    margin-left: 20px;
+    }
+    
+    .whatsapp-button {
+    background-color: #1ea21e;  
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: inline-block;  
+    }
+    
+    .contact-button {
+    background-color: #2f70d0;  
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 15px;
+    margin-top: 15px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: inline-block;  
+    }
+    
+    .whatsapp-button:hover {
+    background-color: darkgreen;  
+    transform: translateY(-3px);  
+    }
+    
+    .contact-button:hover {
+    background-color: darkblue; 
+    transform: translateY(-3px);  
+    }
+    .timing p {
+    color: gray;
+    }
+    
+    .timing h3 {
+    color: red;
+    }
   
   @media (min-width: 768px) and (max-width: 1024px) {
     .carservices-item {
@@ -356,108 +457,6 @@
     .carousel-dots {
       bottom: 2.5%; 
     }
-  }
-  
-  .main img {
-  max-width: 100%;
-  height: auto;
-  }
-  
-  .details {
-  margin-top: 10px;
-  }
-  
-  .location {
-  margin-top: 5px;
-  display: flex;
-  align-items: center;
-  }
-  
-  .location img {
-  width: 20px;
-  height: auto;
-  margin-right: 5px;
-  }
-  .timing-container{
-  flex: 1;
-  margin-bottom: 1px;
-  margin-left: 4px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  }
-  
-  .timing,
-  .fees {
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  .timing h3,
-  .fees h3 {
-  font-size: 20px;
-  margin-bottom: 10px;
-  }
-  
-  .timing p,
-  .fees p {
-  margin: 5px 0;
-  line-height: 1.4;
-  }
-  
-  .timing p:last-child,
-  .fees p:last-child {
-  margin-bottom: 0;
-  }
-  
-  .timing-container {
-  margin-right: 20px;
-  }
-  
-  .fees-container {
-  margin-left: 20px;
-  }
-  
-  .whatsapp-button {
-  background-color: #1ea21e;  
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-top: 15px;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-  display: inline-block;  
-  }
-  
-  .contact-button {
-  background-color: #2f70d0;  
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-left: 15px;
-  margin-top: 15px;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-  display: inline-block;  
-  }
-  
-  .whatsapp-button:hover {
-  background-color: darkgreen;  
-  transform: translateY(-3px);  
-  }
-  
-  .contact-button:hover {
-  background-color: darkblue; 
-  transform: translateY(-3px);  
-  }
-  .timing p {
-  color: gray;
-  }
-  
-  .timing h3 {
-  color: red;
   }
   
   @media (max-width: 768px) {

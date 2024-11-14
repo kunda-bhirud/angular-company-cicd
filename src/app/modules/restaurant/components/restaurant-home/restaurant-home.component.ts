@@ -2,23 +2,23 @@ import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@a
 import { RestaurantService } from '../../services/restaurant.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { CommonModule } from '@angular/common';
-import { SearchComponent } from 'src/app/Components/searchBarComponet/search.component'; // Ensure the path is correct
+
+import { UserType,ApiResponse } from '../../restaurant-interface';
 
 @Component({
   selector: 'app-restaurant-home',
-  // standalone: true, 
-  // imports: [CommonModule, SearchComponent], 
   templateUrl: './restaurant-home.component.html',
-  styleUrls: ['./restaurant-home.component.css'] // Fixed property name from styleUrl to styleUrls
+  styleUrls: ['./restaurant-home.component.css'] 
 })
 export class RestaurantHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  restaurantList: any;
-  originalRestaurantList: any;
+  restaurantList: ReadonlyArray<UserType> = [];  // Make this immutable
+  originalRestaurantList: ReadonlyArray<UserType> = [];  // Make this immutable
   showSearchCategory: boolean = false;
   loading: boolean = true; 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+
+  /** Template reference for the error dialog component. */
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
   constructor(
@@ -28,15 +28,20 @@ export class RestaurantHomeComponent implements OnInit {
     public dialog: MatDialog
   ) {}
 
+  /** Lifecycle hook that initializes component data */
   ngOnInit(): void {
     this.getRestaurantSpecialization();
   }
-  
+ 
+ /**
+   * Fetches restaurant specialization data. First checks local storage,
+   * if not present, fetches from the server.
+   */
   getRestaurantSpecialization(): void {
     this.loading = true; // Start the spinner before checking local storage
     const cachedRestaurant = localStorage.getItem('restaurantData');
     if (cachedRestaurant) {
-      this.restaurantList = JSON.parse(cachedRestaurant);
+      this.restaurantList = JSON.parse(cachedRestaurant) as UserType[];
       this.originalRestaurantList = this.restaurantList;
       this.loading = false; // Stop the spinner since data is already available
       this.cdr.detectChanges(); // Update the view
@@ -45,11 +50,15 @@ export class RestaurantHomeComponent implements OnInit {
     }
   }
   
+ /**
+   * Fetches restaurant specialization data from the server and caches it locally.
+   * Displays an error dialog if no data is found or an error occurs.
+   */
   fetchRestaurantSpecializationFromServer(): void {
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
     this.restaurantService.getRestaurantSpecialization().subscribe(
-      (data: any) => {
+      (data: ApiResponse) => {
         if (data.body && data.body.length > 0) {
           this.restaurantList = data.body;
           this.originalRestaurantList = data.body;
@@ -61,7 +70,7 @@ export class RestaurantHomeComponent implements OnInit {
         this.loading = false; // Stop the spinner after the fetch is complete
         this.cdr.detectChanges();
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching restaurant specialization:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false; // Stop the spinner on error
@@ -70,9 +79,12 @@ export class RestaurantHomeComponent implements OnInit {
     );
   }
   
+    /**
+   * Filters the restaurant list based on the search term entered by the user.
+   */
   filterRestaurant(): void {
     if (this.filterData.searchTerm.trim() !== '') {
-      this.restaurantList = this.originalRestaurantList.filter((restaurant: { name: string }) =>
+      this.restaurantList = this.originalRestaurantList.filter((restaurant: UserType) =>
         restaurant.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
       );
       this.showSearchCategory = true;
@@ -83,15 +95,27 @@ export class RestaurantHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
+   /**
+   * Updates the search term in the filterData and calls the filter method.
+   * @param searchValue The search term entered by the user.
+   */
   onSearchServiceEntered(searchValue: string): void {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterRestaurant();
   }
   
+ /**
+   * Navigates to the restaurant list page based on the selected specialization ID.
+   * @param specialization_id The ID of the restaurant specialization to load.
+   */
   loadRestaurant(specialization_id: number): void {
     this.router.navigate(['/restaurant-list', specialization_id]); 
   }
 
+  /**
+   * Opens the error dialog with the specified error message.
+   * @param message The error message to display in the dialog.
+   */
   showErrorDialog(message: string): void {
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
@@ -99,11 +123,13 @@ export class RestaurantHomeComponent implements OnInit {
     this.dialog.open(this.errorDialog);
   }
 
+  /** Closes all open error dialogs */
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
 
-  images: string[] = [
+  /** Array of image paths for restaurant images displayed on the home page */
+  images: ReadonlyArray<string> = Object.freeze([  // Freezing array to make it immutable
     '../../../../../assets/restaurant.jpeg'
-  ];
+  ]);
 }

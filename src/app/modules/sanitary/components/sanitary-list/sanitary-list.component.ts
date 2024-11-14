@@ -5,6 +5,8 @@ import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { UserType,ApiResponse } from '../../sanitary-interface';
+
 @Component({
   selector: 'app-sanitary-list',
   standalone: true,
@@ -13,19 +15,19 @@ import { CommonModule } from '@angular/common';
   styleUrl: './sanitary-list.component.css'
 })
 export class SanitaryListComponent implements OnInit, OnDestroy {
-  sanitaryList: any[] = [];
-  displayedSanitaryList: any[] = [];
-  sanitaryId: any;
+  sanitaryList: UserType[] = [];
+  displayedSanitaryList: UserType[] = [];
+  sanitaryId:  number | undefined;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
 
-  
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10; // Number of items to load per page
   totalPages = 3; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
@@ -33,7 +35,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
   ];
   currentIndex = 0;
-  autoScrollInterval: any;
+  autoScrollInterval: number | undefined;
   loadedPages: Set<number> = new Set();
   specializationId: number = 1;
   
@@ -45,6 +47,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
   
+  /** Initializes the component, loads sanitary information, and starts the image auto-scrolling. */
   ngOnInit(): void {
     this.loading = true; // Show the spinner initially
     const subSpecializationId = 0; // You can change this to the appropriate value as needed
@@ -52,21 +55,25 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     this.startAutoScroll();
 }
 
-  
+    /**
+   * Loads sanitary information either from local storage or from the server.
+   * @param specializationId - The specialization ID to filter the sanitary information.
+   * @param subSpecializationId - The sub-specialization ID to further filter the sanitary information.
+   */
   loadSanitaryInfo(specializationId: number, subSpecializationId: number): void {
     const cachedSanitary = localStorage.getItem('sanitaryInfo');
     if (cachedSanitary) {
         // If data is available in local storage, use it and hide the spinner
-        this.sanitaryList = JSON.parse(cachedSanitary);
+        this.sanitaryList = JSON.parse(cachedSanitary)as UserType [];
         this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
         this.loading = false; // Stop the spinner since the data is already available
         this.dataLoaded = true;
     } else {
         // If no data in local storage, fetch from the server
         this.sanitaryService.getSanitaryInfo(specializationId, subSpecializationId).subscribe(
-            (response: any) => {
+            (response) => {
                 console.log('Sanitary Information:', response);
-                this.sanitaryList = response.body || response;
+                this.sanitaryList = response.body || response ;
                 this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
                 localStorage.setItem('sanitaryInfo', JSON.stringify(this.sanitaryList));
                 this.loading = false; // Stop the spinner after data is fetched
@@ -82,30 +89,49 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     }
 }
 
+  /** Clears the auto-scroll interval when the component is destroyed. */
    ngOnDestroy(): void {
     this.clearAutoScroll();
   }
+
+   /** Starts the auto-scrolling of images every 3 seconds. */
   startAutoScroll(): void {
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
   }
+
+    /** Clears the auto-scroll interval. */
   clearAutoScroll(): void {
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
   }
+
+    /**
+   * Navigates to a specific image index.
+   * @param index - The index of the image to navigate to.
+   */
   goToImage(index: number) {
     this.clearAutoScroll(); // Clear interval to prevent interference
     this.currentIndex = index;
     this.startAutoScroll(); // Restart interval after manual change
   }
+
+   /** Shows the next image in the carousel. */
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
+
+   /** Shows the previous image in the carousel.*/
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
+
+   /**
+   * Loads a specific page of sanitary information.
+   * @param page - The page number to load.
+   */
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
@@ -124,6 +150,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     }
   }
   
+   /** Handles scrolling behavior to load new data when the user reaches the bottom of the page.*/
   scrollHandler(): void {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
@@ -139,22 +166,45 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
       }, 1000); 
     }
   }
+
+  /**
+   * Opens a WhatsApp chat for the given phone number.
+   * @param whatsappNumber - The phone number to open a WhatsApp chat with.
+   */
   openWhatsAppChat(whatsappNumber: string): void {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
+
+   /**
+   * Initiates a phone call to the given contact number.
+   * @param contactNumber - The phone number to call.
+   */
   makePhoneCall(contactNumber: string): void {
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
+
+  /**
+   * Opens an error dialog with the specified error message.
+   * @param errorMessage - The error message to display.
+   */
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
       data: {message: errorMessage },
     });
   }
+
+   /** Closes the error dialog. */
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
+
+   /**
+   * Determines if the current day is a weekday (not Sunday).
+   * @param day - The day to check.
+   * @returns True if the day is a weekday, otherwise false.
+   */
   isWeekday(day: string): boolean {
     const date = new Date();
     const dayOfWeek = date.getDay();

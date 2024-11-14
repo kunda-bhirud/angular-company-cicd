@@ -3,42 +3,31 @@ import { HotelService } from '../../services/hotel.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { CommonModule } from '@angular/common';
+
+import { UserType, ApiResponse } from '../../hotel-interface';
 
 @Component({
   selector: 'app-hotel-list',
-  standalone: true,
-  imports: [CommonModule],
   templateUrl: './hotel-list.component.html',
-  styleUrl: './hotel-list.component.css'
+  styleUrls: ['./hotel-list.component.css']
 })
 
 export class HotelListComponent implements OnInit, OnDestroy {
-  hotelList: any[] = [];
-  displayedHotelList: any[] = [];
-  hotelId: any;
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
-  private routeSubscription!: Subscription;
-
+  hotelList: UserType[] = [];
+  displayedHotelList: UserType[] = [];
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 3; // Total number of pages based on data length
-
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
-  errorMessage: string = '';
-
-  @Input() images: { url: string }[] = [
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
-  ];
-
+  pageSize = 10;
+  totalPages = 3;
   currentIndex = 0;
-  autoScrollInterval: any;
+  loading = true;
+  errorMessage = '';
+  private routeSubscription!: Subscription;
+  private autoScrollInterval: number | undefined;
   loadedPages: Set<number> = new Set();
-  specializationId: number = 1;
+
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
+  specializationId: number = 1; // Assign a default value or use route parameter
+
 
   constructor(
     private route: ActivatedRoute,
@@ -47,43 +36,46 @@ export class HotelListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
-  
+
   ngOnInit(): void {
-    this.loading = true; // Show the spinner initially
-    this.loadHotelInfo(1);
+    this.loadHotelInfo();
     this.startAutoScroll();
   }
-  
-  loadHotelInfo(specializationId: number): void {
+
+  // Navigate to hotel details page
+  navigateToHotelDetails(hotel: UserType): void {
+    this.router.navigate(['/hotel-details', hotel.id]);
+  }
+
+  // Truncate address to a specified number of words
+  truncateAddress(address: string, wordLimit: number): string {
+    const words = address.split(' ');
+    return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : address;
+  }
+
+  loadHotelInfo(): void {
     const cachedHotel = localStorage.getItem('hotelInfo');
     if (cachedHotel) {
-      // If data is available in local storage, use it and hide the spinner
       this.hotelList = JSON.parse(cachedHotel);
       this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
-      this.loading = false; // Stop the spinner since the data is already available
-      this.dataLoaded = true;
+      this.loading = false;
     } else {
-      // If no data in local storage, fetch from the server
-      this.hotelService.getHotelInfo(specializationId).subscribe(
-        (response: any) => {
-          console.log('Hotel Information:', response);
+      this.hotelService.getHotelInfo(this.specializationId).subscribe(
+        (response: ApiResponse) => {
           this.hotelList = response.body || response;
           this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
           localStorage.setItem('hotelInfo', JSON.stringify(this.hotelList));
-          this.loading = false; // Stop the spinner after data is fetched
-          this.dataLoaded = true;
+          this.loading = false;
         },
         (error) => {
-          console.error('Error fetching hotel information:', error);
           this.errorMessage = 'Error loading hotel data';
-          this.loading = false; // Stop the spinner in case of error
-          this.showErrorDialog(this.errorMessage); // Show error dialog
+          this.loading = false;
+          this.showErrorDialog(this.errorMessage);
         }
       );
     }
   }
-  
-  
+
   ngOnDestroy(): void {
     this.clearAutoScroll();
   }
@@ -91,7 +83,7 @@ export class HotelListComponent implements OnInit, OnDestroy {
   startAutoScroll(): void {
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
-    }, 3000); // Change image every 3 seconds
+    }, 3000);
   }
 
   clearAutoScroll(): void {
@@ -100,94 +92,49 @@ export class HotelListComponent implements OnInit, OnDestroy {
     }
   }
 
-  goToImage(index: number) {
-    this.clearAutoScroll(); // Clear interval to prevent interference
+  goToImage(index: number): void {
+    this.clearAutoScroll();
     this.currentIndex = index;
-    this.startAutoScroll(); // Restart interval after manual change
+    this.startAutoScroll();
   }
 
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
-
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+  nextImage(): void {
+    this.currentIndex = (this.currentIndex + 1) % this.displayedHotelList.length;
   }
 
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
-      this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.hotelList.length);
-      const pageData = this.hotelList.slice(startIndex, endIndex);
-  
-      if (page === 1) {
-        this.displayedHotelList = pageData;
-      } else {
-        this.displayedHotelList = [...this.displayedHotelList, ...pageData];
-      }
-  
+      this.displayedHotelList = [...this.displayedHotelList, ...this.hotelList.slice(startIndex, endIndex)];
       this.loadedPages.add(page);
-      this.loading = false; // Stop spinner when page load is complete
     }
   }
-  
-  scrollHandler(): void {
-    const scrollThreshold = 100;
-    const scrollPosition = window.pageYOffset + window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-  
-    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.loading = true; 
-      this.loadPage(this.currentPage);
-  
-      setTimeout(() => {
-        this.loading = false; 
-      }, 1000); 
-    }
-  }
+
   openWhatsAppChat(whatsappNumber: string): void {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
+
   makePhoneCall(contactNumber: string): void {
-    const phoneUrl = `tel:${contactNumber}`;
-    window.location.href = phoneUrl;
+    window.location.href = `tel:${contactNumber}`;
   }
+
   showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
+    this.dialog.open(this.errorDialog, { data: { message: errorMessage } });
   }
+
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
+
   isWeekday(day: string): boolean {
-    const date = new Date();
-    const dayOfWeek = date.getDay();
     const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const today = daysOfWeek[dayOfWeek];
-    return today !== 'Sunday';
+    const today = daysOfWeek[new Date().getDay()];
+    return today !== day;
   }
+
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
-  }
-  onMouseOver() {
-    this.isShaking = true;
-  }
-  onMouseOut() {
-    this.isShaking = false;
-  }
-  navigateToHotelDetails(hotel: any): void {
-    this.hotelService.setSelectedHotel(hotel); // Set the selected trader in the service
-    this.router.navigate(['/hotel-details']); // Navigate to the trader details page
-  }
-  truncateAddress(address: string, wordLimit: number): string {
-    const words = address.split(' ');
-    if (words.length > wordLimit) {
-      return words.slice(0, wordLimit).join(' ') + '...';
-    }
-    return address;
   }
 }
