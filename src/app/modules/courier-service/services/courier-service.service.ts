@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
+import { ApiResponse,UserType } from '../courier-service-interface';
 
 @Injectable({
   providedIn: 'root'
@@ -27,9 +28,9 @@ export class CourierServicesService {
 
   constructor(private http: HttpClient) { }
 
-  getCourierServicesSpecialization(): Observable<any> {
-    return this.http.get<any>(this.homeCourierServicesUrl, { headers: this.homeHeaders }).pipe(
-      tap((data: any) => {
+  getCourierServicesSpecialization(): Observable<ApiResponse> {
+    return this.http.get<ApiResponse>(this.homeCourierServicesUrl, { headers: this.homeHeaders }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Courier services specialization data:', data);
       }),
       catchError(error => {
@@ -39,10 +40,10 @@ export class CourierServicesService {
     );
   }
 
-  getCourierServicesDetails(courierServiceId: number): Observable<any> {
+  getCourierServicesDetails(courierServiceId: number): Observable<ApiResponse> {
     const params = new HttpParams().set('id', courierServiceId.toString());
-    return this.http.get<any>(this.listCourierServicesDetailsUrl, { headers: this.listHeaders, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.listCourierServicesDetailsUrl, { headers: this.listHeaders, params }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Courier services details:', data);
       }),
       catchError(error => {
@@ -52,12 +53,12 @@ export class CourierServicesService {
     );
   }
 
-  getCourierServicesInfo(specializationId: number, subSpecializationId: number): Observable<any> {
+  getCourierServicesInfo(specializationId: number, subSpecializationId: number): Observable<ApiResponse> {
     const params = new HttpParams()
       .set('specialization_id', specializationId.toString())
       .set('sub_specialization_id', subSpecializationId.toString());
-    return this.http.get<any>(this.courierServicesInfoUrl, { headers: this.detailsHeaders, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.courierServicesInfoUrl, { headers: this.detailsHeaders, params }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Courier services info:', data);
       }),
       catchError(error => {
@@ -67,14 +68,14 @@ export class CourierServicesService {
     );
   }
   
-  private selectedCourierServicesSource = new BehaviorSubject<any>(null);
+  private selectedCourierServicesSource = new BehaviorSubject<UserType | undefined>(undefined);
   selectedCourierServices$ = this.selectedCourierServicesSource.asObservable();
 
-  setSelectedCourierServices(courierService: any): void {
+  setSelectedCourierServices(courierService: UserType): void {
     this.selectedCourierServicesSource.next(courierService);
   }
 
   clearSelectedCourierServices(): void {
-    this.selectedCourierServicesSource.next(null);
+    this.selectedCourierServicesSource.next(undefined);
   }
 }

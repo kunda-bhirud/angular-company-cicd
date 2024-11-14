@@ -4,214 +4,278 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
+import { UserType, ApiResponse } from '../../studio-interface';
 
+/**
+ * StudioListComponent displays a list of studios and allows for pagination, error handling, and navigation.
+ */
 @Component({
-  selector: 'app-studio-list', // Component selector
+  selector: "app-studio-list", // Component selector
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './studio-list.component.html', // Path to component's template
-  styleUrls: ['./studio-list.component.css'], // Path to component's CSS
+  templateUrl: "./studio-list.component.html", // Path to component's template
+  styleUrls: ["./studio-list.component.css"], // Path to component's CSS
 })
-
 export class StudioListComponent implements OnInit, OnDestroy {
-  studioList: any[] = []; // Array to hold all studio items
-  displayedStudioList: any[] = []; // Array to hold currently displayed studio items
-  studioId: any; // ID of the selected studio category
-  isShaking: boolean = false; // Flag for animation effect
-  loading: boolean = true; // Loading state
-  dataLoaded: boolean = false; // Indicates if data is successfully loaded
-  private routeSubscription!: Subscription; // Subscription for route changes
-  currentPage = 1; // Current page number for pagination
-  pageSize = 10; // Number of items per page
+  /** List of all studios */
+  studioList: UserType[] = [];
+  /** List of studios to be displayed */
+  displayedStudioList: UserType[] = [];
+  /** Holds the studio Id list */
+  studioId: UserType[] = [];
+  /** Boolean flag for animation effect */
+  isShaking: boolean = false;
+  /** Boolean flag indicating loading state */
+  loading: boolean = true;
+  /** Boolean flag indicating data loaded state */
+  dataLoaded: boolean = false;
+  private routeSubscription: Subscription | undefined;
+
+  currentPage = 1;
+  pageSize = 10; // Number of items to load per page
   totalPages = 3; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>; // Reference to the error dialog template
-  errorMessage: string = ''; // Error message to display
+
+  /** Template reference for the error dialog */
+  @ViewChild("errorDialog") errorDialog: TemplateRef<any> | undefined;
+  errorMessage: string = "";
+
+  /** Array of image objects to be used in carousel */
   @Input() images: { url: string }[] = [
-    { url: 'https://img.freepik.com/premium-photo/studio-image1.jpg' },
-    { url: 'https://img.freepik.com/premium-photo/studio-image2.jpg' },
-    { url: 'https://img.freepik.com/premium-photo/studio-image3.jpg' }
-  ]; // Array of image URLs for image carousel
-  currentIndex = 0; // Index of the current image in the carousel
-  autoSwipeInterval: any; // Interval for auto-swiping images
-  loadedPages: Set<number> = new Set(); // Set to keep track of loaded pages
+    {
+      url: "https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet",
+    },
+    {
+      url: "https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet",
+    },
+    {
+      url: "https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet",
+    },
+  ];
+
+  currentIndex = 0;
+  autoSwipeInterval: any;
+  loadedPages: Set<number> = new Set();
+  specializationId: number = 1;
 
   constructor(
-    private route: ActivatedRoute, // Activated route to get route parameters
-    private router: Router, // Router to navigate to other pages
-    private studioService: StudioService, // Studio service for fetching data
-    private cdr: ChangeDetectorRef, // Change detector to trigger UI updates
-    public dialog: MatDialog // Material dialog for displaying dialogs
+    private route: ActivatedRoute,
+    private router: Router,
+    private studioService: StudioService,
+    private cdr: ChangeDetectorRef,
+    public dialog: MatDialog
   ) {}
 
+  /**
+   * Component initialization method.
+   * Loads studio information when the component initializes.
+   */
   ngOnInit(): void {
-    // Subscribe to route changes and fetch studio data accordingly
-    this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.studioId = params.get('specialization_id'); // Get the studio ID from the route parameter
-      this.currentPage = 1; // Reset to first page
-      this.studioList = []; // Clear the current studio list
-      this.loadedPages.clear(); // Clear the set of loaded pages
-
-      if (this.studioId) {
-        this.getStudioCategory(parseInt(this.studioId)); // Fetch the studio data
-      }
-    });
-
-    // Start auto-swiping images every 3 seconds
-    this.autoSwipeInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-
-    // Add scroll event listener for infinite scrolling
-    window.addEventListener('scroll', this.scrollHandler.bind(this));
+    this.loading = true;
+    // Load studio information on component initialization
+    this.loadStudioinfo(1);
   }
 
-  getStudioCategory(categoryId: number): void {
-    // Load studio data based on category
-    this.loading = true;
-    const cachedCategoryId = localStorage.getItem('categoryId'); // Get cached category ID
-    const cachedData = localStorage.getItem('studioList'); // Get cached studio list data
-
-    if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      // If data is cached, use it
-      this.studioList = JSON.parse(cachedData);
-      this.loading = false;
-      this.dataLoaded = true;
-      this.loadPage(1); // Load the first page of data
+  /**
+   * Loads studio data based on specialization ID.
+   * @param specializationId The ID of the specialization to load studio data for.
+   */
+  loadStudioinfo(specializationId: number): void {
+    const cachedStudio = localStorage.getItem("studioInfo");
+    if (cachedStudio) {
+      // If data is available in local storage, use it and hide the spinner
+      this.studioList = JSON.parse(cachedStudio);
+      this.displayedStudioList = this.studioList.slice(0, this.pageSize); // Load initial data
+      this.loading = false; // Stop the spinner since the data is already available
+      this.dataLoaded = true; // Mark data as loaded
     } else {
-      // Fetch data from the service if not cached
-      this.studioService.getStudioBySpecialization(categoryId).subscribe(
-        (data: any) => {
-          if (data && Array.isArray(data.body)) {
-            this.studioList = data.body;
-            localStorage.setItem('studioList', JSON.stringify(this.studioList)); // Cache the data
-            localStorage.setItem('categoryId', categoryId.toString()); // Cache the category ID
-            this.loadPage(1); // Load the first page of data
-          } else {
-            this.studioList = []; // Ensure it's an array if invalid data
-            this.errorMessage = 'Invalid data received';
-          }
+      // If no data in local storage, fetch from the server
+      this.studioService.getStudioBySpecialization(specializationId).subscribe(
+        (response: ApiResponse) => {
+          console.log("Studio Information:", response);
+          this.studioList = response.body || response;
+          this.displayedStudioList = this.studioList.slice(0, this.pageSize); // Load initial data
+          localStorage.setItem("studioInfo", JSON.stringify(this.studioList)); // Store data in local storage
+          this.loading = false; // Stop loading spinner after data is fetched
+          this.dataLoaded = true; // Mark data as loaded
         },
-        (error: any) => {
-          // Handle errors during data fetch
-          console.error('Error fetching studio services:', error);
-          this.errorMessage = 'Error fetching studio services. Please try again later.';
-          this.studioList = []; // Clear the studio list in case of error
+        (error: ApiResponse) => {
+          console.error("Error fetching studio information:", error);
+          this.errorMessage = "Error loading studio data.";
+          this.loading = false; // Stop loading spinner in case of error
+          this.showErrorDialog(this.errorMessage); // Show error dialog
         }
       );
     }
   }
 
   ngOnDestroy(): void {
-    // Cleanup when the component is destroyed
+    // Cleanup to clear intervals and subscriptions when component is destroyed
     if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval); // Stop the image auto-swiping
+      clearInterval(this.autoSwipeInterval);
     }
     if (this.routeSubscription) {
-      this.routeSubscription.unsubscribe(); // Unsubscribe from route changes
+      this.routeSubscription.unsubscribe();
     }
-    window.removeEventListener('scroll', this.scrollHandler.bind(this)); // Remove scroll event listener
+    window.removeEventListener("scroll", this.scrollHandler.bind(this));
   }
 
-  goToImage(index: number) {
-    // Set the current image index
+  /**
+   * Updates the carousel image index.
+   * @param index The index of the image to show.
+   */
+  goToImage(index: number): void {
     this.currentIndex = index;
   }
 
-  nextImage() {
-    // Move to the next image in the carousel
+  /**
+   * Automatically swipes to the next image.
+   */
+  nextImage(): void {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
-  prevImage() {
-    // Move to the previous image in the carousel
+  /**
+   * Automatically swipes to the previous image.
+   */
+  prevImage(): void {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
+  /**
+   * Loads a specific page of the studio list.
+   * @param page The page number to load.
+   */
   loadPage(page: number): void {
-    // Load data for the specified page
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
+      this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.studioList.length);
       const pageData = this.studioList.slice(startIndex, endIndex);
 
       if (page === 1) {
-        this.displayedStudioList = pageData; // If it's the first page, replace the displayed data
+        this.displayedStudioList = pageData;
       } else {
-        this.displayedStudioList = [...this.displayedStudioList, ...pageData]; // Append additional data
+        this.displayedStudioList = [...this.displayedStudioList, ...pageData];
       }
 
-      this.loadedPages.add(page); // Mark the page as loaded
+      this.loadedPages.add(page);
+      // Stop spinner when page load is complete
+      this.loading = false;
     }
   }
 
+  /**
+   * Scroll handler to load more items when the user scrolls down.
+   */
   scrollHandler(): void {
-    // Handle infinite scrolling
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
 
     if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
-      // Load the next page if scroll threshold is reached
       this.currentPage++;
       this.loading = true;
       this.loadPage(this.currentPage);
 
       setTimeout(() => {
-        this.loading = false; // Simulate data loading delay
+        this.loading = false;
       }, 1000);
     }
   }
 
-  openWhatsAppChat(whatsappNumber: string): void {
-    // Open a WhatsApp chat with the specified number
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-    window.open(whatsappUrl, '_blank');
+  /**
+   * Opens a WhatsApp chat for a studio.
+   * @param number The phone number to contact via WhatsApp.
+   */
+  openWhatsAppChat(number?: number): void {
+    if (number) {
+      window.open(`https://wa.me/${number}`, "_blank");
+    } else {
+      console.warn("WhatsApp number is not available.");
+    }
   }
 
-  makePhoneCall(contactNumber: string): void {
-    // Initiate a phone call to the specified number
-    const phoneUrl = `tel:${contactNumber}`;
-    window.location.href = phoneUrl;
+  /**
+   * Makes a phone call to the specified number.
+   * @param number The phone number to call.
+   */
+  makePhoneCall(number: number): void {
+    if (number) {
+      window.open(`tel:${number}`, "_self");
+    } else {
+      console.warn("Contact number is not available.");
+    }
   }
 
+    // Method to check if the studio is closed on a weekday (other than Sunday)
+    isWeekday(day: string): boolean {
+      const date = new Date();
+      const dayOfWeek = date.getDay();
+      const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const today = daysOfWeek[dayOfWeek];
+      return today !== 'Sunday';
+    }
+
+  /**
+   * Shows an error dialog with a message.
+   * @param errorMessage The error message to display.
+   */
   showErrorDialog(errorMessage: string): void {
-    // Show an error dialog with the specified message
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
+    if (this.errorDialog) {
+      // Open the dialog only if the template reference is defined
+      this.dialog.open(this.errorDialog, {
+        data: { message: errorMessage },
+      });
+    } else {
+      // Handle the case where errorDialog is undefined (optional)
+      console.error("Error dialog template is not defined.");
+    }
   }
 
+  /**
+   * Closes the error dialog.
+   */
   closeErrorDialog(): void {
-    // Close any open error dialogs
     this.dialog.closeAll();
   }
 
-  isWeekday(day: string): boolean {
-    // Check if the current day is a weekday
-    const date = new Date();
-    const dayOfWeek = date.getDay();
-    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const today = daysOfWeek[dayOfWeek];
-    return today !== 'Sunday';
+  /**
+   * Checks if the studio is open on a weekday (other than Sunday).
+   * @param day The day to check.
+   * @returns A boolean indicating if the studio is open.
+   */
+  isStudioOpen(day: string): boolean {
+    return day !== "Sunday";
   }
+  
+  /**
+ * Navigates to the map view for directions with the given address.
+ * @param address The address for which the directions should be shown on the map view.
+ */
+onGetDirection(address: string): void {
+  this.router.navigate(['/map-view'], { queryParams: { address } });
+}
 
-  onGetDirection(address: string): void {
-    // Navigate to the map view with the specified address
-    this.router.navigate(['/map-view'], { queryParams: { address } });
-  }
+/**
+ * Navigates to the studio details page after setting the selected studio in the service.
+ * @param studio The studio object to set as the selected studio and navigate to the details page.
+ */
+navigateToStudioDetails(studio: UserType): void {
+  this.studioService.setSelectedStudio(studio); // Set the selected studio in the service
+  this.router.navigate(['/studio-details']); // Navigate to the studio details page
+}
 
-  onMouseOver() {
-    // Trigger the shaking animation on mouse over
-    this.isShaking = true;
+/**
+ * Truncates an address to the specified word limit and adds ellipsis ("...") if it's too long.
+ * @param address The address string to be truncated.
+ * @param wordLimit The maximum number of words to keep in the address before truncating.
+ * @returns The truncated address with ellipsis if necessary.
+ */
+truncateAddress(address: string, wordLimit: number): string {
+  const words = address.split(' ');
+  if (words.length > wordLimit) {
+    return words.slice(0, wordLimit).join(' ') + '...';
   }
-
-  onMouseOut() {
-    // Stop the shaking animation on mouse out
-    this.isShaking = false;
-  }
-
-  navigateToStudioDetails(id: number): void {
-    // Navigate to the studio details page for the specified studio
-    this.router.navigate(['/studio-details', id]);
-  }
+  return address;
+}
 }

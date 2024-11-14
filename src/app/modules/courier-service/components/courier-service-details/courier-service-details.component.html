@@ -1,117 +1,134 @@
-
 <div class="container">
-    <div class="image-container">
-      <img src="https://img.freepik.com/free-photo/courier-delivering-paper-package-with-food-customers-woman-meeting-delivery-man-with-tablet-food-from-grocery-store-shipping-delivery-service-concept_74855-11652.jpg?ga=GA1.1.406388630.1729163089&semt=ais_hybrid" alt="Image 1">
-      <img src="https://img.freepik.com/free-photo/delivery-male-with-package-list_23-2148590676.jpg?ga=GA1.1.406388630.1729163089&semt=ais_hybrid" alt="Image 2">
-      <img src="https://img.freepik.com/premium-photo/portrait-male-female-deliverer-with-one-holding-cardboard-parcel_880858-1709.jpg?ga=GA1.1.406388630.1729163089&semt=ais_hybrid" alt="Image 3">
-      <img src="https://media.istockphoto.com/id/1340887706/photo/outside-of-logistics-retail-warehouse-with-inventory-manager-using-tablet-computer-talking-to.jpg?b=1&s=612x612&w=0&k=20&c=d1CsoqrLAErT9gHxRxN1S-RuqDh9pkUR2GMDSBfAfLI=" alt="Image 4">
-      <div class="more-photo-upload">
-        <input type="file" id="morePhotoUpload" accept="image/*" multiple>
-        <label for="morePhotoUpload" class="upload-label">
-          <i class="fas fa-upload"></i> Upload More Photos 
-        </label>
-      </div>
-    </div>
-    <div class="main">
-      <div class="carousel-container">
-        <div class="carousel-images">
-            <img
-            class="carousel-slide-container"
-            *ngFor="let image of [selectedCourierServices.image1, selectedCourierServices.image2, selectedCourierServices.image3]; let j = index"
-            [src]="image" style="width: 500px; height:350px;"
-            [class.active]="j === currentIndex"
-            class="carousel-slide"
-            alt="{{ selectedCourierServices.shop_name }}"
-          />
-          
-        </div>
-        <div class="carousel-dots">
-          <span
-            class="dot"
-            [class.active]="j === currentIndex"
-            *ngFor="let image of [selectedCourierServices.image1, selectedCourierServices.image2, selectedCourierServices.image3]; let j = index"
-            (click)="goToImage(j)"
-          ></span>
-        </div>
-      </div>
-      <div class="details">
-        <div *ngIf="courierservicesDetails">
-          <h2>{{ selectedCourierServices.shop_name }}</h2>
-          <p>Experience: {{ selectedCourierServices.experience }}</p>
-          <p>Opens at: {{ selectedCourierServices.opening_time }}</p>
-          <p>Closes at: {{ selectedCourierServices.closing_time }}</p>
-        </div>
-        <div class="location">
-          <i class=""></i>
-          <span>Address: {{ selectedCourierServices.address }}</span>
-        </div>
-        <div class="button-container">
-          <button class="whatsapp-button">
-            <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
-          </button>
-          <button class="contact-button">
-            <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact
-          </button>
-        </div>
-      </div>
-    </div>
-    
-    <div *ngIf="loading" class="spinner-container">
-      <div class="spinner"></div>
-    </div>
-    <div class="side-container" *ngIf="courierservicesDetails.length > 0"> 
-      <div class="address">
-        <h4>Address</h4>
-        <p>Prakash Joshi's Car Service</p> 
-        <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
-        <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
-        <div class="direction-mode">
-          <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
-            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
-        </div>
-      </div>
-      <div class="additional-details" *ngIf="courierservicesDetails.length > 0">
-        <h4>Email</h4>
-        <p>{{ courierservicesDetails[0]?.email }}</p>
-        <a href="mailto:{{ courierservicesDetails[0]?.email }}" class="enquiry-link">
-          <i class="fas fa-envelope"></i> Send Enquiry by Email
-        </a>
-      </div>
-    </div>
-    <div class="container-details" *ngIf="courierservicesDetails.length > 0">
-      <!-- <div class="sub-container">
-        <div class="timing-container">
-          <div class="timing">
-            <h3>Timing</h3>
-            <p>Opening Time: {{ carservicesDetails[0]?.another_opening_time }}</p>
-            <p>Closing Time: {{ carservicesDetails[0]?.another_closing_time }}</p>
-          </div>
-        </div>
-      </div> -->
-    
-      <h4>Quick Information</h4>
-      <div class="sections-container">
-        <div class="sub">
-          <div class="section">
-            <p>Offered Services:</p>
-            <ul>
-              <li *ngFor="let service of courierservicesDetails[0]?.offered_services">
-                {{ service }}
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
-      <div class="soide">
-        <p>Facilities:</p>
-        <ul>
-          <li *ngFor="let facility of courierservicesDetails[0]?.facilities">
-            {{ facility }}
-          </li>
-        </ul>
-      </div>
-      
+  <!-- @section Main container for displaying courier service images and details -->
+  <div class="image-container">
+    <!-- @description Static images representing courier services, along with an upload option -->
+    <img src="https://img.freepik.com/free-photo/courier-delivering-paper-package-with-food-customers-woman-meeting-delivery-man-with-tablet-food-from-grocery-store-shipping-delivery-service-concept_74855-11652.jpg?ga=GA1.1.406388630.1729163089&semt=ais_hybrid" alt="Image 1">
+    <img src="https://img.freepik.com/free-photo/delivery-male-with-package-list_23-2148590676.jpg?ga=GA1.1.406388630.1729163089&semt=ais_hybrid" alt="Image 2">
+    <img src="https://img.freepik.com/premium-photo/portrait-male-female-deliverer-with-one-holding-cardboard-parcel_880858-1709.jpg?ga=GA1.1.406388630.1729163089&semt=ais_hybrid" alt="Image 3">
+    <img src="https://media.istockphoto.com/id/1340887706/photo/outside-of-logistics-retail-warehouse-with-inventory-manager-using-tablet-computer-talking-to.jpg?b=1&s=612x612&w=0&k=20&c=d1CsoqrLAErT9gHxRxN1S-RuqDh9pkUR2GMDSBfAfLI=" alt="Image 4">
+    <div class="more-photo-upload">
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
+      <label for="morePhotoUpload" class="upload-label">
+        <i class="fas fa-upload"></i> Upload More Photos
+      </label>
     </div>
   </div>
-  
+
+  <div class="main">
+    <!-- @description Carousel for displaying selected courier service images -->
+    <div class="carousel-container">
+      <div class="carousel-images">
+        <!-- @param image: string | Image source for each carousel item -->
+        <img
+          class="carousel-slide-container"
+          *ngFor="let image of [selectedCourierServices?.image1, selectedCourierServices?.image2, selectedCourierServices?.image3]; let j = index"
+          [src]="image" style="width: 500px; height:350px;"
+          [class.active]="j === currentIndex"
+          class="carousel-slide"
+          alt="{{ selectedCourierServices?.shop_name }}"
+        />
+      </div>
+      <!-- @description Dots navigation for the carousel images -->
+      <div class="carousel-dots">
+        <span
+          class="dot"
+          [class.active]="j === currentIndex"
+          *ngFor="let image of [selectedCourierServices?.image1, selectedCourierServices?.image2, selectedCourierServices?.image3]; let j = index"
+          (click)="goToImage(j)"
+        ></span>
+      </div>
+    </div>
+
+    <div class="details">
+      <!-- @description Displays basic details of the selected courier service -->
+      <div *ngIf="courierservicesDetails">
+        <h2>{{ selectedCourierServices?.shop_name }}</h2>
+        <p>Experience: {{ selectedCourierServices?.experience }}</p>
+        <p>Opens at: {{ selectedCourierServices?.opening_time }}</p>
+        <p>Closes at: {{ selectedCourierServices?.closing_time }}</p>
+      </div>
+
+      <!-- @description Address information for the courier service -->
+      <div class="location">
+        <i class=""></i>
+        <span>Address: {{ selectedCourierServices?.address }}</span>
+      </div>
+
+      <!-- @section Action buttons for contact options -->
+      <div class="button-container">
+        <button class="whatsapp-button">
+          <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
+        </button>
+        <button class="contact-button">
+          <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- @description Spinner to indicate loading state -->
+  <div *ngIf="loading" class="spinner-container">
+    <div class="spinner"></div>
+  </div>
+
+  <div class="side-container" *ngIf="courierservicesDetails.length > 0">
+    <!-- @description Side container displaying additional address information -->
+    <div class="address">
+      <h4>Address</h4>
+      <p>Prakash Joshi's Car Service</p>
+      <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
+      <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
+      <div class="direction-mode">
+        <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+      </div>
+    </div>
+
+    <!-- @description Contact details for courier service with email link -->
+    <div class="additional-details" *ngIf="courierservicesDetails.length > 0">
+      <h4>Email</h4>
+      <p>{{ courierservicesDetails[0].email }}</p>
+      <a href="mailto:{{ courierservicesDetails[0].email }}" class="enquiry-link">
+        <i class="fas fa-envelope"></i> Send Enquiry by Email
+      </a>
+    </div>
+  </div>
+
+  <div class="container-details" *ngIf="courierservicesDetails.length > 0">
+    <h4>Quick Information</h4>
+
+    <!-- @description List of offered services provided by the courier service -->
+    <div class="sections-container">
+      <div class="sub">
+        <div class="section">
+          <p>Offered Services:</p>
+          <ul>
+            <li *ngFor="let service of courierservicesDetails[0]?.offered_services">
+              {{ service }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- @description Facilities offered by the courier service -->
+    <div class="soide">
+      <p>Facilities:</p>
+      <ul>
+        <li *ngFor="let facility of courierservicesDetails[0]?.facilities">
+          {{ facility }}
+        </li>
+      </ul>
+    </div>
+
+    <!-- @description Payment modes available for the courier service -->
+    <div class="soide">
+      <p>Mode Of Payment:</p>
+      <ul>
+        <li *ngFor="let payment of courierservicesDetails[0]?.mode_of_payment">
+          {{ payment }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,28 +1,39 @@
+<!-- Cover image section for stainless steel -->
 <div class="stainless-steel-cover-image">
     <img [src]="images[0]" alt="stainless-steel-cover-image">
 </div>
 
+<!-- Search component that triggers the onSearchServiceEntered function when search text changes -->
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
 
+<!-- Section to display selected search category if showSearchCategory is true -->
 <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
 </div>
 
+<!-- Main container for displaying a list of stainless steel items -->
 <div class="stainlessSteelHome">
+    <!-- Loop through stainlessSteelList to create each stainless steel item -->
     <div *ngFor="let stainlessSteel of stainlessSteelList" class="stainless-steel-item" (click)="loadStainlessSteel(stainlessSteel.specialization_id)">
+        <!-- Display the icon if available -->
         <img *ngIf="stainlessSteel.icon" [src]="stainlessSteel.icon" alt="{{ stainlessSteel.name }}">
+        <!-- Display the name of the stainless steel item -->
         <p>{{ stainlessSteel.name }}</p>
     </div>
 </div>
 
+<!-- Loading spinner that displays when loading is true -->
 <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
 </div>
 
+<!-- Template for error dialog modal -->
 <ng-template #errorDialog>
     <div class="modal">
         <div class="modal-content">
+            <!-- Close button for the modal dialog -->
             <span class="close" (click)="closeErrorDialog()">&times;</span>
+            <!-- Display the error message in the modal -->
             <p>{{ errorMessage }}</p>
         </div>
     </div>

@@ -1,47 +1,58 @@
 <div class="steelcontainer">
+  <!-- Image container for stainless steel images -->
   <div class="steelimage-container">
-
-  <img src="https://img.freepik.com/premium-photo/premium-aluminum-stainless-steel-round-bars-welding-fabrication_1305972-3899.jpg?size=626&ext=jpg&ga=GA1.1.1032131765.1727765370&semt=ais_hybrid" alt="Image 1">
+    <img src="https://img.freepik.com/premium-photo/premium-aluminum-stainless-steel-round-bars-welding-fabrication_1305972-3899.jpg?size=626&ext=jpg&ga=GA1.1.1032131765.1727765370&semt=ais_hybrid" alt="Image 1">
     <img src="https://img.freepik.com/premium-photo/large-aluminium-steel-rolls-factory_1358627-23577.jpg?size=626&ext=jpg&ga=GA1.1.1032131765.1727765370&semt=ais_hybrid" alt="Image 2">
     <img src="https://img.freepik.com/premium-photo/aluminum-sheets-being-shaped-factory_644385-2237.jpg?size=626&ext=jpg&ga=GA1.1.1032131765.1727765370&semt=ais_hybrid" alt="Image 3">
     <img src="https://img.freepik.com/premium-photo/stack-metal-rods-factory_1001175-24296.jpg?size=626&ext=jpg&ga=GA1.1.1032131765.1727765370&semt=ais_hybrid" alt="Image 4">
+    
+    <!-- File input for uploading more photos -->
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
-        <i class="fas fa-upload"></i> Upload More Photos </label>
+        <i class="fas fa-upload"></i> Upload More Photos
+      </label>
     </div>
 
+    <!-- Container to display uploaded images -->
     <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
-      
       <div class="image-list">
         <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
       </div>
     </div>
   </div>
-  <div *ngIf="successMessage" class="success-message">{{ successMessage }}
-  </div> <!-- Success message -->
+
+  <!-- Success message after photo upload -->
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+
+  <!-- Main content including carousel and steel details -->
   <div class="main">
     <div class="carousel-container">
+      <!-- Carousel for displaying selected steel images -->
       <div class="carousel-images">
         <img
           class="carousel-slide-container"
-          *ngFor="let image of [selectedStainlessSteel.image1, selectedStainlessSteel.image2, selectedStainlessSteel.image3]; let j = index"
+          *ngFor="let image of [selectedStainlessSteel?.image1, selectedStainlessSteel?.image2, selectedStainlessSteel?.image3]; let j = index"
           [src]="image"
           style="width: 500px; height: 350px;"
           [class.active]="j === currentIndex"
           class="carousel-slide"
-          alt="{{ selectedStainlessSteel.shop_name }}"
+          alt="{{ selectedStainlessSteel?.shop_name }}"
         />
       </div>
+      
+      <!-- Carousel dots to navigate images -->
       <div class="carousel-dots">
         <span
           class="dot"
           [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedStainlessSteel.image1, selectedStainlessSteel.image2, selectedStainlessSteel.image3]; let j = index"
+          *ngFor="let image of [selectedStainlessSteel?.image1, selectedStainlessSteel?.image2, selectedStainlessSteel?.image3]; let j = index"
           (click)="goToImage(j)"
         ></span>
       </div>
     </div>
+    
+    <!-- Displaying details about the selected steel shop -->
     <div class="details">
       <div *ngIf="selectedStainlessSteel">
         <h2>{{ selectedStainlessSteel.shop_name }}</h2>
@@ -49,80 +60,95 @@
         <p>Opens at: {{ selectedStainlessSteel.opening_time }}</p>
         <p>Closes at: {{ selectedStainlessSteel.closing_time }}</p>
       </div>
+      
+      <!-- Location information -->
       <div class="location">
         <i class=""></i>
-        <span>Address: {{ selectedStainlessSteel.address }}</span>
+        <span>Address: {{ selectedStainlessSteel?.address }}</span>
       </div>
+
+      <!-- Buttons for contacting or opening WhatsApp -->
       <div class="button-container">
         <button class="whatsapp-button">
-         <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+          <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
+        </button>
         <button class="contact-button">
-         <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
-     </div>
+          <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact
+        </button>
+      </div>
     </div>
   </div>
-  
+
+  <!-- Side container for additional details like address and email -->
   <div class="side-container" *ngIf="steelDetails.length > 0">
     <div class="address">
       <h4>Address</h4>
       <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
       <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+      <!-- Link for Google Maps directions -->
       <div class="direction-mode">
         <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
-          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
+        </a></p>
       </div>
     </div>
-  
+
+    <!-- Additional details like email and enquiry link -->
     <div class="additional-details">
       <h4>Email</h4>
-      <p>{{ steelDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ steelDetails[0]?.gmail }}" class="enquiry-link">
+      <p>{{ steelDetails[0].email }}</p>
+      <a href="mailto:{{ steelDetails[0].email }}" class="enquiry-link">
         <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
       </a>
     </div>
   </div>
-  
+
+  <!-- Container for details section with timing and offered services -->
   <div class="container-details" *ngIf="steelDetails.length > 0">
     <div class="Details">
       <div class="sub-container">
+        <!-- Timing information for the steel shop -->
         <div class="timing-container">
           <div class="timing">
             <h3>Timing</h3>
-            <p>Opening Time: {{ steelDetails[0]?.another_opening_time }}</p>
-            <p>Closing Time: {{ steelDetails[0]?.another_closing_time }}</p>
+            <p>Opening Time: {{ steelDetails[0].another_opening_time }}</p>
+            <p>Closing Time: {{ steelDetails[0].another_closing_time }}</p>
           </div>
         </div>
-  
-        
       </div>
-  
+
+      <!-- Quick Information about services and payment modes -->
       <h4>Quick Information</h4>
       <div class="main-container">
-      <div class="sections-container">
-        <div class="sub">
-          <div class="section">
-            <p>Offered Services:</p>
-            <ul>
-              <li *ngFor="let service of(steelDetails[0]?.offered_services)">{{ service }}</li>
-            </ul>
+        <div class="sections-container">
+          <div class="sub">
+            <!-- Services offered by the steel shop -->
+            <div class="section">
+              <p>Offered Services:</p>
+              <ul>
+                <li *ngFor="let service of (steelDetails[0]?.offered_services)">{{ service }}</li>
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-  
-      
-  
-      <div class="soide">
-        <p>Modes of Payment:</p>
-        <ul>
-          <li *ngFor="let payment of (steelDetails[0]?.mode_of_payment)">{{ payment }}</li>
-        </ul>
+
+        <!-- Payment modes accepted by the steel shop -->
+        <div class="soide">
+          <p>Modes of Payment:</p>
+          <ul>
+            <li *ngFor="let payment of (steelDetails[0]?.mode_of_payment)">{{ payment }}</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
-</div>
+
+  <!-- Loading spinner to show while data is being fetched -->
   <div *ngIf="loading" class="spinner-overlay">
-    <div class="spinner">
+    <div class="spinner"></div>
   </div>
+
+  <!-- Error dialog template for displaying errors -->
   <ng-template #errorDialog>
     <div class="modal">
       <div class="modal-content">
@@ -132,4 +158,3 @@
     </div>
   </ng-template>
 </div>
-

@@ -1,20 +1,58 @@
+<!-- 
+  Container for the cover image of the electrician section.
+  Displays the first image in the 'images' array as a cover image for the electrician section.
+-->
 <div class="electrician-cover-image">
   <img [src]="images[0]" alt="electrician-cover-image">
 </div>
+
+<!-- 
+  Reusable search component. 
+  Triggers 'onSearchServiceEntered' function in the parent component when the search input changes.
+-->
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
+<!-- 
+  Displays the search category name if 'showSearchCategory' is true.
+  The category name is fetched from the 'filterData' object.
+-->
 <div class="search-category" *ngIf="showSearchCategory">
   {{ filterData.category }}
 </div>
+
+<!-- 
+  Container for displaying the list of electricians.
+  Each item in 'electriciansList' array is displayed as a clickable item.
+-->
 <div class="electricianHome">
+  <!-- 
+    Loops through 'electriciansList' to create an item for each electrician.
+    Clicking an electrician item triggers 'loadElectricians' method with the electrician's specialization ID.
+  -->
   <div *ngFor="let electrician of electriciansList" class="electrician-item" 
-       (click)="loadElectricians(electrician.specialization_id)"> <!-- Ensure the correct property is used -->
+       (click)="loadElectricians(electrician.specialization_id)">
+       
+    <!-- 
+      Displays the electrician's icon if it exists.
+      The 'alt' attribute dynamically shows the electrician's name for accessibility.
+    -->
     <img *ngIf="electrician.icon" [src]="electrician.icon" alt="{{ electrician.name }}">
     <p>{{ electrician.name }}</p>
   </div>
 </div>
+
+<!-- 
+  Spinner overlay to indicate loading state.
+  Displays a loading spinner when 'loading' is true.
+-->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
+
+<!-- 
+  Modal template for displaying error messages.
+  Contains a close button to hide the dialog and displays the 'errorMessage' content.
+-->
 <ng-template #errorDialog>
   <div class="modal">
     <div class="modal-content">
