@@ -4,15 +4,19 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 
+import { UserType,ApiResponse } from '../carservice-interface';
+
 @Injectable({
   providedIn: 'root'
 })
 export class CarServicesService {
 
+  // API URLs
   private homeCarServicesUrl = "https://uqzff9sf66.execute-api.us-east-1.amazonaws.com/devStage/getCarServiceSpecialization";
   private listCarServicesDetailsUrl = "https://1136nssnqe.execute-api.us-east-1.amazonaws.com/devStage/getCarServiceDetails?id=3";
   private carServicesInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getCarServiceInfo?specialization_id=1";
   
+  // Headers for API requests with different API keys
   private homeHeaders = new HttpHeaders({
     'x-api-key': 'MS5cFfOVzV5PME18o4eu99FREjWgnJfN4X5cIcr1'
   });
@@ -27,9 +31,13 @@ export class CarServicesService {
 
   constructor(private http: HttpClient) { }
 
-  getCarServicesSpecialization(): Observable<any> {
-    return this.http.get<any>(this.homeCarServicesUrl, { headers: this.homeHeaders }).pipe(
-      tap((data: any) => {
+    /**
+   * Fetches car services specialization data from the API.
+   * @returns An observable of the API response containing car service specializations.
+   */
+  getCarServicesSpecialization(): Observable<ApiResponse> {
+    return this.http.get<ApiResponse>(this.homeCarServicesUrl, { headers: this.homeHeaders }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Car services specialization data:', data);
       }),
       catchError(error => {
@@ -39,10 +47,15 @@ export class CarServicesService {
     );
   }
 
-  getCarServicesDetails(carServicesId: number): Observable<any> {
+  /**
+   * Fetches details for a specific car service by its ID.
+   * @param carServicesId - The ID of the car service to fetch details for.
+   * @returns An observable of the API response containing car service details.
+   */
+  getCarServicesDetails(carServicesId: number): Observable<ApiResponse> {
     const params = new HttpParams().set('id', carServicesId.toString());
-    return this.http.get<any>(this.listCarServicesDetailsUrl, { headers: this.listHeaders, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.listCarServicesDetailsUrl, { headers: this.listHeaders, params }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Car services details:', data);
       }),
       catchError(error => {
@@ -52,12 +65,18 @@ export class CarServicesService {
     );
   }
 
-  getCarServicesInfo(specializationId: number, subSpecializationId: number): Observable<any> {
+  /**
+   * Fetches information for a car service based on specialization and sub-specialization IDs.
+   * @param specializationId - The ID of the specialization.
+   * @param subSpecializationId - The ID of the sub-specialization.
+   * @returns An observable of the API response containing car service information.
+   */
+  getCarServicesInfo(specializationId: number, subSpecializationId: number): Observable<ApiResponse> {
     const params = new HttpParams()
       .set('specialization_id', specializationId.toString())
       .set('sub_specialization_id', subSpecializationId.toString());
-    return this.http.get<any>(this.carServicesInfoUrl, { headers: this.detailsHeaders, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.carServicesInfoUrl, { headers: this.detailsHeaders, params }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Car services info:', data);
       }),
       catchError(error => {
@@ -68,16 +87,21 @@ export class CarServicesService {
   }
    
   // BehaviorSubject to hold the selected car service's data
-  private selectedCarServicesSource = new BehaviorSubject<any>(null);
+  private selectedCarServicesSource = new BehaviorSubject<UserType | undefined>(undefined);
   selectedCarServices$ = this.selectedCarServicesSource.asObservable();
 
-  // Method to update the selected car service
-  setSelectedCarServices(carServices: any): void {
+   /**
+   * Updates the selected car service in the BehaviorSubject.
+   * @param carServices - The car service to set as selected.
+   */
+  setSelectedCarServices(carServices: UserType): void {
     this.selectedCarServicesSource.next(carServices);
   }
 
-  // Method to clear the selected car service
+  /**
+   * Clears the selected car service from the BehaviorSubject.
+   */
   clearSelectedCarServices(): void {
-    this.selectedCarServicesSource.next(null);
+    this.selectedCarServicesSource.next(undefined);
   }
 }

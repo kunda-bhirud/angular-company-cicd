@@ -11,27 +11,9 @@
       </label>
     </div>
   </div>
+  
   <div class="main">
-    <div class="carousel-container">
-      <div class="carousel-images">
-        <img
-          class="carousel-slide-container"
-          *ngFor="let image of [selectedSanitary.image1,selectedSanitary.image2, selectedSanitary.image3]; let j = index"
-          [src]="image"style="width: 500px; height:350px;"
-          [class.active]="j === currentIndex"
-          class="carousel-slide"
-          alt="{{ selectedSanitary.shop_name }}"
-        />
-      </div>
-      <div class="carousel-dots">
-        <span
-          class="dot"
-          [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedSanitary.image1,selectedSanitary.image2, selectedSanitary.image3]; let j = index"
-          (click)="goToImage(j)"
-        ></span>
-      </div>
-    </div>
+    <img *ngIf="selectedSanitary?.image1" [src]="selectedSanitary?.image1" style="width: 500px; height:300px;" alt="Sanitary Image">
     
     <div class="details">
       <div *ngIf="selectedSanitary">
@@ -43,7 +25,7 @@
       </div>
         <div class="location">
             <i class="fa-solid fa-location-dot"></i>
-            <span>Address: {{ selectedSanitary.address }}</span>
+            <span>Address: {{ selectedSanitary?.address }}</span>
         </div>
       
             <div class="button-container">
@@ -71,8 +53,8 @@
     </div>
     <div class="additional-details" *ngIf="sanitaryDetails.length > 0">
       <h4>Email</h4>
-      <p>{{ sanitaryDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ sanitaryDetails[0]?.gmail }}" class="enquiry-link">
+      <p>{{ sanitaryDetails[0].gmail }}</p>
+      <a href="mailto:{{ sanitaryDetails[0].gmail }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
       </a>
     </div>
@@ -82,8 +64,8 @@
       <div class="timing-container">
         <div class="timing">
           <h3>Timing</h3>
-          <p>Opening Time: {{ sanitaryDetails[0]?.another_opening_time }}</p>
-          <p>Closing Time: {{ sanitaryDetails[0]?.another_closing_time }}</p>
+          <p>Opening Time: {{ sanitaryDetails[0].another_opening_time }}</p>
+          <p>Closing Time: {{ sanitaryDetails[0].another_closing_time }}</p>
         </div>
       </div>
     </div>

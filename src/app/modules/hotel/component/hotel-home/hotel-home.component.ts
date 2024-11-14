@@ -1,22 +1,22 @@
 import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
-import { HotelService } from '../../services/hotel.service';
+import { HotelService} from '../../services/hotel.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { CommonModule } from '@angular/common';
-import { SearchComponent } from 'src/app/Components/searchBarComponet/search.component'; // Ensure the path is correct
+import { UserType,ApiResponse } from '../../hotel-interface';
 
 @Component({
   selector: 'app-hotel-home', 
   templateUrl: './hotel-home.component.html',
-  styleUrls: ['./hotel-home.component.css'] // Fixed property name from styleUrl to styleUrls
+  styleUrls: ['./hotel-home.component.css'] 
 })
+
 export class HotelHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  hotelList: any;
-  originalHotelList: any;
+  hotelList: UserType[] = [];
+  originalHotelList: UserType[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true; 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
   constructor(
@@ -45,30 +45,32 @@ export class HotelHomeComponent implements OnInit {
   }
   
    // Method to fetch hotel data from the server
-  fetchHotelFromServer(): void {
-    this.loading = true; // Ensure the spinner is running while fetching
+   fetchHotelFromServer(): void {
+    this.loading = true;
     this.cdr.detectChanges();
     this.hotelService.getHotel().subscribe(
-      (data: any) => {
+      (data: ApiResponse) => {
         if (data.body && data.body.length > 0) {
           this.hotelList = data.body;
           this.originalHotelList = data.body;
-          console.log('Hotel data fetched:', this.hotelList); 
+          console.log('Hotel data fetched:', this.hotelList);
           localStorage.setItem('hotelsData', JSON.stringify(this.hotelList));
         } else {
           this.showErrorDialog('No data found');
         }
-        this.loading = false; // Stop the spinner after the fetch is complete
+        this.loading = false;
         this.cdr.detectChanges();
       },
-      (error: any) => {
+      (error: Error) => {
         console.error('Error fetching hotel:', error);
         this.showErrorDialog('Error fetching data');
-        this.loading = false; // Stop the spinner on error
+        this.loading = false;
         this.cdr.detectChanges();
       }
     );
   }
+  
+  
   
  // Method to filter hotels based on search criteria
   filterHotel(): void {

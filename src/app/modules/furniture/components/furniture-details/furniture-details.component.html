@@ -20,7 +20,7 @@
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
 
     <div class="main">
-      <img src="{{ selectedFurniture.image1 }}" style="width: 500px; height:300px;" alt=""> 
+      <img src="{{ selectedFurniture?.image1 }}" style="width: 500px; height:300px;" alt=""> 
       <div class="details">
         <div *ngIf="selectedFurniture">
           <h3>{{ selectedFurniture.shop_name }}</h3>
@@ -38,6 +38,7 @@
         <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
       </div>
     </div>
+    
   
     <div class="side-container" *ngIf="furnitureDetails.length > 0">
       <div class="address">
@@ -55,8 +56,8 @@
   
       <div class="additional-details">
         <h4>Email</h4>
-        <p>{{ furnitureDetails[0]?.gmail }}</p>
-        <a href="mailto:{{ furnitureDetails[0]?.gmail }}" class="enquiry-link">
+        <p>{{ furnitureDetails[0].gmail }}</p>
+        <a href="mailto:{{ furnitureDetails[0].gmail }}" class="enquiry-link">
           <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
         </a>
       </div>
@@ -68,8 +69,8 @@
           <div class="timing-container">
             <div class="timing">
               <h3>Timing</h3>
-              <p>Opening Time: {{ furnitureDetails[0]?.another_opening_time }}</p>
-              <p>Closing Time: {{ furnitureDetails[0]?.another_closing_time }}</p>
+              <p>Opening Time: {{ furnitureDetails[0].another_opening_time }}</p>
+              <p>Closing Time: {{ furnitureDetails[0].another_closing_time }}</p>
             </div>
           </div>
         </div>

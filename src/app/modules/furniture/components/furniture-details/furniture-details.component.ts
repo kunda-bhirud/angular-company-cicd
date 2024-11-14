@@ -1,65 +1,88 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { FurnitureService } from '../../services/furniture.service'; // Update service name
+import { FurnitureService } from '../../services/furniture.service'; 
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+
+import { UserType,ApiResponse } from '../../furniture-interface';
 
 @Component({
-  selector: 'app-furniture-details', // Update selector
+  selector: 'app-furniture-details',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './furniture-details.component.html', // Update template file name
+  templateUrl: './furniture-details.component.html', 
   styleUrls: ['./furniture-details.component.css']
 })
-export class FurnitureDetailsComponent implements OnInit { // Update class name
-  furnitureDetails: any[] = [];  // Initialize as an empty array
-  pagedSections: any[] = []; 
+export class FurnitureDetailsComponent implements OnInit { 
+  furnitureDetails: UserType[] = [];  
+  pagedSections:UserType | undefined; 
   bookingFormVisible: boolean = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
   dialog: any;
   loading: boolean = true;
-  selectedFurniture: any; // Update variable name
-  uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
-  successMessage: string = ''; // Message to display upon successful upload
+  selectedFurniture: UserType |undefined;
+  uploadedImages: string[] = []; 
+  successMessage: string = ''; 
 
-  constructor(private route: ActivatedRoute, private furnitureService: FurnitureService) {} // Update service name
+    /**
+   * Constructor to initialize the component with dependencies.
+   * 
+   * @param route - The ActivatedRoute service to retrieve route parameters.
+   * @param furnitureService - The service to fetch furniture details.
+   */
+  constructor(private route: ActivatedRoute, private furnitureService: FurnitureService) {} 
 
+   /**
+   * Parse the services string from the response into an array.
+   * 
+   * @param servicesString - The string containing the list of services.
+   * @returns - An array of services.
+   */
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
 
+   /**
+   * Initialize the component by fetching furniture details.
+   * Subscribes to selected furniture changes to update the view.
+   */
   ngOnInit(): void {
-    this.getFurnitureDetails(1); // Update method call
-    this.furnitureService.selectedFurniture$.subscribe((furniture) => { // Update subscription
+    this.getFurnitureDetails(1); 
+    this.furnitureService.selectedFurniture$.subscribe((furniture) => { 
       this.selectedFurniture = furniture;
     });
   }
 
+   /**  Toggles the visibility of the booking form. */
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
+    /**
+   * Fetch the furniture details from the service based on furniture ID.
+   * 
+   * @param furnitureId - The ID of the furniture to fetch details for.
+   */
   getFurnitureDetails(furnitureId: number): void {
     this.furnitureService.getFurnitureDetails(furnitureId).subscribe(
-      (response: { body: any; }) => {
+      (response: ApiResponse) => {
         if (response && response.body) {
-          this.furnitureDetails = response.body.map((item: any) => {
+          this.furnitureDetails = response.body.map((item: UserType) => {
             return {
               ...item,
-              // Convert comma-separated strings to arrays
               offered_services: Array.isArray(item.offered_services)
                 ? item.offered_services
-                : item.offered_services.replace(/"/g, '').split(',').map((s: string) => s.trim()),
-  
+                : (item.offered_services as string).replace(/"/g, '').split(',').map((s: string) => s.trim()),
+          
               mode_of_payment: Array.isArray(item.mode_of_payment)
                 ? item.mode_of_payment
-                : item.mode_of_payment.replace(/"/g, '').split(',').map((s: string) => s.trim()),
-  
+                : (item.mode_of_payment as string).replace(/"/g, '').split(',').map((s: string) => s.trim()),
+          
               gmail: item.gmail ? item.gmail.replace(/"/g, '') : ''
             };
           });
-  
+          
+
           localStorage.setItem('furnitureDetails', JSON.stringify(this.furnitureDetails));
           console.log('Furniture Details:', this.furnitureDetails[0]?.offered_services);
         } else {
@@ -67,7 +90,7 @@ export class FurnitureDetailsComponent implements OnInit { // Update class name
         }
         this.loading = false;
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching furniture services by category:', error);
         this.errorMessage = 'Error fetching furniture services by category. Please try again later.';
         this.loading = false;
@@ -76,8 +99,11 @@ export class FurnitureDetailsComponent implements OnInit { // Update class name
     );
   }
   
-  
-
+  /**
+   * Show the error dialog with the given error message.
+   * 
+   * @param errorMessage - The error message to display in the dialog.
+   */
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
@@ -88,7 +114,11 @@ export class FurnitureDetailsComponent implements OnInit { // Update class name
     this.dialog.closeAll();
   }
 
-  // This method handles the file input change event
+   /**
+   * Handles the file input change event, processes the uploaded images, and updates the uploaded images array.
+   * 
+   * @param event - The file change event triggered by the file input.
+   */
   onFileChange(event: Event): void {
     const input = event.target as HTMLInputElement;
 
@@ -107,6 +137,7 @@ export class FurnitureDetailsComponent implements OnInit { // Update class name
     }
   }
   
+  /** Input property that holds an array of image objects with URLs. */
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
@@ -114,6 +145,11 @@ export class FurnitureDetailsComponent implements OnInit { // Update class name
   ];
   
   currentIndex = 0;
+   /**
+   * Navigate to a specific image by its index.
+   * 
+   * @param index - The index of the image to navigate to.
+   */
   goToImage(index: number) {
     this.currentIndex = index;
   }

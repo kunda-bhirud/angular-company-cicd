@@ -4,6 +4,8 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 
+import { UserType,ApiResponse } from '../sanitary-interface';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -29,10 +31,13 @@ export class SanitaryService {
 
   constructor(private http: HttpClient) { }
 
-  //Fetches the sanitary specialization data from the API.
-  getSanitarySpecialization(): Observable<any> {
-    return this.http.get<any>(this.homeSanitaryUrl, { headers: this.homeHeaders }).pipe(
-      tap((data: any) => {
+    /**
+   * Fetches sanitary specialization data from the API.
+   * @returns {Observable<ApiResponse>} An observable containing the specialization data.
+   */
+  getSanitarySpecialization(): Observable<ApiResponse> {
+    return this.http.get<ApiResponse>(this.homeSanitaryUrl, { headers: this.homeHeaders }).pipe(
+      tap((data) => {
         console.log('Sanitary specialization data:', data);
       }),
       catchError(error => {
@@ -42,11 +47,15 @@ export class SanitaryService {
     );
   }
 
-  //Fetches the details of a specific sanitary ware item based on its ID.
-  getSanitaryDetails(sanitaryId: number): Observable<any> {
+ /**
+   * Fetches details of a specific sanitary ware item based on its ID.
+   * @param sanitaryId {number} - The ID of the sanitary ware item.
+   * @returns {Observable<ApiResponse>} An observable containing sanitary details.
+   */
+  getSanitaryDetails(sanitaryId: number): Observable<ApiResponse> {
     const params = new HttpParams().set('id', sanitaryId.toString());
-    return this.http.get<any>(this.listSanitaryDetailsUrl, { headers: this.listHeaders, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.listSanitaryDetailsUrl, { headers: this.listHeaders, params }).pipe(
+      tap((data) => {
         console.log('Sanitary details:', data);
       }),
       catchError(error => {
@@ -56,13 +65,18 @@ export class SanitaryService {
     );
   }
 
-  // Fetches detailed sanitary info based on specialization and sub-specialization IDs.
-  getSanitaryInfo(specializationId: number, subSpecializationId: number): Observable<any> {
+   /**
+   * Fetches detailed sanitary info based on specialization and sub-specialization IDs.
+   * @param specializationId {number} - The specialization ID.
+   * @param subSpecializationId {number} - The sub-specialization ID.
+   * @returns {Observable<ApiResponse>} An observable containing detailed sanitary info.
+   */
+  getSanitaryInfo(specializationId: number, subSpecializationId: number): Observable<ApiResponse> {
     const params = new HttpParams()
       .set('specialization_id', specializationId.toString())
       .set('sub_specialization_id', subSpecializationId.toString());
-    return this.http.get<any>(this.sanitaryInfoUrl, { headers: this.detailsHeaders, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.sanitaryInfoUrl, { headers: this.detailsHeaders, params }).pipe(
+      tap((data) => {
         console.log('Sanitary info:', data);
       }),
       catchError(error => {
@@ -73,17 +87,22 @@ export class SanitaryService {
   }
    
 
-  // BehaviorSubject to hold the selected trader's data
-  private selectedSanitarySource = new BehaviorSubject<any>(null);
+  /* BehaviorSubject to hold the selected trader's data */
+  private selectedSanitarySource = new BehaviorSubject<UserType | undefined>(undefined);
   selectedSanitary$ = this.selectedSanitarySource.asObservable();
 
-  // Method to update the selected trader
-  setSelectedSanitary(sanitary: any): void {
+/**
+   * Updates the selected trader in the BehaviorSubject.
+   * @param sanitary {UserType | undefined} - The selected sanitary object.
+   */
+  setSelectedSanitary(sanitary: UserType | undefined): void {
     this.selectedSanitarySource.next(sanitary);
   }
 
-  // Method to clear the selected trader
+  /**
+   * Clears the selected trader by setting it to undefined.
+   */
   clearSelectedSanitary(): void {
-    this.selectedSanitarySource.next(null);
+    this.selectedSanitarySource.next(undefined);
   }
 }

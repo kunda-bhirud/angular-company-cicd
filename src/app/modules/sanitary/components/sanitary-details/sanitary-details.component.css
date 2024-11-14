@@ -152,20 +152,21 @@ margin-bottom: 20px;
 
 .main-container {
   display: flex;
-  justify-content: space-between; /* Align left and right */
-  align-items: flex-start; /* Align items to the top */
-  flex-wrap: wrap; /* Handle responsiveness for smaller screens */
+  justify-content: space-between; 
+  align-items: stretch;
+  flex-wrap: wrap; 
 }
 
 .section, .soide {
-  flex: 1; /* Allow both sections to take equal width */
-  margin: 10px; /* Add some spacing around each section */
+  flex: 1; 
+  margin: 10px; 
   border: 1px solid #ccc;
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   padding: 20px;
   background-color: white;
-  min-width: 45%; /* Minimum width for responsiveness */
+  min-width: 45%; 
+  
 }
 
 .section p, .soide p {

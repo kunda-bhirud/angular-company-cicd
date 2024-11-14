@@ -3,6 +3,8 @@ import { RestaurantService } from '../../services/restaurant.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
+import { UserType,ApiResponse } from '../../restaurant-interface';
+
 @Component({
   selector: 'app-restaurant-details',
   standalone: true,
@@ -11,33 +13,53 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./restaurant-details.component.css']
 })
 export class RestaurantDetailsComponent implements OnInit {
-  restaurantDetails: any[] = [];
+  restaurantDetails: readonly UserType[] = []; // Declare as readonly to ensure immutability
   bookingFormVisible: boolean = false;
   loading: boolean = true; // Add loading variable for spinner
   errorMessage: string = ''; // Define errorMessage as a string property
-  selectedRestaurant: any;
+  selectedRestaurant: Readonly<UserType> | undefined = undefined; // Use Readonly to ensure object immutability
 
+  /**
+   * Constructor to inject services.
+   * @param {ActivatedRoute} route - The activated route for accessing route parameters.
+   * @param {RestaurantService} restaurantService - The service responsible for fetching restaurant data.
+   */
   constructor(
     private route: ActivatedRoute,
     private restaurantService: RestaurantService
   ) { }
 
-  // Helper function to parse services list from comma-separated string
-  parseServices(servicesString: string): string[] {
+   /**
+   * Helper function to parse services list from a comma-separated string.
+   * @param {string} servicesString - The comma-separated string of services.
+   * @returns {string[]} An array of individual services.
+   */
+   parseServices(servicesString: string): readonly string[] {
+    // Return a new array each time, treating it as immutable
     return servicesString ? servicesString.split(',') : [];
   }
 
-  ngOnInit(): void {
-    this.getRestaurantDetails(1);// Initial fetch for restaurant details
-    this.restaurantService.selectedRestaurant$.subscribe((restaurant) => { this.selectedRestaurant = restaurant; });
+   /**
+   * Lifecycle hook that is called on component initialization.
+   * Fetches the restaurant details and subscribes to selected restaurant data.
+   */
+   ngOnInit(): void {
+    this.getRestaurantDetails(1);
+    this.restaurantService.selectedRestaurant$.subscribe((restaurant) => {
+      this.selectedRestaurant = restaurant ? { ...restaurant } : undefined; // Clone object to prevent external mutation
+    });
   }
 
+   /**
+   * Fetches the details of a restaurant by its ID.
+   * @param {number} restaurantId - The ID of the restaurant whose details are to be fetched.
+   */
   getRestaurantDetails(restaurantId: number): void {
     this.loading = true; // Show spinner before data load
     this.restaurantService.getRestaurantDetails(restaurantId).subscribe(
-      (response: { body: any }) => {
+      (response: ApiResponse) => {
         if (response && response.body) {
-          this.restaurantDetails = response.body.map((item: any) => {
+          this.restaurantDetails = response.body.map((item) => {
             return {
               ...item,
               offered_services: Array.isArray(item.offered_services)
@@ -64,7 +86,7 @@ export class RestaurantDetailsComponent implements OnInit {
         }
         this.loading = false; // Hide spinner after data is loaded
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching restaurant details:', error); // Log error if any
         this.errorMessage = 'Error fetching restaurant details. Please try again later.'; // Set the error message
         this.loading = false; // Hide spinner on error
@@ -73,10 +95,18 @@ export class RestaurantDetailsComponent implements OnInit {
     );
   }
 
+   /**
+   * Sets the error message when an error occurs.
+   * @param {string} errorMessage - The error message to be set.
+   */
   setErrorMessage(errorMessage: string): void {
     this.errorMessage = errorMessage; // Set the error message string
   }
 
+  /**
+   * Displays an error dialog to the user.
+   * @param {string} errorMessage - The message to be displayed in the error dialog.
+   */
   showErrorDialog(errorMessage: string): void {
     // Implementation for displaying the error dialog
     console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
@@ -86,20 +116,38 @@ export class RestaurantDetailsComponent implements OnInit {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  // List of image URLs for carousel display
+   /**
+   * List of image URLs for carousel display.
+   * @type {Array<{ url: string }>}
+   */
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
 
+    /**
+   * The index of the currently displayed image in the carousel.
+   * @type {number}
+   */
   currentIndex = 0;
+
+   /**
+   * Navigate to a specific image in the carousel based on the provided index.
+   * @param {number} index - The index of the image to be displayed.
+   */
   goToImage(index: number) {
     this.currentIndex = index;
   }
+  /**
+   * Display the next image in the carousel.
+   */
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
+   /**
+   * Display the previous image in the carousel.
+   */
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }

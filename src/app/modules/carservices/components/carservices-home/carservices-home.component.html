@@ -2,12 +2,15 @@
 <div class="carservices-cover-image">
     <img [src]="images[0]" alt="carservices-cover-image">
 </div>
+
 <!-- Search Component -->
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
 <!-- Display Filtered Search Category -->
 <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
 </div>
+
 <!-- Car Services Grid Layout -->
 <div class="carservicesHome">
     <div *ngFor="let carservices of carservicesList" class="carservices-item" (click)="loadCarservices(carservices.specialization_id)">
@@ -15,10 +18,12 @@
         <p>{{ carservices.name }}</p>
     </div>
 </div>
+
 <!-- Spinner for Loading State -->
 <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
 </div>
+
 <!-- Error Dialog Modal -->
 <ng-template #errorDialog>
     <div class="modal">
