@@ -5,75 +5,77 @@ import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { UserType,ApiResponse } from '../../furniture-interface';
+
 @Component({
-  selector: 'app-furniture-list', // Updated component selector
+  selector: 'app-furniture-list', 
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './furniture-list.component.html', // Updated template URL
-  styleUrl: './furniture-list.component.css' // Updated style URL
+  templateUrl: './furniture-list.component.html', 
+  styleUrl: './furniture-list.component.css' 
 })
-export class FurnitureListComponent implements OnInit, OnDestroy { // Updated class name
-  furnitureList: any[] = []; // Updated variable name
-  displayedFurnitureList: any[] = []; // Updated variable name
-  furnitureId: any; // Updated variable name
+export class FurnitureListComponent implements OnInit, OnDestroy { 
+  furnitureList: UserType[] = []; 
+  displayedFurnitureList: UserType[] = []; 
+  furnitureId: UserType | undefined; 
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 3; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  pageSize = 10; 
+  totalPages = 3; 
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
   currentIndex = 0;
-  autoScrollInterval: any;
+  autoScrollInterval: number | undefined;
   loadedPages: Set<number> = new Set();
   specializationId: number = 1;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private furnitureService: FurnitureService, // Updated service reference
+    private furnitureService: FurnitureService,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
-    this.loading = true; // Show the spinner initially
-    const subSpecializationId = 0; // You can change this to the appropriate value as needed
-    this.loadFurnitureInfo(1, subSpecializationId); // Updated method name
+    this.loading = true; 
+    const subSpecializationId = 0; 
+    this.loadFurnitureInfo(1, subSpecializationId); 
     this.startAutoScroll();
   }
 
-  loadFurnitureInfo(specializationId: number, subSpecializationId: number): void { // Updated method name
-    const cachedFurniture = localStorage.getItem('furnitureInfo'); // Updated local storage key
+  loadFurnitureInfo(specializationId: number, subSpecializationId: number): void { 
+    const cachedFurniture = localStorage.getItem('furnitureInfo'); 
     if (cachedFurniture) {
-      // If data is available in local storage, use it and hide the spinner
-      this.furnitureList = JSON.parse(cachedFurniture); // Updated variable name
-      this.displayedFurnitureList = this.furnitureList.slice(0, this.pageSize); // Updated variable name
+    
+      this.furnitureList = JSON.parse(cachedFurniture); 
+      this.displayedFurnitureList = this.furnitureList.slice(0, this.pageSize); 
       this.loading = false; // Stop the spinner since the data is already available
       this.dataLoaded = true;
     } else {
       // If no data in local storage, fetch from the server
       this.furnitureService.getFurnitureInfo(specializationId, subSpecializationId).subscribe( // Updated service method
-        (response: any) => {
-          console.log('Furniture Information:', response); // Updated log message
-          this.furnitureList = response.body || response; // Updated variable name
-          this.displayedFurnitureList = this.furnitureList.slice(0, this.pageSize); // Updated variable name
-          localStorage.setItem('furnitureInfo', JSON.stringify(this.furnitureList)); // Updated local storage key
+        (response: ApiResponse) => {
+          console.log('Furniture Information:', response); 
+          this.furnitureList = response.body || response; 
+          this.displayedFurnitureList = this.furnitureList.slice(0, this.pageSize); 
+          localStorage.setItem('furnitureInfo', JSON.stringify(this.furnitureList)); 
           this.loading = false; // Stop the spinner after data is fetched
           this.dataLoaded = true;
         },
         (error) => {
-          console.error('Error fetching furniture information:', error); // Updated log message
-          this.errorMessage = 'Error loading furniture data'; // Updated error message
+          console.error('Error fetching furniture information:', error); 
+          this.errorMessage = 'Error loading furniture data'; 
           this.loading = false; // Stop the spinner in case of error
-          this.showErrorDialog(this.errorMessage); // Show error dialog
+          this.showErrorDialog(this.errorMessage); 
         }
       );
     }
@@ -199,7 +201,7 @@ export class FurnitureListComponent implements OnInit, OnDestroy { // Updated cl
     }
     return address;
   }
-  navigateToFurniture(furniture: any): void {
+  navigateToFurniture(furniture: UserType): void {
     this.furnitureService.setSelectedFurniture(furniture); // Set the selected trader in the service
     this.router.navigate(['/furniture-details']); // Navigate to the trader details page
    this.loading = true;

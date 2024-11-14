@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CarServicesService } from '../../services/carservices.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { UserType, ApiResponse } from '../../carservice-interface';
 
 @Component({
   selector: 'app-carservices-details',
@@ -11,11 +12,11 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./carservices-details.component.css']
 })
 export class CarServicesDetailsComponent implements OnInit {
-  carservicesDetails: any[] = [];
+  carservicesDetails: UserType[] = [];
   bookingFormVisible: boolean = false;
-  loading: boolean = true; // Spinner visibility
-  errorMessage: string = ''; // Error message display
-  selectedCarServices: any;
+  loading: boolean = true; 
+  errorMessage: string = ''; 
+  selectedCarServices: UserType | undefined;
   
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
@@ -29,8 +30,20 @@ export class CarServicesDetailsComponent implements OnInit {
     private carservicesService: CarServicesService
   ) { }
 
-  parseServices(servicesString: string): string[] {
-    return servicesString ? servicesString.split(',') : [];
+   /**
+   * Parses a comma-separated string into an array of services if it's a string.
+   * If it's already an array, it returns it as is.
+   *
+   * @param {string | string[]} services - The offered services, either as a comma-separated string or an array.
+   * @returns {string[]} - An array of services.
+   */
+  parseServices(services: string | string[]): string[] {
+    if (Array.isArray(services)) {
+      return services;  // Return as is if already an array
+    } else if (typeof services === 'string') {
+      return services.split(',').map(service => service.trim());  // Parse the string into an array
+    }
+    return [];  // Return an empty array if services is neither a string nor an array
   }
 
   ngOnInit(): void {
@@ -41,36 +54,35 @@ export class CarServicesDetailsComponent implements OnInit {
     });
   }
 
+   /**
+   * Fetches car service details based on the provided ID.
+   * 
+   * @param {number} carservicesId - The ID of the car service to fetch details for.
+   */
   getCarServicesDetails(carservicesId: number): void {
     this.loading = true; // Show spinner before data load
     this.carservicesService.getCarServicesDetails(carservicesId).subscribe(
-      (response: any) => {
+      (response: ApiResponse) => {
         if (response && response.body) {
-          // Handle the response and ensure the data is an array
-          const servicesArray = Array.isArray(response.body) ? response.body : [];
-          
-          this.carservicesDetails = servicesArray.map((item: any) => ({
+          this.carservicesDetails = response.body.map((item: UserType) => ({
             ...item,
-            offered_services: item.offered_services
-            ? item.offered_services.split(',').map((service: string) => service.trim()) // Parse offered_services like facilities
-            : [], // Default to an empty array if not present
-              
+            offered_services: this.parseServices(item.offered_services), // Ensure proper array formatting
             mode_of_payment: Array.isArray(item.mode_of_payment)
               ? item.mode_of_payment
-              : this.parseJson(item.mode_of_payment),     // Parse mode_of_payment
-              facilities: item.facilities ? item.facilities.split(',').map((f: string) => f.trim()) : [] // Parse facilities
+              : this.parseJson(item.mode_of_payment),
+            facilities: this.parseServices(item.facilities) // Ensure proper array formatting
           }));
 
           // Store the details in localStorage
           localStorage.setItem('carservicesDetails', JSON.stringify(this.carservicesDetails));
-          console.log('Car Services Details:', this.carservicesDetails[0]?.offered_services);
+          console.log('Car Services Details:', this.carservicesDetails);
         } else {
           console.error('No data found');
           this.setErrorMessage('No data available for car services.');
         }
         this.loading = false; // Hide spinner after data is loaded
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching car services details:', error); // Log error
         this.setErrorMessage('Error fetching car services details. Please try again later.');
         this.loading = false; // Hide spinner on error
@@ -79,7 +91,12 @@ export class CarServicesDetailsComponent implements OnInit {
     );
   }
 
-  // Utility function to parse JSON strings safely
+    /**
+   * Parses JSON strings into an array format safely.
+   * 
+   * @param {string} data - The JSON string to parse.
+   * @returns {any[]} - The parsed array.
+   */
   parseJson(data: string): any[] {
     try {
       return JSON.parse(data || '[]');
@@ -89,20 +106,36 @@ export class CarServicesDetailsComponent implements OnInit {
     }
   }
 
+    /**
+   * Sets the error message for display.
+   * 
+   * @param {string} errorMessage - The error message to display.
+   */
   setErrorMessage(errorMessage: string): void {
-    this.errorMessage = errorMessage; // Set the error message string
+    this.errorMessage = errorMessage; 
   }
 
+   /**
+   * Displays an error dialog with the provided error message.
+   * 
+   * @param {string} errorMessage - The error message to display in the dialog.
+   */
   showErrorDialog(errorMessage: string): void {
-    // Implementation for displaying the error dialog (can use a modal or toast)
     console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
   }
 
+    /**
+   * Toggles the visibility of the booking form.
+   */
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  // Image Carousel Logic
+  /**
+   * Navigates to the specified image in the carousel.
+   * 
+   * @param {number} index - The index of the image to navigate to.
+   */
   goToImage(index: number) {
     this.currentIndex = index;
   }

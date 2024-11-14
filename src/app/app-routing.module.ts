@@ -83,6 +83,15 @@ const routes: Routes = [
     path: 'carservices',
     loadChildren: () => import('./modules/carservices/carservices.module').then(m => m.CarservicesModule)
   },
+
+  {
+    path: 'gym',
+    loadChildren: () => import('./modules/gym/gym.module').then(m => m.GymModule)
+  },
+  {
+    path: 'chartered-accountant',
+    loadChildren: () => import('./modules/chartered-accountant/chartered-accountant.module').then(m => m.CharteredAccountantModule)
+  },
   {
     path: 'courierService',
     loadChildren: () => import('./modules/courier-service/courier-service.module').then(m => m.CourierServiceModule)

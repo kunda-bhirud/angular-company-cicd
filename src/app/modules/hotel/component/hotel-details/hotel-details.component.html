@@ -1,131 +1,114 @@
 <div class="container">
+  <div class="image-container">
+    <img src="https://wallpapercave.com/wp/wp3598832.jpg" alt="Image 1">
+    <img src="https://muffingroup.com/blog/wp-content/uploads/2020/10/hotel.jpg" alt="Image 2">
+    <img src="https://images.alphacoders.com/498/498263.jpg" alt="Image 3">
+    <img src="https://wallpapercave.com/wp/wp3598837.jpg" alt="Image 4">
+    <div class="more-photo-upload">
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
+      <label for="morePhotoUpload" class="upload-label">
+        <i class="fas fa-upload"></i> Upload More Photos 
+      </label>
+    </div>
+  </div>
 
-    <div class="image-container">
-      <img src="https://wallpapercave.com/wp/wp3598832.jpg" alt="Image 1">
-      <img src="https://muffingroup.com/blog/wp-content/uploads/2020/10/hotel.jpg" alt="Image 2">
-      <img src="https://images.alphacoders.com/498/498263.jpg" alt="Image 3">
-      <img src="https://wallpapercave.com/wp/wp3598837.jpg" alt="Image 4">
-      <div class="more-photo-upload">
-        <input type="file" id="morePhotoUpload" accept="image/*" multiple>
-        <label for="morePhotoUpload" class="upload-label">
-          <i class="fas fa-upload"></i> Upload More Photos 
-        </label>
+  <div class="main">
+    <img *ngIf="selectedHotel?.image1" [src]="selectedHotel?.image1" style="width: 500px; height:300px;" alt="Hotel Image">
+    
+    <div class="details">
+      <div *ngIf="selectedHotel">
+        <h2>{{ selectedHotel.hotel_name }}</h2>
+        <p>Experience: {{ selectedHotel.experience }}</p>
+        <p>Opens at: {{ selectedHotel.opening_time }}</p>
+        <p>Closes at: {{ selectedHotel.closing_time }}</p>
+      </div>
+      <div class="location" *ngIf="selectedHotel?.address">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Address: {{ selectedHotel?.address }}</span>
+      </div>
+      
+      
+      <div class="button-container">
+        <button class="whatsapp-button">
+          <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
+        </button>
+        <button class="contact-button">
+          <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact
+        </button>
       </div>
     </div>
+  </div>
   
-    <div class="main">
-      <div class="carousel-container">
-        <div class="carousel-images">
-          <img
-            class="carousel-slide-container"
-            *ngFor="let image of [selectedHotel.image1,selectedHotel.image2, selectedHotel.image3]; let j = index"
-            [src]="image"style="width: 500px; height:350px;"
-            [class.active]="j === currentIndex"
-            class="carousel-slide"
-            alt="{{ selectedHotel.shop_name }}"
-          />
-        </div>
-        <div class="carousel-dots">
-          <span
-            class="dot"
-            [class.active]="j === currentIndex"
-            *ngFor="let image of [selectedHotel.image1,selectedHotel.image2, selectedHotel.image3]; let j = index"
-            (click)="goToImage(j)"
-          ></span>
+  <div *ngIf="loading" class="spinner-container">
+    <div class="spinner"></div>
+  </div>
+  
+  <div class="side-container" *ngIf="hotelDetails.length > 0"> 
+    <div class="address">
+      <h4>Address</h4>
+      <p>Prakash Joshi's Hotel</p> 
+      <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
+      <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
+      <div class="direction-mode">
+        <p>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="additional-details">
+      <h4>Email</h4>
+      <p>{{ hotelDetails[0].email }}</p>
+      <a href="mailto:{{ hotelDetails[0].gmail }}" class="enquiry-link">
+        <i class="fas fa-envelope"></i> Send Enquiry by Email
+      </a>
+    </div>
+  </div>
+    
+  <div class="container-details">
+    <div class="sub-container">
+      <div class="timing-container">
+        <div class="timing">
+          <h3>Hotel Level</h3>
+          <p>{{ hotelDetails[0].hotel_level }}</p>
         </div>
       </div>
-      <!-- <img src="http://wallpapercave.com/wp/wp1846099.jpg" style="width: 400px; height:300px; " alt=""> -->
-
-      <div class="details">
-        <div *ngIf="selectedHotel">
-          <h2>{{ selectedHotel.hotel_name }}</h2>
-          <p>Experience: {{ selectedHotel.experience }}</p>
-          <p>Opens at: {{ selectedHotel.opening_time }}</p>
-          <p>Closes at: {{ selectedHotel.closing_time }}</p>
-         
-        </div>
-          <div class="location">
-              <i class="fa-solid fa-location-dot"></i>
-              <span>Address: {{ selectedHotel.address }}</span>
-          </div>
-        
-              <div class="button-container">
-                 <button class="whatsapp-button">
-                  <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-                 <button class="contact-button">
-                  <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
-              </div>
-  
-    </div>
     </div>
     
-    <div *ngIf="loading" class="spinner-container">
-      <div class="spinner"></div>
-    </div>
-  
-    <div class="side-container" *ngIf="hotelDetails.length > 0"> 
-      <div class="address">
-        <h4>Address</h4>
-        <p>Prakash Joshi's Hotel</p> 
-        <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
-        <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
-        <div class="direction-mode">
-          <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
-            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
-        </div>
-      </div>
-  
-      <div class="additional-details" *ngIf="hotelDetails.length > 0">
-        <h4>Email</h4>
-        <p>{{ hotelDetails[0]?.email }}</p>
-        <a href="mailto:{{ hotelDetails[0]?.gmail }}" class="enquiry-link">
-          <i class="fas fa-envelope"></i> Send Enquiry by Email
-        </a>
-      </div>
-    </div>
-      
-      <div class="container-details" *ngIf="hotelDetails.length > 0">
-        <div class="sub-container">
-          <div class="timing-container">
-            <div class="timing">
-              <h3>Hotel Level</h3>
-              <p>{{ hotelDetails[0]?.hotel_level }}</p>
-            </div>
-          </div>
-        </div>
-      
-        <h4>Quick Information</h4>
-        <div class="sections-container">
-          <div class="sub">
-            <div class="section">
-              <p>Offered Courses:</p>
-              <ul>
-                <li *ngFor="let service of parseServices(hotelDetails[0]?.offered_services)">
-                  {{ service }}
-                </li>
-              </ul>
-            </div>
-      
-            <div class="section">
-              <p>Facilities:</p>
-              <ul>
-                <li *ngFor="let facility of parseServices(hotelDetails[0]?.facilities)">
-                  {{ facility }}
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      
-        <div class="soide">
-          <p>Website:</p>
+    <h4>Quick Information</h4>
+    <div class="sections-container">
+      <div class="sub">
+        <div class="section">
+          <p>Offered Courses:</p>
           <ul>
-            <li>
-              <a href="{{ hotelDetails[0]?.hotel_website }}" target="_blank">
-                {{ hotelDetails[0]?.hotel_website }}
-              </a>
+            <li *ngFor="let service of parseServices(hotelDetails[0].offered_services)">
+              {{ service }}
             </li>
           </ul>
         </div>
-    
-      
+
+        <div class="section">
+          <p>Facilities:</p>
+          <ul>
+            <li *ngFor="let facility of parseServices(hotelDetails[0].facilities)">
+              {{ facility }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="soide">
+      <p>Website:</p>
+      <ul>
+        <li>
+          <a href="{{ hotelDetails[0].hotel_website }}" target="_blank">
+            {{ hotelDetails[0].hotel_website }}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

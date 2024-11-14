@@ -9,14 +9,18 @@ import { HotelService } from './services/hotel.service';
 
 @NgModule({
   declarations: [
-    HotelHomeComponent
+    HotelHomeComponent,
+    HotelListComponent
   ],
   imports: [
     CommonModule,
     HotelRoutingModule,
     SharedModule,
-    HotelListComponent,
+   
     HotelDetailsComponent,
+  ],
+  exports: [
+    HotelListComponent, // Optionally export it if you want to use it outside the module
   ],
   providers: [HotelService],
 })

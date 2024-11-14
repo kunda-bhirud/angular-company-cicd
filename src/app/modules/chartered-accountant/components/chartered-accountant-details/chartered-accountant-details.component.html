@@ -1,0 +1,133 @@
+<div class="container">
+
+    <div class="image-container">
+      <img src="https://www.strideedutech.com/wp-content/uploads/2023/07/iStock-1286326382.jpg" alt="Image 1">
+      <img src="https://wallpapercave.com/wp/wp7041938.jpg" alt="Image 2">
+      <img src="https://wallpapercave.com/wp/wp7042123.jpg" alt="Image 3">
+      <img src="https://regent.ac.za/wp-content/uploads/2020/06/Chartered_Accounting-1024x691.jpg" alt="Image 4">
+      <div class="more-photo-upload">
+        <input type="file" id="morePhotoUpload" accept="image/*" multiple>
+        <label for="morePhotoUpload" class="upload-label">
+          <i class="fas fa-upload"></i> Upload More Photos 
+        </label>
+      </div>
+    </div>
+  
+    <div class="main">
+      <div class="carousel-container">
+        <div class="carousel-images">
+          <img
+            class="carousel-slide-container"
+            *ngFor="let image of [selectedCharteredAccountant.image1, selectedCharteredAccountant.image2, selectedCharteredAccountant.image3]; let j = index"
+            [src]="image" style="width: 500px; height:350px;"
+            [class.active]="j === currentIndex"
+            class="carousel-slide"
+            alt="{{ selectedCharteredAccountant.name }}"
+          />
+        </div>
+        <div class="carousel-dots">
+          <span
+            class="dot"
+            [class.active]="j === currentIndex"
+            *ngFor="let image of [selectedCharteredAccountant.image1, selectedCharteredAccountant.image2, selectedCharteredAccountant.image3]; let j = index"
+            (click)="goToImage(j)"
+          ></span>
+        </div>
+      </div>
+  
+      <div class="details">
+        <div *ngIf="selectedCharteredAccountant">
+          <h2>{{ selectedCharteredAccountant.name }}</h2>
+          <p>Experience: {{ selectedCharteredAccountant.experience }}</p>
+          <p>Opens at: {{ selectedCharteredAccountant.opening_time }}</p>
+          <p>Closes at: {{ selectedCharteredAccountant.closing_time }}</p>
+        </div>
+        <div class="location">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>Address: {{ selectedCharteredAccountant.address }}</span>
+        </div>
+        <div class="button-container">
+          <button class="whatsapp-button">
+            <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
+          </button>
+          <button class="contact-button">
+            <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <div *ngIf="loading" class="spinner-container">
+      <div class="spinner"></div>
+    </div>
+  
+    <div class="side-container" *ngIf="charteredAccountantDetails.length > 0">
+      <div class="address">
+        <h4>Address</h4>
+        <p>Prakash Joshi's Chartered Accountant Office</p>
+        <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
+        <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
+        <div class="direction-mode">
+          <p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+              <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
+            </a>
+          </p>
+        </div>
+      </div>
+  
+      <div class="additional-details">
+        <h4>Email</h4>
+        <p>{{ charteredAccountantDetails[0]?.email }}</p>
+        <a href="mailto:{{ charteredAccountantDetails[0]?.gmail }}" class="enquiry-link">
+          <i class="fas fa-envelope"></i> Send Enquiry by Email
+        </a>
+      </div>
+    </div>
+  
+    <div class="container-details" *ngIf="charteredAccountantDetails.length > 0">
+      <div class="sub-container">
+        <div class="timing-container">
+          <div class="timing">
+            <h3>Service Level</h3>
+            <p>{{ charteredAccountantDetails[0]?.service_level }}</p>
+          </div>
+        </div>
+      </div>
+  
+      <h4>Quick Information</h4>
+      <div class="sections-container">
+        <div class="sub">
+          <div class="section">
+            <p>Offered Services:</p>
+            <ul>
+              <li *ngFor="let service of parseServices(charteredAccountantDetails[0]?.offered_services)">
+                {{ service }}
+              </li>
+            </ul>
+          </div>
+  
+          <div class="section">
+            <p>Facilities:</p>
+            <ul>
+              <li *ngFor="let facility of parseServices(charteredAccountantDetails[0]?.facilities)">
+                {{ facility }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+  
+      <div class="soide">
+        <p>Website:</p>
+        <ul>
+          <li>
+          <a *ngIf="charteredAccountantDetails[0]?.school_website" href="{{ charteredAccountantDetails[0]?.school_website }}" target="_blank">
+              {{ charteredAccountantDetails[0]?.website }}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  

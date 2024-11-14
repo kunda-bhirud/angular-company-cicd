@@ -2,12 +2,15 @@
 <div class="sanitary-cover-image">
     <img [src]="images[0]" alt="sanitary-cover-image">
 </div>
+
 <!-- Search Component -->
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
 <!-- Display Filtered Search Category -->
 <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
 </div>
+
 <!-- Sanitary Grid Layout -->
 <div class="sanitaryHome">
     <div *ngFor="let sanitary of sanitaryList" class="sanitary-item" (click)="loadSanitary(sanitary.specialization_id)">
@@ -15,10 +18,12 @@
         <p>{{ sanitary.name }}</p>
     </div>
 </div>
+
 <!-- Spinner for Loading State -->
 <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
 </div>
+
 <!-- Error Dialog Modal -->
 <ng-template #errorDialog>
     <div class="modal">

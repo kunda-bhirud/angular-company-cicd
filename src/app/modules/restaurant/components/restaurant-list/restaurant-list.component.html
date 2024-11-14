@@ -10,7 +10,7 @@
             [src]="image"
             [class.active]="j === currentIndex"
             class="carousel-slide"
-            alt="{{ restaurant.shop_name }}"
+            alt="{{ restaurant.restaurant_name }}"
           />
         </div>
         <div class="carousel-dots">
@@ -41,10 +41,12 @@
             <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
             <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ restaurant.closing_time }}</span>
           </p>
-          <p *ngIf="isWeekday(restaurant.closing_day)" class="closing-day">
+
+          <p *ngIf="restaurant.closing_day" class="closing-day">
             <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
             Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ restaurant.closing_day }}</span>
-          </p>
+        </p>
+        
 
         
         <!-- <div class="restaurant-specialities"> -->
@@ -68,7 +70,7 @@
         </div>
 
         
-        <button class="whatsapp-button" (click)="openWhatsAppChat(restaurant.whatsapp_number)">
+        <button class="whatsapp-button" (click)="openWhatsAppChat(restaurant.whatsapp_number || '')">
           <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
         </button>
         <button class="contact-button" (click)="makePhoneCall(restaurant.contact_number1)">

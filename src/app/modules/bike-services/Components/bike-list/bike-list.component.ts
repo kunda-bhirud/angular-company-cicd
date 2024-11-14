@@ -1,10 +1,17 @@
 import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { BikeService } from '../../Services/bike.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { BikeService } from '../../Services/bike.service';
+import { IBikeUser, IApiResponse } from '../../bike-interfaces';
+
+
+/**
+ * Component representing the Bike Home page.
+ * @class BikeHomeComponent
+ */
 @Component({
   selector: 'app-bike-list',
   standalone: true,
@@ -12,17 +19,18 @@ import { CommonModule } from '@angular/common';
   templateUrl: './bike-list.component.html',
   styleUrls: ['./bike-list.component.css']
 })
+
 export class BikeListComponent implements OnInit, OnDestroy {
-  paintList: any[] = []; // Rename doctorsList to electricalList
-  displayedPaintList: any[] = []; // Rename displayedDoctorsList to displayedElectricalList
-  paintId: any; // Update doctorId to specializationId
+  bikeList: IBikeUser[] = [];
+  displayedBikeList: IBikeUser[] = []; 
+  bikeId: string | null = null; 
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 2; // Total number of pages based on data length
+  pageSize = 10; 
+  totalPages = 2; 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
@@ -31,9 +39,16 @@ export class BikeListComponent implements OnInit, OnDestroy {
     { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image3_1.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoSwipeInterval: number | undefined;
   loadedPages: Set<number> = new Set();
  
+    /**
+   * Initializes a new instance of the BikeHomeComponent.
+   * @param bikeService Service to fetch bike data.
+   * @param router Angular router for navigation.
+   * @param cdr Change detector reference for manual change detection.
+   * @param dialog Material dialog service for modal dialogs.
+   */
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -41,48 +56,43 @@ export class BikeListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
+
+    /**
+   * Angular lifecycle hook that is called after data-bound properties are initialized.
+   * It triggers the bike data retrieval.
+   */
   ngOnInit(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.paintId = params.get('specialization_id');
+      this.bikeId = params.get('specialization_id');
       this.currentPage = 1;
-      this.paintList= [];
+      this.bikeList= [];
       this.loadedPages.clear();
-      if (this.paintId) {
-        this.getPaintCategory(parseInt(this.paintId));
+      if (this.bikeId) {
+        this.getBikeCategory(parseInt(this.bikeId));
       } 
     });
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
-
-   
-  }
+   }
 
   
   
-  getPaintCategory(categoryId: number): void {
+  getBikeCategory(categoryId: number): void {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
-    const cachedData = localStorage.getItem('paintList');
+    const cachedData = localStorage.getItem('bikeList');
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
       console.log('Using cached data:', cachedData);
-      this.paintList = JSON.parse(cachedData);
+      this.bikeList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
       this.loadPage(1);
     } else {
-      this.bikeService.getPaintBySpecialization(categoryId).subscribe(
-        (data: any) => {
-          this.displayedPaintList = data.paint;
-          
-          console.log('paint Data:', this.displayedPaintList); // Check if data is correct
-          // Log the response to see what is being returned
-
-          console.log('Fetched data from API:', data);
-
+      this.bikeService.getBikeBySpecialization(categoryId).subscribe(
+        (data: IApiResponse) => {
           if (data && data.body && data.body.length > 0) {
-            this.paintList = data.body;
-            localStorage.setItem('paintList', JSON.stringify(this.paintList));
+            this.bikeList = data.body;
             localStorage.setItem('categoryId', categoryId.toString());
             this.loading = false;
             this.dataLoaded = true;
@@ -94,21 +104,16 @@ export class BikeListComponent implements OnInit, OnDestroy {
             this.showErrorDialog(this.errorMessage);
           }
         },
-         
-        
-        (error: any) => {
-          console.error('Error fetching electrical services by category:', error);
-          this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
+        (error: IApiResponse) => {
+          console.error('Error fetching bike services by category:', error);
+          this.errorMessage = 'Error fetching bike services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);
         }
       );
     }
-
   }
-  
- 
-  
+        
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
@@ -134,13 +139,13 @@ export class BikeListComponent implements OnInit, OnDestroy {
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
-      const endIndex = Math.min(page * this.pageSize, this.paintList.length);
-      const pageData = this.paintList.slice(startIndex, endIndex);
+      const endIndex = Math.min(page * this.pageSize, this.bikeList.length);
+      const pageData = this.bikeList.slice(startIndex, endIndex);
       
       if (page === 1) {
-        this.displayedPaintList = pageData;
+        this.displayedBikeList = pageData;
       } else {
-        this.displayedPaintList = [...this.displayedPaintList, ...pageData];
+        this.displayedBikeList = [...this.displayedBikeList, ...pageData];
       }
   
       this.loadedPages.add(page);
@@ -203,9 +208,10 @@ export class BikeListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   
-  navigateToPaintDetails(paint: any): void {
-    this.bikeService.setSelectedPaint(paint);
-    this.router.navigate(['/bike-details']);
+  navigateToBikeDetails(bike: IBikeUser): void {
+
+    this.bikeService.setSelectedBike(bike);
+   this.router.navigate(['/bike-details']);
     this.loading = true;
   }
  

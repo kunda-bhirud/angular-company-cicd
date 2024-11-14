@@ -1,29 +1,38 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { BehaviorSubject, Observable, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, throwError, of } from 'rxjs'; // Ensure 'of' is imported
 import { catchError, tap } from 'rxjs/operators';
+import { UserType, ApiResponse } from '../hotel-interface';
 
 @Injectable({
   providedIn: 'root'
 })
 export class HotelService {
-  selectedhotel$: any;
-  getHotelBySpecialization(specializationId: number) {
+  updateSelectedHotel(hotelDetails: UserType[]) {
     throw new Error('Method not implemented.');
   }
+  selectedhotel$!: ApiResponse;
 
   private hotelUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelSpecialization";
-  private hotelDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelDetails";
   private hotelApiUrl = 'https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelInfo';
   private headers = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm'
   });
 
-  constructor(private http: HttpClient) { }
+  private hotelDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelDetails";
+  private hotelDetailskey = new HttpHeaders({
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+  });
 
-  getHotel(): Observable<any> {
-    return this.http.get<any>(this.hotelUrl, { headers: this.headers }).pipe(
-      tap((data: any) => {
+  private hotelCache: { [key: string]: ApiResponse } = {}; 
+  private selectedHotelSource = new BehaviorSubject<UserType | null>(null);
+  selectedHotel$ = this.selectedHotelSource.asObservable();
+
+  constructor(private http: HttpClient) {}
+
+  getHotel(): Observable<ApiResponse> {
+    return this.http.get<ApiResponse>(this.hotelUrl, { headers: this.headers }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Hotel specialization data:', data);
       }),
       catchError(error => {
@@ -35,8 +44,8 @@ export class HotelService {
 
   getHotelInfo(specializationId: number): Observable<any> {
     const params = new HttpParams().set('specialization_id', specializationId.toString());
-    return this.http.get<any>(this.hotelApiUrl, { headers: this.headers, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.hotelApiUrl, { headers: this.headers, params }).pipe(
+      tap((data: ApiResponse) => {
         console.log('Hotel info:', data);
       }),
       catchError(error => {
@@ -46,11 +55,15 @@ export class HotelService {
     );
   }
 
-  getHotelDetails(hotelId: number): Observable<any> {
-    const params = new HttpParams().set('id', hotelId.toString());
-    return this.http.get<any>(this.hotelDetailsUrl, { headers: this.headers, params }).pipe(
-      tap((data: any) => {
-        console.log('Hotel details:', data);
+  getHotelDetails(hotelDetailsId: number): Observable<ApiResponse> {
+    if (this.hotelCache[hotelDetailsId]) {
+      return of(this.hotelCache[hotelDetailsId]);
+    }
+  
+    const url = `${this.hotelDetailsUrl}?id=${hotelDetailsId}`; // Corrected this line
+    return this.http.get<ApiResponse>(url, { headers: this.hotelDetailskey }).pipe(
+      tap(data => {
+        this.hotelCache[hotelDetailsId] = data;
       }),
       catchError(error => {
         console.error('Error fetching hotel details:', error);
@@ -58,18 +71,13 @@ export class HotelService {
       })
     );
   }
-  // BehaviorSubject to hold the selected hotel's data
-private selectedHotelSource = new BehaviorSubject<any>(null);
-selectedHotel$ = this.selectedHotelSource.asObservable();
+  
 
-// Method to update the selected hotel
-setSelectedHotel(hotel: any): void {
+  setSelectedHotel(hotel: UserType): void {
     this.selectedHotelSource.next(hotel);
-}
+  }
 
-// Method to clear the selected hotel
-clearSelectedHotel(): void {
+  clearSelectedHotel(): void {
     this.selectedHotelSource.next(null);
-}
-
+  }
 }

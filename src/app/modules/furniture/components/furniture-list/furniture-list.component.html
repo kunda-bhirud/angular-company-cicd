@@ -33,6 +33,14 @@
             <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
             <span class="furniture-experience">Experience: &nbsp;{{ furniture.experience }}&nbsp;</span>
           </p>
+          <p class="education-details">
+            <img src="../../../../assets/latitude.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+            <span class="furniture-experience">latitude: &nbsp;{{ furniture.latitude }}&nbsp;</span>
+          </p>
+          <p class="education-details">
+            <img src="../../../../assets/longitude.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+            <span class="furniture-experience">longitude: &nbsp;{{ furniture.longitude }}&nbsp;</span>
+          </p>
 
           <p class="timing-details">
             <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
@@ -54,10 +62,11 @@
           </address>
         </div>
 
-        <button class="whatsapp-button" (click)="openWhatsAppChat(furniture.whatsapp_number)">
+        <button class="whatsapp-button" (click)="openWhatsAppChat(furniture.whatsapp_number?.toString() || '')">
           <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
-        </button>
-        <button class="contact-button" (click)="makePhoneCall(furniture.contact_number1)">
+      </button>
+      
+        <button class="contact-button" (click)="makePhoneCall(furniture.contact_number1.toString())">
           <i class="fa-solid fa-phone"></i>&nbsp; Contact
         </button>
         <button mat-raised-button class="location-button" (click)="onGetDirection(furniture.address)">
