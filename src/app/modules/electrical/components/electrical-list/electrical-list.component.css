@@ -1,9 +1,11 @@
+/* Utility class for clearfix hack */
 .clearfix::after {
   content: "";
   display: table;
   clear: both;
 }
 
+/* Styling for the electricalHome container */
 .electricalHome {
   width: 98%;
   min-height: auto;
@@ -12,18 +14,22 @@
   padding: 0 1rem;
 }
 
+
+/* Layout for rows in electricalHome */
 .row {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem; 
 }
 
+/* Column styling for each electrical item */
 .col-md-6 {
   flex-basis: calc(50% - 0.5rem);
   margin: 0; 
   padding: 0;
 }
 
+/* Main styling for individual electrical items */
 .electrical-item {
   width: 99%;
   height: auto; /* Changed to auto for better responsiveness */
@@ -39,73 +45,87 @@
   margin: 0.3rem 1rem; 
 }
 
+/* Electrical details container styling */
 .electrical-details {
   flex: 1;
   padding: 16px 5px;
   animation: fadeIn 0.5s ease;
 }
 
+/* Styling for shop name */
 .electrical-details h4 {
   font-size: 2rem; /* Adjusted for better responsiveness */
   color: #001;
   margin-bottom: 18px; 
 }
 
+/* Additional styling for name and other details */
 .electrical-name {
   font-size: 1.5rem; /* Adjusted for better responsiveness */
   font-weight: 500;
   margin-top: -12px;
 }
 
+/* Styling for addresses and education details */
 .electrical-details address,
 .Education-details {
   font-size: 1.25rem; /* Adjusted for better responsiveness */
   color: #001;
 }
 
+/* Styling for timing details */
 .timing {
   font-size: 1.25rem; /* Adjusted for better responsiveness */
   color: #001;
 }
 
+/* Paragraph styling within electrical details */
 .electrical-details p {
   line-height: 1.5;
 }
 
+/* Styling for icon images */
 .electrical-details .icon-image {
   width: 25px;
   height: 25px;
   margin: 2px 5px 2px 0; 
 }
 
+/* Qualification and timing container */
 .qualification-timing {
   margin-top: 1.5rem; /* Decreased margin */
   gap: 5px; /* Decreased gap */
 }
 
+/* Styling for education, timing, and closing day details */
 .Education-details,
 .timing-details,
 .closing-day {
   margin-bottom: 0.5rem; /* Decreased margin */
 }
 
+/* Additional paragraph styling for electrical details */
 .electrical-details p {
   line-height: 1.2; /* Adjust line height to reduce space between lines */
 }
 
+/* Styling for address details */
 .address-details {
   margin-top: 1.2rem;
 }
 
+/* Styling for closing day information */
 .closing-day {
   color: #001;
   font-size: 1.25rem; /* Adjusted for better responsiveness */
 }
 
+/* Hover effect for closing day */
 .closing-day:hover {
   color: greenyellow;
 }
 
+/* Styling for action buttons */
 .contact-button,
 .location-button,
 .whatsapp-button {
@@ -120,49 +140,59 @@
   width: 22%;
 }
 
+/* Styling for contact button */
 .contact-button {
   background-color: #2f70d0;
   margin-left: 10px;
   
 }
 
+/* Hover effect for contact button */
 .contact-button:hover {
   background-color: darkblue;
   transform: translateY(-3px);
 }
 
+/* Styling for location button */
 .location-button {
   background-color: #164fb0;
   margin-left: 10px;
   width: 30%;
 }
 
+/* Hover effect for location button */
 .location-button:hover {
   background-color: darkblue;
   transform: translateY(-3px);
 }
 
+/* Styling for WhatsApp button */
 .whatsapp-button {
   background-color: #1ea21e;
   width: 25%;
 }
 
+/* Hover effect for WhatsApp button */
 .whatsapp-button:hover {
   background-color: darkgreen;
   transform: translateY(-3px);
 }
 
+/* Styling for the WhatsApp number container */
 .whatsapp-number {
   display: flex;
   align-items: center;
   margin-bottom: 10px;
 }
 
+/* Styling for the WhatsApp icon */
 .whatsapp-number img.icon {
   width: 25px;
   height: 25px;
   margin-right: 10px;
 }
+
+/* Keyframes for shake animation */
 
 @keyframes shake {
   0% {
@@ -186,6 +216,7 @@
   }
 }
 
+/* Styling for the spinner overlay */
 .spinner-overlay {
   position: fixed;
   top: 0;
@@ -199,6 +230,7 @@
   z-index: 9999;
 }
 
+/* Styling for the spinner */
 .spinner {
   border: 4px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
@@ -208,6 +240,7 @@
   animation: spin 1s linear infinite;
 }
 
+/* Keyframes for spin animation */
 @keyframes spin {
   0% {
     transform: rotate(0deg);
@@ -218,6 +251,7 @@
   }
 }
 
+/* Styling for error popup message */
 .error-popup {
   position: fixed;
   top: 20px;
@@ -231,6 +265,7 @@
   z-index: 10000;
 }
 
+/* Styling for button inside the error popup */
 .error-popup button {
   background: #f5c6cb;
   color: #721c24;
@@ -241,6 +276,7 @@
   border-radius: 4px;
 }
 
+/* Styling for the carousel container */
 .carousel-container {
   position: relative;
   width: 35%;

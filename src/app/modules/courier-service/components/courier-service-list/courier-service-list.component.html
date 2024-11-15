@@ -1,12 +1,34 @@
-<!-- Container for displaying the list of courier services -->
+<!--
+ * @section Courier Services List Container
+ * Displays a list of courier services in a grid format. Only rendered if `displayedCarservicesList` is defined and has items.
+-->
 <div class="courierservicesHome" *ngIf="displayedCarservicesList && displayedCarservicesList.length"></div>
-<!-- Row to display individual courier service items -->
+
+<!--
+ * @section Courier Services Items Row
+ * Wraps each courier service item in a responsive row layout.
+-->
 <div class="row">
-  <!-- Loop through each courier service in the list and create a card for it -->
+  <!--
+   * @directive *ngFor Iterates over each item in `courierservicesList`, rendering a card layout for each.
+   * @param {Object} courierservice - An individual courier service item.
+  -->
   <div class="col-md-6" *ngFor="let courierservice of courierservicesList">
-    <!-- Individual courier service item with click event for navigation -->
+    
+    <!--
+     * @section Courier Service Item Card
+     * Displays a single courier service with a click event to navigate to the details page.
+     * @event click Triggers the `navigateToCarservicesDetails` function, passing the selected service item.
+    -->
     <div class="courierservices-item" (click)="navigateToCarservicesDetails(courierservice)">
-       <!-- Carousel container for displaying images of the courier service -->
+      
+      <!--
+       * @section Image Carousel
+       * Shows up to three images of the courier service in a carousel format.
+       * @directive *ngFor Iterates over three images in the courierservice object.
+       * @property {number} j Index of the current image.
+       * @class active Adds `active` class to highlight the currently displayed image.
+      -->
       <div class="carousel-container">
         <div class="carousel-images">
           <img
@@ -19,9 +41,12 @@
           />
         </div>
 
-         <!-- Carousel navigation dots -->
+        <!--
+         * @section Carousel Dots
+         * Generates navigation dots to indicate the active image in the carousel.
+         * @event click Triggers the `goToImage` function to set the active image.
+        -->
         <div class="carousel-dots">
-         <!-- Generate dots for each image, allowing navigation when clicked -->
           <span
             class="dot"
             [class.active]="j === currentIndex"
@@ -31,24 +56,32 @@
         </div>
       </div>
 
-         <!-- Courier service details section -->
+      <!--
+       * @section Courier Service Details
+       * Displays the courier service details, including shop name, establishment year, timings, closed day, and address.
+      -->
       <div class="courierservices-details">
+        
+        <!--
+         * @subsection Shop Name
+         * Displays the name of the courier service.
+        -->
         <div class="courierservices-name">
           <h3>{{ courierservice.shop_name }}</h3>
         </div>
       
-        <!-- Qualification and timing information for the courier service -->
+        <!--
+         * @subsection Qualification and Timings
+         * Shows information such as the establishment year and opening/closing times.
+        -->
         <div class="qualification-timing">
+          <!-- Year of Establishment -->
           <p class="education-details">
             <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
             <span class="carservice-experience">Established in: &nbsp;{{ courierservice.year_of_establishment }}&nbsp;</span>
           </p>
-          <!-- <p class="education-details">
-            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-            <span class="carservices-experience">Experience: &nbsp;{{ carservice.experience }}&nbsp;</span>
-          </p> -->
-
-          <!-- Opening and closing time information -->
+          
+          <!-- Operating Hours -->
           <p class="timing-details">
             <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
             <span class="timing">Opens At:&nbsp;</span>
@@ -57,14 +90,17 @@
             <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ courierservice.closing_time }}</span>
           </p>
 
-           <!-- Closed day information, displayed only if it's a weekday -->
+          <!-- Closed Day -->
           <p *ngIf="isWeekday(courierservice.closing_day)" class="closing-day">
             <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
             Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ courierservice.closing_day }}</span>
           </p>&nbsp;
         </div>
 
-        <!-- Address details for the courier service -->
+        <!--
+         * @subsection Address Details
+         * Displays the truncated address of the courier service.
+        -->
         <div class="address-details">
           <address>
             <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;
@@ -72,7 +108,11 @@
           </address>
         </div>
   
-         <!-- Action buttons for contacting and getting directions -->
+        <!--
+         * @section Action Buttons
+         * Provides buttons to contact the service through WhatsApp, phone, and get directions.
+         * @event click Triggers respective functions to handle WhatsApp chat, phone call, and navigation.
+        -->
         <button class="whatsapp-button" (click)="openWhatsAppChat(courierservice.whatsapp_number)">
           <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
         </button>
@@ -87,12 +127,21 @@
   </div>
 </div>
 
-<!-- Spinner overlay for loading indication -->
+<!--
+ * @section Loading Spinner
+ * Displays a spinner overlay while data is being loaded.
+ * @condition *ngIf="loading" Renders only when `loading` is true.
+-->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
 
-<!-- Error dialog template for displaying errors -->
+<!--
+ * @section Error Dialog
+ * Template for a modal dialog to display error messages.
+ * @template #errorDialog Reference to the error dialog.
+ * @event click Closes the dialog when the close button is clicked.
+-->
 <ng-template #errorDialog>
   <div class="modal">
     <div class="modal-content">

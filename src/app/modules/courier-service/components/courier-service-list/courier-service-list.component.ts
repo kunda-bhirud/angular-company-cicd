@@ -4,48 +4,61 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
-import { CarServicesService } from 'src/app/modules/carservices/services/carservices.service';
+import { ApiResponse, UserType } from '../../courier-service-interface';
 
 @Component({
   selector: 'app-carservices-list',
   standalone: true,
   imports: [CommonModule],
-   templateUrl: './courier-service-list.component.html',
+  templateUrl: './courier-service-list.component.html',
   styleUrl: './courier-service-list.component.css'
 })
 export class CourierServiceListComponent implements OnInit, OnDestroy {
-  
-  // List of courier services and the currently displayed list based on pagination
-  courierservicesList: any[] = [];
-  displayedCarservicesList: any[] = [];
-  
-  // ID to keep track of selected courier service
-  courierservicesId: any;
 
-  // State variables for animations and loading indicators
+  /** List of courier services */
+  courierservicesList: UserType[] = [];  
+
+  /** Currently displayed list of courier services for pagination */
+  displayedCarservicesList: UserType[] = [];  
+
+  /** Courier service ID to keep track of the selected service */
+  courierservicesId: UserType[] = [];  
+
+  /** State variables for animations and loading indicators */
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
 
-  // Subscription object to manage route changes
+  /** Subscription object to manage route changes */
   private routeSubscription!: Subscription;
 
-   // Pagination variables
+  /** Pagination variables */
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 3; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  pageSize = 10;
+  totalPages = 3;
+
+  /** Reference to error dialog template */
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<ApiResponse>;
+
+  /** Error message string */
   errorMessage: string = '';
+
+  /** Image carousel data */
   @Input() images: { url: string }[] = [
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
+    { url: 'https://example.com/image1.jpg' },
+    { url: 'https://example.com/image2.jpg' },
+    { url: 'https://example.com/image3.jpg' }
   ];
+
+  /** Current index of image carousel */
   currentIndex = 0;
-  autoScrollInterval: any;
+
+  /** Interval ID for auto-scroll in the carousel */
+  autoScrollInterval: number | undefined;
+
+  /** Set of loaded pages to track which pages have been displayed */
   loadedPages: Set<number> = new Set();
-  specializationId: number = 1;
-  
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -53,179 +66,210 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
-  
-  // Lifecycle hook for initialization
+
+  /**
+   * Initialization hook
+   * Starts loading courier services data and sets up auto-scroll for the image carousel.
+   */
   ngOnInit(): void {
-    this.loading = true; // Show the spinner initially
-    const subSpecializationId = 0; // Placeholder value for sub-specialization
+    this.loading = true;
+    const subSpecializationId = 0;
     this.loadCarservicesInfo(1, subSpecializationId);
-    this.startAutoScroll();  // Start auto-scrolling for the image carousel
+    this.startAutoScroll();
   }
-  
-   // Load courier services information with optional caching
+
+  /**
+   * Loads courier services information from cache or server.
+   * @param specializationId - ID of the specialization.
+   * @param subSpecializationId - ID of the sub-specialization.
+   */
   loadCarservicesInfo(specializationId: number, subSpecializationId: number): void {
     const cachedCarservices = localStorage.getItem('carservicesInfo');
-    if (cachedCarservices) 
-      {
-         // Use cached data if available
-        this.courierservicesList = JSON.parse(cachedCarservices);
-        this.displayedCarservicesList = this.courierservicesList.slice(0, this.pageSize);
-        this.loading = false; 
-        this.dataLoaded = true;
-    } 
-    else
-    {
-       // Fetch data from the server if not cached
-        this.CourierServicesService.getCourierServicesInfo(specializationId, subSpecializationId).subscribe(
-            (response: any) => {
-                console.log('Courierservices Information:', response);
-                this.courierservicesList = response.body || response;
-                this.displayedCarservicesList = this.courierservicesList.slice(0, this.pageSize);
-                localStorage.setItem('CourierservicesInfo', JSON.stringify(this.courierservicesList));
-                this.loading = false; 
-                this.dataLoaded = true;
-            },
-            (error: any) => {
-                console.error('Error fetching carservices information:', error);
-                this.errorMessage = 'Error loading carservices data';
-                this.loading = false; 
-                this.showErrorDialog(this.errorMessage);
-            }
-        );
+    if (cachedCarservices) {
+      this.courierservicesList = JSON.parse(cachedCarservices);
+      this.displayedCarservicesList = this.courierservicesList.slice(0, this.pageSize);
+      this.loading = false;
+      this.dataLoaded = true;
+    } else {
+      this.CourierServicesService.getCourierServicesInfo(specializationId, subSpecializationId).subscribe(
+        (response: ApiResponse) => {
+          console.log('Courierservices Information:', response);
+          this.courierservicesList = response.body || response;
+          this.displayedCarservicesList = this.courierservicesList.slice(0, this.pageSize);
+          localStorage.setItem('CourierservicesInfo', JSON.stringify(this.courierservicesList));
+          this.loading = false;
+          this.dataLoaded = true;
+        },
+        (error: ApiResponse) => {
+          console.error('Error fetching carservices information:', error);
+          this.errorMessage = 'Error loading carservices data';
+          this.loading = false;
+          this.showErrorDialog(this.errorMessage);
+        }
+      );
     }
-}
+  }
 
-// Lifecycle hook for cleanup
-ngOnDestroy(): void {
+  /**
+   * Lifecycle hook for cleanup.
+   * Clears the auto-scroll interval for the carousel.
+   */
+  ngOnDestroy(): void {
     this.clearAutoScroll();
-}
+  }
 
-// Start auto-scrolling for the image carousel
-startAutoScroll(): void {
+  /**
+   * Starts auto-scrolling for the image carousel.
+   */
+  startAutoScroll(): void {
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
-}
+  }
 
-// Clear auto-scrolling interval
-clearAutoScroll(): void {
+  /**
+   * Clears the auto-scroll interval.
+   */
+  clearAutoScroll(): void {
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
-}
-// Navigate to a specific image in the carousel
-goToImage(index: number) {
+  }
+
+  /**
+   * Navigates to a specific image in the carousel.
+   * @param index - Index of the image to navigate to.
+   */
+  goToImage(index: number): void {
     this.clearAutoScroll();
     this.currentIndex = index;
     this.startAutoScroll();
-}
+  }
 
-// Move to the next image in the carousel
-nextImage() {
+  /**
+   * Advances to the next image in the carousel.
+   */
+  nextImage(): void {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
-}
+  }
 
-// Move to the previous image in the carousel
-prevImage() {
+  /**
+   * Moves to the previous image in the carousel.
+   */
+  prevImage(): void {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-}
+  }
 
-// Load the specified page for pagination
-loadPage(page: number): void {
+  /**
+   * Loads a specific page in the list of courier services.
+   * @param page - Page number to load.
+   */
+  loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
-      this.loading = true; 
+      this.loading = true;
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.courierservicesList.length);
       const pageData = this.courierservicesList.slice(startIndex, endIndex);
-  
-      if (page === 1) {
-        this.displayedCarservicesList = pageData;
-      } else {
-        this.displayedCarservicesList = [...this.displayedCarservicesList, ...pageData];
-      }
-  
+
+      this.displayedCarservicesList = page === 1 ? pageData : [...this.displayedCarservicesList, ...pageData];
       this.loadedPages.add(page);
-      this.loading = false; 
+      this.loading = false;
     }
-}
+  }
 
-// Handle scroll events for infinite scrolling
-scrollHandler(): void {
-    const scrollThreshold = 100;
-    const scrollPosition = window.pageYOffset + window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-  
-    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.loading = true; 
-      this.loadPage(this.currentPage);
-  
-      setTimeout(() => {
-        this.loading = false; 
-      }, 1000); 
+  /**
+   * Opens a WhatsApp chat window with the given number.
+   * @param number - The phone number to initiate chat with.
+   */
+  openWhatsAppChat(number?: number): void {
+    if (number) {
+      window.open(`https://wa.me/${number}`, '_blank');
+    } else {
+      console.warn('WhatsApp number is not available.');
     }
-}
+  }
 
-// Open WhatsApp chat with the given phone number
-openWhatsAppChat(whatsappNumber: string): void {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`;
-    window.open(whatsappUrl, '_blank');
-}
+  /**
+   * Makes a phone call to the given number.
+   * @param number - The phone number to call.
+   */
+  makePhoneCall(number: number): void {
+    if (number) {
+      window.open(`tel:${number}`, '_self');
+    } else {
+      console.warn('Contact number is not available.');
+    }
+  }
 
-// Make a phone call to the given contact number
-makePhoneCall(contactNumber: string): void {
-    const phoneUrl = `tel:${contactNumber}`;
-    window.location.href = phoneUrl;
-}
-
-// Display an error dialog with the provided message
-showErrorDialog(errorMessage: string): void {
+  /**
+   * Shows an error dialog with the provided error message.
+   * @param errorMessage - The error message to display.
+   */
+  showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
-}
+  }
 
-// Close any open error dialogs
-closeErrorDialog(): void {
+  /**
+   * Closes any open error dialogs.
+   */
+  closeErrorDialog(): void {
     this.dialog.closeAll();
-}
+  }
 
-// Check if the given day is a weekday
-isWeekday(day: string): boolean {
+  /**
+   * Checks if the given day is a weekday.
+   * @param day - The name of the day.
+   * @returns True if the day is a weekday, false otherwise.
+   */
+  isWeekday(day: string): boolean {
     const date = new Date();
     const dayOfWeek = date.getDay();
     const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
-}
+  }
 
-// Navigate to a map view with the given address as a query parameter
-onGetDirection(address: string): void {
+  /**
+   * Navigates to the map view with the given address.
+   * @param address - The address for navigation.
+   */
+  onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
-}
+  }
 
-// Trigger shake animation on mouse hover
-onMouseOver() {
+  /**
+   * Triggers a shake animation on mouse hover.
+   */
+  onMouseOver(): void {
     this.isShaking = true;
-}
+  }
 
-// Stop shake animation when the mouse leaves
-onMouseOut() {
+  /**
+   * Stops the shake animation on mouse leave.
+   */
+  onMouseOut(): void {
     this.isShaking = false;
-}
+  }
 
-// Navigate to the details page for the selected courier service
-navigateToCarservicesDetails(courierservices: any): void {
+  /**
+   * Navigates to the details page of the selected courier service.
+   * @param courierservices - The selected courier service object.
+   */
+  navigateToCarservicesDetails(courierservices: UserType): void {
     this.CourierServicesService.setSelectedCourierServices(courierservices);
     this.router.navigate(['/courierService-details']);
-}
+  }
 
-// Truncate the address string to the specified word limit
-truncateAddress(address: string, wordLimit: number): string {
+  /**
+   * Truncates the given address to the specified word limit.
+   * @param address - The address to truncate.
+   * @param wordLimit - The maximum number of words allowed.
+   * @returns The truncated address.
+   */
+  truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
-    if (words.length > wordLimit) {
-      return words.slice(0, wordLimit).join(' ') + '...';
-    }
-    return address;
-}
+    return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : address;
+  }
 }

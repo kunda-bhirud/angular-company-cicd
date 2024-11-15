@@ -308,6 +308,11 @@
 .main img {
  width: 200%;
   height: auto;
+  width: 50%; 
+  height: auto; 
+  max-width: 50px;
+  max-height: 300px; 
+  object-fit: cover;
 }
 
 .details {
@@ -615,17 +620,6 @@ flex-wrap: wrap;
 gap: 10px; /* Space between images */
 }
 
-
-/* .main {
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-padding: 20px;
-border: 1px solid #ccc;
-border-radius: 8px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-} */
 .carousel-container {
   position: relative;
   width: 35%;
@@ -638,7 +632,7 @@ box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
+  height: 90%;
   transition: transform 0.5s ease-in-out; 
 }
 .carousel-slide {

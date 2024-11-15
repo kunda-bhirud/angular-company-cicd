@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
+import { ElectricalApiResponse,ElectricalUserType } from '../electrical-interface';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -24,13 +26,13 @@ export class ElectricalService {
   });
   
  
-  private electricalCache: { [key: string]: any } = {}; // Cache for electrical details
+  private electricalCache: { [key: string]: ElectricalApiResponse } = {}; // Cache for electrical details
   
   constructor(private http: HttpClient) {}
  
-  getElectricians(): Observable<any> {
-    return this.http.get<any>(this.electriciansUrl, { headers: this.headers }).pipe(
-      tap((data: any) => console.log('Electricians data:', data)),
+  getElectricians(): Observable<ElectricalApiResponse> {
+    return this.http.get<ElectricalApiResponse>(this.electriciansUrl, { headers: this.headers }).pipe(
+      tap((data: ElectricalApiResponse) => console.log('Electricians data:', data)),
       catchError(error => {
         console.error('Error fetching electricians:', error);
         return throwError(error);
@@ -40,7 +42,7 @@ export class ElectricalService {
 
   
   // Method to fetch electrical information by specialization and subspecialization IDs
-  getElectricalBySpecialization(specialization_id: number): Observable<any> {
+  getElectricalBySpecialization(specialization_id: number): Observable<ElectricalApiResponse> {
     const url = `${this.electricalInfoUrl}${specialization_id}`;
     return this.http.get<any>(url, { headers: this.electricalInfokey }).pipe(
       tap(data => console.log('Electrical by specialization:', data)), // Log the response
@@ -54,12 +56,11 @@ export class ElectricalService {
  
 
 // Method to fetch electrician details by ID
-getElectricianDetails(electricianDetailsId: number): Observable<any> {
+getElectricianDetails(electricianDetailsId: number): Observable<ElectricalApiResponse> {
   // Check if the details are already cached
   if (this.electricalCache[electricianDetailsId]) {
     return of(this.electricalCache[electricianDetailsId]);
   }
-
   // Form the URL with the electricianDetailsId
   const url = `${this.elctricianDetailsUrl}?id=${electricianDetailsId}`; // Use query parameter
   return this.http.get<any>(url, { headers: this.elctricianDetailskey }).pipe(
@@ -75,7 +76,7 @@ getElectricianDetails(electricianDetailsId: number): Observable<any> {
 // Other methods and HTTP logic as you've already implemented
 
   // BehaviorSubject to hold the selected trader's data
-  private selectedElectricalSource = new BehaviorSubject<any>(null);
+  private selectedElectricalSource = new BehaviorSubject<ElectricalUserType | undefined>(undefined);
   selectedElectrical$ = this.selectedElectricalSource.asObservable();
 
   // Method to update the selected trader
@@ -85,7 +86,7 @@ getElectricianDetails(electricianDetailsId: number): Observable<any> {
 
   // Method to clear the selected trader
   clearSelectedElectrical(): void {
-    this.selectedElectricalSource.next(null);
+    this.selectedElectricalSource.next(undefined);
   }
 
 }

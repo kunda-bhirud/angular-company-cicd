@@ -1,39 +1,64 @@
+/** Import third-party modules */  
+import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
-import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-import { PaintService } from '../../services/paint.service';
 import { ReactiveFormsModule } from '@angular/forms';
 
+/** Import application modules */
+import { PaintService } from '../../services/paint.service';
+import { PaintUserType } from '../../paint-interface';
+
+/**
+ * Component responsible for displaying the home page for the Paint application.
+ * Handles fetching, filtering, and displaying a list of paint items, as well as error handling.
+ */
 @Component({
   selector: 'app-paint-home',
   standalone: true,
-  imports: [CommonModule,
-    ReactiveFormsModule, SharedModule],
+  imports: [CommonModule, ReactiveFormsModule, SharedModule],
   templateUrl: './paint-home.component.html',
   styleUrls: ['./paint-home.component.css']
 })
+
 export class PaintHomeComponent implements OnInit {
-// loadPaint(arg0: any) {
-// throw new Error('Method not implemented.');
-// }
   filterData = { searchTerm: '', category: '' };
-  paintList: any;
-  originalPaintList: any;
+  paintList: PaintUserType[] = [];
+  originalPaintList: PaintUserType[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
+  images: string[] = [
+    '../../../../../assets/AATT-What-do-painters-and-decorators-do.jpg'
+  ];
+
+  /**
+   * Initializes the PaintHomeComponent with required services.
+   * @param {PaintService} paintService - The service for fetching paint data.
+   * @param {Router} router - The Angular Router for navigation.
+   * @param {ChangeDetectorRef} cdr - Change detector for managing view updates.
+   * @param {MatDialog} dialog - Material dialog service for displaying dialogs.
+   */
   constructor(
     private paintService: PaintService,
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
+
+  /**
+   * Lifecycle hook that triggers on component initialization.
+   * Calls getPaint() to retrieve paint data.
+   */
   ngOnInit(): void {
     this.getPaint();
   }
+
+  /**
+   * Retrieves the paint data, either from local storage or from the server.
+   */
   getPaint(): void {
     const cachedPaint = localStorage.getItem('paintData');
     if (cachedPaint) {
@@ -45,6 +70,11 @@ export class PaintHomeComponent implements OnInit {
       this.fetchPaintFromServer();
     }
   }
+
+  /**
+   * Fetches paint data from the server. If successful, caches the data in local storage.
+   * Displays an error dialog if the fetch fails.
+   */
   fetchPaintFromServer(): void {
     this.loading = true;
     this.cdr.detectChanges();
@@ -53,18 +83,22 @@ export class PaintHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.paintList = data.body;
           this.originalPaintList = data.body;
-          localStorage.setItem('electriciansData', JSON.stringify(this.paintList));
+          localStorage.setItem('paintData', JSON.stringify(this.paintList));
         } else {
           this.showErrorDialog('No data found');
         }
         this.loading = false;
         this.cdr.detectChanges();
       },
-      error => {
+      () => {
         this.showErrorDialog('Error fetching data');
       }
     );
   }
+
+  /**
+   * Filters the paint list based on the search term in filterData.
+   */
   filterPaint(): void {
     if (this.filterData.searchTerm.trim() !== '') {
       this.paintList = this.originalPaintList.filter((paint: { name: string }) =>
@@ -77,13 +111,18 @@ export class PaintHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
+
+  /**
+   * Loads paint items by specialization ID, navigating to the corresponding page if successful.
+   * @param {number} Specialization_id - The specialization ID for fetching paint items.
+   */
   loadPaint(Specialization_id: number): void {
-    this.loading = true; // Show spinner
+    this.loading = true;
     this.cdr.detectChanges();
     this.paintService.getPaintBySpecialization(Specialization_id).subscribe(
       data => {
         if (data.body && data.body.length > 0) {
-          this.loading = false; // Hide spinner
+          this.loading = false;
           this.cdr.detectChanges();
           this.router.navigate(['/paint-list', Specialization_id]);
         } else {
@@ -91,33 +130,33 @@ export class PaintHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching electrician by specialization:', error);
+        console.error('Error fetching paint by specialization:', error);
         this.showErrorDialog('Error fetching data');
-        
       }
     );
   }
-  
 
-
-
-
+  /**
+   * Handles search text input from the search service.
+   * @param {string} searchText - The search text entered by the user.
+   */
   onSearchServiceEntered(searchText: string) {
-    // Handle the search text here
-    console.log(searchText); // You can process or log the search text
+    console.log(searchText);
   }
 
+  /**
+   * Opens an error dialog displaying a specified message.
+   * @param {string} message - The error message to display.
+   */
   showErrorDialog(message: string): void {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
+
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
-  images: string[] = [
-    '../../../../../assets/AATT-What-do-painters-and-decorators-do.jpg'
-  ];
-
 }
+

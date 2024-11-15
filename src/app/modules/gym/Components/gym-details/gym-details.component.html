@@ -25,19 +25,19 @@
         <div class="carousel-images">
           <img
             class="carousel-slide-container"
-            *ngFor="let image of [selectedGym.image1, selectedGym.image2, selectedGym.image3]; let j = index"
+            *ngFor="let image of [selectedGym?.image1, selectedGym?.image2, selectedGym?.image3]; let j = index"
             [src]="image"
             style="width: 500px; height:350px;"
             [class.active]="j === currentIndex"
             class="carousel-slide"
-            alt="{{ selectedGym.shop_name }}"
+            alt="{{ selectedGym?.shop_name }}"
           />
         </div>
         <div class="carousel-dots">
           <span
             class="dot"
             [class.active]="j === currentIndex"
-            *ngFor="let image of [selectedGym.image1, selectedGym.image2, selectedGym.image3]; let j = index"
+            *ngFor="let image of [selectedGym?.image1, selectedGym?.image2, selectedGym?.image3]; let j = index"
             (click)="goToImage(j)"
           ></span>
         </div>
@@ -45,8 +45,7 @@
       
       <!-- <img src="https://cdn-p300.americantowns.com/img/article/ms-painters-1.jpg"style="width: 500px; height:300px;" alt=""> -->
       <div class="details">
-        <!-- <h3>RAKA Painting</h3>
-        <p>krisha satpute</p> -->
+      
         <div *ngIf="selectedGym">
         
           <h3>{{selectedGym.shop_name}}</h3>
@@ -78,21 +77,21 @@
       
         <div class="additional-details">
           <h4>Email</h4>
-          <p>{{ gymDetails[0]?.email }}</p>
-          <a href="mailto:{{gymDetails[0]?.email }}" class="enquiry-link">
+          <p>{{ gymDetails[0].email }}</p>
+          <a href="mailto:{{gymDetails[0].email }}" class="enquiry-link">
             <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
           </a>
         </div>
       </div>
       
-      <div class="container-details" *ngIf="gymDetails.length > 0">
+      <div class="container-details" *ngIf="selectedGym">
         <div class="Details">
           <div class="sub-container">
             <div class="timing-container">
               <div class="timing">
                 <h3>Timing</h3>
-                <p>Opening Time: {{ gymDetails[0]?.another_opening_time }}</p>
-                <p>Closing Time: {{ gymDetails[0]?.another_closing_time }}</p>
+                <p>Opening Time: {{ selectedGym.opening_time }}</p>
+                <p>Closing Time: {{ selectedGym.closing_time }}</p>
               </div>
             </div>
       
@@ -125,8 +124,8 @@
           <div class="soide">
             <p>Website:</p>
     <ul>
-      <li><a href="{{ gymDetails[0]?.gym_website }}" target="_blank">
-        {{  gymDetails[0]?.gym_website }}
+      <li><a href="{{ gymDetails[0].gym_website }}" target="_blank">
+        {{  gymDetails[0].gym_website }}
       </a></li>
     </ul>
           </div>
@@ -139,7 +138,7 @@
       <ng-template #errorDialog>
         <div class="modal">
           <div class="modal-content">
-            <span class="close" (click)="closeErrorDialog()">&times;</span>
+
             <p>{{ errorMessage }}</p>
           </div>
         </div>

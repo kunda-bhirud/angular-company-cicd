@@ -1,10 +1,15 @@
-import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { PaintService } from '../../services/paint.service';
+import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { PaintApiResponse,PaintUserType } from '../../paint-interface';
+import { PaintService } from '../../services/paint.service';
+
+/**
+ * PaintListComponent - A component for displaying a list of paint items.
+ */
 @Component({
   selector: 'app-paint-list',
   standalone: true,
@@ -13,34 +18,36 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./paint-list.component.css']
 })
 export class PaintListComponent implements OnInit, OnDestroy {
-  paintList: any[] = []; // Rename doctorsList to electricalList
-  displayedPaintList: any[] = []; // Rename displayedDoctorsList to displayedElectricalList
-  paintId: any; // Update doctorId to specializationId
+  paintList: PaintUserType[] = []; 
+  displayedPaintList: PaintUserType[] = []; 
+  paintId: string | null = null;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 2; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  pageSize = 10;
+  totalPages = 2; 
+
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
+  
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoSwipeInterval: number = 0;
   loadedPages: Set<number> = new Set();
  
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private paintService: PaintService, // Update the service
-    private cdr: ChangeDetectorRef,
+    private paintService: PaintService, 
     public dialog: MatDialog
   ) {}
+
   ngOnInit(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.paintId = params.get('specialization_id');
@@ -54,13 +61,13 @@ export class PaintListComponent implements OnInit, OnDestroy {
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
-
-   
   }
 
-  
-  
-  getPaintCategory(categoryId: number): void {
+    /**
+   * Fetches paint category data and handles caching.
+   * @param categoryId - The ID of the category to fetch data for.
+   */
+   getPaintCategory(categoryId: number): void {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('paintList');
@@ -72,16 +79,15 @@ export class PaintListComponent implements OnInit, OnDestroy {
       this.loadPage(1);
     } else {
       this.paintService.getPaintBySpecialization(categoryId).subscribe(
-        (data: any) => {
-          this.displayedPaintList = data.paint;
-          
-          console.log('paint Data:', this.displayedPaintList); // Check if data is correct
-          // Log the response to see what is being returned
-
+        (data: PaintApiResponse) => {
           console.log('Fetched data from API:', data);
-
+  
+          // Assuming the correct property is 'body'
           if (data && data.body && data.body.length > 0) {
-            this.paintList = data.body;
+            this.paintList = data.body;  // Use 'body' instead of 'paint'
+            this.displayedPaintList = this.paintList.slice(0, this.pageSize);  // Initialize displayed list with first page data
+            
+            // Cache the data
             localStorage.setItem('paintList', JSON.stringify(this.paintList));
             localStorage.setItem('categoryId', categoryId.toString());
             this.loading = false;
@@ -94,9 +100,7 @@ export class PaintListComponent implements OnInit, OnDestroy {
             this.showErrorDialog(this.errorMessage);
           }
         },
-         
-        
-        (error: any) => {
+        (error: string) => {
           console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
@@ -104,11 +108,9 @@ export class PaintListComponent implements OnInit, OnDestroy {
         }
       );
     }
-
   }
   
- 
-  
+    /** Cleans up resources and subscriptions on component destruction */
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
@@ -119,6 +121,10 @@ export class PaintListComponent implements OnInit, OnDestroy {
     window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
+    /**
+   * Navigates to the selected image in the carousel.
+   * @param index - Index of the image to display.
+   */
   goToImage(index: number) {
     this.currentIndex = index;
   }
@@ -131,6 +137,11 @@ export class PaintListComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
+
+    /**
+   * Loads a specified page of data for display.
+   * @param page - Page number to load.
+   */
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
@@ -164,12 +175,12 @@ export class PaintListComponent implements OnInit, OnDestroy {
   }
 
   openWhatsAppChat(whatsappNumber: string): void {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`; 
     window.open(whatsappUrl, '_blank');
   }
 
   makePhoneCall(contactNumber: string): void {
-    const phoneUrl = `tel:${contactNumber}`; // Update the URL
+    const phoneUrl = `tel:${contactNumber}`; 
     window.location.href = phoneUrl;
   }
 
@@ -184,13 +195,15 @@ export class PaintListComponent implements OnInit, OnDestroy {
   }
 
   isWeekday(day: string): boolean {
-    const date = new Date();
-    const dayOfWeek = date.getDay();
-    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const today = daysOfWeek[dayOfWeek];
-    return today !== 'Sunday';
-  }
+    const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return weekdays.includes(day);
+}
 
+
+  /**
+   * Navigates to the map view with a specified address.
+   * @param address - The address to navigate to on the map.
+   */
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
@@ -202,8 +215,12 @@ export class PaintListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  
-  navigateToPaintDetails(paint: any): void {
+
+    /**
+   * Navigates to the paint details page with the selected paint item.
+   * @param paint - The selected paint item.
+   */
+  navigateToPaintDetails(paint: PaintUserType): void {
     this.paintService.setSelectedPaint(paint);
     this.router.navigate(['/paint-details']);
     this.loading = true;

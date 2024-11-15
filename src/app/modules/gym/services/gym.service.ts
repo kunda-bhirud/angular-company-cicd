@@ -4,9 +4,18 @@ import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 
+import { GymApiResponse, GymUser } from '../gym-interface';
+
+
+/**
+* GymService provides methods to fetch and manage gym data
+* from an external API. It also manages selected gym information 
+* via a BehaviorSubject.
+*/
 @Injectable({
   providedIn: 'root'
 })
+
 export class GymService {
   private  gymUrl = "https://s5i1m616j0.execute-api.us-east-1.amazonaws.com/devStage/getPaintSpecialization";
   private headers = new HttpHeaders({
@@ -23,17 +32,20 @@ export class GymService {
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
-  private gymCache: { [key: string]: any } = {}; // Cache for gym details
- 
+  private gymCache: { [key: string]: GymApiResponse } = {}; 
+  private selectedGymSource = new BehaviorSubject<GymUser | undefined >(undefined);
 
-  private selectedGymSource = new BehaviorSubject<any>(null);
   selectedGym$ = this.selectedGymSource.asObservable();
 
   constructor(private http: HttpClient) {}
 
-  getGyms(): Observable<any> {
-    return this.http.get<any>(this.gymUrl, { headers: this.headers }).pipe(
-      tap((data: any) => console.log('Gym data:', data)),
+   /**
+  * Fetches gym data from the API.
+  * @returns {Observable<GymApiResponse>} An observable containing gym data.
+  */
+  getGyms(): Observable<GymApiResponse> {
+    return this.http.get<GymApiResponse>(this.gymUrl, { headers: this.headers }).pipe(
+      tap((data: GymApiResponse) => console.log('Gym data:', data)),
       catchError(error => {
         console.error('Error fetching gyms:', error);
         return throwError(error);
@@ -41,11 +53,16 @@ export class GymService {
     );
   }
 
-  getGymsBySpecialization(specializationId: number): Observable<any> {
+    /**
+   * Fetches Gym data by specialization ID from the API.
+   * @param {number} specialization_id The ID of the specialization to fetch Gym by.
+   * @returns {Observable<GymApiResponse>} An observable containing gym data for the given specialization.
+   */
+  getGymsBySpecialization(specializationId: number): Observable<GymApiResponse> {
     const url = `${this.gymInfoUrl}?specialization_id=${specializationId}`;
-    return this.http.get<any>(url, { headers: this.gymInfoHeaders }).pipe(
+    return this.http.get<GymApiResponse>(url, { headers: this.gymInfoHeaders }).pipe(
       tap(data => {
-        if (!data || data.length === 0) {
+        if (!data || data.body.length === 0) {
           console.log('No gyms found for the given specialization.');
         } else {
           console.log('Gyms by specialization:', data);
@@ -58,15 +75,20 @@ export class GymService {
     );
   }
 
-  getGymDetails(gymId: number): Observable<any> {
+  
+  /**
+   * Fetches gym details by ID from the API and caches the result.
+   * @param {number} gymDetailsId The ID of the gym details to fetch.
+   * @returns {Observable<GymApiResponse>} An observable containing the gym details.
+   */
+  getGymDetails(gymId: number): Observable<GymApiResponse> {
     if (this.gymCache[gymId]) {
       return of(this.gymCache[gymId]);
     }
-
     const url = `${this.gymDetailsUrl}?id=${gymId}`;
-    return this.http.get<any>(url, { headers: this.gymDetailsHeaders }).pipe(
+    return this.http.get<GymApiResponse>(url, { headers: this.gymDetailsHeaders }).pipe(
       tap(data => {
-        this.gymCache[gymId] = data; // Cache the data
+        this.gymCache[gymId] = data;
       }),
       catchError(error => {
         console.error('Error fetching gym details:', error);
@@ -75,12 +97,12 @@ export class GymService {
     );
   }
 
-  setSelectedGym(gym: any): void {
+  setSelectedGym(gym: GymUser): void {
     this.selectedGymSource.next(gym);
   }
 
   clearSelectedGym(): void {
-    this.selectedGymSource.next(null);
+    this.selectedGymSource.next(undefined);
   }
   
 }

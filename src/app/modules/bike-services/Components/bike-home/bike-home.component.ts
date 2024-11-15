@@ -1,11 +1,18 @@
-import { CommonModule } from '@angular/common';
-import { SharedModule } from "../../../Shared/Components/shared/shared.module";
-import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
-import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-import { BikeService } from '../../Services/bike.service';
-import { ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from "@angular/common";
+import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from "@angular/core";
+import { ReactiveFormsModule } from "@angular/forms";
+import { Router } from "@angular/router";
+import { MatDialog } from "@angular/material/dialog";
 
+import { BikeService } from "../../Services/bike.service";
+import { IBikeUser } from "../../bike-interfaces";
+import { SharedModule } from "../../../Shared/Components/shared/shared.module";
+
+
+/**
+ * Component representing the Bike Home page.
+ * @class BikeHomeComponent
+ */
 @Component({
   selector: 'app-bike-home',
   standalone: true,
@@ -16,41 +23,59 @@ import { ReactiveFormsModule } from '@angular/forms';
 })
 export class BikeHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  paintList: any;
-  originalPaintList: any;
+  bikeList: IBikeUser[] = [];
+  originalBikeList: IBikeUser[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
+  images: string[] = [
+    '../../../../../assets/web-banner.webp'
+  ];
+
+    /**
+   * Initializes a new instance of the BikeHomeComponent.
+   * @param bikeService Service to fetch bike data.
+   * @param router Angular router for navigation.
+   * @param cdr Change detector reference for manual change detection.
+   * @param dialog Material dialog service for modal dialogs.
+   */
   constructor(
     private bikeService: BikeService,
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
+
   ngOnInit(): void {
-    this.getPaint();
+    this.getBike();
   }
-  getPaint(): void {
-    const cachedPaint = localStorage.getItem('paintData');
-    if (cachedPaint) {
-      this.paintList = JSON.parse(cachedPaint);
-      this.originalPaintList = this.paintList;
+
+   /**
+   * Retrieves bike data from local storage if available; otherwise, fetches from server.
+   */
+  getBike(): void {
+    const cachedBike = localStorage.getItem('bikeData');
+    if (cachedBike) {
+      this.bikeList = JSON.parse(cachedBike);
+      this.originalBikeList = this.bikeList;
       this.loading = false;
       this.cdr.detectChanges();
     } else {
-      this.fetchPaintFromServer();
+      this.fetchBikeFromServer();
     }
   }
-  fetchPaintFromServer(): void {
+
+  fetchBikeFromServer(): void {
     this.loading = true;
     this.cdr.detectChanges();
-    this.bikeService.getPaint().subscribe(
-      data => {
-        if (data.body && data.body.length > 0) {
-          this.paintList = data.body;
-          this.originalPaintList = data.body;
-          localStorage.setItem('electriciansData', JSON.stringify(this.paintList));
+    this.bikeService.getBike().subscribe(
+      response => {
+        console.log('API Data:', response);
+        if (response && response.body && response.body.length > 0) {
+          this.bikeList = response.body;
+          this.originalBikeList = response.body;
+          localStorage.setItem('bikeData', JSON.stringify(this.bikeList));
         } else {
           this.showErrorDialog('No data found');
         }
@@ -62,25 +87,14 @@ export class BikeHomeComponent implements OnInit {
       }
     );
   }
-  filterPaint(): void {
-    if (this.filterData.searchTerm.trim() !== '') {
-      this.paintList = this.originalPaintList.filter((paint: { name: string }) =>
-        paint.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
-      );
-      this.showSearchCategory = true;
-    } else {
-      this.paintList = this.originalPaintList;
-      this.showSearchCategory = false;
-    }
+
+  loadBike(Specialization_id: number): void {
+   this.loading = true;
     this.cdr.detectChanges();
-  }
-  loadPaint(Specialization_id: number): void {
-    this.loading = true; // Show spinner
-    this.cdr.detectChanges();
-    this.bikeService.getPaintBySpecialization(Specialization_id).subscribe(
+    this.bikeService.getBikeBySpecialization(Specialization_id).subscribe(
       data => {
-        if (data.body && data.body.length > 0) {
-          this.loading = false; // Hide spinner
+        if (data && data.body.length > 0) {
+        this.loading = false;
           this.cdr.detectChanges();
           this.router.navigate(['/bike-list', Specialization_id]);
         } else {
@@ -88,20 +102,23 @@ export class BikeHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching electrician by specialization:', error);
+        console.error('Error fetching bike by specialization:', error);
         this.showErrorDialog('Error fetching data');
-        
+
       }
     );
   }
-  
 
 
 
 
-  onSearchServiceEntered(searchText: string) {
-    // Handle the search text here
-    console.log(searchText); // You can process or log the search text
+
+   /**
+   * Handles the search input entered by the user.
+   * @param searchText - The search text entered by the user.
+   */
+   onSearchServiceEntered(searchText: string): void {
+    console.log(searchText);
   }
 
   showErrorDialog(message: string): void {
@@ -114,10 +131,7 @@ export class BikeHomeComponent implements OnInit {
     this.dialog.closeAll();
   }
 
-  
-  images: string[] = [
-    '../../../../../assets/web-banner.webp'
-  ];
+
 
 }
 

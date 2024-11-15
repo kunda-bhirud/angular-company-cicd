@@ -1,7 +1,8 @@
-import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { PaintService } from '../../services/paint.service';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
+
+import { PaintService } from '../../services/paint.service';
+import { PaintApiResponse, PaintUserType } from '../../paint-interface';
 
 @Component({
   selector: 'app-paint-details',
@@ -11,94 +12,94 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./paint-details.component.css']
 })
 export class PaintDetailsComponent implements OnInit {
-  paintDetails: any[] = [];  // Initialize as an empty array
-  pagedSections: any[] = []; 
+  // Initialize as an empty array
+  paintDetails: PaintUserType[] = [];  
+  pagedSections: PaintUserType[] = []; 
   bookingFormVisible: boolean = false;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
-  dialog: any;
   loading: boolean = true;
-  uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
-  successMessage: string = ''; // Message to display upon successful upload
-  selectedPaint: any;
-  
-  constructor(private route: ActivatedRoute, private paintService: PaintService) {}
+  uploadedImages: string[] = []; 
+  successMessage: string = ''; 
+  selectedPaint: PaintUserType | undefined = undefined;
+
+  /**
+   * Constructor to inject dependencies
+   * @param paintService Service to manage paint data
+   */
+  constructor(private paintService: PaintService) {}
+
+  /**
+   * Parses a JSON-formatted string into an array of services
+   * @param servicesString - The JSON string of services
+   * @returns Parsed array of services
+   */
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
 
-  
+  /**
+   * OnInit lifecycle hook to initialize component state
+   */
   ngOnInit(): void {
     this.getPaintDetails(1);
     this.paintService.selectedPaint$.subscribe((paint) => {
-        this.selectedPaint = paint;
+      this.selectedPaint = paint;
     });
-}
+  }
 
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
- 
+  /**
+   * Fetches paint details based on paint ID and caches the data in local storage
+   * @param paintId - The ID of the paint to fetch details for
+   */
   getPaintDetails(paintId: number): void {
     this.paintService.getPaintDetails(paintId).subscribe(
-      (response: { body: any; }) => {
+      (response: PaintApiResponse) => {
         if (response && response.body) {
-          this.paintDetails = response.body.map((item: any) => {
-            // Parse JSON string fields like offered_services and mode_of_payment
-            return {
-              ...item,
-              offered_services: JSON.parse(item.offered_services),  // Parse offered_services
-              mode_of_payment: JSON.parse(item.mode_of_payment)      // Parse mode_of_payment
-            };
-          });
-          localStorage.setItem('paintDetails', JSON.stringify(this.paintDetails));  // Store in localStorage
+          this.paintDetails = response.body.map((item) => ({
+            ...item,
+            offered_services: Array.isArray(item.offered_services) ? item.offered_services : JSON.parse(item.offered_services || '[]'),  
+            mode_of_payment: Array.isArray(item.mode_of_payment) ? item.mode_of_payment : JSON.parse(item.mode_of_payment)
+          }));
+          
+          localStorage.setItem('paintDetails', JSON.stringify(this.paintDetails));  
           console.log('Paint Details:', this.paintDetails[0]?.offered_services);
         } else {
           console.error('No data found');
         }
         this.loading = false;
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching trader services by category:', error);
         this.errorMessage = 'Error fetching trader services by category. Please try again later.';
         this.loading = false;
-        this.showErrorDialog(this.errorMessage);
       }
     );
   }
 
-
-
-
-  showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
-  }
- 
-
-  closeErrorDialog(): void {
-    this.dialog.closeAll();
-  }
-   // This method handles the file input change event
-   onFileChange(event: Event): void {
+  onFileChange(event: Event): void {
     const input = event.target as HTMLInputElement;
-
     if (input.files) {
       const files = Array.from(input.files);
-      this.uploadedImages = []; // Clear the array for new uploads
+      this.uploadedImages = []; 
 
       files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.uploadedImages.push(e.target.result); // Add the uploaded image URL to the array
-          this.successMessage = 'Photo uploaded successfully!'; // Set success message
+        reader.onload = (e: ProgressEvent<FileReader>) => {
+          if (e.target && e.target.result) {
+            this.uploadedImages.push(e.target.result as string);
+            this.successMessage = 'Photo uploaded successfully!';
+          }
         };
-        reader.readAsDataURL(file); // Convert the file to base64 string
+        reader.readAsDataURL(file);
       });
     }
   }
+
   paint = {
     shop_name: '',
     experience: '',
@@ -108,21 +109,22 @@ export class PaintDetailsComponent implements OnInit {
     address: ''
   };
 
-
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
   currentIndex = 0;
-  goToImage(index: number) {
+
+  goToImage(index: number): void {
     this.currentIndex = index;
   }
-  nextImage() {
+
+  nextImage(): void {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
-  prevImage() {
+
+  prevImage(): void {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
-
 }

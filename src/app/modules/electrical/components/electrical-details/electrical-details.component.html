@@ -1,16 +1,19 @@
 <div class="electcontainer">
   <div class="electimage-container">
-
+ <!-- Display images related to electrical services -->
   <img src="https://engineering-jobs.theiet.org/getasset/85bead92-2e44-4692-b579-3ddf03a9a84b/" alt="Image 1">
     <img src="https://www.patlabelsonline.co.uk/blog/wp-content/uploads/2015/08/shutterstock_96185378.jpg" alt="Image 2">
     <img src="https://expresselectricalservices.com/wp-content/uploads/2021/10/How-to-Make-Electrical-Plan.jpeg" alt="Image 3">
     <img src="https://images.edrawmax.com/images/knowledge/electrical-plan/light-bulb.jpg" alt="Image 4">
+    
+     <!-- Upload more photos section -->
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
         <i class="fas fa-upload"></i> Upload More Photos </label>
     </div>
-
+    
+     <!-- Display uploaded images if any -->
     <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
       
       <div class="image-list">
@@ -20,31 +23,15 @@
   </div>
   <div *ngIf="successMessage" class="success-message">{{ successMessage }}
   </div> <!-- Success message -->
+
+  <!-- Section to display selected electrical service details -->
   <div class="main">
-    <!-- <div class="carousel-container">
-      <div class="carousel-images">
-        <img
-          class="carousel-slide-container"
-          *ngFor="let image of [selectedElectrical.image1, selectedElectrical.image2, selectedElectrical.image3]; let j = index"
-          [src]="image" style="width: 500px; height:350px;"
-          [class.active]="j === currentIndex"
-          class="carousel-slide"
-          alt="{{ selectedElectrical.shop_name }}"
-        />
-      </div>
-      <div class="carousel-dots">
-        <span
-          class="dot"
-          [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedElectrical.image1, selectedElectrical.image2, selectedElectrical.image3]; let j = index"
-          (click)="goToImage(j)"
-        ></span>
-      </div> 
-    </div>-->
-      <img src="{{ selectedElectrical.image1 }}" style="width: 500px; height:300px;" alt="">
+   
+      <img src="{{ selectedElectrical?.image1 }}" style="width: 500px; height:300px;" alt="">
     
     
     <div class="details">
+        <!-- Display electrical shop details -->
       <div *ngIf="selectedElectrical">
         <h3>{{ selectedElectrical.shop_name }}</h3>
         <p>Experience: {{ selectedElectrical.experience }}</p>
@@ -52,46 +39,53 @@
         <p>Closes at: <span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{ selectedElectrical.closing_time }}</span></p>
         <p>Closed on: <span style="color: red; font-size: 16px;">{{ selectedElectrical.closing_day }}</span></p>
         
+          <!-- Location details -->
         <div class="location">
           <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
           <span>Address: {{ selectedElectrical.address }}</span>
         </div>
       </div>
      
+       <!-- Buttons for WhatsApp and contact -->
         <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
 <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
 
     </div>
   </div>
   
+   <!-- Side container for additional details if electrician data is available -->
   <div class="side-container" *ngIf="electricianDetails.length > 0">
     <div class="address">
       <h4>Address</h4>
       <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
       <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+      
+       <!-- Link to get directions -->
       <div class="direction-mode">
         <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
           <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
       </div>
     </div>
   
+     <!-- Additional details section for email -->
     <div class="additional-details">
       <h4>Email</h4>
-      <p>{{ electricianDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ electricianDetails[0]?.gmail }}" class="enquiry-link">
+      <p>{{ electricianDetails[0].email }}</p>
+      <a href="mailto:{{ electricianDetails[0].email }}" class="enquiry-link">
         <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
       </a>
     </div>
   </div>
   
+   <!-- Container for electrician details -->
   <div class="container-details" *ngIf="electricianDetails.length > 0">
     <div class="Details">
       <div class="sub-container">
         <div class="timing-container">
           <div class="timing">
             <h3>Timing</h3>
-            <p>Opening Time: {{ electricianDetails[0]?.another_opening_time }}</p>
-            <p>Closing Time: {{ electricianDetails[0]?.another_closing_time }}</p>
+            <p>Opening Time: {{ electricianDetails[0].another_opening_time }}</p>
+            <p>Closing Time: {{ electricianDetails[0].another_closing_time }}</p>
           </div>
         </div>
   
@@ -100,6 +94,7 @@
   
       <h4>Quick Information</h4>
       <div class="main-container">
+         <!-- Display offered services -->
       <div class="sections-container">
         <div class="sub">
           <div class="section">
@@ -113,6 +108,7 @@
   
       
   
+       <!-- Display modes of payment -->
       <div class="soide">
         <p>Modes of Payment:</p>
         <ul>
@@ -122,9 +118,13 @@
     </div>
   </div>
 </div>
+
+ <!-- Loading spinner while data is being fetched -->
   <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner">
   </div>
+
+  <!-- Error dialog template -->
   <ng-template #errorDialog>
     <div class="modal">
       <div class="modal-content">

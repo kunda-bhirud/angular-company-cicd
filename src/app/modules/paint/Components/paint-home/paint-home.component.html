@@ -1,5 +1,5 @@
-<div class="electrician-cover-image">
-    <img [src]="images[0]" alt="electrician-cover-image">
+<div class="paint-cover-image">
+    <img [src]="images[0]" alt="paint-cover-image">
   </div>
  
   <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
@@ -8,9 +8,9 @@
     {{ filterData.category }}
   </div>
 
-  <div class="electricianHome">
-    <div *ngFor="let paint of paintList" class="electrician-item" 
-         (click)="loadPaint(paint.specialization_id)"> <!-- Ensure the correct property is used -->
+  <div class="paintHome">
+    <div *ngFor="let paint of paintList" class="paint-item" 
+         (click)="loadPaint(paint.specialization_id)"> 
       <img *ngIf="paint.icon" [src]="paint.icon" alt="{{ paint.name }}">
       <p>{{ paint.name }}</p>
     </div>

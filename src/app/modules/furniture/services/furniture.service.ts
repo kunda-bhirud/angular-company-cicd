@@ -11,8 +11,8 @@ import { UserType,ApiResponse } from '../furniture-interface';
 })
 export class FurnitureService {
 
-  private homeFurnitureUrl = "https://rivlxxkh23.execute-api.us-east-1.amazonaws.com/devStage/getFurnitureSpecialization";
-  private listFurnitureDetailsUrl = "https://j7363zuh12.execute-api.us-east-1.amazonaws.com/devStage/getFurnitureDetails?id=1 ";
+  private homeFurnitureUrl = "https://l6wlnfrune.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareSpecialization";
+  private listFurnitureDetailsUrl = "https://5dk7ovm7bg.execute-api.us-east-1.amazonaws.com/devStage/getFurnitureInfo?specialization_id=1";
   private furnitureInfoUrl = "https://2yu4qi48ah.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareInfo?specialization_id=1&sub_specialization_id=7";
   
   private homeHeaders = new HttpHeaders({
