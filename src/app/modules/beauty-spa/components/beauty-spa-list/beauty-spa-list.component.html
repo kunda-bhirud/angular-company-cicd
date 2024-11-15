@@ -12,7 +12,7 @@
                 [src]="image"
                 [class.active]="j === currentIndex"
                 class="carousel-slide"
-                alt="{{ beautyspa.shop_name }}"
+                alt="{{ beautyspa.parlour_name }}"
               />
             </div>
             <div class="carousel-dots">
@@ -54,10 +54,11 @@
               </address>
             </div>
             
-            <button class="whatsapp-button" (click)="openWhatsAppChat(beautyspa.whatsapp_number)">
+            <button class="whatsapp-button" (click)="beautyspa.whatsapp_number ? openWhatsAppChat(beautyspa.whatsapp_number.toString()) : undefined">
               <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
             </button>
-            <button class="contact-button" (click)="makePhoneCall(beautyspa.contact_number1)">
+            
+            <button class="contact-button" (click)="makePhoneCall(beautyspa.contact_number1 ? beautyspa.contact_number1.toString() : '')">
               <i class="fa-solid fa-phone"></i>&nbsp; Contact
             </button>
             <button mat-raised-button class="location-button" (click)="onGetDirection(beautyspa.address)">

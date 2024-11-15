@@ -31,7 +31,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
   currentPage = 1;
   pageSize = 10; 
   totalPages = 2; 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image1_1.jpg' },

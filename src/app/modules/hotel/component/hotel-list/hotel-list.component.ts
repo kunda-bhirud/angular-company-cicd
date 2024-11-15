@@ -13,115 +13,167 @@ import { UserType, ApiResponse } from '../../hotel-interface';
 })
 
 export class HotelListComponent implements OnInit, OnDestroy {
-  hotelList: UserType[] = [];
-  displayedHotelList: UserType[] = [];
-  currentPage = 1;
-  pageSize = 10;
-  totalPages = 3;
-  currentIndex = 0;
-  loading = true;
-  errorMessage = '';
+  holelList: UserType[] = [];
+  displayedHotelList: UserType[] = []; 
+  hotelId: string | null = null; 
+  isShaking: boolean = false;
+  loading: boolean = true;
+  dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
-  private autoScrollInterval: number | undefined;
+  currentPage = 1;
+  pageSize = 10; 
+  totalPages = 2; 
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  errorMessage: string = '';
+  @Input() images: { url: string }[] = [
+    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image1_1.jpg' },
+    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image2_1.jpg' },
+    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image3_1.jpg' }
+  ];
+  currentIndex = 0;
+  autoSwipeInterval: number | undefined;
   loadedPages: Set<number> = new Set();
-
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  specializationId: number = 1; // Assign a default value or use route parameter
-
-
+ 
+    /**
+   * Initializes a new instance of the BikeHomeComponent.
+   * @param bikeService Service to fetch bike data.
+   * @param router Angular router for navigation.
+   * @param cdr Change detector reference for manual change detection.
+   * @param dialog Material dialog service for modal dialogs.
+   */
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private hotelService: HotelService,
+    private hotelservice : HotelService, // Update the service
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
 
+    /**
+   * Angular lifecycle hook that is called after data-bound properties are initialized.
+   * It triggers the bike data retrieval.
+   */
   ngOnInit(): void {
-    this.loadHotelInfo();
-    this.startAutoScroll();
-  }
+    this.routeSubscription = this.route.paramMap.subscribe((params) => {
+      this.hotelId = params.get('specialization_id');
+      this.currentPage = 1;
+      this.holelList = [];
+      this.loadedPages.clear();
+      if (this.hotelId) {
+        this.getBikeCategory(parseInt(this.hotelId));
+      } 
+    });
+    this.autoSwipeInterval = setInterval(() => {
+      this.nextImage();
+    }, 3000);
+   }
 
-  // Navigate to hotel details page
-  navigateToHotelDetails(hotel: UserType): void {
-    this.router.navigate(['/hotel-details', hotel.id]);
-  }
-
-  // Truncate address to a specified number of words
-  truncateAddress(address: string, wordLimit: number): string {
-    const words = address.split(' ');
-    return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : address;
-  }
-
-  loadHotelInfo(): void {
-    const cachedHotel = localStorage.getItem('hotelInfo');
-    if (cachedHotel) {
-      this.hotelList = JSON.parse(cachedHotel);
-      this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
+  
+  
+  getBikeCategory(categoryId: number): void {
+    this.loading = true;
+    const cachedCategoryId = localStorage.getItem('categoryId');
+    const cachedData = localStorage.getItem('hotelList');
+    if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
+      console.log('Using cached data:', cachedData);
+      this.holelList = JSON.parse(cachedData);
       this.loading = false;
+      this.dataLoaded = true;
+      this.loadPage(1);
     } else {
-      this.hotelService.getHotelInfo(this.specializationId).subscribe(
-        (response: ApiResponse) => {
-          this.hotelList = response.body || response;
-          this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
-          localStorage.setItem('hotelInfo', JSON.stringify(this.hotelList));
-          this.loading = false;
+      this.hotelservice.getHotelInfo(categoryId).subscribe(
+        (data: ApiResponse) => {
+          if (data && data.body && data.body.length > 0) {
+            this.holelList = data.body;
+            localStorage.setItem('categoryId', categoryId.toString());
+            this.loading = false;
+            this.dataLoaded = true;
+            this.loadPage(1);
+          } else {
+            // Handle case where no data is returned
+            this.errorMessage = 'No traders found for the selected category.';
+            this.loading = false;
+            this.showErrorDialog(this.errorMessage);
+          }
         },
-        (error) => {
-          this.errorMessage = 'Error loading hotel data';
+        (error: ApiResponse) => {
+          console.error('Error fetching bike services by category:', error);
+          this.errorMessage = 'Error fetching bike services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);
         }
       );
     }
   }
-
+        
   ngOnDestroy(): void {
-    this.clearAutoScroll();
-  }
-
-  startAutoScroll(): void {
-    this.autoScrollInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-  }
-
-  clearAutoScroll(): void {
-    if (this.autoScrollInterval) {
-      clearInterval(this.autoScrollInterval);
+    if (this.autoSwipeInterval) {
+      clearInterval(this.autoSwipeInterval);
     }
+    if (this.routeSubscription) {
+      this.routeSubscription.unsubscribe();
+    }
+    window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
-  goToImage(index: number): void {
-    this.clearAutoScroll();
+  goToImage(index: number) {
     this.currentIndex = index;
-    this.startAutoScroll();
   }
 
-  nextImage(): void {
-    this.currentIndex = (this.currentIndex + 1) % this.displayedHotelList.length;
+  nextImage() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  }
+
+  prevImage() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
-      const endIndex = Math.min(page * this.pageSize, this.hotelList.length);
-      this.displayedHotelList = [...this.displayedHotelList, ...this.hotelList.slice(startIndex, endIndex)];
+      const endIndex = Math.min(page * this.pageSize, this.holelList.length);
+      const pageData = this.holelList.slice(startIndex, endIndex);
+      
+      if (page === 1) {
+        this.displayedHotelList = pageData;
+      } else {
+        this.displayedHotelList = [...this.displayedHotelList, ...pageData];
+      }
+  
       this.loadedPages.add(page);
     }
   }
 
+  scrollHandler(): void {
+    const scrollThreshold = 100;
+    const scrollPosition = window.pageYOffset + window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+  
+    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.loading = true; 
+      this.loadPage(this.currentPage);
+  
+      setTimeout(() => {
+        this.loading = false; 
+      }, 1000); 
+    }
+  }
+
   openWhatsAppChat(whatsappNumber: string): void {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
     window.open(whatsappUrl, '_blank');
   }
 
   makePhoneCall(contactNumber: string): void {
-    window.location.href = `tel:${contactNumber}`;
+    const phoneUrl = `tel:${contactNumber}`; // Update the URL
+    window.location.href = phoneUrl;
   }
 
   showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, { data: { message: errorMessage } });
+    this.dialog.open(this.errorDialog, {
+      data: { message: errorMessage },
+    });
   }
 
   closeErrorDialog(): void {
@@ -129,12 +181,29 @@ export class HotelListComponent implements OnInit, OnDestroy {
   }
 
   isWeekday(day: string): boolean {
-    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const today = daysOfWeek[new Date().getDay()];
-    return today !== day;
-  }
+    const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    return weekdays.includes(day);
+}
+
 
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
+
+  onMouseOver() {
+    this.isShaking = true;
+  }
+
+  onMouseOut() {
+    this.isShaking = false;
+  }
+  navigateToHotelDetails(hotel: UserType): void {
+    this.hotelservice.setSelectedHotel(hotel);
+    this.router.navigate(['/hotel-details']);
+    this.loading = true;
+  }
+  
+ 
 }
+
+

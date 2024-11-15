@@ -13,45 +13,66 @@ import { UserType,ApiResponse } from '../../hotel-interface';
 })
 export class HotelDetailsComponent implements OnInit { // Update class name
   hotelDetails: UserType[] = []; // Update variable name
+  pagedSections: UserType[] = [];
   bookingFormVisible: boolean = false;
   loading: boolean = true; // Add loading variable for spinner
-  selectedHotel: UserType | null = null;
+  selectedHotel: UserType | undefined = undefined;
+  errorMessage: string | undefined;
 
   constructor(
-    private route: ActivatedRoute,
-    private hotelService: HotelService // Update service variable
-  ) { }
+    private hotelService: HotelService ) { }
+
   parseServices(servicesString: string): string[] {
-    return servicesString ? servicesString.split(',') : [];
+    return JSON.parse(servicesString);
   }
   ngOnInit(): void {
-    const hotelId = 4; // You can change this to fetch dynamically if needed
-    this.getHotelDetails(hotelId); // Update method call
+    this.getHotelDetails(1); // Update method call
     this.hotelService.selectedHotel$.subscribe((hotel) => { 
       this.selectedHotel = hotel;});
   }
+
   getHotelDetails(hotelId: number): void { // Update method name
-    this.loading = true; // Show spinner before data load
     this.hotelService.getHotelDetails(hotelId).subscribe( // Update service method
-      (data:  ApiResponse) => {
-        this.hotelDetails = data.body || []; // Update variable name
-        localStorage.setItem('HotelDetails', JSON.stringify(this.hotelDetails)); // Store data in localStorage
-        this.loading = false; // Hide spinner after data is loaded
-        console.log('Hotel Details:', this.hotelDetails); // Update console log
-        if (this.hotelDetails.length > 0) {
-          this.selectedHotel = this.hotelDetails[0]; // Set selected hotel from the first item
-          this.hotelService.setSelectedHotel(this.selectedHotel);
+      (response:  ApiResponse) => {
+        if (response && response.body) {
+          this.hotelDetails = response.body.map((item: any) => {
+            return {
+              ...item,
+              offered_services: item.offered_services.split(',') , // Use split instead of JSON.parse
+              facilities: item.facilities.split(',')
+            
+            };
+          });
+          localStorage.setItem('gymDetails', JSON.stringify(this.hotelDetails));
+          console.log('Gym Details:', this.hotelDetails[0]?.offered_services);
+        } else {
+          console.error('No data found');
         }
+        this.loading = false;
       },
-      (error) => {
-        console.error('Error fetching hotel details:', error); // Update error log
-        this.loading = false; // Hide spinner on error
+      (error: string) => {
+        console.error('Error fetching trader services by category:', error);
+        this.errorMessage = 'Error fetching trader services by category. Please try again later.';
+        this.loading = false;
+        // this.showErrorDialog(this.errorMessage);
       }
     );
   }
+  
+  
+       
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
+
+  hotel = {
+    hotel_name: '',
+    year_of_establishment: '',
+    opening_time: '',
+    closing_time: '',
+    closing_day: '',
+    address: ''
+  };
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },

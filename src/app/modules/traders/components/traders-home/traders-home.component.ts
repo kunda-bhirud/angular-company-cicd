@@ -1,11 +1,19 @@
+/** Import third-party modules */ 
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+
+/** Import application modules */
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
 import { TradersService } from '../../services/traders.service';
+import { ITraders, ITradApiResponse } from '../../traders.interface';
 
+/**
+ * Component responsible for displaying the home page for the Traders application.
+ * Handles fetching, filtering, and displaying a list of traders items, as well as error handling.
+ */
 @Component({
   selector: 'app-traders-home',
   standalone: true,
@@ -13,15 +21,23 @@ import { TradersService } from '../../services/traders.service';
   templateUrl: './traders-home.component.html',
   styleUrls: ['./traders-home.component.css']
 })
+
 export class TradersHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  tradersList: any;
-  originalTradersList: any;
+  tradersList: ITraders[] = [];
+  originalTradersList: ITraders[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
+  /**
+   * Initializes the TradersHomeComponent with required services.
+   * @param tradersService - The service for fetching paint data.
+   * @param router - The Angular Router for navigation.
+   * @param cdr - Change detector for managing view updates.
+   * @param dialog - Material dialog service for displaying dialogs.
+   */
   constructor(
     private tradersService: TradersService,
     private router: Router,
@@ -33,6 +49,9 @@ export class TradersHomeComponent implements OnInit {
     this.getTraders();
   }
 
+  /**
+   * Retrieves the paint data, either from local storage or from the server.
+   */
   getTraders(): void {
     const cachedTraders = localStorage.getItem('tradersData');
     if (cachedTraders) {
@@ -45,6 +64,10 @@ export class TradersHomeComponent implements OnInit {
     }
   }
 
+   /**
+   * Fetches paint data from the server. If successful, caches the data in local storage.
+   * Displays an error dialog if the fetch fails.
+   */
   fetchTradersFromServer(): void {
     this.loading = true;
     this.cdr.detectChanges();
@@ -104,6 +127,10 @@ export class TradersHomeComponent implements OnInit {
     this.filterTraders();
   }
 
+   /**
+   * Opens an error dialog displaying a specified message.
+   * @param {string} message - The error message to display.
+   */
   showErrorDialog(message: string): void {
     this.loading = false;
     this.cdr.detectChanges();

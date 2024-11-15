@@ -13,7 +13,28 @@
   </div>
 
   <div class="main">
-    <img *ngIf="selectedHotel?.image1" [src]="selectedHotel?.image1" style="width: 500px; height:300px;" alt="Hotel Image">
+    <div class="carousel-container">
+      <div class="carousel-images">
+        <img
+          class="carousel-slide-container"
+          *ngFor="let image of [selectedHotel?.image1, selectedHotel?.image2, selectedHotel?.image3]; let j = index"
+          [src]="image"
+          style="width: 500px; height:350px;"
+          [class.active]="j === currentIndex"
+          class="carousel-slide"
+          alt="{{ selectedHotel?.hotel_name }}"
+        />
+      </div>
+      <div class="carousel-dots">
+        <span
+          class="dot"
+          [class.active]="j === currentIndex"
+          *ngFor="let image of [selectedHotel?.image1, selectedHotel?.image2, selectedHotel?.image3]; let j = index"
+          (click)="goToImage(j)"
+        ></span>
+      </div>
+    </div>
+    
     
     <div class="details">
       <div *ngIf="selectedHotel">
@@ -83,7 +104,7 @@
         <div class="section">
           <p>Offered Courses:</p>
           <ul>
-            <li *ngFor="let service of parseServices(hotelDetails[0].offered_services)">
+            <li *ngFor="let service of (hotelDetails[0].offered_services)">
               {{ service }}
             </li>
           </ul>
@@ -92,7 +113,7 @@
         <div class="section">
           <p>Facilities:</p>
           <ul>
-            <li *ngFor="let facility of parseServices(hotelDetails[0].facilities)">
+            <li *ngFor="let facility of (hotelDetails[0].facilities)">
               {{ facility }}
             </li>
           </ul>

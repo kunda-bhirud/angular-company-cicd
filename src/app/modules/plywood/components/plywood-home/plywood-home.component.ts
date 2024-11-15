@@ -3,6 +3,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+
+import { IPlywood } from '../../plywood-interface';
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
 import { plywoodService } from '../../services/plywood.service';
 
@@ -16,11 +18,11 @@ import { plywoodService } from '../../services/plywood.service';
 })
 export class PlywoodHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  plywoodList: any;
-  originalPlywoodServicesList: any;
+  plywoodList: IPlywood[] = [];
+  originalPlywoodServicesList: IPlywood[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   constructor(
     private plywoodService: plywoodService,
@@ -57,7 +59,7 @@ export class PlywoodHomeComponent implements OnInit {
         this.loading = false;
         this.cdr.detectChanges();
       },
-      (      error: any) => {
+      () => {
         this.showErrorDialog('Error fetching data');
       }
     );
@@ -75,12 +77,12 @@ export class PlywoodHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
   loadPlywood(Specialization_id: number): void {
-    this.loading = true; // Show spinner
+    this.loading = true;
     this.cdr.detectChanges();
     this.plywoodService.getPlywoodBySpecialization(Specialization_id).subscribe(
       data => {
         if (data.body && data.body.length > 0) {
-          this.loading = false; // Hide spinner
+          this.loading = false; 
           this.cdr.detectChanges();
           this.router.navigate(['/plywood-list', Specialization_id]);
         } else {

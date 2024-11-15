@@ -1,29 +1,34 @@
 import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { TradersService } from '../../services/traders.service'; // Update the service import
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { TradersService } from '../../services/traders.service'; 
+import { ITraders, ITradApiResponse } from '../../traders.interface';
+
+/**
+ * Traders ListComponent - A component for displaying a list of traders items.
+ */
 @Component({
-  selector: 'app-traders-list', // Update the selector
+  selector: 'app-traders-list', 
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './traders-list.component.html', // Update the template URL
-  styleUrls: ['./traders-list.component.css'], // Update the style URL
+  templateUrl: './traders-list.component.html', 
+  styleUrls: ['./traders-list.component.css'], 
 })
 export class TradersListComponent implements OnInit, OnDestroy {
-  tradersList: any[] = []; // Rename electricalList to tradersList
-  displayedTradersList: any[] = []; // Rename displayedElectricalList to displayedTradersList
-  tradersId: any; // Update electricalId to tradersId
+  tradersList: ITraders[] = []; 
+  displayedTradersList: ITraders[] = []; 
+  tradersId: string | null = null;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 2; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  pageSize = 10; 
+  totalPages = 2; 
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
@@ -31,13 +36,13 @@ export class TradersListComponent implements OnInit, OnDestroy {
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoSwipeInterval: number = 0;
   loadedPages: Set<number> = new Set();
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private tradersService: TradersService, // Update the service
+    private tradersService: TradersService, 
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
@@ -62,7 +67,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('tradersList');
   
-    // Check if cached data is being used
+    /**Check if cached data is being used */
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
       console.log('Using cached data:', cachedData); // Add this for debugging
       this.tradersList = JSON.parse(cachedData);
@@ -71,10 +76,8 @@ export class TradersListComponent implements OnInit, OnDestroy {
       this.loadPage(1);
     } else {
       this.tradersService.getTradersBySpecialization(categoryId).subscribe(
-        (data: any) => {
-          this.displayedTradersList = data.traders;
-          console.log('Traders Data:', this.displayedTradersList); // Check if data is correct
-          // Log the response to see what is being returned
+        (data: ITradApiResponse) => {
+           /**Log the response to see what is being returned */
           console.log('Fetched data from API:', data);
           
           if (data && data.body && data.body.length > 0) {
@@ -85,13 +88,13 @@ export class TradersListComponent implements OnInit, OnDestroy {
             this.dataLoaded = true;
             this.loadPage(1);
           } else {
-            // Handle case where no data is returned
+            /** Handle case where no data is returned */
             this.errorMessage = 'No traders found for the selected category.';
             this.loading = false;
             this.showErrorDialog(this.errorMessage);
           }
         },
-        (error: any) => {
+        (error: string) => {
           console.error('Error fetching traders services by category:', error);
           this.errorMessage = 'Error fetching traders services by category. Please try again later.';
           this.loading = false;
@@ -124,6 +127,10 @@ export class TradersListComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
+   /**
+   * Loads a specified page of data for display.
+   * @param page - Page number to load.
+   */
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
@@ -157,12 +164,12 @@ export class TradersListComponent implements OnInit, OnDestroy {
   }
 
   openWhatsAppChat(whatsappNumber: string): void {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`; 
     window.open(whatsappUrl, '_blank');
   }
 
   makePhoneCall(contactNumber: string): void {
-    const phoneUrl = `tel:${contactNumber}`; // Update the URL
+    const phoneUrl = `tel:${contactNumber}`; 
     window.location.href = phoneUrl;
   }
 
@@ -184,6 +191,10 @@ export class TradersListComponent implements OnInit, OnDestroy {
     return today !== 'Sunday';
   }
 
+   /**
+   * Navigates to the map view with a specified address.
+   * @param address - The address to navigate to on the map.
+   */
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
@@ -196,9 +207,13 @@ export class TradersListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   
-  navigateToTraderDetails(trader: any): void {
-    this.tradersService.setSelectedTrader(trader); // Set the selected trader in the service
-    this.router.navigate(['/traders-details']); // Navigate to the trader details page
+   /**
+   * Navigates to the paint details page with the selected paint item.
+   * @param Traders - The selected traders item.
+   */
+  navigateToTraderDetails(trader: ITraders): void {
+    this.tradersService.setSelectedTrader(trader); 
+    this.router.navigate(['/traders-details']); 
    this.loading = true;
   }
 }

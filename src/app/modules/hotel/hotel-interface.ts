@@ -20,8 +20,8 @@ export interface UserType {
     image3?: string;
     hotel_service_details_id: number;
     email: string;
-    facilities: string;
-    offered_services: string;
+    facilities: string[];
+    offered_services: string[];
     experience: string; 
     hotel_level: string;
     gmail: string;

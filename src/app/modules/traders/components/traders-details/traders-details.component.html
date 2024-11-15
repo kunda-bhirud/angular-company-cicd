@@ -20,7 +20,7 @@
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
 
     <div class="main">
-      <img src="{{ selectedTrader.image1 }}" style="width: 500px; height:300px;" alt=""> 
+      <img src="{{ selectedTrader?.image1 }}" style="width: 500px; height:300px;" alt=""> 
       <!-- <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt=""> -->
       <div class="details">
         <div *ngIf="selectedTrader">
@@ -57,8 +57,8 @@
     
       <div class="additional-details">
         <h4>Email</h4>
-        <p>{{ traderDetails[0]?.gmail }}</p>
-        <a href="mailto:{{ traderDetails[0]?.gmail }}" class="enquiry-link">
+        <p>{{ traderDetails[0].gmail }}</p>
+        <a href="mailto:{{ traderDetails[0].gmail }}" class="enquiry-link">
           <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
         </a>
       </div>
@@ -70,8 +70,8 @@
           <div class="timing-container">
             <div class="timing">
               <h3>Timing</h3>
-              <p>Opening Time: {{ traderDetails[0]?.another_opening_time }}</p>
-              <p>Closing Time: {{ traderDetails[0]?.another_closing_time }}</p>
+              <p>Opening Time: {{ traderDetails[0].another_opening_time }}</p>
+              <p>Closing Time: {{ traderDetails[0].another_closing_time }}</p>
             </div>
           </div>
         </div>
@@ -83,7 +83,7 @@
               <div class="section">
                 <p>Offered Services:</p>
                 <ul>
-                  <li *ngFor="let service of(traderDetails[0]?.offered_services)">{{ service }}</li>
+                  <li *ngFor="let service of traderServices">{{ service }}</li>
                 </ul>
               </div>
             </div>
@@ -92,7 +92,7 @@
           <div class="soide">
             <p>Modes of Payment:</p>
             <ul>
-              <li *ngFor="let payment of (traderDetails[0]?.mode_of_payment)">{{ payment }}</li>
+              <li *ngFor="let payment of paymentMethods ">{{ payment }}</li>
             </ul>
           </div>
         </div>
@@ -106,7 +106,7 @@
     <ng-template #errorDialog>
       <div class="modal">
         <div class="modal-content">
-          <span class="close" (click)="closeErrorDialog()">&times;</span>
+          <!-- <span class="close" (click)="closeErrorDialog()">&times;</span> -->
           <p>{{ errorMessage }}</p>
         </div>
       </div>

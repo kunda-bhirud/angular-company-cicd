@@ -2,17 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError, of } from 'rxjs'; // Ensure 'of' is imported
 import { catchError, tap } from 'rxjs/operators';
+
 import { UserType, ApiResponse } from '../hotel-interface';
 
 @Injectable({
   providedIn: 'root'
 })
 export class HotelService {
-  updateSelectedHotel(hotelDetails: UserType[]) {
-    throw new Error('Method not implemented.');
-  }
-  selectedhotel$!: ApiResponse;
-
   private hotelUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelSpecialization";
   private hotelApiUrl = 'https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelInfo';
   private headers = new HttpHeaders({
@@ -25,7 +21,7 @@ export class HotelService {
   });
 
   private hotelCache: { [key: string]: ApiResponse } = {}; 
-  private selectedHotelSource = new BehaviorSubject<UserType | null>(null);
+  private selectedHotelSource = new BehaviorSubject<UserType | undefined>(undefined);
   selectedHotel$ = this.selectedHotelSource.asObservable();
 
   constructor(private http: HttpClient) {}
@@ -42,18 +38,24 @@ export class HotelService {
     );
   }
 
-  getHotelInfo(specializationId: number): Observable<any> {
-    const params = new HttpParams().set('specialization_id', specializationId.toString());
-    return this.http.get<ApiResponse>(this.hotelApiUrl, { headers: this.headers, params }).pipe(
-      tap((data: ApiResponse) => {
-        console.log('Hotel info:', data);
+  getHotelInfo(specializationId: number): Observable<ApiResponse> {
+    const url = `${this.hotelApiUrl}/${specializationId}`;
+    return this.http.get<ApiResponse>(url, { headers: this.hotelDetailskey }).pipe(
+      tap(data => {
+        if (!data || data.body.length === 0) {
+          console.log('No bike found for the given specialization.');
+
+        } else {
+          console.log('bike by specialization:', data);
+        }
       }),
       catchError(error => {
-        console.error('Error fetching hotel info:', error);
+        console.error('Error fetching bike by specialization:', error);
         return throwError(error);
       })
     );
   }
+
 
   getHotelDetails(hotelDetailsId: number): Observable<ApiResponse> {
     if (this.hotelCache[hotelDetailsId]) {
@@ -78,6 +80,6 @@ export class HotelService {
   }
 
   clearSelectedHotel(): void {
-    this.selectedHotelSource.next(null);
+    this.selectedHotelSource.next(undefined);
   }
 }
