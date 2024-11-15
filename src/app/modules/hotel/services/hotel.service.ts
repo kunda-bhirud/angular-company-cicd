@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError, of } from 'rxjs'; // Ensure 'of' is imported
 import { catchError, tap } from 'rxjs/operators';
+
 import { UserType, ApiResponse } from '../hotel-interface';
 
 @Injectable({
@@ -25,11 +26,19 @@ export class HotelService {
   });
 
   private hotelCache: { [key: string]: ApiResponse } = {}; 
-  private selectedHotelSource = new BehaviorSubject<UserType | null>(null);
+  private selectedHotelSource = new BehaviorSubject<UserType | undefined>(undefined);
   selectedHotel$ = this.selectedHotelSource.asObservable();
 
+   /**
+   * Constructor for HotelService
+   * @param http HttpClient - Angular HttpClient for making HTTP requests
+   */
   constructor(private http: HttpClient) {}
 
+   /**
+   * Fetches the hotel specialization data from the API.
+   * @returns {Observable<ApiResponse>} - Observable containing the API response
+   */
   getHotel(): Observable<ApiResponse> {
     return this.http.get<ApiResponse>(this.hotelUrl, { headers: this.headers }).pipe(
       tap((data: ApiResponse) => {
@@ -42,7 +51,12 @@ export class HotelService {
     );
   }
 
-  getHotelInfo(specializationId: number): Observable<any> {
+  /**
+   * Fetches hotel information based on specialization ID.
+   * @param {number} specializationId - ID of the hotel specialization
+   * @returns {Observable<ApiResponse>} - Observable containing the API response
+   */
+  getHotelInfo(specializationId: number): Observable<ApiResponse> {
     const params = new HttpParams().set('specialization_id', specializationId.toString());
     return this.http.get<ApiResponse>(this.hotelApiUrl, { headers: this.headers, params }).pipe(
       tap((data: ApiResponse) => {
@@ -55,6 +69,11 @@ export class HotelService {
     );
   }
 
+    /**
+   * Fetches detailed information for a specific hotel by ID, utilizing a cache to reduce network requests.
+   * @param {number} hotelDetailsId - ID of the hotel to retrieve details for
+   * @returns {Observable<ApiResponse>} - Observable containing the hotel details
+   */
   getHotelDetails(hotelDetailsId: number): Observable<ApiResponse> {
     if (this.hotelCache[hotelDetailsId]) {
       return of(this.hotelCache[hotelDetailsId]);
@@ -72,12 +91,18 @@ export class HotelService {
     );
   }
   
-
+  /**
+   * Sets the selected hotel in the observable stream.
+   * @param {UserType} hotel - Hotel object to be selected
+   */
   setSelectedHotel(hotel: UserType): void {
     this.selectedHotelSource.next(hotel);
   }
 
+  /**
+   * Clears the selected hotel from the observable stream.
+   */
   clearSelectedHotel(): void {
-    this.selectedHotelSource.next(null);
+    this.selectedHotelSource.next(undefined);
   }
 }

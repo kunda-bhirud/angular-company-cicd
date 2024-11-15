@@ -3,6 +3,8 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 
+import { UserType,ApiResponse } from '../school-interface';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -19,9 +21,9 @@ export class SchoolService {
   constructor(private http: HttpClient) { }
 
   
-  getSchool(): Observable<any> {
+  getSchool(): Observable<ApiResponse> {
     return this.http.get<any>(this.schoolUrl, { headers: this.headers }).pipe(
-      tap((data: any) => {
+      tap((data: ApiResponse) => {
         console.log('School specialization data:', data);
       }),
       catchError(error => {
@@ -32,10 +34,10 @@ export class SchoolService {
   }
 
   
-  getSchoolInfo(specializationId: number): Observable<any> {
+  getSchoolInfo(specializationId: number): Observable<ApiResponse> {
     const params = new HttpParams().set('specialization_id', specializationId.toString());
-    return this.http.get<any>(this.schoolApiUrl, { headers: this.headers, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.schoolApiUrl, { headers: this.headers, params }).pipe(
+      tap((data: ApiResponse) => {
         console.log('School info:', data);
       }),
       catchError(error => {
@@ -46,10 +48,10 @@ export class SchoolService {
   }
 
 
-  getSchoolDetails(schoolId: number): Observable<any> {
+  getSchoolDetails(schoolId: number): Observable<ApiResponse> {
     const params = new HttpParams().set('id', schoolId.toString());
-    return this.http.get<any>(this.schoolDetailsUrl, { headers: this.headers, params }).pipe(
-      tap((data: any) => {
+    return this.http.get<ApiResponse>(this.schoolDetailsUrl, { headers: this.headers, params }).pipe(
+      tap((data: ApiResponse) => {
         console.log('School details:', data);
       }),
       catchError(error => {
@@ -59,17 +61,17 @@ export class SchoolService {
     );
   }
   // BehaviorSubject to hold the selected school's data
-private selectedSchoolSource = new BehaviorSubject<any>(null);
+private selectedSchoolSource = new BehaviorSubject<UserType | undefined>(undefined);
 selectedSchool$ = this.selectedSchoolSource.asObservable();
 
 // Method to update the selected school
-setSelectedSchool(school: any): void {
+setSelectedSchool(school: UserType): void {
     this.selectedSchoolSource.next(school);
 }
 
 // Method to clear the selected school
 clearSelectedSchool(): void {
-    this.selectedSchoolSource.next(null);
+    this.selectedSchoolSource.next(undefined);
 }
 
 }

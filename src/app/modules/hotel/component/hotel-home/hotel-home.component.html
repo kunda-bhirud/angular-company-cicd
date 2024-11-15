@@ -5,6 +5,7 @@
 
   <!-- Search Component -->
   <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+  
   <!-- Display Filtered Search Category -->
   <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
