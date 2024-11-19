@@ -47,7 +47,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.tradersId = params.get('specialization_id');
       this.currentPage = 1;
@@ -62,7 +62,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
     }, 3000);
   }
 
-  getTradersCategory(categoryId: number): void {
+  getTradersCategory(categoryId: number) {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('tradersList');
@@ -105,7 +105,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
   }
   
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -131,7 +131,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
    * Loads a specified page of data for display.
    * @param page - Page number to load.
    */
-  loadPage(page: number): void {
+  loadPage(page: number) {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.tradersList.length);
@@ -147,7 +147,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
     }
   }
 
-  scrollHandler(): void {
+  scrollHandler() {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -163,23 +163,25 @@ export class TradersListComponent implements OnInit, OnDestroy {
     }
   }
 
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string) {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`; 
     window.open(whatsappUrl, '_blank');
   }
 
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string) {
     const phoneUrl = `tel:${contactNumber}`; 
     window.location.href = phoneUrl;
   }
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string)
+  {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog()
+  {
     this.dialog.closeAll();
   }
 
@@ -195,7 +197,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
    * Navigates to the map view with a specified address.
    * @param address - The address to navigate to on the map.
    */
-  onGetDirection(address: string): void {
+  onGetDirection(address: string) {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
 
@@ -211,7 +213,7 @@ export class TradersListComponent implements OnInit, OnDestroy {
    * Navigates to the paint details page with the selected paint item.
    * @param Traders - The selected traders item.
    */
-  navigateToTraderDetails(trader: ITraders): void {
+  navigateToTraderDetails(trader: ITraders) {
     this.tradersService.setSelectedTrader(trader); 
     this.router.navigate(['/traders-details']); 
    this.loading = true;

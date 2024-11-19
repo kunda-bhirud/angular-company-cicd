@@ -45,14 +45,14 @@ export class TradersHomeComponent implements OnInit {
     public dialog: MatDialog
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getTraders();
   }
 
   /**
    * Retrieves the paint data, either from local storage or from the server.
    */
-  getTraders(): void {
+  getTraders() {
     const cachedTraders = localStorage.getItem('tradersData');
     if (cachedTraders) {
       this.tradersList = JSON.parse(cachedTraders);
@@ -68,7 +68,7 @@ export class TradersHomeComponent implements OnInit {
    * Fetches paint data from the server. If successful, caches the data in local storage.
    * Displays an error dialog if the fetch fails.
    */
-  fetchTradersFromServer(): void {
+  fetchTradersFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.tradersService.getTraders().subscribe(
@@ -89,7 +89,7 @@ export class TradersHomeComponent implements OnInit {
     );
   }
 
-  filterTraders(): void {
+  filterTraders() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.tradersList = this.originalTradersList.filter((trader: { name: string }) =>
         trader.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -122,7 +122,7 @@ export class TradersHomeComponent implements OnInit {
     );
   }
 
-  onSearchServiceEntered(searchValue: string): void {
+  onSearchServiceEntered(searchValue: string) {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterTraders();
   }
@@ -131,14 +131,14 @@ export class TradersHomeComponent implements OnInit {
    * Opens an error dialog displaying a specified message.
    * @param {string} message - The error message to display.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 

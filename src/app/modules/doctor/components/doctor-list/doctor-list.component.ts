@@ -74,7 +74,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     } else {
       this.doctorService.getDoctors().subscribe(
         (data) => {
-          this.doctorsList = data;
+          // this.doctorsList = data;
           localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
           this.loading = false;
           this.dataLoaded = true;

@@ -62,73 +62,74 @@
     z-index: 9999;
   }
   .spinner {
-    border: 4px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top: 4px solid #401eba;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
-  }
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-  /* Modal for Details */
-  .modal {
-    display: block;
-    position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.5);
-  }
-  .modal-content {
-    background-color: #fefefe;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 400px;
-    border-radius: 8px;
-  }
+    border: 4px solid rgba(255, 255, 255, 0.3); /* Outer border */
+    border-radius: 50%; /* Make the spinner circular */
+    border-top: 4px solid #401eba; /* Top border color for spinning effect */
+    width: 50px; /* Spinner width */
+    height: 50px; /* Spinner height */
+    animation: spin 1s linear infinite; /* Continuous spinning animation */
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); } /* Start at 0 degrees */
+    100% { transform: rotate(360deg); } /* Complete a full rotation */
+}
+ /* Modal for Details */
+.modal {
+  display: block; /* Make the modal visible */
+  position: fixed; /* Fixed position to cover the screen */
+  z-index: 9999; /* Bring the modal to the front */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full screen width */
+  height: 100%; /* Full screen height */
+  overflow: auto; /* Allow scrolling if needed */
+  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+}
+.modal-content {
+  background-color: #fefefe; /* White background for the modal content */
+  margin: 15% auto; /* Center the modal content */
+  padding: 20px; /* Add padding inside the modal */
+  border: 1px solid #888; /* Border around the modal */
+  width: 80%; /* Set the modal width */
+  max-width: 400px; /* Maximum width for the modal */
+  border-radius: 8px; /* Rounded corners for the modal */
+}
   .close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
+    color: #aaa; /* Light grey color for the close button */
+    float: right; /* Align the close button to the right */
+    font-size: 28px; /* Font size for the close button */
+    font-weight: bold; /* Bold font */
+}
+.close:hover,
+.close:focus {
+    color: black; /* Change color when hovered or focused */
+    text-decoration: none; /* Remove underline */
+    cursor: pointer; /* Change cursor to pointer */
+}
+ 
+/* Responsive Styles */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .studioHome {
+      grid-template-columns: repeat(2, 1fr); /* Change to two columns for tablets */
+      gap: 20px; /* Keep the gap consistent */
   }
-  .close:hover,
-  .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
+  .studio-cover-image img {
+      width: 100%; /* Full width of container */
+      height: 30vh; /* Adjusted height for smaller screens */
   }
-  /* Responsive Styles */
-  @media (min-width: 768px) and (max-width: 1024px) {
-    .studioHome {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .studio-cover-image img {
-      width: 100%;
-      height: 30vh;
-    }
-  }
+}
   @media (max-width: 767px) {
     .studioHome {
-      grid-template-columns: repeat(1, 1fr);
-      gap: 10px;
-      padding: 2rem 0px 4rem 0px !important;
+        grid-template-columns: repeat(1, 1fr); /* Single column layout for mobile */
+        gap: 10px; /* Reduced gap for mobile */
+        padding: 2rem 0px 4rem 0px !important; /* Extra bottom padding */
     }
     .studio-cover-image img {
-      width: 100%;
-      height: 25vh;
-      padding: 0px 16px;
-      border-radius: 20px;
-      margin-left: 1px;
+        width: 100%; /* Full width of container */
+        height: 25vh; /* Smaller height for mobile */
+        padding: 0px 16px; /* Adjusted padding for mobile */
+        border-radius: 20px; /* Larger border radius */
+        margin-left: 1px; /* Minor left margin adjustment */
     }
-  }
+}
   

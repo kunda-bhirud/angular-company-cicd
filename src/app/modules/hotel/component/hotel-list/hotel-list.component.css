@@ -1,54 +1,32 @@
-body, html {
-  max-width: 100%;
-  overflow-x: hidden;
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
 }
 
-.hotelHome {
-  width: 100%;
+.gymHome {
+  width: 98%;
   min-height: auto;
-  margin-top: 2rem;
+  margin-top: 1rem;
   margin-left: 0.5rem;
   padding: 0 1rem;
-  box-sizing: border-box;
-}
-
-.hotel-item {
-  width: 100%;
-  height: auto;
-  display: flex;
-  flex-direction: row;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  background-color: white;
-  padding: 15px;
-  box-sizing: border-box;
-  margin: 1rem 0;
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: -2rem;
+  gap: .5rem; 
 }
 
 .col-md-6 {
   flex-basis: calc(50% - 0.5rem);
-  margin: 0;
+  margin: 0; 
   padding: 0;
 }
 
-@media (max-width: 768px) {
-  .col-md-6 {
-    flex-basis: 100%;
-  }
-}
-
-.hotel-item {
+.gym-item {
   width: 99%;
-  height: auto; 
+  height: auto; /* Changed to auto for better responsiveness */
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
@@ -58,75 +36,70 @@ body, html {
   background-color: white;
   padding: 15px; 
   box-sizing: border-box;
-  margin: 1rem 1rem -0.5rem; 
-  margin-left: 1.3rem;
+  margin: 0.3rem 1rem; 
 }
 
-.hotel-details {
+.gym-details {
   flex: 1;
   padding: 16px 5px;
   animation: fadeIn 0.5s ease;
 }
 
-.hotel-details h4 {
-  font-size: 2rem; 
+.gym-details h4 {
+  font-size: 2rem; /* Adjusted for better responsiveness */
   color: #001;
   margin-bottom: 18px; 
 }
 
-.hotel-name {
-  font-size: 1.5rem; 
+.gym-name {
+  font-size: 1.5rem; /* Adjusted for better responsiveness */
   font-weight: 500;
   margin-top: -12px;
 }
 
-.hotel-details address,
+.gym-details address,
 .Education-details {
-  font-size: 1.25rem; 
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
   color: #001;
 }
 
 .timing {
-  font-size: 1.25rem; 
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
   color: #001;
 }
 
-.hotel-details p {
+.gym-details p {
   line-height: 1.5;
 }
 
-.hotel-details .icon-image {
+.gym-details .icon-image {
   width: 25px;
   height: 25px;
   margin: 2px 5px 2px 0; 
 }
 
 .qualification-timing {
-  margin-top: 1.5rem; 
-  gap: 5px; 
-}
-.qualification-timing p {
-  font-size: 1.3rem; 
-  color: #001;
-}
-.Education-details,
-.timing-details,
-.closing-day {
-  margin-bottom: 0.5rem; 
+  margin-top: 1.5rem; /* Decreased margin */
+  gap: 5px; /* Decreased gap */
 }
 
-.hotel-details p {
-  line-height: 1.2; 
+.gym-details,
+.timing-details,
+.closing-day {
+  margin-bottom: 0.5rem; /* Decreased margin */
+}
+
+.gym-details p {
+  line-height: 1.2; /* Adjust line height to reduce space between lines */
 }
 
 .address-details {
-  margin-top: -10px;
-  margin-bottom: 3vh;
+  margin-top: 1.2rem;
 }
 
 .closing-day {
   color: #001;
-  font-size: 1.25rem; 
+  font-size: 1.25rem; /* Adjusted for better responsiveness */
 }
 
 .closing-day:hover {
@@ -142,14 +115,14 @@ body, html {
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  font-size: 1rem; 
+  font-size: 1rem; /* Base font size for buttons */
   font-weight: 500;
 }
 
 .contact-button {
   background-color: #2f70d0;
   margin-left: 10px;
-  width: 27%;
+  width: 22%;
 }
 
 .contact-button:hover {
@@ -160,7 +133,7 @@ body, html {
 .location-button {
   background-color: #164fb0;
   margin-left: 10px;
-  width: 34%;
+  width: 30%;
 }
 
 .location-button:hover {
@@ -170,7 +143,7 @@ body, html {
 
 .whatsapp-button {
   background-color: #1ea21e;
-  width: 29%;
+  width: 25%;
 }
 
 .whatsapp-button:hover {
@@ -194,15 +167,19 @@ body, html {
   0% {
     transform: translateX(0);
   }
+
   25% {
     transform: translateX(-5px);
   }
+
   50% {
     transform: translateX(5px);
   }
+
   75% {
     transform: translateX(-5px);
   }
+
   100% {
     transform: translateX(0);
   }
@@ -234,6 +211,7 @@ body, html {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -273,21 +251,18 @@ body, html {
 
 .carousel-images {
   display: flex;
-  position: relative;
-  width: 100%;
+  align-items: center;
+  justify-content: center;
   height: 100%;
+  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
 }
 
 .carousel-slide {
-  position: absolute;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
+  flex: 0 0 100%;
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
 }
-
-.carousel-slide.active {
-  opacity: 1;
-}
-
 
 .carousel-dots {
   position: absolute;
@@ -315,33 +290,43 @@ body, html {
   background-color: #555;
 }
 
+.gym-details p {
+  line-height: 1;
+}
+
 /* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
-  .hotel-item {
+  .gym-item {
     flex-direction: column;
     height: auto;
   }
-  .hotelHome {
+
+  .gymHome {
     width: 90%;
   }
+
   .col-md-6 {
-    min-width: 48%;
+    min-width: 48%; /* Adjust for spacing */
   }
-  .hotel-details {
+
+  .gym-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }
+
   .carousel-container {
-    min-width: 95%;
+    min-width: 95%; 
     left: 11px;
   }
+
   .carousel-dots {
-    bottom: 3%;
+    bottom: 3%;  
   }
+
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem;
+    font-size: 1rem; /* Adjust font size */
     padding: 8px;
     width: 29%;
   }
@@ -349,53 +334,92 @@ body, html {
 
 @media (max-width: 767px) {
   .row {
-    gap: 12px;
+    gap: 12px; /* Adjust gap to avoid overflow */
     margin: 0;
     padding: 0;
   }
+
   .col-md-6 {
     flex-basis: 100%;
     max-width: 100%;
-    margin: 0;
+    margin: 0; 
     padding: 0;
   }
-  .hotel-item {
+
+  .gym-item {
     width: 100%;
     flex-direction: column;
-    margin: 0;
-    padding: 10px;
+    margin: 0; 
+    padding: 10px; 
   }
-  .hotelHome {
+
+  .gymHome {
     width: 97%;
-    padding: 0 1rem;
+    padding: 0 1rem; 
   }
-  .hotel-details {
-    padding: 10px;
-    margin-left: 0;
+
+  .gym-details {
+    padding: 10px; 
+    margin-left: 0; 
   }
+
   .carousel-container {
-    width: 100%;
-    margin: 0;
+    width: 100%; 
+    margin: 0; 
     height: auto;
   }
+
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem;
-    padding: 8px;
-    width: 30%;
+    font-size: 1rem; /* Base font size */
+    padding: 8px; 
+    width: 30%; 
   }
+
   .carousel-dots {
-    bottom: 2.5%;
+    bottom: 2.5%; 
   }
 }
-
 @media (max-width: 500px) and (min-width: 400px) {
   .whatsapp-button,
   .contact-button,
   .location-button {
-    width: 100%;
-    font-size: 14px;
-    padding: 10px;
+      width: 100%; /* Make buttons full width */
+      font-size: 14px; /* Adjust font size */
+      padding: 10px; /* Adjust padding for better touch targets */
   }
+
+  .gym-item {
+      padding: 15px; /* Ensure the item has adequate padding */
+  }
+
+  .gym-details {
+      padding: 10px; /* Adjust padding to keep consistency */
+  }
+
+  .contact-button {
+      margin: 5px 0; /* Add some vertical margin between buttons */
+  }
+
+  .location-button {
+      margin: 5px 0; /* Add some vertical margin between buttons */
+  }
+
+  .whatsapp-button {
+      margin: 5px 0; /* Add some vertical margin between buttons */
+  }
+}
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }

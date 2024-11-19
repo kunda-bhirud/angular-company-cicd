@@ -1,110 +1,141 @@
 <div class="container">
+ <!-- Image Container Section -->
   <div class="image-container">
-    <img src="https://i.pinimg.com/originals/c0/4c/77/c04c77758dcc9836e223da575d6ca68d.jpg" alt="Image 1">
-    <img src="https://editaphotography.in/wp-content/uploads/2020/08/Baby_photo_shoot_baby_boy_Edita_photography_005.jpg" alt="Image 2">
-    <img src="https://www.photojaanic.com/blog/wp-content/uploads/sites/2/2017/08/inspiring-indian-photography-communities.jpg" alt="Image 3">
-    <img src="https://www.myweddingentrance.com/wp-content/uploads/2018/10/shutterstock_765194452.jpg" alt="Image 4">
+    <!-- Predefined Images Display -->
+    <img src="https://thumbs.dreamstime.com/b/young-female-teacher-student-front-green-board-259551788.jpg" alt="Image 1">
+    <img src="https://img.freepik.com/premium-photo/kids-practicing-social-distancing-classroom-setting_1240525-88172.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" alt="Image 2">
+    <img src="https://thumbs.dreamstime.com/b/cute-pupils-reading-library-elementary-school-50495346.jpg" alt="Image 3">
+    <img src="http://oupeltglobalblog.com/wp-content/uploads/2013/12/kids-in-classroom.jpg?w=400" alt="Image 4">
+
+    <!-- Upload More Photos Section -->
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple>
       <label for="morePhotoUpload" class="upload-label">
-        <i class="fas fa-upload"></i> Upload More Photos
+        <i class="fas fa-upload"></i> Upload More Photos 
       </label>
     </div>
   </div>
+
+  <!-- Main Content Section -->
   <div class="main">
-    <img src="https://images.squarespace-cdn.com/content/v1/5b6a682125bf02f85e285689/1546478840771-HG0TE1RQUIZGUHHY2TKW/edited.jpg" alt="">
-    <div class="details">
-      <h3>Shree Photos</h3>
-      <span>Opens 6Am To 7Pm</span><br>
-        <span>Closing Day:- Sunday</span>
-      <div class="location">
-        <i class="fa-solid fa-location-dot"></i>
-        <span>123 Street Name, City, Country</span>
+    <!-- Carousel Container -->
+    <div class="carousel-container">
+      <div class="carousel-images">
+        <!-- Carousel Images Loop -->
+        <img
+          class="carousel-slide-container"
+          *ngFor="let image of [selectedStudio?.image1, selectedStudio?.image2, selectedStudio?.image3]; let j = index"
+          [src]="image"style="width: 500px; height:350px;"
+          [class.active]="j === currentIndex"
+          class="carousel-slide"
+          alt="{{ selectedStudio?.studio_name }}"
+        />
       </div>
-      <button class="whatsapp-button"> <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-      <button class="contact-button"> <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+      
+      <!-- Carousel Dots for Image Navigation -->
+      <div class="carousel-dots">
+        <span
+          class="dot"
+          [class.active]="j === currentIndex"
+          *ngFor="let image of [selectedStudio?.image1,selectedStudio?.image2, selectedStudio?.image3]; let j = index"
+          (click)="goToImage(j)"
+        ></span>
+      </div>
     </div>
+
+      <!-- Studio Details Section -->
+    <div class="details">
+      <div *ngIf="selectedStudio">
+        <h2>{{ selectedStudio.studio_name }}</h2>
+        <p>Experience: {{ selectedStudio.experience }}</p>
+        <p>Opens at: {{ selectedStudio.opening_time }}</p>
+        <p>Closes at: {{ selectedStudio.closing_time }}</p>
+      
+      </div>
+
+       <!-- Location Information -->
+        <div class="location">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Address: {{ selectedStudio?.address }}</span>
+        </div>
+      
+        <!-- Action Buttons for WhatsApp and Contact -->
+            <div class="button-container">
+               <button class="whatsapp-button">
+                <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+               <button class="contact-button">
+                <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+            </div>
+ 
   </div>
-  <div class="side-container">
+  </div>
+  
+   <!-- Loading Spinner During Data Fetch -->
+  <div *ngIf="loading" class="spinner-container">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Side Container with Address and Directions -->
+  <div class="side-container" *ngIf="selectedStudio"> 
     <div class="address">
       <h4>Address</h4>
-      <p>Shree Photo Studio</p>
+      <p>Prakash Joshi's School</p> 
       <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
-      <p>jalgone- 400062 (Opposite Lane Of Shabri Restaurant)</p>
+      <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
+
+      <!-- Link to Google Maps for Directions -->
       <div class="direction-mode">
-        <p class="left">
-        <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank"> <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+        <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
       </div>
     </div>
-</div>
 
-
-
-  
-
-
-<div class="container-details"> 
- <h4>Quick Information</h4>
-
-    <!-- Spinner -->
-    <div *ngIf="loading" class="spinner-container">
-    <div class="spinner" ></div>
+      <!-- Additional Contact Details -->
+      <div class="additional-details">
+        <h4>Email</h4>
+        <p>{{ selectedStudio.email }}</p>
+        <a href="mailto:{{ selectedStudio.email }}" class="enquiry-link">
+          <i class="fas fa-envelope"></i> Send Enquiry by Email
+        </a>
+    </div>
   </div>
 
-    <!-- Error message -->
-    <div *ngIf="error" class="error">{{ error }}</div>
-
-
-    
-  
-    <div class="sections-container" *ngIf="!loading && studioDetails">
-    <div class="sub">
-      <div class="section">
-        <p>offered_services:</p> 
-        <ul>
-        <li *ngFor="let offered_services of studioDetails.offered_services.split(',')">
-          {{ offered_services.trim() }} 
-        </li>
-      </ul>
+    <!-- Quick Information Section with Courses and Events -->
+  <div class="container-details" *ngIf="studioDetails.length > 0"> 
+      <div class="sub-container">
       </div>
-    
-      <div class="section">
-        <p>Advertising:</p> 
-        <ul>
-        <li *ngFor="let ad of studioDetails.advertising.split(',')">
-          {{ ad.trim() }} 
-        </li>
-      </ul>
+
+      <h4>Quick Information</h4>
+      <div class="sections-container">
+         <!-- Courses Offered by Studio -->
+        <div class="sub">
+          <div class="section">
+            <p>Offered Courses:</p> 
+            <ul>
+              <li *ngFor="let service of parseServices(studioDetails[0].offered_services)">
+                {{ service }}
+            </ul>
+          </div>
+
+           <!-- Events Hosted by Studio -->
+          <div class="section">
+            <p>Events :</p>
+            <ul>
+              <li *ngFor="let event of parseServices(studioDetails[0].event)">
+                {{ event }}
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="sub-1">
-      <div class="section">
-        <p><strong>Events Offered:</strong></p>
+
+         <!-- Studio Website Information -->
+      <div class="soide">
+        <p>Website:</p>
         <ul>
-          <li *ngFor="let event of studioDetails.event.split(',')">
-            {{ event.trim() }} 
-          </li>
+          <li><a href="{{ studioDetails[0].studio_website }}" target="_blank">
+            {{ studioDetails[0].studio_website }}
+          </a></li>
         </ul>
       </div>
-    
-    
-  
-
-  <div class="section">
-    <p>Website:</p>
-    <ul>
-      <li><a href="{{ studioDetails.studio_website }}" target="_blank">
-        {{  studioDetails.studio_website }}
-      </a></li>
-    </ul>
-  </div>
- </div>
-  </div>
-  </div>
-
-  
-  
-
- 
-
-
+</div>

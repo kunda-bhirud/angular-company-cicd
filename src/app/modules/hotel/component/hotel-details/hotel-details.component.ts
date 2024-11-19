@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { HotelService } from '../../services/hotel.service';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { UserType,ApiResponse } from '../../hotel-interface';
 
@@ -12,30 +11,39 @@ import { UserType,ApiResponse } from '../../hotel-interface';
   styleUrls: ['./hotel-details.component.css'] // Update style name
 })
 export class HotelDetailsComponent implements OnInit { // Update class name
-  hotelDetails: UserType[] = []; // Update variable name
-  pagedSections: UserType[] = [];
+  gymDetails: UserType[] = []; 
+  pagedSections: UserType[] = []; 
   bookingFormVisible: boolean = false;
-  loading: boolean = true; // Add loading variable for spinner
-  selectedHotel: UserType | undefined = undefined;
-  errorMessage: string | undefined;
-
-  constructor(
-    private hotelService: HotelService ) { }
-
+  // @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
+  errorMessage: string = '';
+  loading: boolean = true;
+  uploadedImages: string[] = []; 
+  successMessage: string = ''; 
+  selectedGym: UserType|undefined = undefined;
+  
+  
+  constructor(private gymService: HotelService) {}
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
+
+  
   ngOnInit(): void {
-    this.getHotelDetails(1); // Update method call
-    this.hotelService.selectedHotel$.subscribe((hotel) => { 
-      this.selectedHotel = hotel;});
+    this. getGymDetails(1);
+    this.gymService.selectedGym$.subscribe((gym) => {
+        this.selectedGym = gym;
+    });
+}
+
+  toggleBookingFormVisibility(): void {
+    this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  getHotelDetails(hotelId: number): void { // Update method name
-    this.hotelService.getHotelDetails(hotelId).subscribe( // Update service method
-      (response:  ApiResponse) => {
+  getGymDetails(gymId: number): void {
+    this.gymService.getGymDetails(gymId).subscribe(
+      (response: ApiResponse) => {
         if (response && response.body) {
-          this.hotelDetails = response.body.map((item: any) => {
+          this.gymDetails = response.body.map((item: any) => {
             return {
               ...item,
               offered_services: item.offered_services.split(',') , // Use split instead of JSON.parse
@@ -43,8 +51,8 @@ export class HotelDetailsComponent implements OnInit { // Update class name
             
             };
           });
-          localStorage.setItem('gymDetails', JSON.stringify(this.hotelDetails));
-          console.log('Gym Details:', this.hotelDetails[0]?.offered_services);
+          localStorage.setItem('gymDetails', JSON.stringify(this.gymDetails));
+          console.log('Gym Details:', this.gymDetails[0]?.offered_services);
         } else {
           console.error('No data found');
         }
@@ -60,19 +68,35 @@ export class HotelDetailsComponent implements OnInit { // Update class name
   }
   
   
-       
-  toggleBookingFormVisibility(): void {
-    this.bookingFormVisible = !this.bookingFormVisible;
-  }
+   onFileChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
 
-  hotel = {
-    hotel_name: '',
-    year_of_establishment: '',
+    if (input.files) {
+      const files = Array.from(input.files);
+      this.uploadedImages = []; 
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e: ProgressEvent<FileReader>) => {
+          if (e.target && e.target.result) {
+            this.uploadedImages.push(e.target.result as string); 
+            this.successMessage = 'Photo uploaded successfully!'; 
+          }
+        };
+        reader.readAsDataURL(file); 
+      });
+    }
+  }
+  paint = {
+    shop_name: '',
+    experience: '',
     opening_time: '',
     closing_time: '',
     closing_day: '',
     address: ''
   };
+
+
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
@@ -88,4 +112,6 @@ export class HotelDetailsComponent implements OnInit { // Update class name
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
+
 }
+

@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@a
 import { HotelService} from '../../services/hotel.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+
 import { UserType,ApiResponse } from '../../hotel-interface';
 
 @Component({
@@ -12,104 +13,119 @@ import { UserType,ApiResponse } from '../../hotel-interface';
 
 export class HotelHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  hotelList: UserType[] = [];
-  originalHotelList: UserType[] = [];
+  gymList: UserType[] = [];
+  originalGymList: UserType[] = [];
   showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  loading: boolean = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
+
+    /**
+   * Initializes a new instance of the GymHomeComponent.
+   * @param gymService Service to fetch gym data.
+   * @param router Angular router for navigation.
+   * @param cdr Change detector reference for manual change detection.
+   * @param dialog Material dialog service for modal dialogs.
+   */
   constructor(
-    private hotelService: HotelService, 
+    private gymService: HotelService,
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    this.getHotel(); // Fetch hotel data when component initializes
+    this.getGym();
   }
-  
-  // Method to get hotels from local storage or server
-  getHotel(): void {
-    this.loading = true; // Start the spinner before checking local storage
-    const cachedHotel = localStorage.getItem('hotelsData');
-    if (cachedHotel) {
-      this.hotelList = JSON.parse(cachedHotel);
-      this.originalHotelList = this.hotelList;
-      this.loading = false; // Stop the spinner since data is already available
-      this.cdr.detectChanges(); // Update the view
+
+  getGym(): void {
+    const cachedGym = localStorage.getItem('gymData');
+    if (cachedGym) {
+      this.gymList = JSON.parse(cachedGym);
+      this.originalGymList = this.gymList;
+      this.loading = false;
+      this.cdr.detectChanges();
     } else {
-      this.fetchHotelFromServer(); // Fetch from server if data is not in local storage
+      this.fetchGymFromServer();
     }
   }
-  
-   // Method to fetch hotel data from the server
-   fetchHotelFromServer(): void {
+
+  fetchGymFromServer(): void {
     this.loading = true;
     this.cdr.detectChanges();
-    this.hotelService.getHotel().subscribe(
-      (data: ApiResponse) => {
+    this.gymService.getGyms().subscribe(
+      data => {
         if (data.body && data.body.length > 0) {
-          this.hotelList = data.body;
-          this.originalHotelList = data.body;
-          console.log('Hotel data fetched:', this.hotelList);
-          localStorage.setItem('hotelsData', JSON.stringify(this.hotelList));
+          this.gymList = data.body;
+          this.originalGymList = data.body;
+          localStorage.setItem('electriciansData', JSON.stringify(this.gymList));
         } else {
           this.showErrorDialog('No data found');
         }
         this.loading = false;
         this.cdr.detectChanges();
       },
-      (error: Error) => {
-        console.error('Error fetching hotel:', error);
+      () => {
         this.showErrorDialog('Error fetching data');
-        this.loading = false;
-        this.cdr.detectChanges();
       }
     );
   }
-  
-  
-  
- // Method to filter hotels based on search criteria
-  filterHotel(): void {
+  filterGym(): void {
     if (this.filterData.searchTerm.trim() !== '') {
-      this.hotelList = this.originalHotelList.filter((hotel: { name: string }) =>
-        hotel.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
+      this.gymList = this.originalGymList.filter((gym: { name: string }) =>
+        gym.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
       );
       this.showSearchCategory = true;
     } else {
-      this.hotelList = this.originalHotelList;
+      this.gymList = this.originalGymList;
       this.showSearchCategory = false;
     }
     this.cdr.detectChanges();
   }
 
-   // Method to handle search input from the search component
-  onSearchServiceEntered(searchvalue: string): void {
-    this.filterData.searchTerm = searchvalue.toLowerCase();
-    this.filterHotel();
-  }
-  
-// Method to navigate to hotel list based on specialization ID
+  // loadGym(Specialization_id: number): void {
+  //   this.loading = true; 
+  //   this.cdr.detectChanges();
+  //   this.gymService.getGymsBySpecialization(Specialization_id).subscribe(
+  //     data => {
+  //       if (data.body && data.body.length > 0) {
+  //         this.loading = false; 
+  //         this.cdr.detectChanges();
+  //         this.router.navigate(['/hotel-list', Specialization_id]);
+  //       } else {
+  //         this.showErrorDialog('No data found');
+  //       }
+  //     },
+  //     error => {
+  //       console.error('Error fetching electrician by specialization:', error);
+  //       this.showErrorDialog('Error fetching data');
+        
+  //     }
+  //   );
+  // }
   loadHotel(specialization_id: number): void {
     this.router.navigate(['/hotel-list', specialization_id]); 
   }
+  /**
+   * 
+   * @param searchText  Handle the search text here
+   * You can process or log the search text
+   */
+onSearchServiceEntered(searchText: string) {
+    console.log(searchText); 
+  }
 
-    // Method to show error dialog with a specific message
   showErrorDialog(message: string): void {
-    this.loading = false; // Hide spinner
+    this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
-
-   // Method to close the error dialog
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
-
+  /** Array of image URLs for display */
   images: string[] = [
     '../../../../../assets/hotel.jpg',
   ];

@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CourierServicesService } from '../../services/courier-service.service';
+import { ApiResponse, UserType } from '../../courier-service-interface';
 
 @Component({
   selector: 'app-courier-service-details',
@@ -11,110 +11,149 @@ import { CourierServicesService } from '../../services/courier-service.service';
   styleUrl: './courier-service-details.component.css'
 })
 export class CourierServiceDetailsComponent implements OnInit {
-  courierservicesDetails: any[] = [];
+  /** Array of courier service details (Immutable) */
+  courierservicesDetails: readonly UserType[] = []; 
+
+  /** Visibility toggle for booking form */
   bookingFormVisible: boolean = false;
-  loading: boolean = true; // Spinner visibility
-  errorMessage: string = ''; // Error message display
-  selectedCourierServices: any;
-  
-   // Input property for image carousel
-  @Input() images: { url: string }[] = [
+
+  /** Spinner visibility indicator */
+  loading: boolean = true; 
+
+  /** Error message to display on data fetch error */
+  errorMessage: string = ''; 
+
+  /** Currently selected courier service (Immutable outside this component) */
+  selectedCourierServices: UserType | undefined; 
+
+  /**
+   * Input property for image carousel
+   * @type {{ url: string }[]}
+   */
+  @Input() images: ReadonlyArray<{ url: string }> = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
+
+  /** Current index of the displayed image in the carousel */
   currentIndex = 0;
 
   constructor(
-    private route: ActivatedRoute,
-    private carservicesService: CourierServicesService
+    private courierservicesService: CourierServicesService
   ) { }
 
-   // Parse a comma-separated string of services into an array
-  parseServices(servicesString: string): string[] {
-    return servicesString ? servicesString.split(',') : [];
+  /**
+   * Parses a comma-separated string of services into an array.
+   * @param {string} servicesString - Comma-separated string of services.
+   * @returns {readonly string[]} Immutable array of services.
+   */
+  parseServices(servicesString: string): readonly string[] {
+    return servicesString ? servicesString.split(', ') : [];
   }
 
+  /**
+   * Angular lifecycle hook that initializes the component.
+   */
   ngOnInit(): void {
-    const carservicesId = 3; // Example ID, you can replace it with actual logic
-    this.getCarServicesDetails(carservicesId);
-    this.carservicesService.selectedCourierServices$.subscribe((courierservices) => { 
-      this.selectedCourierServices = courierservices; 
+    const courierservicesId = 3; // Example ID, replace with actual logic
+    this.getCourierServicesDetails(courierservicesId);
+    this.courierservicesService.selectedCourierServices$.subscribe((courierservices) => { 
+      // Keep selectedCourierServices immutable outside this component
+      this.selectedCourierServices = courierservices ?? undefined; 
     });
   }
 
-  getCarServicesDetails(carservicesId: number): void {
-    this.loading = true; // Show spinner before data load
-    this.carservicesService.getCourierServicesDetails(carservicesId).subscribe(
-      (response: any) => {
+  /**
+   * Fetches the courier service details from the server.
+   * @param {number} courierservicesId - ID of the courier service to fetch.
+   */
+  getCourierServicesDetails(courierservicesId: number): void {
+    this.loading = true;
+    this.courierservicesService.getCourierServicesDetails(courierservicesId).subscribe(
+      (response: ApiResponse) => {
         if (response && response.body) {
-          // Handle the response and ensure the data is an array
           const servicesArray = Array.isArray(response.body) ? response.body : [];
-          
-          this.courierservicesDetails = servicesArray.map((item: any) => ({
+          this.courierservicesDetails = servicesArray.map((item: UserType) => ({
             ...item,
-            offered_services: item.offered_services
-            ? item.offered_services.split(',').map((service: string) => service.trim()) // Parse offered_services like facilities
-            : [], // Default to an empty array if not present
-              
-            mode_of_payment: Array.isArray(item.mode_of_payment)
-              ? item.mode_of_payment
-              : this.parseJson(item.mode_of_payment),     // Parse mode_of_payment
-              facilities: item.facilities ? item.facilities.split(',').map((f: string) => f.trim()) : [] // Parse facilities
-          }));
+            facilities: Array.isArray(item.facilities) ? item.facilities : this.parseServices(item.facilities),
+            offered_services: Array.isArray(item.offered_services) ? item.offered_services : this.parseServices(item.offered_services),
+            mode_of_payment: Array.isArray(item.mode_of_payment) ? item.mode_of_payment : this.parseServices(item.mode_of_payment),
+          })) as unknown as readonly UserType[]; // Assign as readonly
 
-          // Store the details in localStorage
           localStorage.setItem('courierservicesDetails', JSON.stringify(this.courierservicesDetails));
           console.log('Courier Services Details:', this.courierservicesDetails[0]?.offered_services);
         } else {
           console.error('No data found');
           this.setErrorMessage('No data available for courier services.');
         }
-        this.loading = false; // Hide spinner after data is loaded
+        this.loading = false;
       },
-      (error: any) => {
-        console.error('Error fetching car services details:', error); // Log error
-        this.setErrorMessage('Error fetching car services details. Please try again later.');
-        this.loading = false; // Hide spinner on error
-        this.showErrorDialog(this.errorMessage); // Display error dialog
+      (error: UserType) => {
+        console.error('Error fetching courier services details:', error);
+        this.setErrorMessage('Error fetching courier services details. Please try again later.');
+        this.loading = false;
+        this.showErrorDialog(this.errorMessage);
       }
     );
   }
 
-  // Utility function to parse JSON strings safely
-  parseJson(data: string): any[] {
+  /**
+   * Parses JSON strings safely.
+   * @param {string} data - JSON string to parse.
+   * @returns {readonly UserType[]} Parsed immutable array of UserType objects.
+   */
+  parseJson(data: string): readonly UserType[] {
     try {
-      return JSON.parse(data || '[]');
+      return JSON.parse(data || '[]') as readonly UserType[];
     } catch (e) {
       console.error('Error parsing JSON:', e);
       return [];
     }
   }
 
+  /**
+   * Sets the error message to display.
+   * @param {string} errorMessage - Error message to display.
+   */
   setErrorMessage(errorMessage: string): void {
-    this.errorMessage = errorMessage; // Set the error message string
+    this.errorMessage = errorMessage;
   }
 
+  /**
+   * Displays an error dialog.
+   * @param {string} errorMessage - Error message to show in the dialog.
+   */
   showErrorDialog(errorMessage: string): void {
-    // Implementation for displaying the error dialog (can use a modal or toast)
-    console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
+    console.log('Error Dialog:', errorMessage);
   }
 
+  /**
+   * Toggles the visibility of the booking form.
+   */
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  // Image Carousel Logic
-  goToImage(index: number) {
+  /**
+   * Sets the carousel to display a specific image by index.
+   * @param {number} index - Index of the image to display.
+   */
+  goToImage(index: number): void {
     this.currentIndex = index;
   }
 
-  nextImage() {
+  /**
+   * Advances the carousel to the next image.
+   */
+  nextImage(): void {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
-  prevImage() {
+  /**
+   * Moves the carousel to the previous image.
+   */
+  prevImage(): void {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }
-

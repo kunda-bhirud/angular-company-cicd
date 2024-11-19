@@ -1,0 +1,44 @@
+/**
+ * @interface UserType
+ * @description Interface for representing detailed doctor information.
+ */
+export interface UserType {
+    specialization_id: number;
+    name: string;
+    icon: string;
+    id: number;
+    doctor_name: string;
+    year_of_establishment: number;
+    address: string;
+    latitude: number;
+    longitude: number;
+    opening_time: string;
+    closing_time: string;
+    closing_day?: string;
+    contact_number1: number;
+    contact_number2?: number; 
+    whatsapp_number?: number; 
+    image1?: string;
+    image2?: string;
+    image3?: string;
+    doctor_service_details_id: number;
+    email: string;
+    facilities: string;
+    offered_services: string;
+    experience: string; 
+    doctor_level: string;
+    gmail: string;
+    doctor_website: string;
+    
+  }
+/**
+ * @interface ApiResponse
+ * @description Interface for standardizing API responses containing doctor data.
+ */
+  export interface ApiResponse {
+    id: number;
+    statusCode: number;
+    body: UserType[];
+    status?: string; 
+    message?: string;
+  }

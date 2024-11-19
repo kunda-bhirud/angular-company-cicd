@@ -4,7 +4,7 @@ import { of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject, Observable } from 'rxjs';
 
-import { IBeautySpa, IBeautyApiResponse} from '../beauty-spa.interface';
+import { IBeautySpa, IBeautyApiResponse } from '../beauty-spa.interface';
 
 /**
 * Beauty spa Service provides methods to fetch and manage beauty spa data
@@ -30,14 +30,14 @@ export class BeautySpaService {
     'x-api-key': 'DfoX1qXmiL8onJdG3N7LM2Cf8m5tVj3uaG9UkocT',
   });
 
-  private beautyspaCache: { [key: string]: IBeautyApiResponse } = {}; 
-  
-  constructor(private http: HttpClient) {}
-  
+  private beautyspaCache: { [key: string]: IBeautyApiResponse } = {};
+
+  constructor(private http: HttpClient) { }
+
   getBeautySpaData(categoryId: number): Observable<IBeautyApiResponse> {
     return this.http.get<any>(this.baseurl, { headers: this.headers }).pipe(
       tap((data: IBeautyApiResponse) => {
-        console.log('Beauty spa data:', data); 
+        console.log('Beauty spa data:', data);
       }),
       catchError(error => {
         console.error('Error fetching beautyspa data:', error);
@@ -45,14 +45,14 @@ export class BeautySpaService {
       })
     );
   }
- 
+
   getBeautyspaSpecialization(specializationId: number): Observable<IBeautyApiResponse> {
-    const url = `${this.beautyspalisturl}/${specializationId}`; 
+    const url = `${this.beautyspalisturl}/${specializationId}`;
     return this.http.get<IBeautyApiResponse>(url, { headers: this.beautyspalistkey }).pipe(
       tap(data => {
         if (!data || data.body.length === 0) {
           console.log('No beautyspa found for the given specialization.');
-          
+
         } else {
           console.log('beautyspa by specialization:', data);
         }
@@ -64,20 +64,16 @@ export class BeautySpaService {
     );
   }
 
-
-
-
-
-  getBeautyspaDetails(parlourId: number): Observable<IBeautyApiResponse>{
+  getBeautyspaDetails(parlourId: number): Observable<IBeautyApiResponse> {
     if (this.beautyspaCache[parlourId]) {
-    return of(this.beautyspaCache[parlourId]);
+      return of(this.beautyspaCache[parlourId]);
     }
 
-    const url = `${this.beautyspadetailsurl}?id=${parlourId}`; 
-return this.http.get<IBeautyApiResponse>(url, { headers: this.beautyspadetailskey }).pipe(
-  tap(data => {
-    this.beautyspaCache[parlourId] = data; 
-  }),
+    const url = `${this.beautyspadetailsurl}?id=${parlourId}`;
+    return this.http.get<IBeautyApiResponse>(url, { headers: this.beautyspadetailskey }).pipe(
+      tap(data => {
+        this.beautyspaCache[parlourId] = data;
+      }),
 
 
       catchError(error => {
@@ -90,14 +86,14 @@ return this.http.get<IBeautyApiResponse>(url, { headers: this.beautyspadetailske
   selectedBeautyspa$: Observable<IBeautySpa | undefined> = this.selectedBeautyspaSubject.asObservable();
 
 
-setSelectedBeautyspa( parlour: IBeautySpa): void {
-this.selectedBeautyspaSubject.next(parlour);
-}
+  setSelectedBeautyspa(parlour: IBeautySpa): void {
+    this.selectedBeautyspaSubject.next(parlour);
+  }
 
 
-clearSelectedBeautyspa(): void {
-this.selectedBeautyspaSubject.next(undefined);
-}
+  clearSelectedBeautyspa(): void {
+    this.selectedBeautyspaSubject.next(undefined);
+  }
 }
 
 

@@ -4,136 +4,169 @@ import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@a
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
-import { StainlessSteelService } from '../../services/stainless-steel.service'; // Service for fetching stainless steel data
+import { StainlessSteelService } from '../../services/stainless-steel.service';
+import { UserType, ApiResponse } from '../../stainless-steel-interface';
 
+/**
+ * Component responsible for displaying the homepage of stainless steel services.
+ */
 @Component({
-  selector: 'app-stainless-steel-home', // Component selector
+  selector: 'app-stainless-steel-home',
   standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,
     SharedModule
   ],
-  templateUrl: './stainless-steel-home.component.html', // Path to component's template
-  styleUrls: ['./stainless-steel-home.component.css'] // Path to component's CSS
+  templateUrl: './stainless-steel-home.component.html',
+  styleUrls: ['./stainless-steel-home.component.css']
 })
 export class StainlessSteelHomeComponent implements OnInit {
-  filterData = { searchTerm: '', category: '' }; // Filter data for search functionality
-  stainlessSteelList: any; // Array to hold all stainless steel items
-  originalStainlessSteelServicesList: any; // Original array for resetting filter
-  showSearchCategory: boolean = false; // Flag to toggle search results
-  loading: boolean = true; // Loading state for data fetching
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>; // Reference to the error dialog template
-  errorMessage: string = ''; // Error message to display
+  /** Object holding filter data like search term and category */
+  filterData = { searchTerm: "", category: "" };
+
+  /** Array containing stainless steel services */
+  stainlessSteelList: readonly UserType[] = [];
+
+  /** Original list of stainless steel services used for reset and search */
+  originalStainlessSteelServicesList: readonly UserType[] = [];
+
+  /** Boolean flag for toggling search category visibility */
+  showSearchCategory: boolean = false;
+
+  /** Loading state to indicate data fetch in progress */
+  loading: boolean = true;
+
+  /** Reference to error dialog template */
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<UserType>;
+
+  /** Holds error message for display */
+  errorMessage: string = "";
 
   constructor(
-    private stainlessSteelService: StainlessSteelService, // Service for stainless steel data
-    private router: Router, // Router for navigation
-    private cdr: ChangeDetectorRef, // Change detector for UI updates
-    public dialog: MatDialog // Dialog for displaying error messages
+    private stainlessSteelService: StainlessSteelService,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    public dialog: MatDialog,
   ) {}
 
+  /**
+   * Initialize component and fetch stainless steel services.
+   */
   ngOnInit(): void {
-    // Initialization method to fetch stainless steel services
     this.getStainlessSteelServices();
   }
 
+  /**
+   * Attempts to retrieve stainless steel services from cache; if unavailable, fetches from server.
+   */
   getStainlessSteelServices(): void {
-    // Fetch stainless steel services data from cache or server
     const cachedStainlessSteelServices = localStorage.getItem('stainlessSteelServicesData');
     if (cachedStainlessSteelServices) {
-      // If cached data is available, use it
       this.stainlessSteelList = JSON.parse(cachedStainlessSteelServices);
       this.originalStainlessSteelServicesList = this.stainlessSteelList;
       this.loading = false;
       this.cdr.detectChanges();
     } else {
-      // If no cached data, fetch from the server
       this.fetchStainlessSteelServicesFromServer();
     }
   }
 
+  /**
+   * Fetches stainless steel services data from the server.
+   */
   fetchStainlessSteelServicesFromServer(): void {
-    // Fetch stainless steel services from the server
     this.loading = true;
     this.cdr.detectChanges();
     this.stainlessSteelService.getStainlessSteels().subscribe(
-      data => {
+      (data: ApiResponse) => {
         if (data.body && data.body.length > 0) {
-          // Update the list if data is received successfully
-          this.stainlessSteelList = data.body;
-          this.originalStainlessSteelServicesList = data.body;
+          this.stainlessSteelList = [...data.body];
+          this.originalStainlessSteelServicesList = [...data.body];
           localStorage.setItem('stainlessSteelServicesData', JSON.stringify(this.stainlessSteelList));
         } else {
-          // Show error if no data is found
-          this.showErrorDialog('No data found');
+          this.showErrorDialog("No data found");
         }
         this.loading = false;
         this.cdr.detectChanges();
       },
-      error => {
-        // Handle errors during data fetch
-        this.showErrorDialog('Error fetching data');
+      (error) => {
+        console.error("Error fetching stainless steel services:", error);
+        this.showErrorDialog("Error fetching data");
       }
     );
   }
 
+  /**
+   * Filters the stainless steel list based on search term.
+   */
   filterStainlessSteelServices(): void {
-    // Filter stainless steel services based on search term
-    if (this.filterData.searchTerm.trim() !== '') {
-      this.stainlessSteelList = this.originalStainlessSteelServicesList.filter((service: { name: string }) =>
-        service.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
+    if (this.filterData.searchTerm.trim() !== "") {
+      this.stainlessSteelList = this.originalStainlessSteelServicesList.filter(
+        (service: { name: string }) =>
+          service.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
       );
       this.showSearchCategory = true;
     } else {
-      // Reset the list if search term is empty
       this.stainlessSteelList = this.originalStainlessSteelServicesList;
       this.showSearchCategory = false;
     }
     this.cdr.detectChanges();
   }
-  
+
+  /**
+   * Loads stainless steel services based on specialization ID.
+   * @param specializationId - ID of the specialization to filter by
+   */
   loadStainlessSteel(specializationId: number): void {
-    // Load stainless steel services based on specialization
-    this.loading = true; // Show spinner
+    this.loading = true;
     this.cdr.detectChanges();
     this.stainlessSteelService.getStainlessSteelBySpecialization(specializationId).subscribe(
-      data => {
+      (data: ApiResponse) => {
         if (data.body && data.body.length > 0) {
-          this.loading = false; // Hide spinner
+          this.loading = false;
           this.cdr.detectChanges();
-          this.router.navigate(['/stainless-steel-list', specializationId]); // Navigate to the list view
+          this.router.navigate(['/stainless-steel-list', specializationId]);
         } else {
-          this.showErrorDialog('No data found');
+          this.showErrorDialog("No data found");
         }
       },
-      error => {
-        console.error('Error fetching stainless steel services by specialization:', error);
-        this.showErrorDialog('Error fetching data');
+      (error) => {
+        console.error("Error fetching stainless steel by specialization:", error);
+        this.showErrorDialog("Error fetching data");
       }
     );
   }
 
+  /**
+   * Triggers filtering when search term is entered.
+   * @param searchValue - The search term entered by the user
+   */
   onSearchServiceEntered(searchValue: string): void {
-    // Trigger search filtering when a search term is entered
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterStainlessSteelServices();
   }
 
+  /**
+   * Displays an error dialog with a specified message.
+   * @param message - The error message to be displayed
+   */
   showErrorDialog(message: string): void {
-    // Show error dialog with the specified message
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
 
+  /**
+   * Closes the currently open error dialog.
+   */
   closeErrorDialog(): void {
-    // Close the error dialog
     this.dialog.closeAll();
   }
 
-  images: string[] = [
-    'https://img.freepik.com/premium-photo/stack-metal-rods-factory_1001175-24296.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid' // Placeholder image URL for stainless steel
+  /** Array of image URLs for stainless steel services. */
+  images: readonly string[] = [
+    "https://img.freepik.com/premium-photo/stack-metal-rods-factory_1001175-24296.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid"
   ];
 }

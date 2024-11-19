@@ -5,6 +5,8 @@ import { StudioHomeComponent } from './components/studio-home/studio-home.compon
 import { StudioListComponent } from './components/studio-list/studio-list.component';
 import { StudioDetailsComponent } from './components/studio-details/studio-details.component';
 import { SharedModule } from '../Shared/Components/shared/shared.module';
+import { HttpClientModule } from '@angular/common/http';
+
 
 @NgModule({
   declarations: [

@@ -7,8 +7,6 @@ import { SharedModule } from "../../../Shared/Components/shared/shared.module";
 import { BeautySpaService } from '../../services/beauty-spa.service';
 import { IBeautySpa } from '../../beauty-spa.interface';
 
-
-
 @Component({
   selector: 'app-beauty-spa-home',
   standalone: true,
@@ -17,42 +15,42 @@ import { IBeautySpa } from '../../beauty-spa.interface';
   styleUrls: ['./beauty-spa-home.component.css']
 })
 export class BeautySpaHomeComponent {
- filterData = { searchTerm: '', category: '' };
- beautySpaList: IBeautySpa [] = [];
-  originalBeautySpaList: IBeautySpa [] = [];
+  filterData = { searchTerm: '', category: '' };
+  beautySpaList: IBeautySpa[] = [];
+  originalBeautySpaList: IBeautySpa[] = [];
   showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  loading: boolean = true;
   /**Use this flag for showing spinner */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
   constructor(
     private beautySpaService: BeautySpaService,
-    private router: Router, 
+    private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
-  
-  ngOnInit(): void {
+
+  ngOnInit() {
     this.getBeautySpa();
   }
-  
-  getBeautySpa(): void {
+
+  getBeautySpa() {
     const cachedBeautySpa = localStorage.getItem('beautySpaData');
     if (cachedBeautySpa) {
       this.beautySpaList = JSON.parse(cachedBeautySpa);
       this.originalBeautySpaList = this.beautySpaList;
       /**Hide spinner since data is already cached */
-      this.loading = false; 
+      this.loading = false;
       this.cdr.detectChanges();
     } else {
       this.fetchBeautySpaFromServer();
     }
   }
-  
-  fetchBeautySpaFromServer(): void {
+
+  fetchBeautySpaFromServer() {
     /**Show spinner while fetching from server */
-    this.loading = true; 
+    this.loading = true;
     this.cdr.detectChanges();
     this.beautySpaService.getBeautySpaData(1).subscribe(
       data => {
@@ -65,16 +63,16 @@ export class BeautySpaHomeComponent {
           this.showErrorDialog('No data found');
         }
         /**Hide spinner after data is fetched */
-        this.loading = false; 
+        this.loading = false;
         this.cdr.detectChanges();
       },
       () => {
-        
+
         this.showErrorDialog('Error fetching data');
       }
     );
   }
-  filterbeautySpa(): void {
+  filterbeautySpa() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.beautySpaList = this.originalBeautySpaList.filter((parlour: { name: string }) =>
         parlour.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -87,8 +85,8 @@ export class BeautySpaHomeComponent {
     this.cdr.detectChanges();
   }
 
-  loadBeautySpa(specializationId: number): void {
-    this.loading = true; 
+  loadBeautySpa(specializationId: number) {
+    this.loading = true;
     this.cdr.detectChanges();
     this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
       data => {
@@ -109,18 +107,18 @@ export class BeautySpaHomeComponent {
   onSearchServiceEntered(searchText: string) {
     /** Handle the search text here
     You can process or log the search text */
-    console.log(searchText); 
+    console.log(searchText);
   }
 
 
-  showErrorDialog(message: string): void {
-    this.loading = false; 
+  showErrorDialog(message: string) {
+    this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 

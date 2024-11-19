@@ -41,14 +41,14 @@ export class PaintDetailsComponent implements OnInit {
   /**
    * OnInit lifecycle hook to initialize component state
    */
-  ngOnInit(): void {
+  ngOnInit() {
     this.getPaintDetails(1);
     this.paintService.selectedPaint$.subscribe((paint) => {
       this.selectedPaint = paint;
     });
   }
 
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -56,7 +56,7 @@ export class PaintDetailsComponent implements OnInit {
    * Fetches paint details based on paint ID and caches the data in local storage
    * @param paintId - The ID of the paint to fetch details for
    */
-  getPaintDetails(paintId: number): void {
+  getPaintDetails(paintId: number) {
     this.paintService.getPaintDetails(paintId).subscribe(
       (response: PaintApiResponse) => {
         if (response && response.body) {
@@ -81,7 +81,7 @@ export class PaintDetailsComponent implements OnInit {
     );
   }
 
-  onFileChange(event: Event): void {
+  onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
     if (input.files) {
       const files = Array.from(input.files);
@@ -116,15 +116,15 @@ export class PaintDetailsComponent implements OnInit {
   ];
   currentIndex = 0;
 
-  goToImage(index: number): void {
+  goToImage(index: number){
     this.currentIndex = index;
   }
 
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
-  prevImage(): void {
+  prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

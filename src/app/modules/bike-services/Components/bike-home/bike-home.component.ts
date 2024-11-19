@@ -8,7 +8,6 @@ import { BikeService } from "../../Services/bike.service";
 import { IBikeUser } from "../../bike-interfaces";
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
 
-
 /**
  * Component representing the Bike Home page.
  * @class BikeHomeComponent
@@ -21,6 +20,7 @@ import { SharedModule } from "../../../Shared/Components/shared/shared.module";
   templateUrl: './bike-home.component.html',
   styleUrls: ['./bike-home.component.css']
 })
+
 export class BikeHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   bikeList: IBikeUser[] = [];
@@ -47,14 +47,14 @@ export class BikeHomeComponent implements OnInit {
     public dialog: MatDialog
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getBike();
   }
 
    /**
    * Retrieves bike data from local storage if available; otherwise, fetches from server.
    */
-  getBike(): void {
+  getBike() {
     const cachedBike = localStorage.getItem('bikeData');
     if (cachedBike) {
       this.bikeList = JSON.parse(cachedBike);
@@ -66,7 +66,7 @@ export class BikeHomeComponent implements OnInit {
     }
   }
 
-  fetchBikeFromServer(): void {
+  fetchBikeFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.bikeService.getBike().subscribe(
@@ -88,7 +88,7 @@ export class BikeHomeComponent implements OnInit {
     );
   }
 
-  loadBike(Specialization_id: number): void {
+  loadBike(Specialization_id: number) {
    this.loading = true;
     this.cdr.detectChanges();
     this.bikeService.getBikeBySpecialization(Specialization_id).subscribe(
@@ -109,29 +109,23 @@ export class BikeHomeComponent implements OnInit {
     );
   }
 
-
-
-
-
-   /**
+  /**
    * Handles the search input entered by the user.
    * @param searchText - The search text entered by the user.
    */
-   onSearchServiceEntered(searchText: string): void {
+   onSearchServiceEntered(searchText: string) {
     console.log(searchText);
   }
 
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
-
-
 
 }
 

@@ -1,81 +1,103 @@
+<!-- Main container for the stainless steel home list, displayed only if there are items in the list -->
 <div class="stainlessSteelHome" *ngIf="displayedStainlessSteelList && displayedStainlessSteelList.length">
-    <div class="row">
-      <div class="col-md-6" *ngFor="let stainlessSteel of displayedStainlessSteelList">
-        <div class="stainless-steel-item" (click)=" navigateToStainlessSteelDetails(stainlessSteel)">
+  <!-- Bootstrap row for layout -->
+  <div class="row">
+    <!-- Loop through each stainless steel item in the displayed list -->
+    <div class="col-md-6" *ngFor="let stainlessSteel of displayedStainlessSteelList">
+      <!-- Stainless steel item container, clickable to navigate to item details -->
+      <div class="stainless-steel-item" (click)="navigateToStainlessSteelDetails(stainlessSteel)">
 
-          <div class="carousel-container">
-            <div class="carousel-images">
-              <img
-                class="carousel-slide-container"
-                *ngFor="let image of [stainlessSteel.image1, stainlessSteel.image2, stainlessSteel.image3]; let j = index"
-                [src]="image"
-                [class.active]="j === currentIndex"
-                class="carousel-slide"
-                alt="{{ stainlessSteel.shop_name }}"
-              />
-            </div>
-            <div class="carousel-dots">
-              <span
-                class="dot"
-                [class.active]="j === currentIndex"
-                *ngFor="let image of [stainlessSteel.image1, stainlessSteel.image2, stainlessSteel.image3]; let j = index"
-                (click)="goToImage(j)"
-              ></span>
-            </div>
+        <!-- Carousel container for images -->
+        <div class="carousel-container">
+          <div class="carousel-images">
+            <!-- Loop through three images for the stainless steel item -->
+            <img
+              class="carousel-slide-container"  
+              *ngFor="let image of [stainlessSteel.image1, stainlessSteel.image2, stainlessSteel.image3]; let j = index"
+              [src]="image"
+              [class.active]="j === currentIndex"
+              class="carousel-slide"
+              alt="{{ stainlessSteel.shop_name }}"
+            />
           </div>
-  
-          <div class="stainless-steel-details">
-            <div class="stainless-steel-name">
-              <h4>{{ stainlessSteel.shop_name }}</h4>
-            </div>
-  
-            <div class="qualification-timing">
-              <p class="Education-details">
-                <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-                <span class="stainless-steel-experience">Experience: &nbsp;{{ stainlessSteel.experience }}&nbsp;</span>
-              </p>
-              <p class="timing-details">
-                <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-                <span class="timing">Opens At:&nbsp;</span>
-                <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ stainlessSteel.opening_time }}</span>
-                <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-                <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ stainlessSteel.closing_time }}</span>
-              </p>
-              <p *ngIf="isWeekday(stainlessSteel.closing_day)" class="closing-day">
-                <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
-                Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ stainlessSteel.closing_day }}</span>
-              </p>
-            </div>
-            
-            <div class="address-details">
-              <address>
-                <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;{{ stainlessSteel.address }}
-              </address>
-            </div>
-            
-            <button class="whatsapp-button" (click)="openWhatsAppChat(stainlessSteel.whatsapp_number)">
-              <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
-            </button>
-            <button class="contact-button" (click)="makePhoneCall(stainlessSteel.contact_number1)">
-              <i class="fa-solid fa-phone"></i>&nbsp; Contact
-            </button>
-            <button mat-raised-button class="location-button" (click)="onGetDirection(stainlessSteel.address)">
-              <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
-            </button>
+          <!-- Carousel dots for image navigation -->
+          <div class="carousel-dots">
+            <span
+              class="dot"
+              [class.active]="j === currentIndex"
+              *ngFor="let image of [stainlessSteel.image1, stainlessSteel.image2, stainlessSteel.image3]; let j = index"
+              (click)="goToImage(j)"
+            ></span>
+          </div>
+        </div>
+
+        <!-- Container for stainless steel item details -->
+        <div class="stainless-steel-details">
+          <!-- Display shop name in a heading -->
+          <div class="stainless-steel-name">
+            <h4>{{ stainlessSteel.shop_name }}</h4>
+          </div>
+
+          <!-- Section for experience and timing details -->
+          <div class="qualification-timing">
+            <!-- Experience details with certificate icon -->
+            <p class="Education-details">
+              <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+              <span class="stainless-steel-experience">Experience: &nbsp;{{ stainlessSteel.experience }}&nbsp;</span>
+            </p>
+            <!-- Opening and closing time details with clock icon -->
+            <p class="timing-details">
+              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+              <span class="timing">Opens At:&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ stainlessSteel.opening_time }}</span>
+              <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ stainlessSteel.closing_time }}</span>
+            </p>
+            <!-- Display closing day if it's a weekday, with a padlock icon -->
+            <p *ngIf="isWeekday(stainlessSteel.closing_day)" class="closing-day">
+              <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+              Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ stainlessSteel.closing_day }}</span>
+            </p>
+          </div>
           
+          <!-- Address section with location icon -->
+          <div class="address-details">
+            <address>
+              <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;{{ stainlessSteel.address }}
+            </address>
           </div>
+          
+          <!-- Button to open WhatsApp chat with the specified number -->
+          <button class="whatsapp-button" (click)="openWhatsAppChat(stainlessSteel.whatsapp_number)">
+            <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+          </button>
+          <!-- Button to initiate a phone call to the specified contact number -->
+          <button class="contact-button" (click)="makePhoneCall(stainlessSteel.contact_number1)">
+            <i class="fa-solid fa-phone"></i>&nbsp; Contact
+          </button>
+          <!-- Button to open directions to the specified address -->
+          <button mat-raised-button class="location-button" (click)="onGetDirection(stainlessSteel.address)">
+            <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+          </button>
+        
         </div>
       </div>
     </div>
-    <div *ngIf="loading" class="spinner-overlay">
-      <div class="spinner"></div>
-    </div>
-    <ng-template #errorDialog>
-      <div class="modal">
-        <div class="modal-content">
-          <span class="close" (click)="closeErrorDialog()">&times;</span>
-          <p>{{ errorMessage }}</p>
-        </div>
+  </div>
+  
+  <!-- Loading spinner overlay, displayed when loading data -->
+<div *ngIf="componentStateFlags.loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+
+  <!-- Error dialog template for displaying errors -->
+  <ng-template #errorDialog>
+    <div class="modal">
+      <div class="modal-content">
+        <span class="close" (click)="closeErrorDialog()">&times;</span>
+        <p>{{ errorMessage }}</p>
       </div>
-    </ng-template>
+    </div>
+  </ng-template>
 </div>

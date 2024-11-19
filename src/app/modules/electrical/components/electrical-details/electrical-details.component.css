@@ -1,3 +1,4 @@
+/* Main container for electric-related content */
 .electcontainer {
     max-width: 100%;
     margin: 0 auto;
@@ -5,12 +6,14 @@
     background-color: #f8f9fa;
   }
   
+  /* Header style within the electric container */
   .electcontainer h4 {
     font-weight: 400;
     color: #007bff;
     padding: 25px 0 10px 0;
   }
   
+  /* Container for images of electric items */
   .electimage-container {
     display: flex;
     justify-content: center;
@@ -20,6 +23,7 @@
     
   }
   
+  /* Styling for images in the electric image container */
   .electimage-container img {
     width: 40%;
     max-width: 100%;
@@ -28,6 +32,7 @@
     margin: 0 2.5%;
 }
   
+/* Button for uploading more photos */
   .more-photo-upload {
     display: block;
     text-align: center;
@@ -38,6 +43,7 @@
     transform: translateX(-50%);
   }
   
+  /* Style for the upload label */
   .upload-label {
     display: inline-block;
     padding: 10px 20px;
@@ -48,20 +54,24 @@
     border-radius: 5px;
   }
   
+  /* Icon inside the upload label */
   .upload-label i {
     margin-right: 5px;
   }
   
+  /* Hides the actual file input */
   .more-photo-upload input[type="file"] {
     display: none;
   }
   
+  /* Responsive adjustments for upload label */
   @media (max-width: 768px) {
     .upload-label {
         padding: 8px 16px;
     }
   }
   
+  /* Adjustments for larger screens */
   @media (max-width: 576px) {
     .upload-label {
         padding: 6px 12px;
@@ -79,6 +89,7 @@
     }
   }
   
+  /* Sidebar container for additional information */
   .side-container {
     max-width: 96.5%;
     margin: 10px auto;
@@ -94,14 +105,17 @@
 
   }
   
+  /* Margin for child elements in the sidebar */
   .side-container > div {
     margin-bottom: 20px;
   }
   
+  /* Header style within the sidebar */
   .side-container h4 {
     margin-bottom: 10px;
   }
   
+  /* Link styles within the sidebar */
   .side-container a {
     display: inline-block;
     padding: 10px 20px;
@@ -112,21 +126,24 @@
     transition: background-color 0.3s ease;
   }
  
+  /* Hover effect for links */
   .side-container a:hover {
     background-color: rgb(3, 3, 75);
     transform: translateY(-3px);
   }
   
-  
+  /* Margin for address details */
   .side-container .address {
     margin-bottom: 10px; /* Added margin to separate the address and directions */
   }
   
+  /* Direction mode container */
   .side-container .direction-mode {
     display: flex;
     justify-content: left;
   }
   
+  /* Direction mode links */
   .side-container .direction-mode a {
     display: inline-block;
     padding: 10px 20px;
@@ -137,6 +154,7 @@
     transition: background-color 0.3s ease;
   }
   
+  /* Hover effect for direction mode links */
   .side-container .direction-mode a:hover {
     background-color: #0056b3;
   }
@@ -159,7 +177,7 @@
   }
   
   
-  /* Details Section */
+/* Details section styling */
   .container-details {
     max-width: 96.5%;
     margin: 10px auto;
@@ -174,13 +192,14 @@
     margin-left: 20px;
   }
   
- 
+ /* Header style within the details section */
   .Details h2 {
     font-size: 24px;
     margin-bottom: 20px;
     margin-top: 0;
   }
   
+  /* Main container for displaying primary details */
   .main-container {
     display: flex;
     justify-content: space-between; /* Distribute space between containers */
@@ -189,6 +208,7 @@
     gap: 10px; /* Add space between the containers */
   }
 
+  /* Flex item styles */
   .section, .soide {
     flex: 1; /* Ensures equal width for both divs */
     border: 1px solid #ccc;
@@ -202,26 +222,35 @@
     min-height: 220px; /* Set a minimum height for both containers */
     box-sizing: border-box; /* Ensures padding and borders are included in width */
 }
+
+/* Sections container for grid layout */
   .sections-container
   {
     flex:1;
     flex-direction: column; /* Ensures proper vertical alignment of content inside */
     justify-content: space-between;
    }
+
+   /* Paragraph styles within sections */
 .section p, .soide p {
     font-weight: bold;
     margin-bottom: 10px;
 }
+
+/* List styles for secondary items */
  .soide ul {
     list-style-type: disc;
     padding-left: 10px;
 }
 
+/* Padding for list items */
 .section ul li, .soide ul li {
     padding-top: 5px;
     
 }
   
+
+/* Additional details container */
   .additional-details {
     margin-top: 20px;
     padding: 15px;
@@ -229,16 +258,19 @@
     border-radius: 8px;
   }
   
+  /* Heading style for additional details */
   .additional-details h4 {
     margin-top: 0;
     margin-bottom: 10px;
     font-weight: 400;
   }
   
+  /* Paragraph style in additional details */
   .additional-details p {
     margin: 0;
   }
   
+  /* Link style in additional details */
   .additional-details a {
     display: block;
     width: 70%;
@@ -247,6 +279,7 @@
     text-decoration: none;
   }
   
+  /* Hover effect for links */
   .additional-details a:hover {
     text-decoration: underline;
   }
@@ -259,6 +292,7 @@
     }
   }
   
+  /* Enquiry link button style */
   .enquiry-link {
     display: inline-block;
     padding: 10px 20px;
@@ -269,20 +303,24 @@
     transition: background-color 0.3s ease;
   }
   
+  /* Hover effect for enquiry link */
   .enquiry-link:hover {
     background-color: #0056b3;
   }
   
+  /* Unordered list style */
   .section ul {
     list-style-type: none;
     padding: 0;
   }
   
+  /* List item style */
   .section ul li {
     padding-left: 30px;
     position: relative;
   }
   
+  /* Check mark before list items */
   .section ul li:before {
     content: "\2713";
     color: green;
@@ -291,7 +329,8 @@
     left: 0;
     padding-left: 10px;
   }
-  
+
+  /* Main container for primary details */
   .main {
     display: flex;
     flex-direction: column;
@@ -391,6 +430,7 @@
     }
   }
   
+  /* Timing container style */
   .timing-container{
     flex: 1;
     margin-bottom: 20px;
@@ -398,6 +438,7 @@
 
   }
   
+/* Timing section style */
   .timing {
     padding: 20px;
     border-radius: 8px;
@@ -412,11 +453,13 @@
     margin-bottom: 10px;
   }
   
+  /* Paragraph style in timing */
   .timing p {
     margin: 5px 0;
     line-height: 1.4;
   }
   
+  /* Last paragraph style in timing */
   .timing p:last-child {
     margin-bottom: 0;
   }
@@ -469,6 +512,7 @@
     }
   }
   
+  /* Direction mode paragraph style */
   .direction-mode p {
     text-align: center;
     margin-top: 0;
@@ -498,6 +542,9 @@
     }
   }
   
+
+
+/* WhatsApp button style */
   .whatsapp-button {
     background-color: #1ea21e;
     color: white;

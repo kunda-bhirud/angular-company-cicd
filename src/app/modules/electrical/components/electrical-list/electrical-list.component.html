@@ -1,9 +1,14 @@
+<!-- Container for electricalHome component, displayed if there is a list of electrical items -->
 <div class="electricalHome" *ngIf="displayedElectricalList && displayedElectricalList.length">
   <div class="row">
+    <!-- Loop through each item in displayedElectricalList -->
     <div class="col-md-6" *ngFor="let electrical of displayedElectricalList">
+     <!-- Electrical item clickable container, navigates to electrical details on click -->
       <div class="electrical-item" (click)="navigateToElectricalDetails(electrical)">
+               <!-- Carousel container for electrical item images -->
         <div class="carousel-container">
           <div class="carousel-images">
+            <!-- Loop through electrical images and display them in the carousel -->
             <img
               class="carousel-slide-container"
               *ngFor="let image of [electrical.image1, electrical.image2, electrical.image3]; let j = index"
@@ -13,6 +18,7 @@
               alt="{{ electrical.shop_name }}"
             />
           </div>
+          <!-- Carousel navigation dots -->
           <div class="carousel-dots">
             <span
               class="dot"
@@ -23,11 +29,13 @@
           </div>
         </div>
   
+         <!-- Electrical item details section -->
         <div class="electrical-details">
           <div class="electrical-name">
             <h4>{{ electrical.shop_name }}</h4>
           </div>
   
+           <!-- Experience, timing, and closing day details -->
           <div class="qualification-timing">
             <p class="Education-details">
               <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
@@ -40,18 +48,22 @@
               <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
               <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ electrical.closing_time }}</span>
             </p>
+
+            <!-- Display closing day only if it's a weekday -->
             <p *ngIf="isWeekday(electrical.closing_day)" class="closing-day">
               <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
               Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ electrical.closing_day }}</span>
             </p>
           </div>
           
+           <!-- Address details for electrical item -->
           <div class="address-details">
             <address>
               <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;{{ electrical.address }}
             </address>
           </div>
           
+           <!-- Action buttons for WhatsApp, contact, and directions -->
           <button class="whatsapp-button" (click)="openWhatsAppChat(electrical.whatsapp_number)">
             <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
           </button>
@@ -66,9 +78,13 @@
       </div>
     </div>
   </div>
+
+   <!-- Loading spinner displayed while data is being fetched -->
   <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner">
   </div>
+
+   <!-- Template for displaying error dialog -->
   <ng-template #errorDialog>
     <div class="modal">
       <div class="modal-content">

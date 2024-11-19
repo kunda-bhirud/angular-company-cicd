@@ -1,26 +1,55 @@
-
-<!-- Courier Services Cover Image -->
+<!--
+ * @section Courier Services Cover Image
+ * Displays a cover image for the courier services page using the first image URL from the images array.
+-->
 <div class="courierservices-cover-image">
     <img [src]="images[0]" alt="courierservices-cover-image">
 </div>
-<!-- Search Component -->
+
+<!--
+ * @section Search Component
+ * Embeds a search component that emits a search term whenever the input changes.
+ * @event searchTextChanged Event emitted from the search component with the search term.
+-->
 <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-<!-- Display Filtered Search Category -->
+
+<!--
+ * @section Display Filtered Search Category
+ * Shows the filtered search category label if there is a match in search results.
+ * @condition *ngIf="showSearchCategory" Renders this section only if showSearchCategory is true.
+-->
 <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
 </div>
-<!-- Courier Services Grid Layout -->
+
+<!--
+ * @section Courier Services Grid Layout
+ * Displays a grid of courier services, each item clickable to navigate to its details page.
+ * @directive *ngFor Loops through each item in the courierServicesList array.
+ * @event click Loads specific courier service details using the loadCourierServices method.
+-->
 <div class="courierservicesHome">
     <div *ngFor="let courierService of courierServicesList" class="courierservices-item" (click)="loadCourierServices(courierService.specialization_id)">
         <img *ngIf="courierService.icon" [src]="courierService.icon" alt="{{ courierService.name }}">
         <p>{{ courierService.name }}</p>
     </div>
 </div>
-<!-- Spinner for Loading State -->
+
+<!--
+ * @section Spinner for Loading State
+ * Displays a loading spinner overlay when the data is being fetched.
+ * @condition *ngIf="loading" Renders the spinner only if loading is true.
+-->
 <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
 </div>
-<!-- Error Dialog Modal -->
+
+<!--
+ * @section Error Dialog Modal
+ * Template for an error dialog box displayed when an error message is available.
+ * @template #errorDialog Template reference for the error dialog modal.
+ * @event click Closes the error dialog when the close button (×) is clicked.
+-->
 <ng-template #errorDialog>
     <div class="modal">
         <div class="modal-content">

@@ -1,28 +1,27 @@
 <div class="paint-cover-image">
-    <img [src]="images[0]" alt="paint-cover-image">
-  </div>
- 
-  <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+  <img [src]="images[0]" alt="paint-cover-image">
+</div>
 
-  <div class="search-category" *ngIf="showSearchCategory">
-    {{ filterData.category }}
-  </div>
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
 
-  <div class="paintHome">
-    <div *ngFor="let paint of paintList" class="paint-item" 
-         (click)="loadPaint(paint.specialization_id)"> 
-      <img *ngIf="paint.icon" [src]="paint.icon" alt="{{ paint.name }}">
-      <p>{{ paint.name }}</p>
+<div class="search-category" *ngIf="showSearchCategory">
+  {{ filterData.category }}
+</div>
+
+<div class="paintHome">
+  <div *ngFor="let paint of paintList" class="paint-item" (click)="loadPaint(paint.specialization_id)">
+    <img *ngIf="paint.icon" [src]="paint.icon" alt="{{ paint.name }}">
+    <p>{{ paint.name }}</p>
+  </div>
+</div>
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
     </div>
   </div>
-  <div *ngIf="loading" class="spinner-overlay">
-    <div class="spinner"></div>
-  </div>
-  <ng-template #errorDialog>
-    <div class="modal">
-      <div class="modal-content">
-        <span class="close" (click)="closeErrorDialog()">&times;</span>
-        <p>{{ errorMessage }}</p>
-      </div>
-    </div>
-  </ng-template>
+</ng-template>

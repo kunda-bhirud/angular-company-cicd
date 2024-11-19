@@ -13,9 +13,9 @@ import { UserType, ApiResponse } from '../../hotel-interface';
 })
 
 export class HotelListComponent implements OnInit, OnDestroy {
-  holelList: UserType[] = [];
-  displayedHotelList: UserType[] = []; 
-  hotelId: string | null = null; 
+  gymList: UserType[] = []; 
+  displayedGymList: UserType[] = []; 
+  gymId: string | null = null;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
@@ -23,68 +23,63 @@ export class HotelListComponent implements OnInit, OnDestroy {
   currentPage = 1;
   pageSize = 10; 
   totalPages = 2; 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
-    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image1_1.jpg' },
-    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image2_1.jpg' },
-    { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image3_1.jpg' }
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+    { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval: number | undefined;
+  autoSwipeInterval:number | undefined; 
   loadedPages: Set<number> = new Set();
  
-    /**
-   * Initializes a new instance of the BikeHomeComponent.
-   * @param bikeService Service to fetch bike data.
-   * @param router Angular router for navigation.
-   * @param cdr Change detector reference for manual change detection.
-   * @param dialog Material dialog service for modal dialogs.
-   */
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private hotelservice : HotelService, // Update the service
-    private cdr: ChangeDetectorRef,
+    private gymService: HotelService, 
     public dialog: MatDialog
   ) {}
 
-    /**
-   * Angular lifecycle hook that is called after data-bound properties are initialized.
-   * It triggers the bike data retrieval.
-   */
   ngOnInit(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.hotelId = params.get('specialization_id');
+      this.gymId = params.get('specialization_id');
       this.currentPage = 1;
-      this.holelList = [];
+      this.gymList= [];
       this.loadedPages.clear();
-      if (this.hotelId) {
-        this.getBikeCategory(parseInt(this.hotelId));
+      if (this.gymId) {
+        this.getGymCategory(parseInt(this.gymId));
       } 
     });
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
-   }
+
+   
+  }
 
   
   
-  getBikeCategory(categoryId: number): void {
-    this.loading = true;
+  getGymCategory(categoryId: number): void {
+    this.loading = false;
     const cachedCategoryId = localStorage.getItem('categoryId');
-    const cachedData = localStorage.getItem('hotelList');
+    const cachedData = localStorage.getItem('gymList');
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
       console.log('Using cached data:', cachedData);
-      this.holelList = JSON.parse(cachedData);
+      this.gymList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
       this.loadPage(1);
     } else {
-      this.hotelservice.getHotelInfo(categoryId).subscribe(
+      this.gymService.getGymsBySpecialization(categoryId).subscribe(
         (data: ApiResponse) => {
+          this.displayedGymList = data.gym;
+          console.log('Fetched data:', this.displayedGymList);
+          console.log('Fetched data from API:', data);
+
           if (data && data.body && data.body.length > 0) {
-            this.holelList = data.body;
+            this.gymList = data.body;
+            localStorage.setItem('gymList', JSON.stringify(this.gymList));
             localStorage.setItem('categoryId', categoryId.toString());
             this.loading = false;
             this.dataLoaded = true;
@@ -96,16 +91,21 @@ export class HotelListComponent implements OnInit, OnDestroy {
             this.showErrorDialog(this.errorMessage);
           }
         },
-        (error: ApiResponse) => {
-          console.error('Error fetching bike services by category:', error);
-          this.errorMessage = 'Error fetching bike services by category. Please try again later.';
+         
+        
+        (error: ApiResponse ) => {
+          console.error('Error fetching electrical services by category:', error);
+          this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);
         }
       );
     }
+
   }
-        
+  
+ 
+  
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
@@ -131,13 +131,13 @@ export class HotelListComponent implements OnInit, OnDestroy {
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
-      const endIndex = Math.min(page * this.pageSize, this.holelList.length);
-      const pageData = this.holelList.slice(startIndex, endIndex);
+      const endIndex = Math.min(page * this.pageSize, this.gymList.length);
+      const pageData = this.gymList.slice(startIndex, endIndex);
       
       if (page === 1) {
-        this.displayedHotelList = pageData;
+        this.displayedGymList = pageData;
       } else {
-        this.displayedHotelList = [...this.displayedHotelList, ...pageData];
+        this.displayedGymList = [...this.displayedGymList, ...pageData];
       }
   
       this.loadedPages.add(page);
@@ -197,13 +197,15 @@ export class HotelListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  navigateToHotelDetails(hotel: UserType): void {
-    this.hotelservice.setSelectedHotel(hotel);
-    this.router.navigate(['/hotel-details']);
-    this.loading = true;
-  }
   
+  navigateToGymDetails(gym: UserType): void {
+    
+    this.gymService.setSelectedGym(gym);
+    this.router.navigate(['/hotel-details']);
+    this.loading = false;
+  }
  
 }
+
 
 

@@ -1,131 +1,147 @@
-/* Hotel Cover Image Styles */
-.hotel-cover-image img {
-    width: 100%;
-    height: 45vh;
-    object-fit: cover;
-    padding: 30px 65px 0px;
-    text-align: center;
-    border-radius: 0.5rem;
-    margin-bottom: 2rem;
-  }
-  .hotel-cover-image {
-    max-width: 100%;
-    height: auto;
-  }
-  /* Hotel Home Grid Layout */
-  .hotelHome {
-    width: 90%;
-    min-height: auto;
-    margin: 0px auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    padding: 2rem 0px;
-  }
-  /* Hotel Item Styles */
-  .hotel-item {
-    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    padding-left: 10px;
-    transition: transform 0.1s ease-in-out;
-  }
-  .hotel-item:hover {
-    transform: scale(1.03);
-  }
-  .hotel-item p {
-    margin: 1rem 0px !important;
-    padding: 0px 10px;
-    font-size: 18px;
-    color: #001;
-  }
-  .hotel-item img {
-    width: 62px;
-    height: 62px;
-    padding: 10px;
-  }
-  /* Spinner Overlay for Loading */
-  .spinner-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-  }
-  .spinner {
-    border: 4px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top: 4px solid #401eba;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
-  }
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-  /* Modal for Details */
-  .modal {
-    display: block;
-    position: fixed;
-    z-index: 9999;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.5);
-  }
-  .modal-content {
-    background-color: #fefefe;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 80%;
-    max-width: 400px;
-    border-radius: 8px;
-  }
-  .close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-  }
-  .close:hover,
-  .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  /* Responsive Styles */
-  @media (min-width: 768px) and (max-width: 1024px) {
-    .hotelHome {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .hotel-cover-image img {
-      width: 100%;
-      height: 30vh;
-    }
-  }
-  @media (max-width: 767px) {
-    .hotelHome {
-      grid-template-columns: repeat(1, 1fr);
-      gap: 10px;
-      padding: 2rem 0px 4rem 0px !important;
-    }
-    .hotel-cover-image img {
-      width: 100%;
-      height: 25vh;
-      padding: 0px 16px;
-      border-radius: 20px;
-    }
-  }
+.gym-cover-image {
+  max-width: 100%;
+  height: auto;
+  margin-left: 35px;
+}
+
+.gym-cover-image img {
+  width: 100%;
+  height: 45vh;
+  object-fit: cover;
+  padding: 30px 65px 0;
+  text-align: center;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+
+}
+
+.gymHome {
+  width: 90%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 2rem 0;
+}
+
+.gym-item {
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  transition: transform 0.1s ease-in-out;
+}
+
+.gym-item:hover {
+  transform: scale(1.03);
   
+}
+
+.gym-item p {
+  margin: 1rem 0 !important;
+  padding: 0 10px;
+  font-size: 18px;
+  color: #001;
+}
+
+.gym-item img {
+  width: 62px;
+  height: 62px;
+  padding: 10px;
+}
+
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.modal {
+  display: block;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 8px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .gymHome {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .gym-cover-image img {
+    height: 30vh;
+    border-radius: 20px;
+  }
+  .gym-cover-image{
+    margin-left: 3px;
+    
+  }
+}
+
+@media (max-width: 767px) {
+  .gymHome {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+    padding: 2rem 0 4rem !important;
+  }
+  .gym-cover-image{
+    margin-left: 3px;
+  }
+  .gym-cover-image img {
+    height: 25vh;
+    padding: 0 16px;
+    border-radius: 20px;
+  }
+}

@@ -5,6 +5,8 @@ import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { UserType,ApiResponse } from '../../school-interface';
+
 @Component({
   selector: 'app-school-list',
   standalone: true,
@@ -14,19 +16,19 @@ import { CommonModule } from '@angular/common';
 })
 
 export class SchoolListComponent implements OnInit, OnDestroy {
-  schoolList: any[] = [];
-  displayedSchoolList: any[] = [];
-  schoolId: any;
+  schoolList: UserType[] = [];
+  displayedSchoolList: UserType[] = [];
+  schoolId: number | undefined;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
 
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 3; // Total number of pages based on data length
+  pageSize = 10; 
+  totalPages = 3; 
 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
   @Input() images: { url: string }[] = [
@@ -36,7 +38,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   ];
 
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoSwipeInterval: number | undefined;
   loadedPages: Set<number> = new Set();
   specializationId: number = 1;
   
@@ -48,41 +50,46 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
   
+   /** Initializes the component and loads initial school data. */
   ngOnInit(): void {
     this.loading=true;
    this.loadSchoolInfo(1);
   }
 
+    /**
+   * Loads school information from the server or local storage.
+   * @param specializationId - The ID of the specialization to filter the schools.
+   */
   loadSchoolInfo(specializationId: number): void {
     const cachedSchool = localStorage.getItem('schoolInfo');
     if (cachedSchool) {
       // If data is available in local storage, use it and hide the spinner
       this.schoolList = JSON.parse(cachedSchool);
-      this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); // Load initial data
-      this.loading = false; // Stop the spinner since the data is already available
-      this.dataLoaded = true; // Mark data as loaded
+      this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); 
+      this.loading = false;
+      this.dataLoaded = true; 
     } else {
       // If no data in local storage, fetch from the server
       this.schoolService.getSchoolInfo(specializationId).subscribe(
-        (response: any) => {
+        (response: ApiResponse) => {
           console.log('School Information:', response);
           this.schoolList = response.body || response;
-          this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); // Load initial data
-          localStorage.setItem('schoolInfo', JSON.stringify(this.schoolList)); // Store data in local storage
-          this.loading = false; // Stop loading spinner after data is fetched
-          this.dataLoaded = true; // Mark data as loaded
+          this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); 
+          localStorage.setItem('schoolInfo', JSON.stringify(this.schoolList)); 
+          this.loading = false; 
+          this.dataLoaded = true; 
         },
         (error) => {
           console.error('Error fetching school information:', error);
           this.errorMessage = 'Error loading school data';
           this.loading = false; // Stop loading spinner in case of error
-          this.showErrorDialog(this.errorMessage); // Show error dialog
+          this.showErrorDialog(this.errorMessage); 
         }
       );
     }
   }
-
   
+   /** Cleans up resources on component destruction. */
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
@@ -92,15 +99,29 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     }
     window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
+
+    /**
+   * Navigates to a specific image in the list.
+   * @param index - Index of the image to navigate to.
+   */
   goToImage(index: number) {
     this.currentIndex = index;
   }
+
+   /** Moves to the next image in the list.*/
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
+
+   /** Moves to the previous image in the list. */
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
+
+    /**
+   * Loads a page of school data for pagination.
+   * @param page - The page number to load.
+   */
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
@@ -119,6 +140,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     }
   }
   
+   /** Scroll event handler for loading more data when reaching the bottom.*/
   scrollHandler(): void {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
@@ -134,22 +156,45 @@ export class SchoolListComponent implements OnInit, OnDestroy {
       }, 1000); 
     }
   }
+
+    /**
+   * Opens a WhatsApp chat with the specified number.
+   * @param whatsappNumber - The WhatsApp number to chat with.
+   */
   openWhatsAppChat(whatsappNumber: string): void {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
+
+   /**
+   * Initiates a phone call to the specified contact number.
+   * @param contactNumber - The phone number to call.
+   */
   makePhoneCall(contactNumber: string): void {
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
+
+    /**
+   * Displays an error dialog with a specified message.
+   * @param errorMessage - The message to display in the dialog.
+   */
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
+
+   /** Closes the currently open error dialog. */
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
+
+    /**
+   * Checks if the current day is a weekday.
+   * @param day - The day to check (e.g., 'Monday').
+   * @returns True if it's a weekday, false otherwise.
+   */
   isWeekday(day: string): boolean {
     const date = new Date();
     const dayOfWeek = date.getDay();
@@ -157,19 +202,47 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
+
+   /**
+   * Navigates to the map view with the specified address.
+   * @param address - The address to navigate to on the map.
+   */
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
+    if (!address) {
+      console.error('Address is not available');
+      return;
+    }
   }
+   /**
+   * Adds a shaking animation effect on mouse over.
+   */
   onMouseOver() {
     this.isShaking = true;
   }
+
+
+  /** Removes the shaking animation effect on mouse out.*/
   onMouseOut() {
     this.isShaking = false;
   }
-  navigateToSchoolDetails(school: any): void {
+
+   /**
+   * Navigates to school details page for the selected school.
+   * @param school - The selected school to navigate to.
+   */
+  navigateToSchoolDetails(school: UserType): void {
     this.schoolService.setSelectedSchool(school); // Set the selected trader in the service
     this.router.navigate(['/school-details']); // Navigate to the trader details page
   }
+
+
+  /**
+   * Truncates the address to a specified word limit.
+   * @param address - The address string to truncate.
+   * @param wordLimit - The word limit for truncation.
+   * @returns Truncated address string.
+   */
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
     if (words.length > wordLimit) {
