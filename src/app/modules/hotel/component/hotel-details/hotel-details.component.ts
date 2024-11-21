@@ -1,9 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { HotelService } from '../../services/hotel.service';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 import { UserType, ApiResponse } from '../../hotel-interface';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-hotel-details',
@@ -99,4 +99,5 @@ export class HotelDetailsComponent implements OnInit {
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
+
 }

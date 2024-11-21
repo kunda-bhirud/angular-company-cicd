@@ -1,30 +1,34 @@
 import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { plywoodService } from '../../services/plywood.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { plywoodService } from '../../services/plywood.service';
+import { IPlywood, IPlywoodApiResponse } from '../../plywood-interface';
+
 @Component({
-  selector: 'app-plywood-list', // Update the selector
+  selector: 'app-plywood-list', 
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './plywood-list.component.html', // Update the template URL
-  styleUrls: ['./plywood-list.component.css'], // Update the style URL
+  templateUrl: './plywood-list.component.html', 
+  styleUrls: ['./plywood-list.component.css'], 
 })
 
 export class PlywoodListComponent implements OnInit, OnDestroy {
-  plywoodList: any[] = []; // Rename electricalList to plywoodList
-  displayedPlywoodList: any[] = []; // Rename displayedElectricalList to displayedPlywoodList
-  plywoodId: any; // Rename electricalId to plywoodId
+  plywoodList: IPlywood[] = []; 
+  displayedPlywoodList: IPlywood[] = []; 
+  plywoodId: string | null = null; 
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 2; // Total number of pages based on data length
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  /**Number of items to load per page */
+  pageSize = 10;
+  /** Total number of pages based on data length */
+  totalPages = 2; 
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
@@ -32,13 +36,13 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoSwipeInterval: number = 0;
   loadedPages: Set<number> = new Set();
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-   private plywoodService:plywoodService, // Update the service
+   private plywoodService:plywoodService, 
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
@@ -69,7 +73,7 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
       this.loadPage(1);
     } else {
       this.plywoodService.getPlywoodBySpecialization(categoryId).subscribe(
-        (data: any) => {
+        (data: IPlywoodApiResponse) => {
           this.plywoodList = data.body;
           localStorage.setItem('plywoodList', JSON.stringify(this.plywoodList));
           localStorage.setItem('categoryId', categoryId.toString());
@@ -77,7 +81,7 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
           this.dataLoaded = true;
           this.loadPage(1);
         },
-        (error: any) => {
+        (error: string) => {
           console.error('Error fetching plywood services by category:', error);
           this.errorMessage = 'Error fetching plywood services by category. Please try again later.';
           this.loading = false;
@@ -142,12 +146,12 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
   }
 
   openWhatsAppChat(whatsappNumber: string): void {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`; 
     window.open(whatsappUrl, '_blank');
   }
 
   makePhoneCall(contactNumber: string): void {
-    const phoneUrl = `tel:${contactNumber}`; // Update the URL
+    const phoneUrl = `tel:${contactNumber}`; 
     window.location.href = phoneUrl;
   }
 
@@ -180,14 +184,14 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  navigateToPlywoodDetails(plywood: any): void {
-    this.plywoodService.setSelectedPlywood(plywood); // Set the selected Plywood in the service
-    this.router.navigate(['/plywood-details']); // Navigate to the Plywood details page
+
+  navigateToPlywoodDetails(plywood: IPlywood): void {
+    /**Set the selected Plywood in the service */
+    this.plywoodService.setSelectedPlywood(plywood); 
+    /**Navigate to the Plywood details page */
+    this.router.navigate(['/plywood-details']); 
    this.loading = true;
   }
-  // navigateToPlywoodlList(specializationId: number): void {
-  //   this.router.navigate(['/plywood-details', specializationId]);
-  //   this.loading = true;
-  // }
+ 
  
 }

@@ -31,7 +31,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
   currentPage = 1;
   pageSize = 10; 
   totalPages = 2; 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image1_1.jpg' },
@@ -61,7 +61,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
    * Angular lifecycle hook that is called after data-bound properties are initialized.
    * It triggers the bike data retrieval.
    */
-  ngOnInit(): void {
+  ngOnInit() {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.bikeId = params.get('specialization_id');
       this.currentPage = 1;
@@ -78,7 +78,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
 
   
   
-  getBikeCategory(categoryId: number): void {
+  getBikeCategory(categoryId: number) {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('bikeList');
@@ -114,7 +114,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
     }
   }
         
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -136,7 +136,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
-  loadPage(page: number): void {
+  loadPage(page: number){
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.bikeList.length);
@@ -152,7 +152,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
     }
   }
 
-  scrollHandler(): void {
+  scrollHandler() {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -168,23 +168,23 @@ export class BikeListComponent implements OnInit, OnDestroy {
     }
   }
 
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string) {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
     window.open(whatsappUrl, '_blank');
   }
 
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string){
     const phoneUrl = `tel:${contactNumber}`; // Update the URL
     window.location.href = phoneUrl;
   }
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
@@ -196,7 +196,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
     return today !== 'Sunday';
   }
 
-  onGetDirection(address: string): void {
+  onGetDirection(address: string){
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
 
@@ -208,7 +208,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
   
-  navigateToBikeDetails(bike: IBikeUser): void {
+  navigateToBikeDetails(bike: IBikeUser) {
 
     this.bikeService.setSelectedBike(bike);
    this.router.navigate(['/bike-details']);

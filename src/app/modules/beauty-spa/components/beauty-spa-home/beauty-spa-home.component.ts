@@ -1,11 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { SharedModule } from "../../../Shared/Components/shared/shared.module";
-import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
+import { Component, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
-import { BeautySpaService } from '../../services/beauty-spa.service';
-import { ReactiveFormsModule } from '@angular/forms';
 
+import { SharedModule } from "../../../Shared/Components/shared/shared.module";
+import { BeautySpaService } from '../../services/beauty-spa.service';
+import { IBeautySpa } from '../../beauty-spa.interface';
 
 @Component({
   selector: 'app-beauty-spa-home',
@@ -16,38 +16,41 @@ import { ReactiveFormsModule } from '@angular/forms';
 })
 export class BeautySpaHomeComponent {
   filterData = { searchTerm: '', category: '' };
- beautySpaList: any;
-  originalBeautySpaList: any;
+  beautySpaList: IBeautySpa[] = [];
+  originalBeautySpaList: IBeautySpa[] = [];
   showSearchCategory: boolean = false;
-  loading: boolean = true; // Use this flag for showing spinner
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  loading: boolean = true;
+  /**Use this flag for showing spinner */
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
   constructor(
     private beautySpaService: BeautySpaService,
-    private router: Router, 
+    private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
-  
-  ngOnInit(): void {
+
+  ngOnInit() {
     this.getBeautySpa();
   }
-  
-  getBeautySpa(): void {
+
+  getBeautySpa() {
     const cachedBeautySpa = localStorage.getItem('beautySpaData');
     if (cachedBeautySpa) {
       this.beautySpaList = JSON.parse(cachedBeautySpa);
       this.originalBeautySpaList = this.beautySpaList;
-      this.loading = false; // Hide spinner since data is already cached
+      /**Hide spinner since data is already cached */
+      this.loading = false;
       this.cdr.detectChanges();
     } else {
       this.fetchBeautySpaFromServer();
     }
   }
-  
-  fetchBeautySpaFromServer(): void {
-    this.loading = true; // Show spinner while fetching from server
+
+  fetchBeautySpaFromServer() {
+    /**Show spinner while fetching from server */
+    this.loading = true;
     this.cdr.detectChanges();
     this.beautySpaService.getBeautySpaData(1).subscribe(
       data => {
@@ -59,16 +62,17 @@ export class BeautySpaHomeComponent {
         } else {
           this.showErrorDialog('No data found');
         }
-        this.loading = false; // Hide spinner after data is fetched
+        /**Hide spinner after data is fetched */
+        this.loading = false;
         this.cdr.detectChanges();
       },
-      error => {
-        
+      () => {
+
         this.showErrorDialog('Error fetching data');
       }
     );
   }
-  filterbeautySpa(): void {
+  filterbeautySpa() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.beautySpaList = this.originalBeautySpaList.filter((parlour: { name: string }) =>
         parlour.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -81,13 +85,13 @@ export class BeautySpaHomeComponent {
     this.cdr.detectChanges();
   }
 
-  loadBeautySpa(specializationId: any): void {
-    this.loading = true; // Show spinner
+  loadBeautySpa(specializationId: number) {
+    this.loading = true;
     this.cdr.detectChanges();
     this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe(
       data => {
         if (data.body && data.body.length > 0) {
-          this.loading = false; // Hide spinner
+          this.loading = false;
           this.cdr.detectChanges();
           this.router.navigate(['/beauty-spa-list', specializationId]); // Ensure the route is defined correctly
         } else {
@@ -101,19 +105,20 @@ export class BeautySpaHomeComponent {
     );
   }
   onSearchServiceEntered(searchText: string) {
-    // Handle the search text here
-    console.log(searchText); // You can process or log the search text
+    /** Handle the search text here
+    You can process or log the search text */
+    console.log(searchText);
   }
 
 
-  showErrorDialog(message: string): void {
-    this.loading = false; // Hide spinner
+  showErrorDialog(message: string) {
+    this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 

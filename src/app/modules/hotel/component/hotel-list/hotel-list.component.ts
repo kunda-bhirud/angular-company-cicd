@@ -162,7 +162,7 @@ export class HotelListComponent implements OnInit, OnDestroy {
    * @param whatsappNumber - The WhatsApp number to chat with.
    */
   openWhatsAppChat(whatsappNumber: string): void {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
     window.open(whatsappUrl, '_blank');
   }
 
@@ -180,6 +180,9 @@ export class HotelListComponent implements OnInit, OnDestroy {
    * @param errorMessage - The message to display in the dialog.
    */
   showErrorDialog(errorMessage: string): void {
+    this.dialog.open(this.errorDialog, {
+      data: { message: errorMessage },
+    });
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });

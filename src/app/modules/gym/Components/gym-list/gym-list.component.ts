@@ -15,16 +15,16 @@ import { GymUser, GymApiResponse } from '../../gym-interface';
   styleUrls: ['./gym-list.component.css']
 })
 export class GymListComponent implements OnInit, OnDestroy {
-  gymList: GymUser[] = []; 
-  displayedGymList: GymUser[] = []; 
+  gymList: GymUser[] = [];
+  displayedGymList: GymUser[] = [];
   gymId: string | null = null;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
-  pageSize = 10; 
-  totalPages = 2; 
+  pageSize = 10;
+  totalPages = 2;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   @Input() images: { url: string }[] = [
@@ -33,36 +33,36 @@ export class GymListComponent implements OnInit, OnDestroy {
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval:number | undefined; 
+  autoSwipeInterval: number | undefined;
   loadedPages: Set<number> = new Set();
- 
+
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private gymService: GymService, 
+    private gymService: GymService,
     public dialog: MatDialog
-  ) {}
+  ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.gymId = params.get('specialization_id');
       this.currentPage = 1;
-      this.gymList= [];
+      this.gymList = [];
       this.loadedPages.clear();
       if (this.gymId) {
         this.getGymCategory(parseInt(this.gymId));
-      } 
+      }
     });
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
 
-   
+
   }
 
-  
-  
-  getGymCategory(categoryId: number): void {
+
+
+  getGymCategory(categoryId: number) {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('gymList');
@@ -93,9 +93,9 @@ export class GymListComponent implements OnInit, OnDestroy {
             this.showErrorDialog(this.errorMessage);
           }
         },
-         
-        
-        (error: GymApiResponse ) => {
+
+
+        (error: GymApiResponse) => {
           console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
@@ -105,10 +105,10 @@ export class GymListComponent implements OnInit, OnDestroy {
     }
 
   }
-  
- 
-  
-  ngOnDestroy(): void {
+
+
+
+  ngOnDestroy() {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -130,65 +130,65 @@ export class GymListComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
-  loadPage(page: number): void {
+  loadPage(page: number) {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.gymList.length);
       const pageData = this.gymList.slice(startIndex, endIndex);
-      
+
       if (page === 1) {
         this.displayedGymList = pageData;
       } else {
         this.displayedGymList = [...this.displayedGymList, ...pageData];
       }
-  
+
       this.loadedPages.add(page);
     }
   }
 
-  scrollHandler(): void {
+  scrollHandler() {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
-  
+
     if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
       this.currentPage++;
-      this.loading = true; 
+      this.loading = true;
       this.loadPage(this.currentPage);
-  
+
       setTimeout(() => {
-        this.loading = false; 
-      }, 1000); 
+        this.loading = false;
+      }, 1000);
     }
   }
 
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string) {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
     window.open(whatsappUrl, '_blank');
   }
 
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string) {
     const phoneUrl = `tel:${contactNumber}`; // Update the URL
     window.location.href = phoneUrl;
   }
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
   isWeekday(day: string): boolean {
     const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     return weekdays.includes(day);
-}
+  }
 
 
-  onGetDirection(address: string): void {
+  onGetDirection(address: string) {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
 
@@ -199,14 +199,12 @@ export class GymListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  
-  navigateToGymDetails(gym: GymUser): void {
-    
+
+  navigateToGymDetails(gym: GymUser) {
     this.gymService.setSelectedGym(gym);
     this.router.navigate(['/gym-details']);
     this.loading = true;
   }
- 
 }
 
 

@@ -1,169 +1,6 @@
-<!-- <div class="container">
-  <div class="image-container">
-    <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
-    <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
-    <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
-    <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
-    <div class="more-photo-upload">
-      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
-      <label for="morePhotoUpload" class="upload-label">
-        <i class="fas fa-upload"></i> Upload More Photos
-      </label>
-    </div>
-  </div>
-
-  <div class="main">
-    <div class="carousel-container">
-      <div class="carousel-images">
-        <img
-          class="carousel-slide-container"
-          *ngFor="let image of [selectedBeautyspa.image1, selectedBeautyspa.image2, selectedBeautyspa.image3]; let j = index"
-          [src]="image"
-          style="width: 500px; height:350px;"
-          [class.active]="j === currentIndex"
-          class="carousel-slide"
-          alt="{{ selectedBeautyspa.parlour_name }}"
-        />
-      </div>
-      <div class="carousel-dots">
-        <span
-          class="dot"
-          [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedBeautyspa.image1, selectedBeautyspa.image2, selectedBeautyspa.image3]; let j = index"
-          (click)="goToImage(j)"
-        ></span>
-      </div>
-    </div>
-    <div class="details">
-      <h3>{{ selectedBeautyspa.parlour_name }}</h3>
-      <p>Experience: {{ selectedBeautyspa.experience }}</p>
-      <p>Opens at: {{ selectedBeautyspa.opening_time }}</p>
-      <p>Closes at: {{ selectedBeautyspa.closing_time }}</p>
-
-      <div class="location">
-        <i class="fa-solid fa-location-dot"></i>
-        <span>{{ selectedBeautyspa.address }}</span>
-      </div>
-      <button class="whatsapp-button" (click)="openWhatsApp('4782365451')">WhatsApp</button>
-      <button class="contact-button" (click)="contact('4782365451')">Contact</button>
-    </div>
-  </div>
-
-  <div class="side-container">
-    <div class="address">
-      <h4>Address</h4>
-      <p>Dr. Prakash Joshi's Ayurvedic Clinic</p>
-      <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
-      <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
-      <div class="direction-mode">
-        <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">Get Directions</a></p>
-      </div>
-    </div>
-
-    <div class="additional-details">
-      <h4>Email</h4>
-      <p>{{ ParlourDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ ParlourDetails[0]?.gmail }}" class="enquiry-link">
-        <i class="fas fa-envelope"></i> Send Enquiry by Email
-      </a>
-    </div>
-  </div>
-  
-  <div class="container">
-    <div class="sub-container">
-      <div class="timing-container">
-        <div class="timing">
-          <h3>Timing</h3>
-          <p>Another Opening Time: {{ ParlourDetails[0]?.another_opening_time }}</p>
-          <p> Another Closing Time: {{ ParlourDetails[0]?.another_closing_time }}</p>
-        </div>
-      </div>
-
-      <div class="fees-container">
-        
-        <div class="fees">
-          <h3>Price Range</h3>
-          <p>{{ ParlourDetails[0]?.price_range }}</p>
-        </div>
-      </div>
-    </div>
-    
-    <h4>Quick Information</h4>
-    <div class="parlour-details">
-      <h2>{{ parlour[0]?.parlour_name }}</h2>
-      <div class="first">
-        <div class="section">
-          <p><strong>Offered Services:</strong></p>
-          <ul>
-            <li *ngFor="let service of parseServices(parlour[0]?.offered_services)">{{ service }}</li>
-          </ul>
-        </div>
-        <div class="section">
-          <p><strong>Facilities:</strong></p>
-          <ul>
-            <li *ngFor="let facility of parseServices(ParlourDetails[0]?.facilities)">{{ facility }}</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="subside">
-        <div class="section">
-          <h4>Skin Care Treatments</h4>
-          <img src="https://www.shantiskinhospital.com/wp-content/uploads/2020/01/vb.jpg" class="beautyspa-image" alt="">
-          <ul>
-            <li *ngFor="let treatment of parseServices(ParlourDetails[0]?.skin_care_treatments)">{{ treatment }}</li>
-          </ul>
-        </div>
-
-        <div class="section">
-          <h4>Hair Care</h4>
-          <img src="https://images.healthshots.com/healthshots/en/uploads/2022/02/18183321/keratin.jpg" class="beautyspa-image" alt="">
-          <ul>
-            <li *ngFor="let haircare of parseServices(ParlourDetails[0]?.hair_care)">{{ haircare }}</li>
-          </ul>
-        </div>
-
-        <div class="section">
-          <h4>Makeup</h4>
-          <img src="https://images.shaadisaga.com/shaadisaga_production/photos/pictures/002/949/377/new_medium/BeFunky-collage.jpg?1633507401" alt="">
-          <ul>
-            <li *ngFor="let makeup of parseServices(ParlourDetails[0]?.makeup)">{{ makeup }}</li>
-          </ul>
-        </div>
-      
-
-      <div class="sub">
-        <div class="section">
-          <h4>Nails</h4>
-          <img src="https://www.thelist.com/img/gallery/why-you-should-think-twice-before-getting-a-shellac-manicure/intro-1627048779.jpg" alt="">
-          <ul>
-            <li *ngFor="let nail of parseServices(ParlourDetails[0]?.nails)">{{ nail }}</li>
-          </ul>
-        </div>
-
-        <div class="section">
-          <h4>Massage</h4>
-          <img src="https://florida-academy.edu/wp-content/uploads/2020/05/Head-Massage-FloridaAcademy-1500x1000.jpeg" alt="">
-          <ul>
-            <li *ngFor="let massage of parseServices(parlour[0]?.massage)">{{ massage }}</li>
-          </ul>
-        </div>
-      </div>
-      </div>
-      <div class="section">
-        <p><strong>Mode of Payment:</strong></p>
-        <ul>
-          <li *ngFor="let payment of parseServices(ParlourDetails[0]?.mode_of_payment)">{{ payment }}</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div> -->
-
 <div class="electcontainer">
   <div class="electimage-container">
-
-  <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+    <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
     <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
     <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
     <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
@@ -171,10 +8,9 @@
       <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
         <i class="fas fa-upload"></i> Upload More Photos </label>
-    </div>
+      </div>
 
     <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
-      
       <div class="image-list">
         <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
       </div>
@@ -187,30 +23,27 @@
       <div class="carousel-images">
         <img
           class="carousel-slide-container"
-          *ngFor="let image of [selectedBeautyspa.image1, selectedBeautyspa.image2, selectedBeautyspa.image3]; let j = index"
+          *ngFor="let image of [selectedBeautyspa?.image1, selectedBeautyspa?.image2, selectedBeautyspa?.image3]; let j = index"
           [src]="image"
           style="width: 500px; height:350px;"
           [class.active]="j === currentIndex"
           class="carousel-slide"
-          alt="{{ selectedBeautyspa.parlour_name}}"
+          alt="{{ selectedBeautyspa?.parlour_name}}"
         />
       </div>
       <div class="carousel-dots">
         <span
           class="dot"
           [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedBeautyspa.image1, selectedBeautyspa.image2, selectedBeautyspa.image3]; let j = index"
+          *ngFor="let image of [selectedBeautyspa?.image1, selectedBeautyspa?.image2, selectedBeautyspa?.image3]; let j = index"
           (click)="goToImage(j)"
         ></span>
       </div>
     </div>
     
-    <!-- <img src="https://cdn-p300.americantowns.com/img/article/ms-painters-1.jpg"style="width: 500px; height:300px;" alt=""> -->
+    
     <div class="details">
-      <!-- <h3>RAKA Painting</h3>
-      <p>krisha satpute</p> -->
       <div *ngIf="selectedBeautyspa">
-      
         <h3>{{selectedBeautyspa.parlour_name}}</h3>
         <p>Experience: {{ selectedBeautyspa.experience }}</p>
         <p>Opens at: {{ selectedBeautyspa.opening_time }}</p>
@@ -240,8 +73,8 @@
 
       <div class="additional-details">
         <h4>Email</h4>
-        <p>{{ parlour[0]?.gmail }}</p>
-        <a href="mailto:{{ parlour[0]?.gmail }}" class="enquiry-link">
+        <p>{{ parlour[0].gmail }}</p>
+        <a href="mailto:{{ parlour[0].gmail }}" class="enquiry-link">
           <i class="fas fa-envelope"></i> Send Enquiry by Email
         </a>
       </div>
@@ -252,33 +85,33 @@
         <div class="timing-container">
           <div class="timing">
             <h3>Timing</h3>
-            <p>Another Opening Time: {{ parlour[0]?.another_opening_time }}</p>
-            <p> Another Closing Time: {{ parlour[0]?.another_closing_time }}</p>
+            <p>Another Opening Time: {{ parlour[0].another_opening_time }}</p>
+            <p> Another Closing Time: {{ parlour[0].another_closing_time }}</p>
           </div>
         </div>
         <div class="fees-container">
           
           <div class="fees">
             <h3>Price Range</h3>
-            <p>{{ parlour[0]?.price_range }}</p>
+            <p>{{ parlour[0].price_range }}</p>
           </div>
         </div>
       </div>
   <h4>Quick Information</h4>
       <div class="parlour-details">
-        <h2>{{parlour[0]?.parlour_name }}</h2>
+        <h2>{{parlour[0].parlour_name }}</h2>
         <div class="first">
           <div class="section">
             <p><strong>Offered Services:</strong></p>
             <ul>
-              <li *ngFor="let service of parseServices(parlour[0]?.offered_services)">{{service }}</li>
+              <li *ngFor="let service of parlour[0].offered_services">{{service }}</li>
             </ul>
           </div>
           
           <div class="section">
-           </div> <p><strong>Facilities:</strong></p>
+            <p><strong>Facilities:</strong></p>
             <ul>
-              <li *ngFor="let facility of parseServices(parlour[0]?.facilities)">{{facility }}</li>
+              <li *ngFor="let facility of parlour[0].facilities">{{facility }}</li>
             </ul>
         </div>
         </div>
@@ -289,21 +122,21 @@
             <h4>Skin Care Treatments</h4>
             <img src="https://www.shantiskinhospital.com/wp-content/uploads/2020/01/vb.jpg" class="beautyspa-image" alt="">
             <ul>
-              <li *ngFor="let treatment of parseServices(parlour[0]?.skin_care_treatments)">{{treatment }}</li>
+              <li *ngFor="let treatment of parlour[0].skin_care_treatments">{{treatment }}</li>
             </ul>
           </div>
           <div class="section">
             <h4>Hair Care</h4>
             <img src="https://images.healthshots.com/healthshots/en/uploads/2022/02/18183321/keratin.jpg" class="beautyspa-image" alt="">
             <ul>
-              <li *ngFor="let haircare of parseServices(parlour[0]?.hair_care)">{{haircare }}</li>
+              <li *ngFor="let haircare of parlour[0].hair_care">{{haircare }}</li>
             </ul>
           </div>
           <div class="section">
             <h4>Makeup</h4>
             <img src="https://images.shaadisaga.com/shaadisaga_production/photos/pictures/002/949/377/new_medium/BeFunky-collage.jpg?1633507401" alt="">
             <ul>
-              <li *ngFor="let makeup of parseServices(parlour[0]?.makeup)">{{makeup }}</li>
+              <li *ngFor="let makeup of parlour[0].makeup">{{makeup }}</li>
             </ul>
           </div>
         </div>
@@ -312,21 +145,21 @@
             <h4>Nails</h4>
             <img src="https://www.thelist.com/img/gallery/why-you-should-think-twice-before-getting-a-shellac-manicure/intro-1627048779.jpg" alt="">
             <ul>
-              <li *ngFor="let nail of parseServices(parlour[0]?.nails)">{{nail }}</li>
+              <li *ngFor="let nail of parlour[0].nails">{{nail }}</li>
             </ul>
           </div>
           <div class="section">
             <h4>Massage</h4>
             <img src="https://florida-academy.edu/wp-content/uploads/2020/05/Head-Massage-FloridaAcademy-1500x1000.jpeg" alt="">
             <ul>
-              <li *ngFor="let massage of parseServices(parlour[0]?.massage)">{{massage }}</li>
+              <li *ngFor="let massage of parlour[0]?.massage">{{massage }}</li>
             </ul>
           </div>
         </div>
         <div class="section">
           <p><strong>Mode of Payment:</strong></p>
           <ul>
-            <li *ngFor="let payment of parseServices(parlour[0]?.mode_of_payment)">{{payment }}</li>
+            <li *ngFor="let payment of  parlour[0]?.mode_of_payment">{{payment }}</li>
           </ul>
         </div>
       </div>
