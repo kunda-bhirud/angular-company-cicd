@@ -3,32 +3,33 @@ import { DoctorsService } from '../../services/doctors.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { FormsModule } from '@angular/forms';
+import { UserType, ApiResponse } from '../../doctor-interface';
+
 @Component({
   selector: 'app-doctor-list',
   templateUrl: './doctor-list.component.html',
   styleUrls: ['./doctor-list.component.css'],
 })
 export class DoctorListComponent implements OnInit, OnDestroy {
-  doctorsList: any[] = [];
-  displayedDoctorsList: any[] = [];
-  doctorId: any;
+  doctorsList: UserType[] = [];
+  displayedDoctorsList: UserType[] = [];
+  doctorId: number | undefined = undefined;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
 
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 3; // Total number of pages based on data length
+  pageSize = 10; 
+  totalPages = 0; 
 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
   @Input() images: { url: string }[] = [
-    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph' },
-    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph' },
-    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg&ga=GA1.1.1224184972.1712016000&semt=sph' }
+    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg' },
+    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg' },
+    { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg' },
   ];
 
   currentIndex = 0;
@@ -43,19 +44,29 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
 
+<<<<<<< HEAD
   ngOnInit() {
+=======
+   /**
+   * Lifecycle hook to initialize the component, sets up the route subscription and image slider
+   */
+  ngOnInit(): void {
+>>>>>>> 153435afa8ce4d64ab522a78f5f66a8763c7c1fa
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.doctorId = params.get('specializationId');
+      const specializationId = params.get('specializationId');
+      this.doctorId = specializationId ? parseInt(specializationId, 10) : undefined;
       this.currentPage = 1;
       this.doctorsList = [];
       this.loadedPages.clear();
+
       if (this.doctorId) {
-        this.getSpecialization(parseInt(this.doctorId));
+        this.getSpecialization(this.doctorId);
       } else {
         this.getDoctors();
       }
     });
 
+    // Automatic image slider
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
@@ -63,182 +74,177 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     window.addEventListener('scroll', this.scrollHandler.bind(this));
   }
 
+    /**
+   * Fetches the list of doctors from local storage or API and updates the pagination
+   */
   getDoctors(): void {
     this.loading = true;
     const cachedData = localStorage.getItem('doctorsList');
+
     if (cachedData) {
-      this.doctorsList = JSON.parse(cachedData);
+      this.doctorsList = JSON.parse(cachedData) as UserType[];
+      this.updateTotalPages();
+      this.loadPage(1);
       this.loading = false;
       this.dataLoaded = true;
-      this.loadPage(1);
     } else {
       this.doctorService.getDoctors().subscribe(
-        (data) => {
-          // this.doctorsList = data;
-          localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
-          this.loading = false;
-          this.dataLoaded = true;
-          this.loadPage(1);
+        (response: ApiResponse<UserType[]>) => {
+          if (response.body) {
+            this.doctorsList = response.body;
+            this.updateTotalPages();
+            localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
+            this.loadPage(1);
+            this.loading = false;
+            this.dataLoaded = true;
+          } else {
+            this.handleError('No doctors found.');
+          }
         },
-        (error) => {
-          console.error('Error fetching doctors:', error);
-          this.errorMessage = 'Error fetching doctors. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
+        () => this.handleError('Error fetching doctors. Please try again later.')
       );
     }
   }
 
+   /**
+   * Fetches doctors by specialization from local storage or API and updates the pagination
+   * @param specializationId The ID of the specialization
+   */
   getSpecialization(specializationId: number): void {
     this.loading = true;
-    const cachedSpecializationId = localStorage.getItem('specializationId');
-    const cachedData = localStorage.getItem('doctorsList');
+    const cachedData = localStorage.getItem('specializationId');
+    const cachedDoctors = localStorage.getItem('doctorsList');
 
-    if (cachedSpecializationId && cachedData && parseInt(cachedSpecializationId) === specializationId) {
-      this.doctorsList = JSON.parse(cachedData);
+    if (cachedData && cachedDoctors && parseInt(cachedData, 10) === specializationId) {
+      this.doctorsList = JSON.parse(cachedDoctors) as UserType[];
+      this.updateTotalPages();
+      this.loadPage(1);
       this.loading = false;
       this.dataLoaded = true;
-      this.loadPage(1);
     } else {
       this.doctorService.getDoctorsBySpecialization(specializationId).subscribe(
-        (data) => {
-          this.doctorsList = data.body;
-          localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
-          localStorage.setItem('specializationId', specializationId.toString());
-          this.loading = false;
-          this.dataLoaded = true;
-          this.loadPage(1);
+        (response: ApiResponse<UserType[]>) => {
+          if (response.body) {
+            this.doctorsList = response.body;
+            this.updateTotalPages();
+            localStorage.setItem('specializationId', specializationId.toString());
+            localStorage.setItem('doctorsList', JSON.stringify(this.doctorsList));
+            this.loadPage(1);
+            this.loading = false;
+            this.dataLoaded = true;
+          } else {
+            this.handleError('No doctors found for this specialization.');
+          }
         },
-        (error) => {
-          console.error('Error fetching doctors by specialization:', error);
-          this.errorMessage = 'Error fetching doctors by specialization. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
+        () => this.handleError('Error fetching specialization data.')
       );
     }
   }
 
+   /** Cleanup subscriptions and intervals when the component is destroyed */
   ngOnDestroy(): void {
-    if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval);
-    }
-    if (this.routeSubscription) {
-      this.routeSubscription.unsubscribe();
-    }
+    if (this.autoSwipeInterval) clearInterval(this.autoSwipeInterval);
+    if (this.routeSubscription) this.routeSubscription.unsubscribe();
     window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
-  goToImage(index: number) {
-    this.currentIndex = index;
-  }
-
-  nextImage() {
+    /** Moves to the next image in the image slider */
+  nextImage(): void {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
-  prevImage() {
+   /** Moves to the previous image in the image slider */
+  prevImage(): void {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
+   /**
+   * Loads a specific page of doctors for pagination
+   * @param page The page number to load
+   */
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
-      const endIndex = Math.min(page * this.pageSize, this.doctorsList.length);
-      const pageData = this.doctorsList.slice(startIndex, endIndex);
-      
-      if (page === 1) {
-        this.displayedDoctorsList = pageData;
-      } else {
-        this.displayedDoctorsList = [...this.displayedDoctorsList, ...pageData];
-      }
-  
+      const pageData = this.doctorsList.slice(startIndex, startIndex + this.pageSize);
+
+      this.displayedDoctorsList = [...this.displayedDoctorsList, ...pageData];
       this.loadedPages.add(page);
     }
   }
-  
+
+  /** Handles the scroll event to trigger lazy loading of pages when reaching the bottom of the page */
   scrollHandler(): void {
-    const scrollThreshold = 100;
-    const scrollPosition = window.pageYOffset + window.innerHeight;
+    const threshold = 100;
+    const position = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
-  
-    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
+
+    if (position + threshold >= documentHeight && this.currentPage < this.totalPages && !this.loading) {
       this.currentPage++;
-      this.loading = true; 
       this.loadPage(this.currentPage);
-  
-      setTimeout(() => {
-        this.loading = false; 
-      }, 1000); 
     }
   }
 
+   /**
+   * Opens a WhatsApp chat with the specified number
+   * @param whatsappNumber The WhatsApp number to chat with
+   */
   openWhatsAppChat(whatsappNumber: string): void {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
 
+   /**
+   * Makes a phone call to the specified contact number
+   * @param contactNumber The contact number to dial
+   */
   makePhoneCall(contactNumber: string): void {
-    const phoneUrl = `tel:${contactNumber}`;
-    window.location.href = phoneUrl;
+    window.location.href = `tel:${contactNumber}`;
+  }
+
+   /**
+   * Navigates to the doctor details page with the selected doctor
+   * @param doctor The doctor to navigate to
+   */
+  navigateToDoctorDetails(doctor: UserType): void {
+    this.doctorService.setSelectedDoctor(doctor);
+    this.router.navigate(['/doctors-details']);
+  }
+
+    /**
+   * Updates the total number of pages based on the doctors list
+   */
+  private updateTotalPages(): void {
+    this.totalPages = Math.ceil(this.doctorsList.length / this.pageSize);
+  }
+
+    /**
+   * Updates the total number of pages based on the doctors list
+   */
+  private handleError(message: string): void {
+    this.errorMessage = message;
+    this.loading = false;
+    this.showErrorDialog(message);
   }
 
   showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
+    this.dialog.open(this.errorDialog, { data: { message: errorMessage } });
   }
 
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
+  goToImage(index: number): void {
+    this.currentIndex = index;
+  }
 
   isWeekday(day: string): boolean {
-    const date = new Date();
-        const dayOfWeek = date.getDay();
-    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const today = daysOfWeek[dayOfWeek];
-    return today !== 'Sunday';
+    const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+    return weekdays.includes(day);
+  }
+  onGetDirection(address: string): void {
+    const encodedAddress = encodeURIComponent(address);
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
+    window.open(mapsUrl, '_blank');
   }
   
-  // navigateToMapView(address: string): void {
-  //   if (navigator.geolocation) {
-  //     navigator.geolocation.getCurrentPosition(
-  //       (position) => {
-  //         const latitude = position.coords.latitude;
-  //         const longitude = position.coords.longitude;
-  //         const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${latitude},${longitude}&destination=${encodeURIComponent(address)}&travelmode=driving`;
-  //         window.open(googleMapsUrl, '_blank');
-  //       },
-  //       (error) => {
-  //         console.error('Error getting current location:', error);
-  //         this.errorMessage = 'Error getting current location. Please try again later.';
-  //         this.showErrorDialog(this.errorMessage);
-  //       }
-  //     );
-  //   } else {
-  //     this.errorMessage = 'Geolocation is not supported by this browser.';
-  //     this.showErrorDialog(this.errorMessage);
-  //   }
-  // }
-  // navigateToMapView(address: string): void {
-  //   this.router.navigate(['/map-view'], { queryParams: { address } });
-  // }
-  onGetDirection(address: string): void {
-    this.router.navigate(['/map-view'], { queryParams: { address } });
-  }
-
-  onMouseOver() {
-    this.isShaking = true;
-  }
-
-  onMouseOut() {
-    this.isShaking = false;
-  }
-  navigateTodoctorDetails(doctor: any): void {
-    this.doctorService.  setSelectedDoctor(doctor); // Set the selected trader in the service
-    this.router.navigate(['/doctors-details']); // Navigate to the trader details page
-   this.loading = true;
-  }
 }

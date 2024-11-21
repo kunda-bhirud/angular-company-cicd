@@ -64,6 +64,7 @@ export class DoctorsService {
     );
   }
   
+  
    /**
    * Fetches detailed information about a hospital by its ID.
    * 
@@ -118,7 +119,7 @@ export class DoctorsService {
    * 
    * @param doctor - The doctor object to set as selected.
    */
-  setSelectedDoctor(Doctor: any): void {
+  setSelectedDoctor(Doctor: UserType): void {
     this.selectedDoctorSource.next(Doctor);
   }
 

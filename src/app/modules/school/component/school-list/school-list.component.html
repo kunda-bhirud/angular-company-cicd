@@ -1,7 +1,7 @@
-<div class="electricalHome" *ngIf="displayedSchoolList && displayedSchoolList.length"></div>
+<div class="schoolHome" *ngIf="displayedSchoolList && displayedSchoolList.length"></div>
   <div class="row">
     <div class="col-md-6" *ngFor="let school of schoolList">
-      <div class="electrical-item" (click)="navigateToSchoolDetails(school)">
+      <div class="school-item" (click)="navigateToSchoolDetails(school)">
         <div class="carousel-container">
           <div class="carousel-images">
             
@@ -24,8 +24,8 @@
           </div>
         </div>
   
-        <div class="electrical-details">
-          <div class="electrical-name">
+        <div class="school-details">
+          <div class="school-name">
             <h4>{{ school.school_name }}</h4>
             
            </div>
@@ -33,7 +33,7 @@
           <div class="qualification-timing">
             <p class="Education-details">
               <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-              <span class="electrical-experience">Established in: &nbsp;{{ school.year_of_establishment }}&nbsp;</span>
+              <span class="school-experience">Established in: &nbsp;{{ school.year_of_establishment }}&nbsp;</span>
             </p>
             
 
