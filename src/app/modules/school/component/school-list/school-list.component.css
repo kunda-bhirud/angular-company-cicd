@@ -3,7 +3,7 @@ body, html {
   overflow-x: hidden;
 }
 
-.electricalHome {
+.schoolHome {
   width: 100%;
   min-height: auto;
   margin-top: 2rem;
@@ -12,7 +12,7 @@ body, html {
   box-sizing: border-box;
 }
 
-.electrical-item {
+.school-item {
   width: 100%;
   height: auto;
   display: flex;
@@ -47,7 +47,7 @@ body, html {
 }
 
   
-  .electrical-item {
+  .school-item {
     width: 99%;
     height: auto; 
     display: flex;
@@ -63,25 +63,25 @@ body, html {
     margin-left: 1.3rem;
   }
   
-  .electrical-details {
+  .school-details {
     flex: 1;
     padding: 16px 5px;
     animation: fadeIn 0.5s ease;
   }
   
-  .electrical-details h4 {
+  .school-details h4 {
     font-size: 2rem; /* Adjusted for better responsiveness */
     color: #001;
     margin-bottom: 18px; 
   }
   
-  .electrical-name {
+  .school-name {
     font-size: 1.5rem; /* Adjusted for better responsiveness */
     font-weight: 500;
     margin-top: -12px;
   }
   
-  .electrical-details address,
+  .school-details address,
   .Education-details {
     font-size: 1.25rem; /* Adjusted for better responsiveness */
     color: #001;
@@ -92,11 +92,11 @@ body, html {
     color: #001;
   }
   
-  .electrical-details p {
+  .school-details p {
     line-height: 1.5;
   }
   
-  .electrical-details .icon-image {
+  .school-details .icon-image {
     width: 25px;
     height: 25px;
     margin: 2px 5px 2px 0; 
@@ -113,13 +113,13 @@ body, html {
     margin-bottom: 0.5rem; 
   }
   
-  .electrical-details p {
+  .school-details p {
     line-height: 1.2; /* Adjust line height to reduce space between lines */
   }
   
   .address-details {
     margin-top: -10px;
-    margin-bottom: 3vh;
+    margin-bottom: 2vh;
   }
   
   .closing-day {
@@ -313,19 +313,19 @@ body, html {
     background-color: #555;
   }
   
-  .electrical-details p {
+  .school-details p {
     line-height: 1;
   }
   
   
   /* Responsive Styles */
   @media (min-width: 768px) and (max-width: 1024px) {
-    .electrical-item {
+    .school-item {
       flex-direction: column;
       height: auto;
     }
   
-    .electricalHome {
+    .schoolHome {
       width: 90%;
     }
   
@@ -333,7 +333,7 @@ body, html {
       min-width: 48%; /* Adjust for spacing */
     }
   
-    .electrical-details {
+    .school-details {
       padding-left: 1.1rem;
       margin-left: 15px;
     }
@@ -370,19 +370,19 @@ body, html {
       padding: 0;
     }
   
-    .electrical-item {
+    .school-item {
       width: 100%;
       flex-direction: column;
       margin: 0; 
       padding: 10px; 
     }
   
-    .electricalHome {
+    .schoolHome {
       width: 97%;
       padding: 0 1rem; 
     }
   
-    .electrical-details {
+    .school-details {
       padding: 10px; 
       margin-left: 0; 
     }
@@ -414,11 +414,11 @@ body, html {
         padding: 10px; /* Adjust padding for better touch targets */
     }
   
-    .electrical-item {
+    .school-item {
         padding: 15px; /* Ensure the item has adequate padding */
     }
   
-    .electrical-details {
+    .school-details {
         padding: 10px; /* Adjust padding to keep consistency */
     }
   

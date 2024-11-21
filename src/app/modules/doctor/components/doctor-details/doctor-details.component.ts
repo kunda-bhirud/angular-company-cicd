@@ -1,7 +1,8 @@
-
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
 import { ActivatedRoute, Router } from '@angular/router';
+
+import { UserType,ApiResponse } from '../../doctor-interface';
 
 @Component({
   selector: 'app-doctor-details',
@@ -9,16 +10,31 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./doctor-details.component.css']
 })
 export class DoctorDetailsComponent implements OnInit {
-  hospitalDetails: any[] = [];  // Initialize as an empty array
-  pagedSections: any[] = []; 
+  hospitalDetails: UserType[] = [];  
+  pagedSections: UserType[] = []; 
   bookingFormVisible: boolean = false;
-  selectedDoctor: any;
+  selectedDoctor: UserType | undefined;
+  successMessage: string | undefined;
+  uploadedImages: string[] = [];
+  dialog: any;
+
   constructor(private route: ActivatedRoute, private doctorsService: DoctorsService) { }
 
-  parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
+    /**
+   * Parses a string of services into an array of strings.
+   * @param value The services string to parse.
+   * @returns An array of services.
+   */
+  parseServices(value: string | undefined): string[] {
+    if (!value) return [];
+    return value
+      .replace(/^\[|\]$/g, '') // Remove square brackets from the beginning and end
+      .replace(/"/g, '') // Remove double quotes
+      .split(',') // Split by commas into an array
+      .map(service => service.trim()); // Trim whitespace from each item
   }
-
+  
+ /** Lifecycle hook that is called after the component is initialized. */
   ngOnInit(): void {
     this.getHospitalDetails(1);
     this.doctorsService.selectedDoctor$.subscribe((doctor) => {
@@ -26,20 +42,106 @@ export class DoctorDetailsComponent implements OnInit {
     });
   }
 
+   /** Toggles the visibility of the booking form. */
   toggleBookingFormVisibility(): void {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
+    /**
+   * Fetches hospital details by hospitalId and stores them in the component.
+   * @param hospitalId The ID of the hospital to fetch details for.
+   */
   getHospitalDetails(hospitalId: number): void {
     this.doctorsService.getHospitalDetails(hospitalId).subscribe(
-      (data: { body: any; }) => {
-        this.hospitalDetails = data.body || [];
-        localStorage.setItem('HospitalDetails', JSON.stringify(this.hospitalDetails));
-        console.log('Hospital Details:', this.hospitalDetails[0]?.offered_services);
+      (data: ApiResponse) => {
+        if (data && data.body) {
+          this.hospitalDetails = data.body || []; // Correctly typed as UserType[]
+          localStorage.setItem('HospitalDetails', JSON.stringify(this.hospitalDetails));
+        }
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching hospital details:', error);
       }
     );
   }
+
+ /**
+   * Displays an error dialog with a specific message.
+   * @param errorMessage Message to display in the error dialog.
+   */
+showErrorDialog(errorMessage: string): void {
+  this.dialog.open(this.errorDialog, {
+    data: { message: errorMessage },
+  });
+}
+  errorDialog(errorDialog: any, arg1: { data: { message: string; }; }) {
+    throw new Error('Method not implemented.');
+  }
+
+/**
+ * Closes all open dialogs.
+ */
+closeErrorDialog(): void {
+  this.dialog.closeAll();
+}
+
+/**
+ * Handles the file input change event for uploading images.
+ * @param event Event object from the file input.
+ */
+onFileChange(event: Event): void {
+  const input = event.target as HTMLInputElement;
+
+  if (input.files) {
+    const files = Array.from(input.files);
+    this.uploadedImages = [];
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        const result = e.target?.result as string;
+        if (result) {
+          this.uploadedImages.push(result);
+          this.successMessage = 'Photo uploaded successfully!';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+}
+
+/** 
+ * Array of images to display in the carousel.
+ */
+@Input() images: { url: string }[] = [
+  { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
+  { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
+  { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
+];
+
+/** Index to track the current image in the carousel */
+currentIndex = 0;
+
+/**
+ * Navigates to a specific image in the carousel.
+ * @param index Index of the image to navigate to.
+ */
+goToImage(index: number) {
+  this.currentIndex = index;
+}
+
+/**
+ * Navigates to the next image in the carousel.
+ */
+nextImage() {
+  this.currentIndex = (this.currentIndex + 1) % this.images.length;
+}
+
+/**
+ * Navigates to the previous image in the carousel.
+ */
+prevImage() {
+  this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+}  
+  
 }

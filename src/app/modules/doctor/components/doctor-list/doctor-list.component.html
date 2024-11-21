@@ -2,7 +2,7 @@
 <div class="doctorHome" *ngIf="displayedDoctorsList && displayedDoctorsList.length">
   <div class="row">
     <div class="col-md-6" *ngFor="let doctor of displayedDoctorsList">
-      <div class="doctor-item" (click)="navigateTodoctorDetails(doctor)">
+      <div class="doctor-item" (click)="navigateToDoctorDetails(doctor)">
         <div class="carousel-container">
           <div class="carousel-images">
             <img
@@ -57,9 +57,8 @@
                   <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp; {{ doctor.address }}
               </address>
           </div>
-          <button class="whatsapp-button" (click)="openWhatsAppChat(doctor.whatsapp_number)">
-            <i class="fa-brands fa-whatsapp"></i>&nbsp;
-            WhatsApp
+          <button *ngIf="doctor.whatsapp_number" class="whatsapp-button" (click)="openWhatsAppChat(doctor.whatsapp_number)">
+            <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
           </button>
           <button class="contact-button" (click)="makePhoneCall(doctor.contact_number1)">
             <i class="fa-solid fa-phone"></i>&nbsp;

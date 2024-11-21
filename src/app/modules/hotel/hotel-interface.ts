@@ -36,6 +36,7 @@ export interface UserType {
  * @description Interface for standardizing API responses containing hotel data.
  */
   export interface ApiResponse {
+    data: UserType[];
     id: number;
     statusCode: number;
     body: UserType[];

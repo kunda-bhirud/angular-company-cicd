@@ -15,7 +15,7 @@ import { UserType,ApiResponse } from '../../school-interface';
 export class SchoolDetailsComponent implements OnInit {
   schoolDetails: UserType[] = [];
   bookingFormVisible: boolean = false;
-  loading: boolean = true; // Add loading variable for spinner
+  loading: boolean = true; 
   selectedSchool: UserType | undefined = undefined;
 
   constructor(

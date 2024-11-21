@@ -13,8 +13,9 @@
   </div>
   
   <div class="main">
-    <img src="{{selectedDoctor.image1 }}" style="width: 500px; height:340px;" alt=""> 
-    <!-- <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt=""> -->
+    <img src="{{ selectedDoctor?.image1 || 'assets/default-image.jpg' }}" style="width: 500px; height: 340px;" alt="Doctor's image">
+
+
     <div class="details">
       <div *ngIf=" selectedDoctor">
         <h2>{{  selectedDoctor.hospital_name  }}</h2>
@@ -23,7 +24,6 @@
         <p>Opens at:&nbsp;<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time"> {{  selectedDoctor.opening_time }}</span></p>
         <p>Closes at:&nbsp;<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{  selectedDoctor.closing_time }}</span></p>
         <p>Closed on :&nbsp;<span style="color: red; font-size: 16px;">{{  selectedDoctor.closing_day }}</span></p>
-        <!-- Add more fields as needed -->
       
       <div class="location">
         <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
@@ -34,6 +34,7 @@
       <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
     </div>
   </div>
+  
   
   <div class="side-container" *ngIf="hospitalDetails.length > 0">
     <div class="address">
@@ -48,8 +49,8 @@
   
     <div class="additional-details">
       <h4>Email</h4>
-      <p>{{ hospitalDetails[0]?.gmail }}</p>
-      <a href="mailto:{{ hospitalDetails[0]?.gmail }}" class="enquiry-link">
+      <p>{{ hospitalDetails[0].gmail }}</p>
+      <a href="mailto:{{ hospitalDetails[0].gmail }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
       </a>
     </div>
@@ -61,16 +62,16 @@
         <div class="timing-container">
           <div class="timing">
             <h3>Timing</h3>
-            <p>Opening Time: {{ hospitalDetails[0]?.another_opening_time }}</p>
-            <p>Closing Time: {{ hospitalDetails[0]?.another_closing_time }}</p>
+            <p>Opening Time: {{ hospitalDetails[0].another_opening_time }}</p>
+            <p>Closing Time: {{ hospitalDetails[0].another_closing_time }}</p>
           </div>
         </div>
   
         <div class="fees-container">
           <div class="fees">
             <h3>Fees</h3>
-            <p>First Visiting Fees: {{ hospitalDetails[0]?.first_visiting_fees }}</p>
-            <p>Second Visiting Fees: {{ hospitalDetails[0]?.second_visiting_fees }}</p>
+            <p>First Visiting Fees: {{ hospitalDetails[0].first_visiting_fees }}</p>
+            <p>Second Visiting Fees: {{ hospitalDetails[0].second_visiting_fees }}</p>
           </div>
         </div>
       </div>
@@ -81,40 +82,39 @@
           <div class="section">
             <p>Offered Services:</p>
             <ul>
-              <li *ngFor="let service of parseServices(hospitalDetails[0]?.offered_services)">{{ service }}</li>
+              <li *ngFor="let service of parseServices(hospitalDetails[0]?.offered_services || '')">{{ service }}</li>
             </ul>
           </div>
-  
+      
           <div class="section">
             <p>Facilities:</p>
             <ul>
-              <li *ngFor="let facility of parseServices(hospitalDetails[0]?.facilities)">{{ facility }}</li>
+              <li *ngFor="let facility of parseServices(hospitalDetails[0]?.facilities || '')">{{ facility }}</li>
             </ul>
           </div>
         </div>
-      </div>
-  
-      <div class="sub-1">
-        <div class="section">
-          <p>Treatments:</p>
+      
+        <div class="sub-1">
+          <div class="section">
+            <p>Treatments:</p>
+            <ul>
+              <li *ngFor="let treatment of parseServices(hospitalDetails[0]?.treatments || '')">{{ treatment }}</li>
+            </ul>
+          </div>
+      
+          <div class="section">
+            <p>Surgeries:</p>
+            <ul>
+              <li *ngFor="let surgery of parseServices(hospitalDetails[0]?.surgeries || '')">{{ surgery }}</li>
+            </ul>
+          </div>
+        </div>
+      
+        <div class="soide">
+          <p>Modes of Payment:</p>
           <ul>
-            <li *ngFor="let treatment of parseServices(hospitalDetails[0]?.treatments)">{{ treatment }}</li>
+            <li *ngFor="let payment of parseServices(hospitalDetails[0]?.mode_of_payment || '')">{{ payment }}</li>
           </ul>
         </div>
-  
-        <div class="section">
-          <p>Surgeries:</p>
-          <ul>
-            <li *ngFor="let surgery of parseServices(hospitalDetails[0]?.surgeries)">{{ surgery }}</li>
-          </ul>
-        </div>
       </div>
-  
-      <div class="soide">
-        <p>Modes of Payment:</p>
-        <ul>
-          <li *ngFor="let payment of parseServices(hospitalDetails[0]?.mode_of_payment)">{{ payment }}</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+      
