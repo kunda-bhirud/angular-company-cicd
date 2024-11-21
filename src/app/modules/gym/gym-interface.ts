@@ -7,8 +7,8 @@ export interface GymUser {
     name: string;
     icon: string;
     id: number;
-    shop_name: string;
-    experience: number;
+    gym_name: string;
+    year_of_establishment: number;
     address: string;
     latitude: number;
     longitude: number;

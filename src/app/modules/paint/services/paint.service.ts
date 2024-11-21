@@ -42,7 +42,7 @@ export class PaintService {
    * @returns Observable<PaintApiResponse> - The paint specializations data.
    */
   getPaint(): Observable<PaintApiResponse> {
-    return this.http.get<any>(this.paintUrl, { headers: this.headers }).pipe(
+    return this.http.get<PaintApiResponse>(this.paintUrl, { headers: this.headers }).pipe(
       tap((data: PaintApiResponse) => console.log('Paint data:', data)),
       catchError(error => {
         console.error('Error fetching paint:', error);
@@ -105,12 +105,14 @@ return this.http.get<PaintApiResponse>(url, { headers: this.paintDetailskey }).p
    * Sets the selected paint item.
    * @param paint - The paint item to set as selected.
    */
-setSelectedPaint(paint: PaintUserType): void {
+setSelectedPaint(paint: PaintUserType)
+ {
 this.selectedPaintSource.next(paint);
 }
 
 
-clearSelectedTrader(): void {
+clearSelectedTrader()
+ {
 this.selectedPaintSource.next(undefined);
 }
 }

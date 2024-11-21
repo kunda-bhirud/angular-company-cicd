@@ -44,14 +44,16 @@ parseServices(servicesString: string): string[] {
   return JSON.parse(servicesString);
 }
 
-ngOnInit(): void {
+ngOnInit()
+{
   this.getBikeDetails(2);
-  this.bikeService.selectedBike$.subscribe((bike) => {
+  this.bikeService.selectedBike$.subscribe((bike) => 
+    {
       this.selectedBike = bike;
-  });
+    });
 }
 
-toggleBookingFormVisibility(): void {
+toggleBookingFormVisibility() {
   this.bookingFormVisible = !this.bookingFormVisible;
 }
 
@@ -59,7 +61,8 @@ toggleBookingFormVisibility(): void {
   * Fetches details for a specific bike service by category ID.
  * @param paintId - Category ID of the bike service
  */
-getBikeDetails(paintId: number): void {
+getBikeDetails(paintId: number) 
+{
   this.bikeService.getBikeDetails(paintId).subscribe(
     (response: IApiResponse) => {
       if (response && response.body) {
@@ -104,7 +107,7 @@ parseArray(data: any): string[] {
   }
   return []; 
 }
-onFileChange(event: Event): void {
+onFileChange(event: Event) {
   const input = event.target as HTMLInputElement;
 
   if (input.files) {

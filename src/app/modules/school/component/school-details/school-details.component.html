@@ -14,27 +14,8 @@
   </div>
 
   <div class="main">
-    <div class="carousel-container">
-      <div class="carousel-images">
-        <img
-          class="carousel-slide-container"
-          *ngFor="let image of [selectedSchool.image1,selectedSchool.image2, selectedSchool.image3]; let j = index"
-          [src]="image"style="width: 500px; height:350px;"
-          [class.active]="j === currentIndex"
-          class="carousel-slide"
-          alt="{{ selectedSchool.school_name }}"
-        />
-      </div>
-      <div class="carousel-dots">
-        <span
-          class="dot"
-          [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedSchool.image1,selectedSchool.image2, selectedSchool.image3]; let j = index"
-          (click)="goToImage(j)"
-        ></span>
-      </div>
-    </div>
-    <!-- <img src="https://tse1.mm.bing.net/th?id=OIP.wjpgCQXY7XS6BYVqvV_niAHaE8&pid=Api&P=0&h=180" style="width: 400px; height:300px; " alt=""> -->
+    <img *ngIf="selectedSchool?.image1" [src]="selectedSchool?.image1" style="width: 500px; height:300px;" alt="school Image">
+         
     <div class="details">
       <div *ngIf="selectedSchool">
         <h2>{{ selectedSchool.school_name }}</h2>
@@ -45,7 +26,7 @@
       </div>
         <div class="location">
             <i class="fa-solid fa-location-dot"></i>
-            <span>Address: {{ selectedSchool.address }}</span>
+            <span *ngIf="selectedSchool?.address">Address: {{ selectedSchool?.address }}</span>
         </div>
       
             <div class="button-container">
@@ -76,8 +57,8 @@
 
     <div class="additional-details">
       <h4>Email</h4>
-      <p>{{ schoolDetails[0]?.email }}</p> 
-      <a href="mailto:{{ schoolDetails[0]?.gmail }}" class="enquiry-link">
+      <p>{{ schoolDetails[0].email }}</p> 
+      <a href="mailto:{{ schoolDetails[0].gmail }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
       </a>
     </div>
@@ -88,7 +69,7 @@
         <div class="timing-container">
           <div class="timing">
             <h3>School Level</h3>
-            <p>{{ schoolDetails[0]?.school_level }}</p> 
+            <p>{{ schoolDetails[0].school_level }}</p> 
           </div>
         </div>
       </div>
@@ -98,11 +79,11 @@
         <div class="sub">
           <div class="section">
             <p>Offered Courses:</p> 
-            <ul>
-              <li *ngFor="let service of parseServices(schoolDetails[0]?.offered_services)">
+            <ul *ngIf="schoolDetails[0]?.offered_services">
+              <li *ngFor="let service of parseServices(schoolDetails[0]?.offered_services || '')">
                 {{ service }}
               </li>
-            </ul>
+            </ul>            
           </div>
 
           <div class="section">
@@ -119,8 +100,8 @@
       <div class="soide">
         <p>Website:</p>
         <ul>
-          <li><a href="{{ schoolDetails[0]?.school_website }}" target="_blank">
-            {{ schoolDetails[0]?.school_website }}
+          <li><a href="{{ schoolDetails[0].school_website }}" target="_blank">
+            {{ schoolDetails[0].school_website }}
           </a></li>
         </ul>
       </div>

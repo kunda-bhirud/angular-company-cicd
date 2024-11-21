@@ -1,64 +1,65 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { plywoodService } from '../../services/plywood.service'; // Update the service import
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+
+import { IPlywood, IPlywoodApiResponse } from '../../plywood-interface';
+import { plywoodService } from '../../services/plywood.service';
 @Component({
   selector: 'app-plywood-details',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './plywood-details.component.html', // Update the template URL
-  styleUrls: ['./plywood-details.component.css']  // Update the style URL
+  templateUrl: './plywood-details.component.html', 
+  styleUrls: ['./plywood-details.component.css']  
 })
 export class PlywoodDetailsComponent implements OnInit {
-  plywoodDetails: any[] = [];  // Update to plywoodDetails
-  pagedSections: any[] = []; 
+  plywoodDetails: IPlywood[] = [];  
+  pagedSections: IPlywood[] = []; 
   bookingFormVisible: boolean = false;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   dialog: any;
   loading: boolean = true;
-  selectedPlywood: any;
-  uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
-  successMessage: string = ''; // Message to display upon successful upload
+  selectedPlywood: IPlywood | undefined = undefined;
+  uploadedImages: string[] = []; 
+  successMessage: string = ''; 
 
-  constructor(private route: ActivatedRoute, private plywoodService: plywoodService) {} // Update service injection
+  constructor(private plywoodService: plywoodService) {} 
 
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
 
-  ngOnInit(): void {
-    this.getPlywoodDetails(1); // Update method call
+  ngOnInit() {
+    this.getPlywoodDetails(1); 
     this.plywoodService.selectedPlywood$.subscribe((plywood) => {
       this.selectedPlywood = plywood;
     });
   }
 
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  getPlywoodDetails(plywoodId: number): void {  
+  getPlywoodDetails(plywoodId: number) {  
     this.plywoodService.getPlywoodDetails(plywoodId).subscribe(
-      (response: { body: any; }) => {
+      (response : IPlywoodApiResponse) => {
         if (response && response.body) {
           this.plywoodDetails = response.body.map((item: any) => {
-            // Parse JSON string fields like offered_services and mode_of_payment
+            /**Parse JSON string fields like offered_services and mode_of_payment */
             return {
               ...item,
-              offered_services: JSON.parse(item.offered_services),  // Parse offered_services
-              mode_of_payment: JSON.parse(item.mode_of_payment)      // Parse mode_of_payment
+              offered_services: JSON.parse(item.offered_services),  
+              mode_of_payment: JSON.parse(item.mode_of_payment)      
             };
           });
-          localStorage.setItem('plywoodDetails', JSON.stringify(this.plywoodDetails));  // Store in localStorage
+          /**Store in localStorage */
+          localStorage.setItem('plywoodDetails', JSON.stringify(this.plywoodDetails));  
           console.log('Plywood Details:', this.plywoodDetails[0]?.offered_services);
         } else {
           console.error('No data found');
         }
         this.loading = false;
       },
-      (error: any) => {
+      (error: string) => {
         console.error('Error fetching plywood services by category:', error);
         this.errorMessage = 'Error fetching plywood services by category. Please try again later.';
         this.loading = false;
@@ -68,31 +69,35 @@ export class PlywoodDetailsComponent implements OnInit {
   }
   
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
-  // This method handles the file input change event
-  onFileChange(event: Event): void {
+  /**This method handles the file input change event */
+    onFileChange(event: Event)
+    {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {
       const files = Array.from(input.files);
-      this.uploadedImages = []; // Clear the array for new uploads
+      /**Clear the array for new uploads */
+      this.uploadedImages = []; 
 
       files.forEach(file => {
         const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.uploadedImages.push(e.target.result); // Add the uploaded image URL to the array
-          this.successMessage = 'Photo uploaded successfully!'; // Set success message
+        reader.onload = (e: ProgressEvent<FileReader>) => {
+          if (e.target && e.target.result) {
+            this.uploadedImages.push(e.target.result as string);
+            this.successMessage = 'Photo uploaded successfully!';
+          }
         };
-        reader.readAsDataURL(file); // Convert the file to base64 string
+        reader.readAsDataURL(file);
       });
     }
   }

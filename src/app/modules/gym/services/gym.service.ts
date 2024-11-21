@@ -17,14 +17,14 @@ import { GymApiResponse, GymUser } from '../gym-interface';
 })
 
 export class GymService {
-  private  gymUrl = "https://s5i1m616j0.execute-api.us-east-1.amazonaws.com/devStage/getPaintSpecialization";
+  private  gymUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getGymSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'O0TpYAIuhI8Zp0w5SnG49ayXFnj6B1cqvA5VX3kd',
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
-  private gymInfoUrl = "https://93gx73sybe.execute-api.us-east-1.amazonaws.com/devStage/getPaintInfo?specialization_id=1";
+  private gymInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getGymInfo?specialization_id=1";
   private gymInfoHeaders = new HttpHeaders({
-    'x-api-key': 'KvqqlGETKg6yo3Q3nqAeX2bEllhGyZRu9ydni8kc',
+    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
   
   private gymDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getGymDetails?id=1";
@@ -97,11 +97,13 @@ export class GymService {
     );
   }
 
-  setSelectedGym(gym: GymUser): void {
+  setSelectedGym(gym: GymUser)
+   {
     this.selectedGymSource.next(gym);
   }
 
-  clearSelectedGym(): void {
+  clearSelectedGym()
+   {
     this.selectedGymSource.next(undefined);
   }
   

@@ -1,147 +1,140 @@
 <div class="electcontainer">
-    <div class="electimage-container">
-  
+  <div class="electimage-container">
     <img src="https://thumbs.dreamstime.com/b/metal-dumbbell-gym-background-d-rendering-78457398.jpg" alt="Image 1">
-      <img src="https://westwon.co.uk/wp-content/uploads/2018/02/iStock-597959750.jpg" alt="Image 2">
-      <img src="https://www.lakeshoresf.com/wp-content/uploads/2021/04/Kids-Fitness-Training-Lincoln-Park-Chicago-scaled.jpeg" alt="Image 3">
-      <img src="https://wallpapercave.com/wp/wp2639532.jpg" alt="Image 4">
-      <div class="more-photo-upload">
-        <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
-        <label for="morePhotoUpload" class="upload-label">
-          <i class="fas fa-upload"></i> Upload More Photos </label>
-      </div>
-  
-      <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
-        
-        <div class="image-list">
-          <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
-        </div>
-      </div>
+    <img src="https://westwon.co.uk/wp-content/uploads/2018/02/iStock-597959750.jpg" alt="Image 2">
+    <img
+      src="https://www.lakeshoresf.com/wp-content/uploads/2021/04/Kids-Fitness-Training-Lincoln-Park-Chicago-scaled.jpeg"
+      alt="Image 3">
+    <img src="https://wallpapercave.com/wp/wp2639532.jpg" alt="Image 4">
+    <div class="more-photo-upload">
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+      <label for="morePhotoUpload" class="upload-label">
+        <i class="fas fa-upload"></i> Upload More Photos </label>
     </div>
-    <div *ngIf="successMessage" class="success-message">{{ successMessage }}
-    </div> <!-- Success message -->
-    <div class="main">
-      <div class="carousel-container">
-        <div class="carousel-images">
-          <img
-            class="carousel-slide-container"
-            *ngFor="let image of [selectedGym?.image1, selectedGym?.image2, selectedGym?.image3]; let j = index"
-            [src]="image"
-            style="width: 500px; height:350px;"
-            [class.active]="j === currentIndex"
-            class="carousel-slide"
-            alt="{{ selectedGym?.shop_name }}"
-          />
-        </div>
-        <div class="carousel-dots">
-          <span
-            class="dot"
-            [class.active]="j === currentIndex"
-            *ngFor="let image of [selectedGym?.image1, selectedGym?.image2, selectedGym?.image3]; let j = index"
-            (click)="goToImage(j)"
-          ></span>
-        </div>
-      </div>
-      
-      <!-- <img src="https://cdn-p300.americantowns.com/img/article/ms-painters-1.jpg"style="width: 500px; height:300px;" alt=""> -->
-      <div class="details">
-      
-        <div *ngIf="selectedGym">
-        
-          <h3>{{selectedGym.shop_name}}</h3>
-          <p>Experience: {{ selectedGym.experience }}</p>
-          <p>Opens at: {{ selectedGym.opening_time }}</p>
-          <p>Closes at: {{ selectedGym.closing_time }}</p>
-        
-            <div class="location">
-                <i class="fa-solid fa-location-dot"></i>&nbsp;
-                <span>Address: {{ selectedGym.address }}</span>
-            </div>
-            <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-    <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
-    
-        </div>
-      </div>
-    </div>
-      
-      <div class="side-container" *ngIf="gymDetails.length > 0">
-        <div class="address">
-          <h4>Address</h4>
-          <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
-          <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
-          <div class="direction-mode">
-            <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
-              <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
-          </div>
-        </div>
-      
-        <div class="additional-details">
-          <h4>Email</h4>
-          <p>{{ gymDetails[0].email }}</p>
-          <a href="mailto:{{gymDetails[0].email }}" class="enquiry-link">
-            <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
-          </a>
-        </div>
-      </div>
-      
-      <div class="container-details" *ngIf="selectedGym">
-        <div class="Details">
-          <div class="sub-container">
-            <div class="timing-container">
-              <div class="timing">
-                <h3>Timing</h3>
-                <p>Opening Time: {{ selectedGym.opening_time }}</p>
-                <p>Closing Time: {{ selectedGym.closing_time }}</p>
-              </div>
-            </div>
-      
-            
-          </div>
-      
-          <h4>Quick Information</h4>
-          <div class="main-container">
-          <div class="sections-container">
-            <div class="sub">
-              <div class="section">
-                <p>offered_services</p>
-                <ul>
-                  <li *ngFor="let service of(gymDetails[0]?.offered_services)">{{ service }}</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-      
-          
-      
-          <div class="soide">
-            <p>facilities</p>
-            <ul>
-              <li *ngFor="let facility of (gymDetails[0]?.facilities)">{{ facility }}</li>
-            </ul>
-          </div>
-          
 
-          <div class="soide">
-            <p>Website:</p>
-    <ul>
-      <li><a href="{{ gymDetails[0].gym_website }}" target="_blank">
-        {{  gymDetails[0].gym_website }}
-      </a></li>
-    </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-      <div *ngIf="loading" class="spinner-overlay">
-        <div class="spinner">
-      </div>
-      <ng-template #errorDialog>
-        <div class="modal">
-          <div class="modal-content">
+    <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
 
-            <p>{{ errorMessage }}</p>
+      <div class="image-list">
+        <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+      </div>
+    </div>
+  </div>
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}
+  </div> <!-- Success message -->
+  <div class="main">
+    <div class="carousel-container">
+      <div class="carousel-images">
+        <img class="carousel-slide-container"
+          *ngFor="let image of [selectedGym?.image1, selectedGym?.image2, selectedGym?.image3]; let j = index"
+          [src]="image" style="width: 500px; height:350px;" [class.active]="j === currentIndex" class="carousel-slide"
+          alt="{{ selectedGym?.gym_name }}" />
+      </div>
+      <div class="carousel-dots">
+        <span class="dot" [class.active]="j === currentIndex"
+          *ngFor="let image of [selectedGym?.image1, selectedGym?.image2, selectedGym?.image3]; let j = index"
+          (click)="goToImage(j)"></span>
+      </div>
+    </div>
+
+
+    <div class="details">
+      <div *ngIf="selectedGym">
+        <h3>{{selectedGym.gym_name}}</h3>
+        <p>Experience: {{ selectedGym.year_of_establishment }}</p>
+        <p>Opens at: {{ selectedGym.opening_time }}</p>
+        <p>Closes at: {{ selectedGym.closing_time }}</p>
+
+        <div class="location">
+          <i class="fa-solid fa-location-dot"></i>&nbsp;
+          <span>Address: {{ selectedGym.address }}</span>
+        </div>
+        <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+        <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="side-container" *ngIf="gymDetails.length > 0">
+    <div class="address">
+      <h4>Address</h4>
+      <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
+      <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+      <div class="direction-mode">
+        <p><a
+            href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062"
+            target="_blank">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+      </div>
+    </div>
+
+    <div class="additional-details">
+      <h4>Email</h4>
+      <p>{{ gymDetails[0].email }}</p>
+      <a href="mailto:{{gymDetails[0].email }}" class="enquiry-link">
+        <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
+      </a>
+    </div>
+  </div>
+
+  <div class="container-details" *ngIf="selectedGym">
+    <div class="Details">
+      <div class="sub-container">
+        <div class="timing-container">
+          <div class="timing">
+            <h3>Timing</h3>
+            <p>Opening Time: {{ selectedGym.opening_time }}</p>
+            <p>Closing Time: {{ selectedGym.closing_time }}</p>
           </div>
         </div>
-      </ng-template>
+
+
+      </div>
+
+      <h4>Quick Information</h4>
+      <div class="main-container">
+        <div class="sections-container">
+          <div class="sub">
+            <div class="section">
+              <p>offered_services</p>
+              <ul>
+                <li *ngFor="let service of(gymDetails[0]?.offered_services)">{{ service }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="soide">
+          <p>facilities</p>
+          <ul>
+            <li *ngFor="let facility of (gymDetails[0]?.facilities)">{{ facility }}</li>
+          </ul>
+        </div>
+
+
+        <div class="soide">
+          <p>Website:</p>
+          <ul>
+            <li><a href="{{ gymDetails[0].gym_website }}" target="_blank">
+                {{ gymDetails[0].gym_website }}
+              </a></li>
+          </ul>
+        </div>
+      </div>
     </div>
+  </div>
+  <div *ngIf="loading" class="spinner-overlay">
+    <div class="spinner">
     </div>
+    <ng-template #errorDialog>
+      <div class="modal">
+        <div class="modal-content">
+
+          <p>{{ errorMessage }}</p>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -231,7 +231,7 @@ onMouseOut() {
  * Navigates to the car services details page with the selected car service information.
  * @param id - The ID of the car service to display details for.
  */
-navigateToCarservicesDetails(carservices: any): void {
+navigateToCarservicesDetails(carservices: UserType): void {
     this.carservicesService.setSelectedCarServices(carservices);
     this.router.navigate(['/carservices-details']);
 }

@@ -6,7 +6,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 import { GymService } from '../../services/gym.service';
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
-import { GymApiResponse,GymUser } from '../../gym-interface';
+import { GymApiResponse, GymUser } from '../../gym-interface';
 
 
 /**
@@ -16,7 +16,7 @@ import { GymApiResponse,GymUser } from '../../gym-interface';
 @Component({
   selector: 'app-gym-home',
   standalone: true,
-  imports: [CommonModule,ReactiveFormsModule, SharedModule],
+  imports: [CommonModule, ReactiveFormsModule, SharedModule],
   templateUrl: './gym-home.component.html',
   styleUrls: ['./gym-home.component.css']
 })
@@ -29,15 +29,15 @@ export class GymHomeComponent implements OnInit {
   loading: boolean = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
-  images: string[] = [ '../../../../../assets/Gym_stor.jpg'];
+  images: string[] = ['../../../../../assets/Gym_stor.jpg'];
 
-    /**
-   * Initializes a new instance of the GymHomeComponent.
-   * @param gymService Service to fetch gym data.
-   * @param router Angular router for navigation.
-   * @param cdr Change detector reference for manual change detection.
-   * @param dialog Material dialog service for modal dialogs.
-   */
+  /**
+ * Initializes a new instance of the GymHomeComponent.
+ * @param gymService Service to fetch gym data.
+ * @param router Angular router for navigation.
+ * @param cdr Change detector reference for manual change detection.
+ * @param dialog Material dialog service for modal dialogs.
+ */
   constructor(
     private gymService: GymService,
     private router: Router,
@@ -45,11 +45,11 @@ export class GymHomeComponent implements OnInit {
     public dialog: MatDialog
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getGym();
   }
 
-  getGym(): void {
+  getGym() {
     const cachedGym = localStorage.getItem('gymData');
     if (cachedGym) {
       this.gymList = JSON.parse(cachedGym);
@@ -61,7 +61,7 @@ export class GymHomeComponent implements OnInit {
     }
   }
 
-  fetchGymFromServer(): void {
+  fetchGymFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.gymService.getGyms().subscribe(
@@ -81,7 +81,7 @@ export class GymHomeComponent implements OnInit {
       }
     );
   }
-  filterGym(): void {
+  filterGym() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.gymList = this.originalGymList.filter((gym: { name: string }) =>
         gym.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -94,13 +94,13 @@ export class GymHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
-  loadGym(Specialization_id: number): void {
-    this.loading = true; 
+  loadGym(Specialization_id: number) {
+    this.loading = true;
     this.cdr.detectChanges();
     this.gymService.getGymsBySpecialization(Specialization_id).subscribe(
       data => {
         if (data.body && data.body.length > 0) {
-          this.loading = false; 
+          this.loading = false;
           this.cdr.detectChanges();
           this.router.navigate(['/gym-list', Specialization_id]);
         } else {
@@ -110,7 +110,7 @@ export class GymHomeComponent implements OnInit {
       error => {
         console.error('Error fetching electrician by specialization:', error);
         this.showErrorDialog('Error fetching data');
-        
+
       }
     );
   }
@@ -119,21 +119,19 @@ export class GymHomeComponent implements OnInit {
    * @param searchText  Handle the search text here
    * You can process or log the search text
    */
-onSearchServiceEntered(searchText: string) {
-    console.log(searchText); 
+  onSearchServiceEntered(searchText: string) {
+    console.log(searchText);
   }
 
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
- 
-
 }
 
 

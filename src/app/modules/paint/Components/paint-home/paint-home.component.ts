@@ -1,4 +1,4 @@
-/** Import third-party modules */  
+/** Import third-party modules */
 import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -52,14 +52,14 @@ export class PaintHomeComponent implements OnInit {
    * Lifecycle hook that triggers on component initialization.
    * Calls getPaint() to retrieve paint data.
    */
-  ngOnInit(): void {
+  ngOnInit() {
     this.getPaint();
   }
 
   /**
    * Retrieves the paint data, either from local storage or from the server.
    */
-  getPaint(): void {
+  getPaint() {
     const cachedPaint = localStorage.getItem('paintData');
     if (cachedPaint) {
       this.paintList = JSON.parse(cachedPaint);
@@ -75,7 +75,7 @@ export class PaintHomeComponent implements OnInit {
    * Fetches paint data from the server. If successful, caches the data in local storage.
    * Displays an error dialog if the fetch fails.
    */
-  fetchPaintFromServer(): void {
+  fetchPaintFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.paintService.getPaint().subscribe(
@@ -99,7 +99,7 @@ export class PaintHomeComponent implements OnInit {
   /**
    * Filters the paint list based on the search term in filterData.
    */
-  filterPaint(): void {
+  filterPaint() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.paintList = this.originalPaintList.filter((paint: { name: string }) =>
         paint.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -116,7 +116,7 @@ export class PaintHomeComponent implements OnInit {
    * Loads paint items by specialization ID, navigating to the corresponding page if successful.
    * @param {number} Specialization_id - The specialization ID for fetching paint items.
    */
-  loadPaint(Specialization_id: number): void {
+  loadPaint(Specialization_id: number) {
     this.loading = true;
     this.cdr.detectChanges();
     this.paintService.getPaintBySpecialization(Specialization_id).subscribe(
@@ -148,14 +148,14 @@ export class PaintHomeComponent implements OnInit {
    * Opens an error dialog displaying a specified message.
    * @param {string} message - The error message to display.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 }

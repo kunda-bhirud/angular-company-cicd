@@ -14,44 +14,45 @@ import { GymService } from '../../services/gym.service';
 })
 
 export class GymDetailsComponent implements OnInit {
-  gymDetails: GymUser[] = []; 
-  pagedSections: GymUser[] = []; 
+  gymDetails: GymUser[] = [];
+  pagedSections: GymUser[] = [];
   bookingFormVisible: boolean = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   loading: boolean = true;
-  uploadedImages: string[] = []; 
-  successMessage: string = ''; 
-  selectedGym: GymUser|undefined = undefined;
-  
-  
-  constructor(private gymService: GymService) {}
+  uploadedImages: string[] = [];
+  successMessage: string = '';
+  selectedGym: GymUser | undefined = undefined;
+
+
+  constructor(private gymService: GymService) { }
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
 
-  
-  ngOnInit(): void {
-    this. getGymDetails(1);
-    this.gymService.selectedGym$.subscribe((gym) => {
-        this.selectedGym = gym;
-    });
-}
 
-  toggleBookingFormVisibility(): void {
+  ngOnInit() {
+    this.getGymDetails(1);
+    this.gymService.selectedGym$.subscribe((gym) => {
+      this.selectedGym = gym;
+    });
+  }
+
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  getGymDetails(gymId: number): void {
+  getGymDetails(gymId: number) {
     this.gymService.getGymDetails(gymId).subscribe(
       (response: GymApiResponse) => {
         if (response && response.body) {
           this.gymDetails = response.body.map((item: any) => {
             return {
               ...item,
-              offered_services: item.offered_services.split(',') , // Use split instead of JSON.parse
+              /**Use split instead of JSON.parse */
+              offered_services: item.offered_services.split(','),
               facilities: item.facilities.split(',')
-            
+
             };
           });
           localStorage.setItem('gymDetails', JSON.stringify(this.gymDetails));
@@ -65,28 +66,27 @@ export class GymDetailsComponent implements OnInit {
         console.error('Error fetching trader services by category:', error);
         this.errorMessage = 'Error fetching trader services by category. Please try again later.';
         this.loading = false;
-        // this.showErrorDialog(this.errorMessage);
+        /* this.showErrorDialog(this.errorMessage);*/
       }
     );
   }
-  
-  
-   onFileChange(event: Event): void {
+
+
+  onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {
       const files = Array.from(input.files);
-      this.uploadedImages = []; 
-
-      files.forEach(file => {
+      this.uploadedImages = [];
+        files.forEach(file => {
         const reader = new FileReader();
         reader.onload = (e: ProgressEvent<FileReader>) => {
           if (e.target && e.target.result) {
-            this.uploadedImages.push(e.target.result as string); 
-            this.successMessage = 'Photo uploaded successfully!'; 
+            this.uploadedImages.push(e.target.result as string);
+            this.successMessage = 'Photo uploaded successfully!';
           }
         };
-        reader.readAsDataURL(file); 
+        reader.readAsDataURL(file);
       });
     }
   }
