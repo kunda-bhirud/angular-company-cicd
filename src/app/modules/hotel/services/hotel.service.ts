@@ -74,7 +74,7 @@ export class HotelService {
   
 
   setSelectedHotel(hotel: UserType): void {
-    this.selectedHotelSource.next(hotel);
+    this.selectedHotelSource.next(hotel);   
   }
 
   clearSelectedHotel(): void {

@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
 import { StainlessSteelService } from '../../services/stainless-steel.service';
-import { UserType, ApiResponse } from '../../stainless-steel-interface';
+import { ISteel, IStainlessSteelApiResponse } from '../../stainless-steel-interface';
 
 /**
  * Component responsible for displaying the homepage of stainless steel services.
@@ -26,10 +26,10 @@ export class StainlessSteelHomeComponent implements OnInit {
   filterData = { searchTerm: "", category: "" };
 
   /** Array containing stainless steel services */
-  stainlessSteelList: readonly UserType[] = [];
+  stainlessSteelList: readonly ISteel[] = [];
 
   /** Original list of stainless steel services used for reset and search */
-  originalStainlessSteelServicesList: readonly UserType[] = [];
+  originalStainlessSteelServicesList: readonly ISteel[] = [];
 
   /** Boolean flag for toggling search category visibility */
   showSearchCategory: boolean = false;
@@ -38,7 +38,7 @@ export class StainlessSteelHomeComponent implements OnInit {
   loading: boolean = true;
 
   /** Reference to error dialog template */
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<UserType>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<ISteel>;
 
   /** Holds error message for display */
   errorMessage: string = "";
@@ -60,7 +60,7 @@ export class StainlessSteelHomeComponent implements OnInit {
   /**
    * Attempts to retrieve stainless steel services from cache; if unavailable, fetches from server.
    */
-  getStainlessSteelServices(): void {
+  getStainlessSteelServices() {
     const cachedStainlessSteelServices = localStorage.getItem('stainlessSteelServicesData');
     if (cachedStainlessSteelServices) {
       this.stainlessSteelList = JSON.parse(cachedStainlessSteelServices);
@@ -75,11 +75,11 @@ export class StainlessSteelHomeComponent implements OnInit {
   /**
    * Fetches stainless steel services data from the server.
    */
-  fetchStainlessSteelServicesFromServer(): void {
+  fetchStainlessSteelServicesFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.stainlessSteelService.getStainlessSteels().subscribe(
-      (data: ApiResponse) => {
+      (data: IStainlessSteelApiResponse) => {
         if (data.body && data.body.length > 0) {
           this.stainlessSteelList = [...data.body];
           this.originalStainlessSteelServicesList = [...data.body];
@@ -100,7 +100,7 @@ export class StainlessSteelHomeComponent implements OnInit {
   /**
    * Filters the stainless steel list based on search term.
    */
-  filterStainlessSteelServices(): void {
+  filterStainlessSteelServices() {
     if (this.filterData.searchTerm.trim() !== "") {
       this.stainlessSteelList = this.originalStainlessSteelServicesList.filter(
         (service: { name: string }) =>
@@ -118,11 +118,11 @@ export class StainlessSteelHomeComponent implements OnInit {
    * Loads stainless steel services based on specialization ID.
    * @param specializationId - ID of the specialization to filter by
    */
-  loadStainlessSteel(specializationId: number): void {
+  loadStainlessSteel(specializationId: number) {
     this.loading = true;
     this.cdr.detectChanges();
     this.stainlessSteelService.getStainlessSteelBySpecialization(specializationId).subscribe(
-      (data: ApiResponse) => {
+      (data: IStainlessSteelApiResponse) => {
         if (data.body && data.body.length > 0) {
           this.loading = false;
           this.cdr.detectChanges();
@@ -142,7 +142,7 @@ export class StainlessSteelHomeComponent implements OnInit {
    * Triggers filtering when search term is entered.
    * @param searchValue - The search term entered by the user
    */
-  onSearchServiceEntered(searchValue: string): void {
+  onSearchServiceEntered(searchValue: string) {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterStainlessSteelServices();
   }
@@ -151,7 +151,7 @@ export class StainlessSteelHomeComponent implements OnInit {
    * Displays an error dialog with a specified message.
    * @param message - The error message to be displayed
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -161,7 +161,7 @@ export class StainlessSteelHomeComponent implements OnInit {
   /**
    * Closes the currently open error dialog.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 

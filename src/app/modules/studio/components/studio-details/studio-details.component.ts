@@ -69,7 +69,7 @@ export class StudioDetailsComponent implements OnInit {
    * This method assumes that studio details are immutable once fetched.
    * @param studioId - The ID of the studio whose details need to be fetched.
    */
-  getStudioDetails(studioId: number): void {
+  getStudioDetails(studioId: number) {
     this.loading = true;  // Show loading spinner while fetching data
 
     // Fetch studio details and handle API response
@@ -91,7 +91,7 @@ export class StudioDetailsComponent implements OnInit {
    * Toggles visibility of the booking form.
    * This function assumes that the visibility state should not be mutated directly by other components.
    */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -115,21 +115,21 @@ export class StudioDetailsComponent implements OnInit {
    * Navigates to a specific image in the gallery based on the index provided.
    * @param index - The index of the image to be displayed.
    */
-  goToImage(index: number): void {
+  goToImage(index: number){
     this.currentIndex = index;
   }
 
   /**
    * Moves to the next image in the gallery, cycling back to the first image if at the end.
    */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
   /**
    * Moves to the previous image in the gallery, cycling back to the last image if at the beginning.
    */
-  prevImage(): void {
+  prevImage(){
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

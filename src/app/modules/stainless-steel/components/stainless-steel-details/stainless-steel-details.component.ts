@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { StainlessSteelService } from '../../services/stainless-steel.service';
 import { CommonModule } from '@angular/common';
 import { BehaviorSubject } from 'rxjs';
-import { ApiResponse, UserType } from '../../stainless-steel-interface';
+import { ISteel,IStainlessSteelApiResponse } from '../../stainless-steel-interface';
 import { MatDialog } from '@angular/material/dialog';
 
 /**
@@ -18,16 +18,16 @@ import { MatDialog } from '@angular/material/dialog';
 })
 export class StainlessSteelDetailsComponent implements OnInit {
   /** Array to hold details of stainless steel items */
-  steelDetails: ReadonlyArray<UserType> = [];
+  steelDetails: ReadonlyArray<ISteel> = [];
 
   /** Array for paginated data of sections */
-  pagedSections: ReadonlyArray<UserType> = [];
+  pagedSections: ReadonlyArray<ISteel> = [];
 
   /** Controls visibility of booking form */
   bookingFormVisible: boolean = false;
 
   /** Reference to error dialog template */
-  @ViewChild("errorDialog") errorDialog!: TemplateRef<ApiResponse>;
+  @ViewChild("errorDialog") errorDialog!: TemplateRef<string>;
 
   /** Stores error messages */
   errorMessage: string = "";
@@ -42,7 +42,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
   successMessage: string = "";
 
   /** Holds selected stainless steel item details */
-  selectedStainlessSteel: UserType | undefined = undefined;
+  selectedStainlessSteel: ISteel | undefined = undefined;
 
   /** Input property to accept an array of images for carousel */
   @Input() images: readonly { url: string }[] = [
@@ -69,7 +69,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
   /**
    * Angular lifecycle hook to initialize component and fetch initial data.
    */
-  ngOnInit(): void {
+  ngOnInit() {
     this.getStainlessSteelDetails(1); // Fetch initial stainless steel details
 
     // Subscribe to service's selected stainless steel observable
@@ -81,7 +81,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
   /**
    * Toggles the visibility of the booking form.
    */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -89,13 +89,13 @@ export class StainlessSteelDetailsComponent implements OnInit {
    * Fetches stainless steel details by ID.
    * @param stainlessSteelId - The ID of the stainless steel item to fetch.
    */
-  getStainlessSteelDetails(stainlessSteelId: number): void {
+  getStainlessSteelDetails(stainlessSteelId: number) {
     this.loading = true;
     this.stainlessSteelService.getStainlessSteelDetails(stainlessSteelId).subscribe(
-      (data: ApiResponse) => {
+      (data: IStainlessSteelApiResponse) => {
         if (data && data.body) {
           this.steelDetails = Object.freeze(
-            data.body.map((item: UserType) => {
+            data.body.map((item: ISteel) => {
               return {
                 ...item,
                 offered_services: Array.isArray(item.offered_services)
@@ -128,7 +128,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
    * Opens error dialog with a custom error message.
    * @param errorMessage - The message to display in the error dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage }
     });
@@ -137,7 +137,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
   /**
    * Closes the error dialog.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
@@ -145,7 +145,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
    * Handles file input change and processes image files.
    * @param event - The event object from file input.
    */
-  onFileChange(event: Event): void {
+  onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {
@@ -168,21 +168,21 @@ export class StainlessSteelDetailsComponent implements OnInit {
    * Navigate to a specific image in the carousel.
    * @param index - The index of the target image.
    */
-  goToImage(index: number): void {
+  goToImage(index: number) {
     this.currentIndex = index;
   }
 
   /**
    * Move to the next image in the carousel.
    */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
   /**
    * Move to the previous image in the carousel.
    */
-  prevImage(): void {
+  prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }
