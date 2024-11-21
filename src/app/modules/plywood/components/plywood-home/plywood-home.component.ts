@@ -30,10 +30,10 @@ export class PlywoodHomeComponent implements OnInit {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
-  ngOnInit(): void {
+  ngOnInit() {
     this.getPlywoodServices();
   }
-  getPlywoodServices(): void {
+  getPlywoodServices() {
     const cachedPlywoodServices = localStorage.getItem('plywoodServicesData');
     if (cachedPlywoodServices) {
       this.plywoodList = JSON.parse(cachedPlywoodServices);
@@ -44,7 +44,7 @@ export class PlywoodHomeComponent implements OnInit {
       this.fetchPlywoodServicesFromServer();
     }
   }
-  fetchPlywoodServicesFromServer(): void {
+  fetchPlywoodServicesFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.plywoodService.getPlywoods().subscribe(
@@ -64,7 +64,8 @@ export class PlywoodHomeComponent implements OnInit {
       }
     );
   }
-  filterPlywoodServices(): void {
+  filterPlywoodServices()
+  {
     if (this.filterData.searchTerm.trim() !== '') {
       this.plywoodList = this.originalPlywoodServicesList.filter((service: { name: string }) =>
         service.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -76,7 +77,8 @@ export class PlywoodHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
-  loadPlywood(Specialization_id: number): void {
+  loadPlywood(Specialization_id: number)
+   {
     this.loading = true;
     this.cdr.detectChanges();
     this.plywoodService.getPlywoodBySpecialization(Specialization_id).subscribe(
@@ -96,18 +98,18 @@ export class PlywoodHomeComponent implements OnInit {
     );
   }
 
-  onSearchServiceEntered(searchValue: string): void {
+  onSearchServiceEntered(searchValue: string) {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterPlywoodServices();
   }
 
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
   images: string[] = [

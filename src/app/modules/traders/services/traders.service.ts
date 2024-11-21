@@ -90,12 +90,14 @@ getTradersBySpecialization(specialization_id: number): Observable<ITradApiRespon
   selectedTrader$ = this.selectedTraderSource.asObservable();
 
   /**Method to update the selected trader */
-  setSelectedTrader(trader: ITraders): void {
+  setSelectedTrader(trader: ITraders)
+   {
     this.selectedTraderSource.next(trader);
   }
 
   /**Method to clear the selected trader */ 
-  clearSelectedTrader(): void {
+  clearSelectedTrader()
+   {
     this.selectedTraderSource.next(undefined);
   }
 }

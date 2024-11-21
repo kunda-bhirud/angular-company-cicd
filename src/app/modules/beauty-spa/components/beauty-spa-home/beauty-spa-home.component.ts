@@ -20,6 +20,7 @@ export class BeautySpaHomeComponent {
   originalBeautySpaList: IBeautySpa[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true;
+  
   /**Use this flag for showing spinner */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';

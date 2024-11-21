@@ -47,7 +47,8 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit()
+  {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.plywoodId = params.get('specialization_id');
       this.currentPage = 1;
@@ -62,7 +63,8 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     }, 3000);
   }
 
-  getPlywoodCategory(categoryId: number): void {
+  getPlywoodCategory(categoryId: number)
+   {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('plywoodList');
@@ -91,7 +93,8 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy()
+   {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -113,7 +116,8 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
-  loadPage(page: number): void {
+  loadPage(page: number)
+   {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.plywoodList.length);
@@ -129,7 +133,8 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     }
   }
 
-  scrollHandler(): void {
+  scrollHandler()
+   {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -145,23 +150,27 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     }
   }
 
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string)
+   {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`; 
     window.open(whatsappUrl, '_blank');
   }
 
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string)
+   {
     const phoneUrl = `tel:${contactNumber}`; 
     window.location.href = phoneUrl;
   }
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string)
+   {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog()
+   {
     this.dialog.closeAll();
   }
 
@@ -173,7 +182,8 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     return today !== 'Sunday';
   }
 
-  onGetDirection(address: string): void {
+  onGetDirection(address: string)
+   {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
 
@@ -185,7 +195,8 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
 
-  navigateToPlywoodDetails(plywood: IPlywood): void {
+  navigateToPlywoodDetails(plywood: IPlywood)
+   {
     /**Set the selected Plywood in the service */
     this.plywoodService.setSelectedPlywood(plywood); 
     /**Navigate to the Plywood details page */

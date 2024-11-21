@@ -94,10 +94,12 @@ export class BikeService {
       })
     );
   }
-  setSelectedBike(bike: IBikeUser): void {
+  setSelectedBike(bike: IBikeUser)
+  {
     this.selectedBikeSource.next(bike);
   }
-  clearSelectedTrader(): void {
+  clearSelectedTrader()
+  {
     this.selectedBikeSource.next(undefined);
   }
 }

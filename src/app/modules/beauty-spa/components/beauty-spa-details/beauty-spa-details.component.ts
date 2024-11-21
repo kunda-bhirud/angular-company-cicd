@@ -37,7 +37,9 @@ export class BeautySpaDetailsComponent implements OnInit {
     );
   }
   parseServices(services: string): string[] {
-    return services.split(',').map((service) => service.trim());
+     // First, clean the string by removing square brackets, then split and trim each item
+  const cleanedServices = services.replace(/[\[\]"']/g, ''); // Removes square brackets
+  return cleanedServices.split(',').map((service) => service.trim());
   }
 
 

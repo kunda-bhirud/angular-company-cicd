@@ -43,7 +43,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.doctorId = params.get('specializationId');
       this.currentPage = 1;
