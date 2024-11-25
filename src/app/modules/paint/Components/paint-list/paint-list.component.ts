@@ -47,7 +47,10 @@ export class PaintListComponent implements OnInit, OnDestroy {
     private paintService: PaintService,
     public dialog: MatDialog
   ) { }
-
+ 
+  PaintList() : void{
+    this.getPaintCategory;
+  }
   ngOnInit() {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.paintId = params.get('specialization_id');

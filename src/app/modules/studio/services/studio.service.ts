@@ -109,14 +109,14 @@ export class StudioService {
    * Sets the selected studio to be shared across components.
    * @param studio - The studio data to be set as the current selection.
    */
-  setSelectedStudio(studio: UserType | undefined): void {
+  setSelectedStudio(studio: UserType | undefined) {
     this.selectedStudioSource.next(studio);
   }
 
   /**
    * Clears the currently selected studio.
    */
-  clearSelectedStudio(): void {
+  clearSelectedStudio() {
     this.selectedStudioSource.next(undefined);
   }
 }

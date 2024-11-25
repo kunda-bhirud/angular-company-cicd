@@ -36,7 +36,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
   totalPages = 3; // Total number of pages based on data length
 
   /** Template reference for the error dialog */
-  @ViewChild("errorDialog") errorDialog: TemplateRef<any> | undefined;
+  @ViewChild("errorDialog") errorDialog: TemplateRef<string> | undefined;
   errorMessage: string = "";
 
   /** Array of image objects to be used in carousel */
@@ -69,7 +69,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Component initialization method.
    * Loads studio information when the component initializes.
    */
-  ngOnInit(): void {
+  ngOnInit() {
     this.loading = true;
     // Load studio information on component initialization
     this.loadStudioinfo(1);
@@ -79,7 +79,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Loads studio data based on specialization ID.
    * @param specializationId The ID of the specialization to load studio data for.
    */
-  loadStudioinfo(specializationId: number): void {
+  loadStudioinfo(specializationId: number) {
     const cachedStudio = localStorage.getItem("studioInfo");
     if (cachedStudio) {
       // If data is available in local storage, use it and hide the spinner
@@ -108,7 +108,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     // Cleanup to clear intervals and subscriptions when component is destroyed
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
@@ -123,21 +123,21 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Updates the carousel image index.
    * @param index The index of the image to show.
    */
-  goToImage(index: number): void {
+  goToImage(index: number) {
     this.currentIndex = index;
   }
 
   /**
    * Automatically swipes to the next image.
    */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
   /**
    * Automatically swipes to the previous image.
    */
-  prevImage(): void {
+  prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
@@ -145,7 +145,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Loads a specific page of the studio list.
    * @param page The page number to load.
    */
-  loadPage(page: number): void {
+  loadPage(page: number) {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
@@ -167,7 +167,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
   /**
    * Scroll handler to load more items when the user scrolls down.
    */
-  scrollHandler(): void {
+  scrollHandler() {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -187,7 +187,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Opens a WhatsApp chat for a studio.
    * @param number The phone number to contact via WhatsApp.
    */
-  openWhatsAppChat(number?: number): void {
+  openWhatsAppChat(number?: number) {
     if (number) {
       window.open(`https://wa.me/${number}`, "_blank");
     } else {
@@ -199,7 +199,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Makes a phone call to the specified number.
    * @param number The phone number to call.
    */
-  makePhoneCall(number: number): void {
+  makePhoneCall(number: number) {
     if (number) {
       window.open(`tel:${number}`, "_self");
     } else {
@@ -220,7 +220,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Shows an error dialog with a message.
    * @param errorMessage The error message to display.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     if (this.errorDialog) {
       // Open the dialog only if the template reference is defined
       this.dialog.open(this.errorDialog, {
@@ -235,7 +235,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
   /**
    * Closes the error dialog.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
@@ -252,7 +252,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
  * Navigates to the map view for directions with the given address.
  * @param address The address for which the directions should be shown on the map view.
  */
-onGetDirection(address: string): void {
+onGetDirection(address: string) {
   this.router.navigate(['/map-view'], { queryParams: { address } });
 }
 
@@ -260,7 +260,7 @@ onGetDirection(address: string): void {
  * Navigates to the studio details page after setting the selected studio in the service.
  * @param studio The studio object to set as the selected studio and navigate to the details page.
  */
-navigateToStudioDetails(studio: UserType): void {
+navigateToStudioDetails(studio: UserType){
   this.studioService.setSelectedStudio(studio); // Set the selected studio in the service
   this.router.navigate(['/studio-details']); // Navigate to the studio details page
 }

@@ -146,6 +146,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
     this.startAutoScroll();
   }
 
+
   /**
    * Advances to the next image in the carousel.
    */

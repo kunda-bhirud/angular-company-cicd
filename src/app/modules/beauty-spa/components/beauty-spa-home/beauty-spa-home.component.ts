@@ -14,12 +14,14 @@ import { IBeautySpa } from '../../beauty-spa.interface';
   templateUrl: './beauty-spa-home.component.html',
   styleUrls: ['./beauty-spa-home.component.css']
 })
+
 export class BeautySpaHomeComponent {
   filterData = { searchTerm: '', category: '' };
   beautySpaList: IBeautySpa[] = [];
   originalBeautySpaList: IBeautySpa[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true;
+  
   /**Use this flag for showing spinner */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
@@ -30,6 +32,10 @@ export class BeautySpaHomeComponent {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) { }
+
+  beautyspaHome():void{
+    this.getBeautySpa();
+  }
 
   ngOnInit() {
     this.getBeautySpa();

@@ -102,7 +102,8 @@ export class TradersHomeComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
-  loadTraders(specialization_id: number): void {
+  loadTraders(specialization_id: number)
+   {
     this.loading = true;
     this.cdr.detectChanges();
     this.tradersService.getTradersBySpecialization(specialization_id).subscribe(

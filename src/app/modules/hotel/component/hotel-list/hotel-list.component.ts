@@ -4,9 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
-
 import { UserType, ApiResponse } from '../../hotel-interface'; 
-
 @Component({
   selector: 'app-hotel-list', 
   standalone: true,
@@ -22,25 +20,20 @@ export class HotelListComponent implements OnInit, OnDestroy {
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
-
   currentPage = 1;
   pageSize = 10;
   totalPages = 3;
-
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
-
   @Input() images: { url: string }[] = [
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
   ];
-
   currentIndex = 0;
   autoSwipeInterval: number | undefined;
   loadedPages: Set<number> = new Set();
   specializationId: number = 1;
-
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -54,7 +47,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.loadHotelInfo(1); 
   }
-
   /**
    * Loads hotel information from the server or local storage.
    * @param specializationId - The ID of the specialization to filter the hotels.
@@ -85,7 +77,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
       );
     }
   }
-
   /** Cleans up resources on component destruction. */
   ngOnDestroy() {
     if (this.autoSwipeInterval) {
@@ -111,7 +102,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
-
   /**
    * Loads data for a specific page.
    * @param page - Page number to load.
@@ -150,7 +140,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
       }, 1000);
     }
   }
-
   /**
    * Opens a WhatsApp chat with the given phone number.
    * @param whatsappNumber - WhatsApp number to contact.
@@ -168,7 +157,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
-
   /**
    * Displays an error dialog with the given message.
    * @param errorMessage - Error message to display.
@@ -196,7 +184,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
-
   /**
    * Navigates to the map view with the specified address.
    * @param address - The address to navigate to on the map.
@@ -208,7 +195,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
       return;
     }
   }
-
   /**
    * Navigates to the hotel details page for the selected hotel.
    * @param hotel - Selected hotel object.

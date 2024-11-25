@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
-import { UserType, ApiResponse } from '../stainless-steel-interface';
+import { ISteel,IStainlessSteelApiResponse } from '../stainless-steel-interface';
 
 /**
  * Service to handle stainless steel-related data interactions.
@@ -22,11 +22,11 @@ export class StainlessSteelService {
   private stainlessSteelDetailsUrl = "https://qlrthbfr6f.execute-api.us-east-1.amazonaws.com/devStage/getStainlessSteelDetails?id=";
   private stainlessSteelDetailskey = new HttpHeaders({ 'x-api-key': '2mo7kEgXzJ4IPgYVvUEzf2RXhYfUAuGh5DPOeEXc' });
 
-  private stainlessSteelCache: { [key: string]: ApiResponse } = {}; // Cache for stainless steel details
+  private stainlessSteelCache: { [key: string]: IStainlessSteelApiResponse } = {}; // Cache for stainless steel details
 
   // Observables to manage the selected stainless steel item
-  selectedSteelSource = new BehaviorSubject<UserType | undefined>(undefined);
-  selectedSteel$: Observable<UserType | undefined>;
+  selectedSteelSource = new BehaviorSubject<ISteel | undefined>(undefined);
+  selectedSteel$: Observable<ISteel | undefined>;
 
   constructor(private http: HttpClient) {
     this.selectedSteel$ = this.selectedSteelSource.asObservable();
@@ -36,9 +36,9 @@ export class StainlessSteelService {
    * Fetches the list of stainless steel services.
    * @returns Observable<ApiResponse> - Observable of the API response.
    */
-  getStainlessSteels(): Observable<ApiResponse> {
-    return this.http.get<ApiResponse>(this.stainlessSteelUrl, { headers: this.headers }).pipe(
-      tap((data: ApiResponse) => console.log('Stainless steel data:', data)),
+  getStainlessSteels(): Observable<IStainlessSteelApiResponse> {
+    return this.http.get<IStainlessSteelApiResponse>(this.stainlessSteelUrl, { headers: this.headers }).pipe(
+      tap((data: IStainlessSteelApiResponse) => console.log('Stainless steel data:', data)),
       catchError(error => {
         console.error('Error fetching stainless steel services:', error);
         return throwError(error);
@@ -51,10 +51,10 @@ export class StainlessSteelService {
    * @param specialization_id - The ID of the stainless steel specialization.
    * @returns Observable<ApiResponse> - Observable of the stainless steel information.
    */
-  getStainlessSteelBySpecialization(specialization_id: number): Observable<ApiResponse> {
+  getStainlessSteelBySpecialization(specialization_id: number): Observable<IStainlessSteelApiResponse> {
     const url = `${this.stainlessSteelInfoUrl}${specialization_id}`;
-    return this.http.get<ApiResponse>(url, { headers: this.stainlessSteelInfokey }).pipe(
-      tap((data: ApiResponse) => console.log('Stainless steel info:', data)),
+    return this.http.get<IStainlessSteelApiResponse>(url, { headers: this.stainlessSteelInfokey }).pipe(
+      tap((data: IStainlessSteelApiResponse) => console.log('Stainless steel info:', data)),
       catchError(error => {
         console.error('Error fetching stainless steel information:', error);
         return throwError(error);
@@ -67,10 +67,10 @@ export class StainlessSteelService {
    * @param id - The ID for the detailed stainless steel entry.
    * @returns Observable<ApiResponse> - Observable of the stainless steel details.
    */
-  getStainlessSteelDetails(id: number): Observable<ApiResponse> {
+  getStainlessSteelDetails(id: number): Observable<IStainlessSteelApiResponse> {
     const url = `${this.stainlessSteelDetailsUrl}${id}`;
-    return this.http.get<ApiResponse>(url, { headers: this.stainlessSteelDetailskey }).pipe(
-      tap((data: ApiResponse) => console.log('Stainless steel details:', data)),
+    return this.http.get<IStainlessSteelApiResponse>(url, { headers: this.stainlessSteelDetailskey }).pipe(
+      tap((data: IStainlessSteelApiResponse) => console.log('Stainless steel details:', data)),
       catchError(error => {
         console.error('Error fetching stainless steel details:', error);
         return throwError(error);
@@ -79,21 +79,21 @@ export class StainlessSteelService {
   }
 
   // BehaviorSubject to manage selected stainless steel item
-  private selectedStainlessSteelSource = new BehaviorSubject<UserType | undefined>(undefined);
-  selectedStainlessSteel$: Observable<UserType | undefined> = this.selectedStainlessSteelSource.asObservable();
+  private selectedStainlessSteelSource = new BehaviorSubject<ISteel | undefined>(undefined);
+  selectedStainlessSteel$: Observable<ISteel | undefined> = this.selectedStainlessSteelSource.asObservable();
 
   /**
    * Sets the selected stainless steel item.
    * @param stainlessSteel - The selected stainless steel item.
    */
-  setSelectedStainlessSteel(stainlessSteel: UserType): void {
+  setSelectedStainlessSteel(stainlessSteel: ISteel) {
     this.selectedStainlessSteelSource.next(stainlessSteel);
   }
 
   /**
    * Clears the selected stainless steel item.
    */
-  clearSelectedStainlessSteel(): void {
+  clearSelectedStainlessSteel() {
     this.selectedStainlessSteelSource.next(undefined);
   }
 }

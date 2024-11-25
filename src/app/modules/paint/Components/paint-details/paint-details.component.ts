@@ -13,21 +13,21 @@ import { PaintApiResponse, PaintUserType } from '../../paint-interface';
 })
 export class PaintDetailsComponent implements OnInit {
   // Initialize as an empty array
-  paintDetails: PaintUserType[] = [];  
-  pagedSections: PaintUserType[] = []; 
+  paintDetails: PaintUserType[] = [];
+  pagedSections: PaintUserType[] = [];
   bookingFormVisible: boolean = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
   loading: boolean = true;
-  uploadedImages: string[] = []; 
-  successMessage: string = ''; 
+  uploadedImages: string[] = [];
+  successMessage: string = '';
   selectedPaint: PaintUserType | undefined = undefined;
 
   /**
    * Constructor to inject dependencies
    * @param paintService Service to manage paint data
    */
-  constructor(private paintService: PaintService) {}
+  constructor(private paintService: PaintService) { }
 
   /**
    * Parses a JSON-formatted string into an array of services
@@ -38,6 +38,14 @@ export class PaintDetailsComponent implements OnInit {
     return JSON.parse(servicesString);
   }
 
+  /**
+     * Entry point function for initializing the component's logic.
+     */
+  entryPoint(): void {
+    console.log('PaintDetailsComponent initialized.');
+    this.getPaintDetails(1); // Example of initial data load
+  }
+  
   /**
    * OnInit lifecycle hook to initialize component state
    */
@@ -62,11 +70,11 @@ export class PaintDetailsComponent implements OnInit {
         if (response && response.body) {
           this.paintDetails = response.body.map((item) => ({
             ...item,
-            offered_services: Array.isArray(item.offered_services) ? item.offered_services : JSON.parse(item.offered_services || '[]'),  
+            offered_services: Array.isArray(item.offered_services) ? item.offered_services : JSON.parse(item.offered_services || '[]'),
             mode_of_payment: Array.isArray(item.mode_of_payment) ? item.mode_of_payment : JSON.parse(item.mode_of_payment)
           }));
-          
-          localStorage.setItem('paintDetails', JSON.stringify(this.paintDetails));  
+
+          localStorage.setItem('paintDetails', JSON.stringify(this.paintDetails));
           console.log('Paint Details:', this.paintDetails[0]?.offered_services);
         } else {
           console.error('No data found');
@@ -85,7 +93,7 @@ export class PaintDetailsComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     if (input.files) {
       const files = Array.from(input.files);
-      this.uploadedImages = []; 
+      this.uploadedImages = [];
 
       files.forEach(file => {
         const reader = new FileReader();
@@ -116,7 +124,7 @@ export class PaintDetailsComponent implements OnInit {
   ];
   currentIndex = 0;
 
-  goToImage(index: number){
+  goToImage(index: number) {
     this.currentIndex = index;
   }
 

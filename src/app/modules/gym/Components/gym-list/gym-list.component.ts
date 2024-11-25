@@ -44,23 +44,22 @@ export class GymListComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit() {
-    this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.gymId = params.get('specialization_id');
-      this.currentPage = 1;
-      this.gymList = [];
-      this.loadedPages.clear();
-      if (this.gymId) {
-        this.getGymCategory(parseInt(this.gymId));
-      }
-    });
-    this.autoSwipeInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-
-
+    this.GymList();
   }
-
-
+GymList(): void{
+  this.routeSubscription = this.route.paramMap.subscribe((params) => {
+    this.gymId = params.get('specialization_id');
+    this.currentPage = 1;
+    this.gymList = [];
+    this.loadedPages.clear();
+    if (this.gymId) {
+      this.getGymCategory(parseInt(this.gymId));
+    }
+  });
+  this.autoSwipeInterval = setInterval(() => {
+    this.nextImage();
+  }, 3000);
+}
 
   getGymCategory(categoryId: number) {
     this.loading = true;

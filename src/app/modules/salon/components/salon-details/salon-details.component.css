@@ -1,503 +1,46 @@
 
-.container {
-    max-width: 100%; 
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f8f9fa; 
-  }
-  
-  .container h4 {
-    font-weight: 400;
-    color:  #007bff;
-    padding: 25px 0px 10px 0px;
-  }
-  
-  .image-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap; /* Allow images to wrap */
-    margin-bottom: 20px;
-  }
-  
-  .image-container img {
-    width: 45%; /* Set width to 45% to fit two images side by side on mobile */
-    max-width: 100%; /* Ensure images don't exceed their container */
-    height: auto;
-    margin: 0 2.5%; /* Add some margin between images */
-  }
-  
-  .more-photo-upload {
-    display: block;
-    text-align: center; /* Center the upload option */
-    width: 100%; /* Ensure upload option spans full width */
-  }
-  
-  /* Media queries for tablets and larger devices */
-  @media only screen and (min-width: 768px) {
-    .image-container img {
-      width: 100%; /* Set width to 100% for larger screens */
-      max-width: 335px;
-      margin-bottom: 20px;
-      border-radius: 8px;
-      display: block; 
-      margin: 0 10px; /* Add some spacing between images */
-    }
-  }
-  
-  /* Side Container */
-  .side-container {
-    max-width: 96%;
-    margin: 10px auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  .side-container > div {
-    margin-bottom: 20px;
-  }
-  
-  .side-container h4 {
-    margin-bottom: 10px;
-  }
-  
-  .side-container a {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #2f70d0;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .side-container a:hover {
-    background-color: #0056b3;
-  }
-  
 
-  .Details h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
-  }
-  
-  .section {
-    flex: 1; 
-    margin-right: 20px;
-    margin-bottom: 20px; 
-  }
-  .section ul li img {
-    width: 50px; 
-    height: 50px; 
-    margin-left: 10px; 
-    vertical-align: middle; 
-    border: 2px solid #007bff; 
-  }
-  
-  
-  .sections-container {
-    display: flex; 
-    flex-wrap: wrap; 
-  }
-  
-  .section p {
-    font-weight: bold;
-    margin-bottom: 10px;
-  }
-  
-  .additional-details {
-    margin-top: 20px;
-    padding: 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-  }
-  
-  .additional-details h4 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-weight: 400;
-  }
-  
-  .additional-details p {
-    margin: 0;
-  }
-  
-  .additional-details a {
-    display: block;
-    width: 70%;
-    margin-top: 10px;
-    color: white;
-    text-decoration: none;
-  }
-  
-  /* Media queries for tablets and larger devices */
-  @media only screen and (min-width: 768px) {
-    .additional-details a {
-      width: 33%; /* Set width back to auto for larger screens */
-    }
-  }
-  
-  .additional-details a:hover {
-    text-decoration: underline;
-  }
-  
-  /* Enquiry Email Link */
-  .enquiry-link {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #007bff;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .enquiry-link:hover {
-    background-color: #0056b3;
-  }
-  
-  .section ul {
-    list-style-type: none; /* Remove default bullets */
-    padding: 0;
-  }
-  
-  .section ul li {
-    padding-left: 20px; /* Add space for custom bullet */
-    position: relative;
-  }
-  
-  .section ul li:before {
-    content: "\2713"; 
-    color: green; 
-    font-size: 1.2em; 
-    position: absolute;
-    left: 0;
-  }
-  
-  /* Main Section */
-  .main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  .main img {
-    max-width: 100%;
-    height: auto;
-  }
-  
-  .details {
-    margin-top: 10px;
-  }
-  
-  .location {
-    margin-top: 5px;
-  }
-  
-  /* Media queries for tablets and larger devices */
-  @media only screen and (min-width: 768px) {
-    .main {
-      flex-direction: row;
-      align-items: flex-start;
-      text-align: left;
-      width: 96%;
-      margin-left: 28px;
-    }
-  
-    .main img {
-      max-width: 50%;
-      margin-right: 20px;
-    }
-  
-    .details {
-      margin-top: 0;
-      padding: 20px;
-    }
-  
-    .location {
-      margin-top: 10px;
-    }
-  }
-  
-  /* Media queries for desktops and larger devices */
-  @media only screen and (min-width: 1024px) {
-    .main img {
-      max-width: 100%;
-      margin-right: 0;
-    }
-  }
-  
-  .location {
-    display: flex;
-    align-items: center;
-  }
-  
-  .location img {
-    width: 20px; /* Adjust the width of the location symbol */
-    height: auto;
-    margin-right: 5px; /* Adjust the margin as needed */
-  }
-  
-  .sections-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columns, each occupying equal space */
-    gap: 10px; /* Gap between sections */
-  }
-  
-  .section {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    padding: 10px;
-  }
-  .soide {
-    flex: 1; /* Take up full width */
-    padding: 10px;
-    border-radius: 10px;
-    border: 1px solid #ccc; /* Add border */
-    margin-top: 10px; /* Add margin for spacing */
-  }
-  
-  .soide p{
-      font-weight: 700;
-  }
-  
-  .sub-container {
-    display: flex;
-  }
-  
-  .timing-container,
-  .fees-container {
-    flex: 1;
-    margin-right: 20px; 
-  }
-  
-  .timing,
-  .fees {
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  .timing h3,
-  .fees h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-  }
-  
-  .timing p,
-  .fees p {
-    margin: 5px 0;
-    line-height: 1.4;
-  }
-  
-  .timing p:last-child,
-  .fees p:last-child {
-    margin-bottom: 0;
-  }
-  
-  .timing-container {
-    background-color: #f9f9f9; /* Default background color */
-  }
-  
-  .fees-container {
-    background-color: #f8f9fa; /* Default background color */
-  }
-  
-  /* Change text color for timing and fees */
-  .timing p {
-    color: gray;
-  }
-  
-  .timing h3 {
-    color: red; /* Change text color for timing section */
-  }
-  
-  .fees p {
-    color: gray;
-  }
-  
-  .fees h3 {
-    color: green; /* Change text color for fees section */
-  }
-  
-  .side-container {
-    display: flex;
-    justify-content: space-between; 
-    flex-direction: row;/* Adjust spacing between sections */
-  }
-  
-  .address,
-  .direction-mode,
-  .additional-details {
-    flex: 1; /* Each section takes equal width */
-  }
-  
-  .address {
-    margin-right: 10px; /* Add some space between sections */
-  }
-  
-  .direction-mode,
-  .additional-details {
-    margin-left: 10px; 
-  }
-  
-  .image-container {
-    position: relative; 
-  }
-  
-  .more-photo-upload {
-    position: absolute; 
-    bottom: 0; 
-    left: 50%; 
-    transform: translateX(-50%); 
-  }
-  
-  .upload-label {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #2f70d0;
-    color: #fff;
-    text-align: center;
-    cursor: pointer;
-    border-radius: 5px;
-  }
-  
-  .upload-label i {
-    margin-right: 5px;
-  }
-  
-  .spinner {
-    border: 4px solid rgba(0, 0, 0, 0.1);
-    border-top: 4px solid #3498db;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    animation: spin 1s linear infinite;
-    margin: 0 auto;
-  }
-  
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-  
-  .spinner-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh; /* Adjust height according to your layout */
-  }
+.parlour-details {
+  max-width: 100%;
+  margin: 0 auto;
+  background-color: #f8f9fa;
+}
 
+.parlour-details h2 {
+  font-weight: 400;
+  color: #007bff;
+  padding: 5px;
+}
 
-  /* Hide the default text of the label */
-  .more-photo-upload input[type="file"] {
-    display: none;
-  }
-  
-  @media (max-width: 768px) {
-    .upload-label {
-      padding: 8px 16px;
-    }
-  }
-  @media (max-width: 576px) {
-    .upload-label {
-      padding: 6px 12px;
-    }
-  }
-  
-  .sections-container {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    
-  }
-  
-  .sub {
-    flex: 1;
-    padding: 10px;
-    display: flex;
-   
-  }
-  
-  .sub-1 {
-    flex: 1;
-    padding: 10px;
-    display: flex;
-  }
-  
-  .section {
-    margin-bottom: 20px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  .section p {
-    font-weight: bold;
-  }
-  
-  .section ul {
-    list-style: none;
-    padding: 0;
-  }
-  
-  .section li {
-    margin-left: 20px;
-  }
+.parlour-details .details {
+  margin-top: 20px;
+}
 
+.parlour-details .details p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
 
+.parlour-details .details ul {
+  list-style-type: none;
+  padding-left: 0;
+}
 
-  
-  .parlour-details {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f8f9fa;
-  }
-  
-  .parlour-details h2 {
-    font-weight: 400;
-    color: #007bff;
-    padding: 25px 0px 10px 0px;
-  }
-  
-  .parlour-details .details {
-    margin-top: 20px;
-  }
-  
-  .parlour-details .details p {
-    font-weight: bold;
-    margin-bottom: 10px;
-  }
-  
-  .parlour-details .details ul {
-    list-style-type: none;
-    padding-left: 0;
-  }
-  
-  .parlour-details .details ul li {
-    margin-left: 20px;
-    position: relative;
-    padding-left: 20px;
-  }
-  
-  .parlour-details .details ul li:before {
-    content: "\2713";
-    color: green;
-    font-size: 1.2em;
-    position: absolute;
-    left: 0;
-  }
-  .timing-container,
+.parlour-details .details ul li {
+  margin-left: 20px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.parlour-details .details ul li:before {
+  content: "\2713";
+  color: green;
+  font-size: 1.2em;
+  position: absolute;
+  left: 0;
+}
+
+.timing-container,
 .fees-container {
   flex: 1;
   margin-right: 20px; 
@@ -528,20 +71,20 @@
 }
 
 .timing-container {
-  background-color: #f9f9f9; /* Default background color */
+  background-color: #f9f9f9; 
 }
 
 .fees-container {
-  background-color: #f8f9fa; /* Default background color */
+  background-color: #f8f9fa; 
 }
 
-/* Change text color for timing and fees */
+
 .timing p {
   color: gray;
 }
 
 .timing h3 {
-  color: red; /* Change text color for timing section */
+  color: red; 
 }
 
 .fees p {
@@ -549,141 +92,1094 @@
 }
 
 .fees h3 {
-  color: green; /* Change text color for fees section */
+  color: green; 
 }
 .sub-container {
+  display: flex;
+}
+.container {
+  max-width: 100%; 
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f9fa; 
+}
+.sub {
+  display: flex;
+}
+.section img {
+  height: 220px;
+  width: 310px;
+  object-fit: contain;
+}
+.first {
+  display: flex;
+  flex-direction: row;
+}
+.subside {
+  display: flex;
+  flex-direction: row;
+  
+}
+.whatsapp-button {
+  background-color: #1ea21e;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.contact-button {
+  background-color: #2f70d0; 
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 15px;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.whatsapp-button:hover {
+  background-color: darkgreen; 
+  transform: translateY(-3px);
+}
+
+.contact-button:hover {
+  background-color: darkblue; 
+  transform: translateY(-3px);
+}
+
+@media screen and (max-width: 768px) {
+  .subside {
     display: flex;
+    flex-direction: column;
   }
-  .container {
-    max-width: 100%; 
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f8f9fa; 
-  }
-  .sub{
+  .sub {
     display: flex;
+    flex-direction: column;
+    padding: 0;
   }
-  .section img{
-    height: 180px;
-    width:250px;
+  .sub .section{
+      margin-right: 0px;
+  }
+  .subside .section{
+      margin-right: 0px;
+  }
+  .section{
+      margin-right: 0px;
+  }
+  .first .section{
+      margin-right: 0px;
+  }
+  .section img {
+    height: auto;
+    width: 100%;
     object-fit: contain;
-    margin-left: 20px;
+  } 
+  .sub-container{
+      display: flex;
+      flex-direction: column;
   }
-  .section1{
-    margin-bottom: 20px;
-    border-radius: 10px;
-    padding: 20px;
-    border: 1px solid #ccc;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
- 
-  .section1 img{
-    height: 50vh;
-    width: 60%;
-    object-fit: contain;
+  .fees-container{
+      margin-top: 20px;
   }
   .first{
-    display: flex;
-    flex-direction: row;
+      display: flex;
+      flex-direction: column;
   }
-  .second{
-    display: flex;
-    flex-direction: row;
-  }
-  .third{
-    display: flex;
-    flex-direction: row;
-  }
-  .twist{
-    display: flex;
-    flex-direction: row;
-  }
-  .twist img{
-    height: 200px;
-    width: 200px;
-    padding: 10px;
-  }
-  .whatsapp-button {
-    background-color: #1ea21e;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 15px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .contact-button {
-    background-color: #2f70d0; /* Blue */
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-left: 15px;
-    margin-top: 15px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .whatsapp-button:hover {
-    background-color: darkgreen; 
-    transform: translateY(-3px);
-  }
-  
-  .contact-button:hover {
-    background-color: darkblue; 
-    transform: translateY(-3px);
-  }
-  /* Default styles */
+}
 
-.salons-details {
+.image-list {
   display: flex;
   flex-wrap: wrap;
+  gap: 10px; 
+}
+.carousel-container {
+  position: relative;
+  width: 35%;
+  overflow: hidden;
+  height: auto;
+  margin-right: 15px;
+  box-sizing: border-box;
+}
+.carousel-images {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transition: transform 0.5s ease-in-out; 
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
+}
+.carousel-dots {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.dot {
+  height: 10px;
+  width: 10px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.dot.active {
+  background-color: #333;
+}
+.dot:hover {
+  background-color: #555;
 }
 
-.salons-details .section {
-  flex: 1;
-  margin-right: 20px;
-}
-
-.salons-details img {
+.electcontainer {
   max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+.electcontainer h4 {
+  font-weight: 400;
+  color: #007bff;
+  padding: 25px 0 10px 0;
+}
+
+.electimage-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  position: relative;
+  
+}
+
+.electimage-container img {
+  width: 40%;
+  max-width: 100%;
+  height: 200px; /* Set your desired height */
+  object-fit: cover; /* This will maintain aspect ratio and crop if necessary */
+  margin: 0 2.5%;
+}
+
+.more-photo-upload {
+  display: block;
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.upload-label i {
+  margin-right: 5px;
+}
+
+.more-photo-upload input[type="file"] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .upload-label {
+      padding: 8px 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .upload-label {
+      padding: 6px 12px;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .electimage-container img {
+      width: 100%;
+      max-width: 335px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 10px;
+  }
+}
+
+.side-container {
+  max-width: 96.5%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-left: 20px;
+
+}
+
+.side-container > div {
+  margin-bottom: 20px;
+}
+
+.side-container h4 {
+  margin-bottom: 10px;
+}
+
+.side-container a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.side-container a:hover {
+  background-color: rgb(3, 3, 75);
+  transform: translateY(-3px);
+}
+
+
+.side-container .address {
+  margin-bottom: 10px; /* Added margin to separate the address and directions */
+}
+
+.side-container .direction-mode {
+  display: flex;
+  justify-content: left;
+}
+
+.side-container .direction-mode a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.side-container .direction-mode a:hover {
+  background-color: #0056b3;
+}
+
+/* For larger screens, keep address and direction mode in a column */
+@media only screen and (min-width: 768px) {
+  .side-container {
+    flex-direction: column; /* Keep the elements stacked */
+    align-items: flex-start;
+  }
+  
+  .address,
+  .direction-mode {
+    width: 100%;
+  }
+  .sections-container {
+    grid-template-columns: 1fr 1fr;
+}
+
+}
+
+
+/* Details Section */
+.electcontainer-details {
+  max-width: 100%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.Details {
+  max-width: 96.5%;
+  background-color: #f9f9f9;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-left: 20px;
+}
+
+.Details h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.main-container {
+  display: flex;
+  justify-content: space-between; /* Distribute space between containers */
+  align-items: stretch; /* Ensures both containers have the same height */
+  width: 100%; /* Full width of the parent container */
+  gap: 10px; /* Add space between the containers */
+}
+
+.section, .soide {
+  flex: 1; /* Ensures equal width for both divs */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 5px; /* Adds space around each container */
+  gap: 5px;
+  display: flex;
+  flex-direction: column; /* Ensures proper vertical alignment of content inside */
+  padding: 20px;
+  min-height: 210px; /* Set a minimum height for both containers */
+  box-sizing: border-box; /* Ensures padding and borders are included in width */
+}
+.sections-container
+{
+  flex:1;
+  flex-direction: column; /* Ensures proper vertical alignment of content inside */
+  justify-content: space-between;
+ }
+.section p, .soide p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.section ul, .soide ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.section ul li, .soide ul li {
+  padding-top: 5px;
+}
+
+.electcontainer {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+}
+
+.electcontainer h4 {
+  font-weight: 400;
+  color: #007bff;
+  padding: 25px 0 10px 0;
+}
+
+.electimage-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  position: relative;
+  
+}
+
+.electimage-container img {
+  width: 40%;
+  max-width: 100%;
+  height: 200px; /* Set your desired height */
+  object-fit: cover; /* This will maintain aspect ratio and crop if necessary */
+  margin: 0 2.5%;
+}
+
+.more-photo-upload {
+  display: block;
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.upload-label {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.upload-label i {
+  margin-right: 5px;
+}
+
+.more-photo-upload input[type="file"] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .upload-label {
+      padding: 8px 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .upload-label {
+      padding: 6px 12px;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .electimage-container img {
+      width: 100%;
+      max-width: 335px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 10px;
+  }
+}
+
+.side-container {
+  max-width: 96.5%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-left: 20px;
+
+}
+
+.side-container > div {
+  margin-bottom: 20px;
+}
+
+.side-container h4 {
+  margin-bottom: 10px;
+}
+
+.side-container a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.side-container a:hover {
+  background-color: rgb(3, 3, 75);
+  transform: translateY(-3px);
+}
+
+
+.side-container .address {
+  margin-bottom: 10px; /* Added margin to separate the address and directions */
+}
+
+.side-container .direction-mode {
+  display: flex;
+  justify-content: left;
+}
+
+.side-container .direction-mode a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.side-container .direction-mode a:hover {
+  background-color: #0056b3;
+}
+
+/* For larger screens, keep address and direction mode in a column */
+@media only screen and (min-width: 768px) {
+  .side-container {
+    flex-direction: column; /* Keep the elements stacked */
+    align-items: flex-start;
+  }
+  
+  .address,
+  .direction-mode {
+    width: 100%;
+  }
+  .sections-container {
+    grid-template-columns: 1fr 1fr;
+}
+
+}
+
+
+/* Details Section */
+.electcontainer-details {
+  max-width: 100%;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.Details {
+  max-width: 96.5%;
+  background-color: #f9f9f9;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-left: 20px;
+}
+
+.Details h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.main-container {
+  display: flex;
+  justify-content: space-between; /* Distribute space between containers */
+  align-items: stretch; /* Ensures both containers have the same height */
+  width: 100%; /* Full width of the parent container */
+  gap: 10px; /* Add space between the containers */
+}
+
+.section, .soide {
+  flex: 1; /* Ensures equal width for both divs */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 5px; /* Adds space around each container */
+  gap: 5px;
+  display: flex;
+  flex-direction: column; /* Ensures proper vertical alignment of content inside */
+  padding: 20px;
+  min-height: 210px; /* Set a minimum height for both containers */
+  box-sizing: border-box; /* Ensures padding and borders are included in width */
+}
+.sections-container
+{
+  flex:1;
+  flex-direction: column; /* Ensures proper vertical alignment of content inside */
+  justify-content: space-between;
+ }
+.section p, .soide p {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.section ul, .soide ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.section ul li, .soide ul li {
+  padding-top: 5px;
+}
+
+
+
+.additional-details {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.additional-details h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.additional-details p {
+  margin: 0;
+}
+
+.additional-details a {
+  display: block;
+  width: 70%;
+  margin-top: 10px;
+  color: white;
+  text-decoration: none;
+}
+
+.additional-details a:hover {
+  text-decoration: underline;
+}
+
+
+
+@media only screen and (min-width: 768px) {
+  .additional-details a {
+      width: 46%;
+  }
+}
+
+.enquiry-link {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.enquiry-link:hover {
+  background-color: #0056b3;
+}
+
+.section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.section ul li {
+  padding-left: 30px;
+  position: relative;
+}
+
+.section ul li:before {
+  content: "\2713";
+  color: green;
+  font-size: 1.2em;
+  position: absolute;
+  left: 0;
+  padding-left: 10px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.main img {
+ width: 200%;
   height: auto;
 }
 
-/* Responsive styles */
+.details {
+  margin-top: 10px;
+  margin-left: -20px;
+}
 
-@media screen and (max-width: 768px) {
-  .salons-details .section {
-    margin-right: 0;
-    margin-bottom: 20px;
+
+
+.location {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.location img {
+  width: 20px;
+  height: auto;
+  margin-right: 5px;
+}
+
+@media only screen and (min-width: 768px) {
+  .main {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      width: 96%;
+      margin-left: 28px;
   }
-  .second{
-    display: flex;
-    flex-direction: column;
+
+  .main img {
+      max-width: 50%;
+      margin-right: 20px;
   }
-  .third{
-    display: flex;
-    flex-direction: column;
+
+  .details {
+      margin-top: 0;
+      padding: 20px;
   }
-  .twist img{
-    height: 165px;
-    width: 230px;
-    padding: 5px;
-  }
-  .twist{
-    display: flex;
-    flex-direction: column;
-  }
-  .section1 img{
-    height: 50vh;
-    width: 60%;
-    object-fit: contain;
-  }
-  .salons-details .first,
-  .salons-details .second,
-  .salons-details .third {
-    flex: 1 100%;
+
+  .location {
+      margin-top: 10px;
   }
 }
+
+@media only screen and (min-width: 1024px) {
+  .main img {
+      max-width: 100%;
+      margin-right: 0;
+  }
+}
+
+.sections-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media only screen and (min-width: 768px) {
+}
+
+@media only screen and (min-width: 1024px) {
+  
+}
+
+.sub-container {
+  display: flex;
+  flex-direction: column;
+}
+
+@media only screen and (min-width: 768px) {
+  .sub-container {
+      flex-direction: row;
+  }
+}
+
+.timing-container{
+  flex: 1;
+  margin-bottom: 20px;
+  margin-left: 10px;
+
+}
+
+.timing {
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.timing h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.timing p {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.timing p:last-child {
+  margin-bottom: 0;
+}
+
+.timing-container {
+  background-color: #f9f9f9;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+
+
+.timing p {
+  color: gray;
+}
+
+.timing h3 {
+  color: red;
+}
+
+
+
+@media only screen and (min-width: 1024px) {
+  .timing-container {
+      margin-right: 20px;
+  }
+}
+
+.side-container,
+.container-details,
+.details,
+.section {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media only screen and (max-width: 576px) {
+  .side-container,
+  .container-details,
+  .details,
+  .section {
+      padding: 10px;
+      margin: 0;
+  }
+  
+  .section {
+      width: 100%;
+      margin: 6px;
+  }
+}
+
+.direction-mode p {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+@media only screen and (min-width: 768px) {
+  .side-container {
+      flex-direction: row;
+      justify-content: space-between;
+  }
+  
+
+  .address,
+  .direction-mode,
+  .additional-details {
+      flex: 1;
+  }
+
+  .address {
+      margin-right: 10px;
+  }
+
+  .direction-mode,
+  .additional-details {
+      margin-left: 10px;
+  }
+}
+
+.whatsapp-button {
+  background-color: #1ea21e;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.contact-button {
+  background-color: #2f70d0;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 15px;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.whatsapp-button:hover {
+  background-color: darkgreen;
+  transform: translateY(-3px);
+}
+
+.contact-button:hover {
+  background-color: darkblue;
+  transform: translateY(-3px);
+}
+
+/* Main section to display primary details */
+/* General container */ 
+.main { 
+  flex:2; 
+   flex-direction: column;
+    align-items: center;
+     text-align: center;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+ .main img {
+  max-width:100%; 
+  height: auto;
+   max-width: 100%; /* Ensures the image does not overflow */ 
+}
+ .details { 
+  margin-top: 10px;
+ }
+  .location {
+     margin-top: 5px; 
+     display: flex;
+     align-items: center; }
+/* Adjustments for larger screens */
+@media only screen and (min-width: 768px) {
+ .main{ flex-direction: row; align-items: flex-start; text-align: left; width: 96%; margin-left: 28px; } 
+ .main img { 
+  width: 45%; /* Set the image width for larger screens */ 
+  margin-right: 20px; 
+} 
+.details 
+{ margin-top: 0; padding: 20px; flex-grow: 1; /* Allows the details section to grow */ } }
+ @media only screen and (min-width: 1024px) { 
+  .main img { 
+  width: 40%; /* Adjust further for large screens */ } }
+.main {
+  flex: 2;
+  display: flex;
+  margin-left: 20px;
+}
+
+.main img {
+  width:200px;
+  height: auto;
+  border-radius: 3px;
+}
+.spinner-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.5);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 9999;
+}
+
+.spinner {
+border: 4px solid rgba(255, 255, 255, 0.3);
+border-radius: 50%;
+border-top: 4px solid #401eba;
+width: 50px;
+height: 50px;
+animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+/*Upload more photos*/
+
+
+.uploaded-images {
+margin-top: 20px;
+}
+
+.success-message {
+color: rgb(24, 27, 24);
+font-weight: bold;
+align-items: center;
+margin-top: 10px;
+}
+
+.image-list {
+display: flex;
+flex-wrap: wrap;
+gap: 10px; /* Space between images */
+}
+.carousel-container {
+position: relative;
+width: 35%;
+overflow: hidden;
+height: auto;
+margin-right: 15px;
+box-sizing: border-box;
+}
+.carousel-images {
+display: flex;
+align-items: center;
+justify-content: center;
+height: 100%;
+transition: transform 0.5s ease-in-out; 
+}
+.carousel-slide {
+flex: 0 0 100%;
+width: 98%;
+height: 98%;
+object-fit: cover;
+}
+.carousel-dots {
+position: absolute;
+bottom: 8%;
+left: 50%;
+transform: translateX(-50%);
+}
+.dot {
+height: 10px;
+width: 10px;
+background-color: #bbb;
+border-radius: 50%;
+display: inline-block;
+margin: 0 5px;
+cursor: pointer;
+transition: background-color 0.3s ease;
+}
+.dot.active {
+background-color: #333;
+}
+.dot:hover {
+background-color: #555;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+.elect-item {
+  flex-direction: column;
+  height: auto;
+}
+.elect-Home {
+  width: 90%;
+}
+.col-md-6 {
+  min-width: 48%; 
+}
+.elect-details {
+  padding-left: 1.1rem;
+  margin-left: 15px;
+}
+.carousel-container {
+  min-width: 95%; 
+  left: 11px;
+}
+.carousel-dots {
+  bottom: 3%;  
+}
+.whatsapp-button,
+.contact-button,
+.location-button {
+  font-size: 1rem; 
+  padding: 8px;
+  width: 29%;
+}
+}
+@media (max-width: 767px) {
+
+.carousel-container {
+  width: 100%; 
+  margin: 0; 
+  height: auto;
+}
+.carousel-dots {
+  bottom: 2.5%; 
+}
+}
+
+
+

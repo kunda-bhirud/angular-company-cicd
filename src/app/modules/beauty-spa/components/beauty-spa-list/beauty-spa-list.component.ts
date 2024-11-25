@@ -47,8 +47,15 @@ export class BeautySpaListComponent implements OnInit, OnDestroy {
     private beautyspaService: BeautySpaService,
     public dialog: MatDialog
   ) { }
-
+ 
   ngOnInit() {
+    this.bootstrapComponent(); // Call the entry point function
+  }
+  
+  /**
+   * Entry point function to initialize and configure the component
+   */
+  bootstrapComponent(): void {
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.beautyspaId = params.get('specializationId');
       this.currentPage = 1;
@@ -58,11 +65,14 @@ export class BeautySpaListComponent implements OnInit, OnDestroy {
         this.getBeautyspaCategory(parseInt(this.beautyspaId));
       }
     });
+  
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
-
+  
+    window.addEventListener('scroll', this.scrollHandler.bind(this));
   }
+  
 
   getBeautyspaCategory(categoryId: number) {
     this.loading = true;

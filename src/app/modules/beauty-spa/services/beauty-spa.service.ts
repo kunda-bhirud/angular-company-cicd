@@ -35,7 +35,7 @@ export class BeautySpaService {
   constructor(private http: HttpClient) { }
 
   getBeautySpaData(categoryId: number): Observable<IBeautyApiResponse> {
-    return this.http.get<any>(this.baseurl, { headers: this.headers }).pipe(
+    return this.http.get<IBeautyApiResponse>(this.baseurl, { headers: this.headers }).pipe(
       tap((data: IBeautyApiResponse) => {
         console.log('Beauty spa data:', data);
       }),
@@ -86,12 +86,12 @@ export class BeautySpaService {
   selectedBeautyspa$: Observable<IBeautySpa | undefined> = this.selectedBeautyspaSubject.asObservable();
 
 
-  setSelectedBeautyspa(parlour: IBeautySpa): void {
+  setSelectedBeautyspa(parlour: IBeautySpa) {
     this.selectedBeautyspaSubject.next(parlour);
   }
 
 
-  clearSelectedBeautyspa(): void {
+  clearSelectedBeautyspa() {
     this.selectedBeautyspaSubject.next(undefined);
   }
 }

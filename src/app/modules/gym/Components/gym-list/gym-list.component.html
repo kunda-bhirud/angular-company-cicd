@@ -10,7 +10,7 @@
                 [src]="image"
                 [class.active]="j === currentIndex"
                 class="carousel-slide"
-                alt="{{ gym.shop_name }}"
+                alt="{{ gym. gym_name }}"
               />
             </div>
             <div class="carousel-dots">
@@ -25,13 +25,15 @@
     
           <div class="gym-details">
             <div class="gym-name">
-              <h4>{{ gym.shop_name }}</h4>
+              <h4>{{ gym.gym_name }}</h4>
             </div>
     
             <div class="qualification-timing">
               <p class="Education-details">
                 <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-                <span class="gym-experience">Experience: &nbsp;{{ gym.experience }}&nbsp;</span>
+                <span class="gym-experience">
+                  year_of_establishment
+                  : &nbsp;{{ gym.year_of_establishment }}&nbsp;</span>
               </p>
               <p class="timing-details">
                 <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;

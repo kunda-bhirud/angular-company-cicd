@@ -6,7 +6,6 @@ import { HotelListComponent } from './component/hotel-list/hotel-list.component'
 import { HotelDetailsComponent } from './component/hotel-details/hotel-details.component';
 import { SharedModule } from '../Shared/Components/shared/shared.module'; // Import SharedModule
 import { HotelService } from './services/hotel.service';
-
 @NgModule({
   declarations: [
     HotelHomeComponent

@@ -28,18 +28,18 @@ export class PlywoodDetailsComponent implements OnInit {
     return JSON.parse(servicesString);
   }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.getPlywoodDetails(1); 
     this.plywoodService.selectedPlywood$.subscribe((plywood) => {
       this.selectedPlywood = plywood;
     });
   }
 
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  getPlywoodDetails(plywoodId: number): void {  
+  getPlywoodDetails(plywoodId: number) {  
     this.plywoodService.getPlywoodDetails(plywoodId).subscribe(
       (response : IPlywoodApiResponse) => {
         if (response && response.body) {
@@ -69,18 +69,19 @@ export class PlywoodDetailsComponent implements OnInit {
   }
   
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
   /**This method handles the file input change event */
-    onFileChange(event: Event): void {
+    onFileChange(event: Event)
+    {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {

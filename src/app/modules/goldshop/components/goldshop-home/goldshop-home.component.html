@@ -1,25 +1,59 @@
+<!-- 
+  Goldshop Cover Image Section 
+  @description Displays a cover image for the Goldshop page using the first image in the `images` array.
+-->
 <div class="goldshop-cover-image">
-    <img [src]="images[0]" alt="goldshop-cover-image">
+  <img [src]="images[0]" alt="goldshop-cover-image">
+</div>
+
+<!-- 
+  Search Component 
+  @description Contains the search input and triggers filtering of gold shops based on search term entered by user.
+  @event searchTextChanged - Event emitted when the search input value changes.
+-->
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
+<!-- 
+  Search Category Display
+  @description Shows the selected category for filtering gold shops, displayed only when `showSearchCategory` is true.
+-->
+<div class="search-category" *ngIf="showSearchCategory">
+  {{ filterData.category }}
+</div>
+
+<!-- 
+  Goldshop List Display 
+  @description Renders a list of gold shops based on the filtered gold shop data.
+  @property goldshopsList - Array of gold shop data objects.
+  @event loadGoldshops - Click event that navigates to a specific specialization page based on the `specialization_id` property.
+-->
+<div class="goldshopHome">
+  <div *ngFor="let goldshop of goldshopsList" class="goldshop-item" 
+       (click)="loadGoldshops(goldshop.specialization_id)"> <!-- Ensure the correct property is used -->
+    <img *ngIf="goldshop.icon" [src]="goldshop.icon" alt="{{ goldshop.name }}">
+    <p>{{ goldshop.name }}</p>
   </div>
-  <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-  <div class="search-category" *ngIf="showSearchCategory">
-    {{ filterData.category }}
-  </div>
-  <div class="goldshopHome">
-    <div *ngFor="let goldshop of goldshopsList" class="goldshop-item" 
-         (click)="loadGoldshops(goldshop.specialization_id)"> <!-- Ensure the correct property is used -->
-      <img *ngIf="goldshop.icon" [src]="goldshop.icon" alt="{{ goldshop.name }}">
-      <p>{{ goldshop.name }}</p>
+</div>
+
+<!-- 
+  Loading Spinner 
+  @description Shows a loading spinner overlay when data is being loaded, controlled by the `loading` property.
+-->
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- 
+  Error Dialog 
+  @description Modal dialog that displays error messages when data fetching or other operations fail.
+  @property errorMessage - Contains the error message text to display in the dialog.
+  @event closeErrorDialog - Click event that closes the dialog.
+-->
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
     </div>
   </div>
-  <div *ngIf="loading" class="spinner-overlay">
-    <div class="spinner"></div>
-  </div>
-  <ng-template #errorDialog>
-    <div class="modal">
-      <div class="modal-content">
-        <span class="close" (click)="closeErrorDialog()">&times;</span>
-        <p>{{ errorMessage }}</p>
-      </div>
-    </div>
-  </ng-template>
+</ng-template>

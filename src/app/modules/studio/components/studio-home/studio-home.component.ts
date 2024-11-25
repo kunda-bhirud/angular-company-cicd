@@ -65,14 +65,14 @@ export class StudioHomeComponent implements OnInit {
    * Lifecycle hook that is executed when the component is initialized.
    * Fetches studios from either cache or the server.
    */
-  ngOnInit(): void {
+  ngOnInit() {
     this.getStudios();
   }
 
   /**
    * Retrieves studios from the cache if available, otherwise fetches from the server.
    */
-  getStudios(): void {
+  getStudios() {
     const cachedStudios = localStorage.getItem("studiosData");
     if (cachedStudios) {
       this.studioList = JSON.parse(cachedStudios);
@@ -89,7 +89,7 @@ export class StudioHomeComponent implements OnInit {
    * If data is successfully retrieved, it is stored in localStorage.
    * Shows an error dialog if no data is found or if an error occurs.
    */
-  fetchStudiosFromServer(): void {
+  fetchStudiosFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.studioService.getStudio().subscribe(
@@ -115,7 +115,7 @@ export class StudioHomeComponent implements OnInit {
    * Filters the studios based on the search term entered by the user.
    * If the search term is empty, it resets the studio list.
    */
-  filterStudios(): void {
+  filterStudios() {
     if (this.filterData.searchTerm.trim() !== "") {
       this.studioList = this.originalStudioList.filter((studio: { name: string }) =>
         studio.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -135,7 +135,7 @@ export class StudioHomeComponent implements OnInit {
    * 
    * @param Specialization_id - The specialization ID to filter studios by.
    */
-  loadStudio(Specialization_id: number): void {
+  loadStudio(Specialization_id: number) {
     this.loading = true;
     this.cdr.detectChanges();
     this.studioService.getStudioBySpecialization(Specialization_id).subscribe(
@@ -161,7 +161,7 @@ export class StudioHomeComponent implements OnInit {
    * 
    * @param searchValue - The search term entered by the user.
    */
-  onSearchServiceEntered(searchValue: string): void {
+  onSearchServiceEntered(searchValue: string) {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterStudios();
   }
@@ -172,7 +172,7 @@ export class StudioHomeComponent implements OnInit {
    * 
    * @param message - The error message to display.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -182,7 +182,7 @@ export class StudioHomeComponent implements OnInit {
   /**
    * Closes any open error dialog.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 

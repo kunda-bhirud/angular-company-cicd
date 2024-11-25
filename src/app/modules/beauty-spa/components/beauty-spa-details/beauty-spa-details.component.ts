@@ -28,6 +28,9 @@ export class BeautySpaDetailsComponent implements OnInit {
   selectedBeautyspa: IBeautySpa | undefined = undefined;
 
   constructor(private route: ActivatedRoute, private beautyspaService: BeautySpaService) { }
+  beautyspaDetails(): void {
+    this.getBeautyspaDetails(1);
+  }
 
   ngOnInit() {
     this.getBeautyspaDetails(1);
@@ -36,8 +39,11 @@ export class BeautySpaDetailsComponent implements OnInit {
     }
     );
   }
+  
   parseServices(services: string): string[] {
-    return services.split(',').map((service) => service.trim());
+    // First, clean the string by removing square brackets, then split and trim each item
+    const cleanedServices = services.replace(/[\[\]"']/g, ''); // Removes square brackets
+    return cleanedServices.split(',').map((service) => service.trim());
   }
 
 
@@ -59,7 +65,7 @@ export class BeautySpaDetailsComponent implements OnInit {
               this.parlour[0].facilities = this.parseServices(this.parlour[0].facilities);
             }
           }
-          
+
           if (typeof this.parlour[0].mode_of_payment === 'string') {
             try {
               this.parlour[0].mode_of_payment = JSON.parse(this.parlour[0].mode_of_payment);

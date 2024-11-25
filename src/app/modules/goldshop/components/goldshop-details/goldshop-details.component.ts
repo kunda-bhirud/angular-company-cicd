@@ -1,127 +1,229 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { GoldshopService } from '../../services/goldshop.service'; // Updated service import
+import { GoldshopService } from '../../services/goldshop.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { BehaviorSubject } from 'rxjs';
+import { GoldshopUserType } from '../../goldshop-interface';
 
 @Component({
-  selector: 'app-goldshop-details', // Updated selector
+  selector: 'app-goldshop-details',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './goldshop-details.component.html', // Updated template URL
-  styleUrls: ['./goldshop-details.component.css'] // Updated style URL
+  templateUrl: './goldshop-details.component.html',
+  styleUrls: ['./goldshop-details.component.css']
 })
-export class GoldshopDetailsComponent implements OnInit { // Updated class name
-  goldshopDetails: any[] = [];  // Initialize as an empty array
-  pagedSections: any[] = []; 
+export class GoldshopDetailsComponent implements OnInit {
+  /** Holds the goldshop details fetched from the service */
+  goldshopDetails: readonly GoldshopUserType[] = [];
+
+  /** Holds paged sections of goldshop data (for pagination) */
+  pagedSections: GoldshopUserType[] = [];
+
+  /** Indicates whether the booking form is visible or not */
   bookingFormVisible: boolean = false;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+
+  /** Template reference for the error dialog */
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
+
+  /** Holds the error message to be displayed */
   errorMessage: string = '';
-  dialog: any;
+
+  /** Dialog service used for displaying the error dialog */
+  dialog: any; // Changed to `any` since it's not defined
+
+  /** Loading state indicator */
   loading: boolean = true;
 
-  uploadedImages: string[] = []; // Array to hold the URLs of uploaded images
-  successMessage: string = ''; // Message to display upon successful upload
-  selectedGoldshop: any; // Updated selected variable
-  
-  constructor(private route: ActivatedRoute, private goldshopService: GoldshopService) {} // Updated service
+  /** Holds the uploaded images URLs */
+  uploadedImages: string[] = [];
 
-  parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
-  }
+  /** Success message to display after image upload */
+  successMessage: string = '';
 
-  ngOnInit(): void {
-    this.getGoldshopDetails(1); // Updated method call
-    this.goldshopService.selectedGoldshop$.subscribe((goldshop) => { // Updated observable
-      this.selectedGoldshop = goldshop; // Updated variable
-    });
-  }
+  /** Holds the selected goldshop details */
+  selectedGoldshop: GoldshopUserType | undefined;
 
-  toggleBookingFormVisibility(): void {
-    this.bookingFormVisible = !this.bookingFormVisible;
-  }
-  
-  
-  getGoldshopDetails(goldshopId: number): void {
-    this.loading = true;
-    this.goldshopService.getGoldshopDetails(goldshopId).subscribe(
-      (data: { body: any[] }) => {
-        if (data.body && data.body.length > 0) {
-          const item = data.body[0];
-  
-          // Parse and assign fields to goldshopDetails
-          this.goldshopDetails = [{
-            ...item,
-            offered_services: item.offered_services ? item.offered_services.split(/,\s*/) : [], // Correct split logic
-            type: item.type ? item.type.split(/,\s*/) : [], // Correct split logic for type
-          }];
-  
-          // Store details in localStorage and log for verification
-          localStorage.setItem('goldshopDetails', JSON.stringify(this.goldshopDetails));
-          console.log('Goldshop Details:', this.goldshopDetails[0]?.offered_services);
-        } else {
-          console.error('No data found');
-        }
-        this.loading = false;
-      },
-      (error: any) => {
-        console.error('Error fetching goldshop services by category:', error);
-        this.errorMessage = 'Error fetching goldshop services by category. Please try again later.';
-        this.loading = false;
-        this.showErrorDialog(this.errorMessage);
-      }
-    );
-}
-
- 
-  showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
-  }
-
-  closeErrorDialog(): void {
-    this.dialog.closeAll();
-  }
-
-  // This method handles the file input change event
-  onFileChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-
-    if (input.files) {
-      const files = Array.from(input.files);
-      this.uploadedImages = []; // Clear the array for new uploads
-
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = (e: any) => {
-          this.uploadedImages.push(e.target.result); // Add the uploaded image URL to the array
-          this.successMessage = 'Photo uploaded successfully!'; // Set success message
-        };
-        reader.readAsDataURL(file); // Convert the file to base64 string
-      });
-    }
-  }
-
+  /** Holds the default images used in the component */
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
 
+  /** Index of the current image being displayed */
   currentIndex = 0;
 
-  goToImage(index: number) {
+  constructor(
+    private route: ActivatedRoute,
+    private goldshopService: GoldshopService
+  ) {}
+
+  /**
+   * Utility function to ensure a value is an array of strings.
+   * @param value - String or array of strings or undefined
+   * @returns {string[]} - Array of strings
+   * If the value is a string, it splits it into an array of strings; 
+   * if it's an array of strings, it returns as is. Otherwise, returns an empty array.
+   */
+  ensureArray(value: string | string[] | undefined): string[] {
+    if (Array.isArray(value)) {
+      return value; // Return the array as is
+    } else if (typeof value === 'string') {
+      return value.split(/,\s*/); // Split the string by commas and return an array
+    } else {
+      return []; // Return an empty array if undefined or invalid
+    }
+  }
+
+  /**
+   * Parses a services string into an immutable array.
+   * @param {string} servicesString - A string containing comma-separated services
+   * @returns {readonly string[]} - Immutable array of services
+   * This function ensures the returned array is frozen (immutable).
+   */
+  parseServices(servicesString: string): readonly string[] {
+    return servicesString ? Object.freeze(servicesString.split(/,\s*/)) : []; // Ensuring immutability
+  }
+
+  ngOnInit(): void {
+    this.getGoldshopDetails(1); // Fetch the goldshop details on component initialization
+    this.goldshopService.selectedGoldshop$.subscribe((goldshop) => {
+      this.selectedGoldshop = goldshop; // Listen for selected goldshop changes
+    });
+  }
+
+  /**
+   * Toggles the visibility of the booking form.
+   * This method is used to show or hide the booking form.
+   */
+  toggleBookingFormVisibility(): void {
+    this.bookingFormVisible = !this.bookingFormVisible;
+  }
+
+  /**
+   * Fetches the details for a specific goldshop.
+   * @param {number} goldshopId - ID of the goldshop
+   * @returns {void} - This method does not return anything.
+   * It fetches data using the GoldshopService and updates the component state.
+   */
+  getGoldshopDetails(goldshopId: number): void {
+    this.loading = true; // Start loading indicator
+    this.goldshopService.getGoldshopDetails(goldshopId).subscribe(
+      (data: { body: GoldshopUserType[] }) => {
+        if (data.body && data.body.length > 0) {
+          const item = data.body[0];
+
+          // Ensure offered_services and type are arrays of strings
+          const updatedDetails: GoldshopUserType = {
+            ...item,
+            offered_services: this.ensureArray(item.offered_services),
+            type: this.ensureArray(item.type)
+          };
+
+          // Instead of reassigning, use the spread operator to ensure immutability
+          this.goldshopDetails = [...this.goldshopDetails, updatedDetails]; // Using spread to ensure immutability
+
+          localStorage.setItem('goldshopDetails', JSON.stringify(this.goldshopDetails));
+          console.log('Goldshop Details:', this.goldshopDetails[0]?.offered_services);
+        } else {
+          console.error('No data found');
+        }
+        this.loading = false; // Stop loading indicator
+      },
+      (error) => {
+        console.error('Error fetching goldshop details:', error);
+        this.errorMessage = 'Error fetching goldshop details. Please try again later.';
+        this.loading = false;
+        this.showErrorDialog(this.errorMessage); // Show the error dialog if there's an error
+      }
+    );
+  }
+
+  /**
+   * Sets the error message to display.
+   * @param {string} errorMessage - The error message to be displayed
+   */
+  setErrorMessage(errorMessage: string): void {
+    this.errorMessage = errorMessage;
+  }
+
+  /**
+   * Displays the error dialog with the specified message.
+   * @param {string} errorMessage - The error message to be displayed
+   */
+  showErrorDialog(errorMessage: string): void {
+    if (this.dialog) {
+      this.dialog.open(this.errorDialog, {
+        data: { message: errorMessage }
+      });
+    } else {
+      console.error('Dialog service is not available.');
+    }
+  }
+
+  /**
+   * Closes the error dialog if it is open.
+   */
+  closeErrorDialog(): void {
+    if (this.dialog) {
+      this.dialog.closeAll();
+    } else {
+      console.error('Dialog service is not available.');
+    }
+  }
+
+  /**
+   * Handles image file selection and displays the selected images.
+   * @param {Event} event - The change event from the file input
+   * @returns {void} - This method does not return anything.
+   * It reads the selected files and updates the uploadedImages array.
+   */
+  onFileChange(event: Event): void {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files) {
+      const files = Array.from(input.files);
+      // Create a new array, preserving immutability
+      const newImages = files.map((file) => {
+        const reader = new FileReader();
+        return new Promise<string>((resolve) => {
+          reader.onload = (e: ProgressEvent<FileReader>) => {
+            if (e.target?.result) {
+              resolve(e.target.result as string);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      // Once all files are read, update the state immutably
+      Promise.all(newImages).then((imageUrls) => {
+        this.uploadedImages = [...this.uploadedImages, ...imageUrls];
+        this.successMessage = 'Photo uploaded successfully!';
+      });
+    }
+  }
+
+  /**
+   * Updates the current image index to view a specific image.
+   * @param {number} index - The index of the image to view
+   */
+  goToImage(index: number): void {
     this.currentIndex = index;
   }
 
-  nextImage() {
+  /**
+   * Goes to the next image in the images array.
+   * Wraps around to the first image when at the end.
+   */
+  nextImage(): void {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
-  prevImage() {
+  /**
+   * Goes to the previous image in the images array.
+   * Wraps around to the last image when at the beginning.
+   */
+  prevImage(): void {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }
-
-

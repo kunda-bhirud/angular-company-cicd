@@ -30,7 +30,8 @@ export class TradersDetailsComponent implements OnInit {
     return JSON.parse(servicesString);
   }
 
-  ngOnInit(): void {
+  ngOnInit()
+  {
     this.getTraderDetails(1);
     this.tradersService.selectedTrader$.subscribe((trader) => {
       this.selectedTrader = trader;
@@ -41,11 +42,13 @@ export class TradersDetailsComponent implements OnInit {
     });
   }
 
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility()
+   {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
-  getTraderDetails(traderId: number): void {
+  getTraderDetails(traderId: number)
+   {
     this.loading = true;
     this.tradersService.getTraderDetails(traderId).subscribe(
       (response: ITradApiResponse) => {
@@ -84,7 +87,7 @@ export class TradersDetailsComponent implements OnInit {
   
 
   // This method handles the file input change event
-  onFileChange(event: Event): void {
+  onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {

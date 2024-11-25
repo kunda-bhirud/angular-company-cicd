@@ -48,6 +48,10 @@ export class PaintHomeComponent implements OnInit {
     public dialog: MatDialog
   ) { }
 
+  paintHome(): void{
+    this.getPaint();
+  }
+
   /**
    * Lifecycle hook that triggers on component initialization.
    * Calls getPaint() to retrieve paint data.

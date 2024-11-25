@@ -38,6 +38,8 @@ export class SalonServiceService {
   formData!: any;
   SalonsMakeUp: any[] = [];
   HairCare: any[] = [];
+  selectedSalonServices$: any;
+  getSalonDetails: any;
 
   constructor(private http: HttpClient) { }
 

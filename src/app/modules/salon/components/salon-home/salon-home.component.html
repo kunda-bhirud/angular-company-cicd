@@ -1,22 +1,60 @@
+<!-- 
+  @description Displays the salon cover image section.
+  @component SalonCoverImage
+-->
 <div class="salon-cover-image">
   <img [src]="images" alt="salon-cover-image">
 </div>
 
+<!-- 
+  @description Displays a list of salons. If the salon list is not empty, it loops through the list and renders each salon.
+  @component SalonList
+  @condition Rendered only if salonList exists and has at least one item.
+-->
 <div class="salonHome" *ngIf="salonList && salonList.length">
-  <div *ngFor="let item of salonList" class="salon-item" (click)="loadSalon(item.specialization_id)">
+  <div 
+    *ngFor="let item of salonList" 
+    class="salon-item" 
+    (click)="loadSalon(item.specialization_id)">
+    <!-- 
+      @description Displays the salon icon if available.
+      @property icon - The URL of the salon icon image.
+    -->
     <img *ngIf="item?.icon" [src]="item.icon" alt="salon Icon" class="salon-icon">
+    <!-- 
+      @description Displays the name of the salon.
+      @property name - The name of the salon.
+    -->
     <p>{{ item.name }}</p>
   </div>
 </div>
 
+<!-- 
+  @description Displays a spinner overlay when data is being loaded.
+  @component LoadingSpinner
+  @condition Rendered only if the loading flag is true.
+-->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
 
+<!-- 
+  @description Defines a reusable template for an error dialog.
+  @template ErrorDialog
+  @event closeErrorDialog - Closes the error dialog when the close button is clicked.
+-->
 <ng-template #errorDialog>
   <div class="modal">
     <div class="modal-content">
+      <!-- 
+        @description Close button for the error dialog.
+        @event closeErrorDialog - Triggered on click.
+      -->
       <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <!-- 
+        @description Displays the error message to the user.
+        @property errorMessage - The error message to display.
+      -->
       <p>{{ errorMessage }}</p>
     </div>
   </div>
