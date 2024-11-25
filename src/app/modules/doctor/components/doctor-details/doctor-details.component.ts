@@ -43,7 +43,7 @@ export class DoctorDetailsComponent implements OnInit {
   }
 
    /** Toggles the visibility of the booking form. */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility(){
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -51,7 +51,7 @@ export class DoctorDetailsComponent implements OnInit {
    * Fetches hospital details by hospitalId and stores them in the component.
    * @param hospitalId The ID of the hospital to fetch details for.
    */
-  getHospitalDetails(hospitalId: number): void {
+  getHospitalDetails(hospitalId: number){
     this.doctorsService.getHospitalDetails(hospitalId).subscribe(
       (data: ApiResponse) => {
         if (data && data.body) {
@@ -69,7 +69,7 @@ export class DoctorDetailsComponent implements OnInit {
    * Displays an error dialog with a specific message.
    * @param errorMessage Message to display in the error dialog.
    */
-showErrorDialog(errorMessage: string): void {
+showErrorDialog(errorMessage: string){
   this.dialog.open(this.errorDialog, {
     data: { message: errorMessage },
   });
@@ -81,7 +81,7 @@ showErrorDialog(errorMessage: string): void {
 /**
  * Closes all open dialogs.
  */
-closeErrorDialog(): void {
+closeErrorDialog(){
   this.dialog.closeAll();
 }
 
@@ -89,7 +89,7 @@ closeErrorDialog(): void {
  * Handles the file input change event for uploading images.
  * @param event Event object from the file input.
  */
-onFileChange(event: Event): void {
+onFileChange(event: Event){
   const input = event.target as HTMLInputElement;
 
   if (input.files) {

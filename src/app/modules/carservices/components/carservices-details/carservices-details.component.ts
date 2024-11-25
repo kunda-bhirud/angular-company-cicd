@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CarServicesService } from '../../services/carservices.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
+
 import { UserType, ApiResponse } from '../../carservice-interface';
 
 @Component({
@@ -59,7 +60,7 @@ export class CarServicesDetailsComponent implements OnInit {
    * 
    * @param {number} carservicesId - The ID of the car service to fetch details for.
    */
-  getCarServicesDetails(carservicesId: number): void {
+  getCarServicesDetails(carservicesId: number){
     this.loading = true; // Show spinner before data load
     this.carservicesService.getCarServicesDetails(carservicesId).subscribe(
       (response: ApiResponse) => {
@@ -111,7 +112,7 @@ export class CarServicesDetailsComponent implements OnInit {
    * 
    * @param {string} errorMessage - The error message to display.
    */
-  setErrorMessage(errorMessage: string): void {
+  setErrorMessage(errorMessage: string){
     this.errorMessage = errorMessage; 
   }
 
@@ -120,14 +121,14 @@ export class CarServicesDetailsComponent implements OnInit {
    * 
    * @param {string} errorMessage - The error message to display in the dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string){
     console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
   }
 
     /**
    * Toggles the visibility of the booking form.
    */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility(){
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 

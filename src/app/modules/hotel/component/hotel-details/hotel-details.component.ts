@@ -1,8 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { HotelService } from '../../services/hotel.service';
 import { CommonModule } from '@angular/common';
-
 import { UserType, ApiResponse } from '../../hotel-interface';
+
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -15,7 +15,7 @@ import { ActivatedRoute } from '@angular/router';
 export class HotelDetailsComponent implements OnInit {
   hotelDetails: UserType[] = [];
   bookingFormVisible: boolean = false;
-  loading: boolean = true; // Add loading variable for spinner
+  loading: boolean = true;
   selectedHotel: UserType | undefined = undefined;
 
   constructor(
@@ -53,7 +53,7 @@ export class HotelDetailsComponent implements OnInit {
    * 
    * @param hotelId - The unique identifier for the hotel to fetch details.
    */
-  getHotelDetails(hotelId: number): void {
+  getHotelDetails(hotelId: number) {
     this.loading = true;  // Show spinner before data load
     this.hotelService.getHotelDetails(hotelId).subscribe(
       (data: ApiResponse) => {
@@ -70,7 +70,7 @@ export class HotelDetailsComponent implements OnInit {
   }
 
   /** Toggles the visibility of the booking form. */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
   
@@ -99,5 +99,4 @@ export class HotelDetailsComponent implements OnInit {
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
-
 }

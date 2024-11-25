@@ -43,7 +43,7 @@ export class DoctorHomeComponent implements OnInit {
     /**
    * Retrieves the doctors list either from localStorage (if cached) or from the server.
    */
-  getDoctors(): void {
+  getDoctors(){
     const cachedDoctors = localStorage.getItem('doctorsData');
     if (cachedDoctors) {
       this.doctorsList = JSON.parse(cachedDoctors)as UserType[];
@@ -58,7 +58,7 @@ export class DoctorHomeComponent implements OnInit {
    /**
    * Fetches doctors data from the server and updates the component state.
    */
-  fetchDoctorsFromServer(): void {
+  fetchDoctorsFromServer(){
     this.loading = true; // Show spinner
     this.cdr.detectChanges();
     this.doctorsService.getDoctors().subscribe(
@@ -86,7 +86,7 @@ export class DoctorHomeComponent implements OnInit {
    * 
    * If the search term is provided, it filters the doctors by name.
    */
-  filterDoctors(): void {
+  filterDoctors() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.doctorsList = this.originalDoctorsList.filter((doctor: UserType) =>
         doctor.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -104,7 +104,7 @@ export class DoctorHomeComponent implements OnInit {
    * 
    * @param {string} searchvalue The value entered in the search box.
    */
-  onSearchServiceEntered(searchvalue: string): void {
+  onSearchServiceEntered(searchvalue: string){
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterDoctors();
   }
@@ -139,7 +139,7 @@ export class DoctorHomeComponent implements OnInit {
    * 
    * @param {string} message The error message to display.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string){
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -147,7 +147,7 @@ export class DoctorHomeComponent implements OnInit {
   }
 
   /** Closes the error dialog. */
-  closeErrorDialog(): void {
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
 

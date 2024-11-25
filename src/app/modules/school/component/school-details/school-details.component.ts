@@ -52,7 +52,7 @@ export class SchoolDetailsComponent implements OnInit {
    * 
    * @param schoolId - The unique identifier for the school to fetch details.
    */
-  getSchoolDetails(schoolId: number): void {
+  getSchoolDetails(schoolId: number){
     this.loading = true;  // Show spinner before data load
     this.schoolService.getSchoolDetails(schoolId).subscribe(
       (data: ApiResponse) => {
@@ -69,7 +69,7 @@ export class SchoolDetailsComponent implements OnInit {
   }
 
     /** Toggles the visibility of the booking form. */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility(){
     this.bookingFormVisible = !this.bookingFormVisible;
   }
   @Input() images: { url: string }[] = [

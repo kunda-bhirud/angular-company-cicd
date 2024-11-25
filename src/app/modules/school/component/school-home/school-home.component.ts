@@ -47,7 +47,7 @@ export class SchoolHomeComponent implements OnInit {
   }
 
    /** Retrieves the school data from local storage if available, otherwise calls the server.*/
-  getSchool(): void {
+  getSchool() {
     const cachedSchool = localStorage.getItem('schoolsData');
     if (cachedSchool) {
       this.schoolList = JSON.parse(cachedSchool);
@@ -63,7 +63,7 @@ export class SchoolHomeComponent implements OnInit {
    * Fetches the school data from the server.
    * Sets loading state, handles errors, and updates the view accordingly.
    */
-  fetchSchoolFromServer(): void {
+  fetchSchoolFromServer(){
     this.loading = true; 
     this.cdr.detectChanges();
     this.schoolService. getSchool().subscribe(
@@ -90,7 +90,7 @@ export class SchoolHomeComponent implements OnInit {
    * Filters the school list based on the search term entered.
    * If search term is empty, resets to the original school list.
    */
-  filterSchool(): void {
+  filterSchool(){
     if (this.filterData.searchTerm.trim() !== '') {
       this.schoolList = this.originalSchoolList.filter((school: { name: string }) =>
         school.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -107,7 +107,7 @@ export class SchoolHomeComponent implements OnInit {
    * Updates the search term and triggers the school list filter.
    * @param searchvalue Value entered for the search
    */
-  onSearchServiceEntered(searchvalue: string): void {
+  onSearchServiceEntered(searchvalue: string){
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterSchool();
   }
@@ -116,7 +116,7 @@ export class SchoolHomeComponent implements OnInit {
    * Navigates to a detailed list of schools based on specialization ID.
    * @param specialization_id ID of the specialization to filter by
    */
-  loadSchool(specialization_id: number): void {
+  loadSchool(specialization_id: number){
       this.router.navigate(['/school-list', specialization_id]); 
      }
 
@@ -124,7 +124,7 @@ export class SchoolHomeComponent implements OnInit {
    * Shows an error dialog with a specified message.
    * @param message Message to display in the error dialog
    */   
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string){
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -132,7 +132,7 @@ export class SchoolHomeComponent implements OnInit {
   }
 
    /** Closes any open error dialogs.*/
-  closeErrorDialog(): void {
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
  

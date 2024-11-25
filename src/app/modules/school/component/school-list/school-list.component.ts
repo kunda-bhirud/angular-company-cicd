@@ -60,7 +60,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
    * Loads school information from the server or local storage.
    * @param specializationId - The ID of the specialization to filter the schools.
    */
-  loadSchoolInfo(specializationId: number): void {
+  loadSchoolInfo(specializationId: number){
     const cachedSchool = localStorage.getItem('schoolInfo');
     if (cachedSchool) {
       // If data is available in local storage, use it and hide the spinner
@@ -90,7 +90,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   }
   
    /** Cleans up resources on component destruction. */
-  ngOnDestroy(): void {
+  ngOnDestroy(){
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -122,7 +122,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
    * Loads a page of school data for pagination.
    * @param page - The page number to load.
    */
-  loadPage(page: number): void {
+  loadPage(page: number){
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
@@ -141,7 +141,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   }
   
    /** Scroll event handler for loading more data when reaching the bottom.*/
-  scrollHandler(): void {
+  scrollHandler(){
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -161,7 +161,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
    * Opens a WhatsApp chat with the specified number.
    * @param whatsappNumber - The WhatsApp number to chat with.
    */
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string){
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
@@ -170,7 +170,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
    * Initiates a phone call to the specified contact number.
    * @param contactNumber - The phone number to call.
    */
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string){
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
@@ -179,14 +179,14 @@ export class SchoolListComponent implements OnInit, OnDestroy {
    * Displays an error dialog with a specified message.
    * @param errorMessage - The message to display in the dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string){
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
    /** Closes the currently open error dialog. */
-  closeErrorDialog(): void {
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
 
@@ -207,7 +207,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
    * Navigates to the map view with the specified address.
    * @param address - The address to navigate to on the map.
    */
-  onGetDirection(address: string): void {
+  onGetDirection(address: string){
     this.router.navigate(['/map-view'], { queryParams: { address } });
     if (!address) {
       console.error('Address is not available');
@@ -231,7 +231,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
    * Navigates to school details page for the selected school.
    * @param school - The selected school to navigate to.
    */
-  navigateToSchoolDetails(school: UserType): void {
+  navigateToSchoolDetails(school: UserType){
     this.schoolService.setSelectedSchool(school); // Set the selected trader in the service
     this.router.navigate(['/school-details']); // Navigate to the trader details page
   }
@@ -250,6 +250,4 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     }
     return address;
   }
-  
-  
 }

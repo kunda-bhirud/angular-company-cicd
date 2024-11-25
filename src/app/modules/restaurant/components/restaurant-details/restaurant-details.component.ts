@@ -54,7 +54,7 @@ export class RestaurantDetailsComponent implements OnInit {
    * Fetches the details of a restaurant by its ID.
    * @param {number} restaurantId - The ID of the restaurant whose details are to be fetched.
    */
-  getRestaurantDetails(restaurantId: number): void {
+  getRestaurantDetails(restaurantId: number){
     this.loading = true; // Show spinner before data load
     this.restaurantService.getRestaurantDetails(restaurantId).subscribe(
       (response: ApiResponse) => {
@@ -99,7 +99,7 @@ export class RestaurantDetailsComponent implements OnInit {
    * Sets the error message when an error occurs.
    * @param {string} errorMessage - The error message to be set.
    */
-  setErrorMessage(errorMessage: string): void {
+  setErrorMessage(errorMessage: string) {
     this.errorMessage = errorMessage; // Set the error message string
   }
 
@@ -107,12 +107,12 @@ export class RestaurantDetailsComponent implements OnInit {
    * Displays an error dialog to the user.
    * @param {string} errorMessage - The message to be displayed in the error dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string){
     // Implementation for displaying the error dialog
     console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
   }
 
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 

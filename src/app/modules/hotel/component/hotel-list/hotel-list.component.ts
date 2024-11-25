@@ -14,7 +14,6 @@ import { UserType, ApiResponse } from '../../hotel-interface';
   templateUrl: './hotel-list.component.html', 
   styleUrl: './hotel-list.component.css' 
 })
-
 export class HotelListComponent implements OnInit, OnDestroy {
   hotelList: UserType[] = []; 
   displayedHotelList: UserType[] = []; 
@@ -49,7 +48,7 @@ export class HotelListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
-  
+
   /** Initializes the component and loads initial hotel data. */
   ngOnInit(): void {
     this.loading = true;
@@ -60,16 +59,14 @@ export class HotelListComponent implements OnInit, OnDestroy {
    * Loads hotel information from the server or local storage.
    * @param specializationId - The ID of the specialization to filter the hotels.
    */
-  loadHotelInfo(specializationId: number): void {
+  loadHotelInfo(specializationId: number) {
     const cachedHotel = localStorage.getItem('hotelInfo');
     if (cachedHotel) {
-      // If data is available in local storage, use it and hide the spinner
       this.hotelList = JSON.parse(cachedHotel); 
       this.displayedHotelList = this.hotelList.slice(0, this.pageSize); 
       this.loading = false;
       this.dataLoaded = true;
     } else {
-      // If no data in local storage, fetch from the server
       this.hotelService.getHotelInfo(specializationId).subscribe( 
         (response: ApiResponse) => {
           console.log('Hotel Information:', response); 
@@ -82,7 +79,7 @@ export class HotelListComponent implements OnInit, OnDestroy {
         (error) => {
           console.error('Error fetching hotel information:', error); 
           this.errorMessage = 'Error loading hotel data'; 
-          this.loading = false; // Stop loading spinner in case of error
+          this.loading = false;
           this.showErrorDialog(this.errorMessage); 
         }
       );
@@ -90,7 +87,7 @@ export class HotelListComponent implements OnInit, OnDestroy {
   }
 
   /** Cleans up resources on component destruction. */
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -100,31 +97,28 @@ export class HotelListComponent implements OnInit, OnDestroy {
     window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
-  /**
-   * Navigates to a specific image in the list.
-   * @param index - Index of the image to navigate to.
-   */
+  /** Additional methods simplified with the void return type removed **/
   goToImage(index: number) {
     this.currentIndex = index;
   }
 
-  /** Moves to the next image in the list. */
+  /** Displays the next image in the carousel. */
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
-  /** Moves to the previous image in the list. */
+  /** Displays the previous image in the carousel. */
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
   /**
-   * Loads a page of hotel data for pagination.
-   * @param page - The page number to load.
+   * Loads data for a specific page.
+   * @param page - Page number to load.
    */
-  loadPage(page: number): void {
+  loadPage(page: number) {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
-      this.loading = true; // Show spinner when new page is loading
+      this.loading = true;
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.hotelList.length); 
       const pageData = this.hotelList.slice(startIndex, endIndex); 
@@ -136,12 +130,12 @@ export class HotelListComponent implements OnInit, OnDestroy {
       }
   
       this.loadedPages.add(page);
-      this.loading = false; // Stop spinner when page load is complete
+      this.loading = false;
     }
   }
 
-  /** Scroll event handler for loading more data when reaching the bottom. */
-  scrollHandler(): void {
+  /** Handles scroll events to implement infinite scrolling. */
+  scrollHandler() {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -158,42 +152,39 @@ export class HotelListComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Opens a WhatsApp chat with the specified number.
-   * @param whatsappNumber - The WhatsApp number to chat with.
+   * Opens a WhatsApp chat with the given phone number.
+   * @param whatsappNumber - WhatsApp number to contact.
    */
-  openWhatsAppChat(whatsappNumber: string): void {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
+  openWhatsAppChat(whatsappNumber: string) {
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
 
-/**
-  * Initiates a phone call to the specified contact number.
-  * @param contactNumber - The phone number to call.
-  */
-  makePhoneCall(contactNumber: string): void {
+    /**
+   * Initiates a phone call to the given contact number.
+   * @param contactNumber - Phone number to call.
+   */
+  makePhoneCall(contactNumber: string) {
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
 
   /**
-   * Displays an error dialog with a specified message.
-   * @param errorMessage - The message to display in the dialog.
+   * Displays an error dialog with the given message.
+   * @param errorMessage - Error message to display.
    */
-  showErrorDialog(errorMessage: string): void {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
-  /** Closes the currently open error dialog. */
-  closeErrorDialog(): void {
+  /** Closes all open error dialogs. */
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
-  /**
+    /**
    * Checks if the current day is a weekday.
    * @param day - The day to check (e.g., 'Monday').
    * @returns True if it's a weekday, false otherwise.
@@ -205,11 +196,12 @@ export class HotelListComponent implements OnInit, OnDestroy {
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
-   /**
+
+  /**
    * Navigates to the map view with the specified address.
    * @param address - The address to navigate to on the map.
    */
-   onGetDirection(address: string): void {
+  onGetDirection(address: string) {
     this.router.navigate(['/map-view'], { queryParams: { address } });
     if (!address) {
       console.error('Address is not available');
@@ -217,16 +209,16 @@ export class HotelListComponent implements OnInit, OnDestroy {
     }
   }
 
-    /**
-   * Navigates to hotel details page for the selected hotel.
-   * @param hotel - The selected hotel to navigate to.
-   */
-   navigateToHotelDetails(hotel: UserType): void {
-    this.hotelService.setSelectedHotel(hotel); // Set the selected hotel in the service
-    this.router.navigate(['/hotel-details', hotel.id]); // Pass the hotel ID as part of the route
-  }
-  
   /**
+   * Navigates to the hotel details page for the selected hotel.
+   * @param hotel - Selected hotel object.
+   */
+  navigateToHotelDetails(hotel: UserType) {
+    this.hotelService.setSelectedHotel(hotel);
+    this.router.navigate(['/hotel-details', hotel.id]);
+  }
+
+    /**
    * Truncates the address to a specified word limit.
    * @param address - The address string to truncate.
    * @param wordLimit - The word limit for truncation.
@@ -240,29 +232,28 @@ export class HotelListComponent implements OnInit, OnDestroy {
     return address;
   }
 
-    /**
-   * Adds a shaking animation effect on mouse over.
-   */
-    onMouseOver() {
-      this.isShaking = true;
-    }
+  /** Adds a shaking animation effect on mouse over. */
+  onMouseOver() {
+    this.isShaking = true;
+  }
 
-    /** Removes the shaking animation effect on mouse out.*/
-    onMouseOut() {
-      this.isShaking = false;
-    }
-  /**
+  /** Removes the shaking animation effect on mouse out.*/
+  onMouseOut() {
+    this.isShaking = false;
+  }
+
+   /**
    * Initializes the auto-swipe interval for images.
    * @param interval - The time interval for auto-swiping.
    */
-  startAutoSwipe(interval: number): void {
+  startAutoSwipe(interval: number) {
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, interval);
   }
 
-  /** Stops the auto-swipe functionality. */
-  stopAutoSwipe(): void {
+    /** Stops the auto-swipe functionality. */
+  stopAutoSwipe() {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
       this.autoSwipeInterval = undefined;

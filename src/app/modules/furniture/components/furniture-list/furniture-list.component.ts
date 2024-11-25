@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
-import { FurnitureService } from '../../services/furniture.service'; // Updated service import
+import { FurnitureService } from '../../services/furniture.service'; 
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -25,13 +25,16 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
   currentPage = 1;
   pageSize = 10; 
   totalPages = 3; 
+
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
+
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
+
   currentIndex = 0;
   autoScrollInterval: number | undefined;
   loadedPages: Set<number> = new Set();
@@ -52,7 +55,7 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     this.startAutoScroll();
   }
 
-  loadFurnitureInfo(specializationId: number, subSpecializationId: number): void { 
+  loadFurnitureInfo(specializationId: number, subSpecializationId: number){ 
     const cachedFurniture = localStorage.getItem('furnitureInfo'); 
     if (cachedFurniture) {
     
@@ -81,17 +84,17 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     this.clearAutoScroll();
   }
 
-  startAutoScroll(): void {
+  startAutoScroll(){
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
   }
 
-  clearAutoScroll(): void {
+  clearAutoScroll(){
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
@@ -111,7 +114,7 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
-  loadPage(page: number): void {
+  loadPage(page: number){
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
@@ -129,7 +132,7 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     }
   }
 
-  scrollHandler(): void {
+  scrollHandler(){
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -145,23 +148,23 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     }
   }
 
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string){
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
 
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string) {
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string){
     this.dialog.open(this.errorDialog, {
       data: {message: errorMessage },
     });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
 
@@ -173,7 +176,7 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     return today !== 'Sunday';
   }
 
-  onGetDirection(address: string): void {
+  onGetDirection(address: string){
     this.router.navigate(['/map-view'], {queryParams: {address }});
   }
 
@@ -185,15 +188,6 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     this.isShaking = false;
   }
 
-  // navigateToFurniture(specializationId: number) { // Updated method name
-  //   if (typeof specializationId === 'number' && specializationId > 0) {
-  //     console.log('Navigating to furniture-details with ID:', specializationId); // Updated log message
-  //     this.router.navigate(['/furniture-details', specializationId]); // Updated route
-  //   } else {
-  //     console.error('Invalid specializationId:', specializationId);
-  //   }
-  // }
-
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
     if (words.length > wordLimit) {
@@ -201,7 +195,7 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
     }
     return address;
   }
-  navigateToFurniture(furniture: UserType): void {
+  navigateToFurniture(furniture: UserType) {
     this.furnitureService.setSelectedFurniture(furniture); // Set the selected trader in the service
     this.router.navigate(['/furniture-details']); // Navigate to the trader details page
    this.loading = true;

@@ -73,7 +73,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     /**
    * Fetches the list of doctors from local storage or API and updates the pagination
    */
-  getDoctors(): void {
+  getDoctors(){
     this.loading = true;
     const cachedData = localStorage.getItem('doctorsList');
 
@@ -106,7 +106,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
    * Fetches doctors by specialization from local storage or API and updates the pagination
    * @param specializationId The ID of the specialization
    */
-  getSpecialization(specializationId: number): void {
+  getSpecialization(specializationId: number){
     this.loading = true;
     const cachedData = localStorage.getItem('specializationId');
     const cachedDoctors = localStorage.getItem('doctorsList');
@@ -138,19 +138,19 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   }
 
    /** Cleanup subscriptions and intervals when the component is destroyed */
-  ngOnDestroy(): void {
+  ngOnDestroy(){
     if (this.autoSwipeInterval) clearInterval(this.autoSwipeInterval);
     if (this.routeSubscription) this.routeSubscription.unsubscribe();
     window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
     /** Moves to the next image in the image slider */
-  nextImage(): void {
+  nextImage(){
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
    /** Moves to the previous image in the image slider */
-  prevImage(): void {
+  prevImage(){
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
@@ -158,7 +158,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
    * Loads a specific page of doctors for pagination
    * @param page The page number to load
    */
-  loadPage(page: number): void {
+  loadPage(page: number){
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
       const pageData = this.doctorsList.slice(startIndex, startIndex + this.pageSize);
@@ -169,7 +169,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   }
 
   /** Handles the scroll event to trigger lazy loading of pages when reaching the bottom of the page */
-  scrollHandler(): void {
+  scrollHandler(){
     const threshold = 100;
     const position = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -184,7 +184,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
    * Opens a WhatsApp chat with the specified number
    * @param whatsappNumber The WhatsApp number to chat with
    */
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string){
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
@@ -193,7 +193,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
    * Makes a phone call to the specified contact number
    * @param contactNumber The contact number to dial
    */
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string){
     window.location.href = `tel:${contactNumber}`;
   }
 
@@ -201,7 +201,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
    * Navigates to the doctor details page with the selected doctor
    * @param doctor The doctor to navigate to
    */
-  navigateToDoctorDetails(doctor: UserType): void {
+  navigateToDoctorDetails(doctor: UserType){
     this.doctorService.setSelectedDoctor(doctor);
     this.router.navigate(['/doctors-details']);
   }
@@ -209,27 +209,27 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     /**
    * Updates the total number of pages based on the doctors list
    */
-  private updateTotalPages(): void {
+  private updateTotalPages(){
     this.totalPages = Math.ceil(this.doctorsList.length / this.pageSize);
   }
 
     /**
    * Updates the total number of pages based on the doctors list
    */
-  private handleError(message: string): void {
+  private handleError(message: string){
     this.errorMessage = message;
     this.loading = false;
     this.showErrorDialog(message);
   }
 
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string){
     this.dialog.open(this.errorDialog, { data: { message: errorMessage } });
   }
 
-  closeErrorDialog(): void {
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
-  goToImage(index: number): void {
+  goToImage(index: number){
     this.currentIndex = index;
   }
 
@@ -237,7 +237,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
     return weekdays.includes(day);
   }
-  onGetDirection(address: string): void {
+  onGetDirection(address: string){
     const encodedAddress = encodeURIComponent(address);
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
     window.open(mapsUrl, '_blank');
