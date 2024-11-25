@@ -45,6 +45,9 @@ export class GymHomeComponent implements OnInit {
     public dialog: MatDialog
   ) { }
 
+  gymHome(): void{
+    this.getGym();
+  }
   ngOnInit() {
     this.getGym();
   }

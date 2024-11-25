@@ -36,11 +36,11 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     /**
    * Lifecycle hook for component destruction. Clears any active intervals.
    */
-  ngOnDestroy(): void {
-    if (this.autoScrollInterval) {
-      clearInterval(this.autoScrollInterval);
+    ngOnDestroy() {
+      if (this.autoScrollInterval) {
+        clearInterval(this.autoScrollInterval);
+      }
     }
-  }
 
    /**
    * Lifecycle hook for component initialization.
@@ -55,7 +55,7 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * @param specializationId - The ID of the specialization.
    * @param subSpecializationId - The ID of the sub-specialization.
    */
-  loadRestaurants(specializationId: number, subSpecializationId: number): void {
+   loadRestaurants(specializationId: number, subSpecializationId: number) {
     const cachedRestaurant = localStorage.getItem('restaurantInfo');
     if (cachedRestaurant) {
       this.processRestaurantData(Object.freeze(JSON.parse(cachedRestaurant)) as ReadonlyArray<UserType>);
@@ -71,18 +71,17 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * Processes restaurant data and updates the displayed list.
    * @param data - Array of restaurant data to process.
    */
-  processRestaurantData(data: ReadonlyArray<UserType>): void {
-    this.restaurantList = data;
-    this.displayedRestaurantList = [...this.restaurantList.slice(0, this.pageSize)]; // Immutable pattern: copy
-    this.loading = false;
-    localStorage.setItem('restaurantInfo', JSON.stringify(this.restaurantList));
-  }
-
+    processRestaurantData(data: ReadonlyArray<UserType>) {
+      this.restaurantList = data;
+      this.displayedRestaurantList = [...this.restaurantList.slice(0, this.pageSize)]; // Immutable pattern: copy
+      this.loading = false;
+      localStorage.setItem('restaurantInfo', JSON.stringify(this.restaurantList));
+    }
    /**
    * Handles errors by showing an error dialog.
    * @param error - Error message to display.
    */
-  handleError(error: string): void {
+   handleError(error: string) {
     this.errorMessage = 'Error loading restaurant data';
     this.loading = false;
     this.showErrorDialog(this.errorMessage);
@@ -92,18 +91,17 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * Opens the error dialog with a specified message.
    * @param message - Message to display in the dialog.
    */
-  showErrorDialog(message: string): void {
-    this.dialog.open(this.errorDialog, { data: { message } });
-  }
+    showErrorDialog(message: string) {
+      this.dialog.open(this.errorDialog, { data: { message } });
+    }
 
   /** Closes all open error dialogs */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
-
   /** Event listener for scroll events. Loads the next page if near the bottom of the page */
   @HostListener('window:scroll', ['$event'])
-  onScroll(): void {
+  onScroll() {
     const bottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 100;
     if (bottom && !this.loading && this.currentPage < this.totalPages) {
       this.currentPage++;
@@ -112,12 +110,13 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
   }
 
   /** Starts auto-scrolling the restaurant images at a fixed interval. */
-  startAutoScroll(): void {
+  startAutoScroll() {
     this.autoScrollInterval = setInterval(() => this.nextImage(), 3000);
   }
 
+
   /** Clears the auto-scrolling interval if active. */
-  clearAutoScroll(): void {
+  clearAutoScroll() {
     if (this.autoScrollInterval) clearInterval(this.autoScrollInterval);
   }
 
@@ -125,14 +124,14 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * Navigates to a specific image by index, pausing and restarting the auto-scroll.
    * @param index - The index of the image to navigate to.
    */
-  goToImage(index: number): void {
-    this.clearAutoScroll();
-    this.currentIndex = index;
-    this.startAutoScroll();
-  }
+    goToImage(index: number) {
+      this.clearAutoScroll();
+      this.currentIndex = index;
+      this.startAutoScroll();
+    }
 
   /** Advances to the next image in the list. */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % 3;
   }
 
@@ -140,22 +139,22 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * Loads a specific page of restaurant data.
    * @param page - The page number to load.
    */  
-  loadPage(page: number): void {
-    if (page <= this.totalPages && !this.loadedPages.has(page)) {
-      this.loadedPages = new Set(this.loadedPages).add(page); // Immutable set update
-      const startIndex = (page - 1) * this.pageSize;
-      this.displayedRestaurantList = [
-        ...this.displayedRestaurantList,
-        ...this.restaurantList.slice(startIndex, startIndex + this.pageSize)
-      ]; // Immutable pattern: spread operator
-    }
+loadPage(page: number) {
+  if (page <= this.totalPages && !this.loadedPages.has(page)) {
+    this.loadedPages = new Set(this.loadedPages).add(page); // Immutable set update
+    const startIndex = (page - 1) * this.pageSize;
+    this.displayedRestaurantList = [
+      ...this.displayedRestaurantList,
+      ...this.restaurantList.slice(startIndex, startIndex + this.pageSize)
+    ]; // Immutable pattern: spread operator
   }
+}
 
    /**
    * Navigates to the restaurant details page for the selected restaurant.
    * @param restaurant - The selected restaurant data.
    */
-  navigateToRestaurantDetails(restaurant: UserType): void {
+   navigateToRestaurantDetails(restaurant: UserType) {
     this.restaurantService.setSelectedRestaurant(Object.freeze(restaurant)); // Freeze to enforce immutability
     this.router.navigate(['/restaurant-details']);
   }
@@ -165,10 +164,10 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * @param day - The day to check.
    * @returns True if the day is a weekday, otherwise false.
    */
-  isWeekday(day: string): boolean {
-    const weekends = Object.freeze(['Saturday', 'Sunday']); // Freeze the array
-    return !weekends.includes(day);
-  }
+    isWeekday(day: string): boolean {
+      const weekends = Object.freeze(['Saturday', 'Sunday']); // Freeze the array
+      return !weekends.includes(day);
+    }
 
     /**
    * Truncates an address to a specified word limit.
@@ -176,24 +175,25 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * @param wordLimit - The maximum number of words.
    * @returns The truncated address.
    */
-  truncateAddress(address: string, wordLimit: number): string {
-    const words = address.split(' ');
-    return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : address;
-  }
+    truncateAddress(address: string, wordLimit: number): string {
+      const words = address.split(' ');
+      return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : address;
+    }
+  
 
     /**
    * Opens a WhatsApp chat with the specified number.
    * @param whatsappNumber - The WhatsApp number to contact.
    */
-  openWhatsAppChat(whatsappNumber: string): void {
-    window.open(`https://wa.me/${whatsappNumber}`, '_blank');
-  }
+    openWhatsAppChat(whatsappNumber: string) {
+      window.open(`https://wa.me/${whatsappNumber}`, '_blank');
+    }
 
   /**
    * Initiates a phone call to the specified contact number.
    * @param contactNumber - The contact number to call.
    */
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string) {
     window.open(`tel:${contactNumber}`, '_self');
   }
 
@@ -201,7 +201,8 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
    * Opens Google Maps to get directions to a specified address.
    * @param address - The address to navigate to.
    */
-  onGetDirection(address: string): void {
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
-  }
+ 
+    onGetDirection(address: string) {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
+    }
 }

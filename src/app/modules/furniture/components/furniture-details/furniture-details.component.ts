@@ -54,7 +54,7 @@ export class FurnitureDetailsComponent implements OnInit {
   }
 
    /**  Toggles the visibility of the booking form. */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility(){
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -63,7 +63,7 @@ export class FurnitureDetailsComponent implements OnInit {
    * 
    * @param furnitureId - The ID of the furniture to fetch details for.
    */
-  getFurnitureDetails(furnitureId: number): void {
+  getFurnitureDetails(furnitureId: number) {
     this.furnitureService.getFurnitureDetails(furnitureId).subscribe(
       (response: ApiResponse) => {
         if (response && response.body) {
@@ -104,7 +104,7 @@ export class FurnitureDetailsComponent implements OnInit {
    * 
    * @param errorMessage - The error message to display in the dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string){
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
@@ -119,7 +119,7 @@ export class FurnitureDetailsComponent implements OnInit {
    * 
    * @param event - The file change event triggered by the file input.
    */
-  onFileChange(event: Event): void {
+  onFileChange(event: Event){
     const input = event.target as HTMLInputElement;
 
     if (input.files) {

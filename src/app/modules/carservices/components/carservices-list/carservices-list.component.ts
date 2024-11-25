@@ -62,7 +62,7 @@ export class CarservicesListComponent implements OnInit, OnDestroy {
    * @param specializationId - The ID of the specialization.
    * @param subSpecializationId - The ID of the sub-specialization.
    */
-  loadCarservicesInfo(specializationId: number, subSpecializationId: number): void {
+  loadCarservicesInfo(specializationId: number, subSpecializationId: number) {
     const cachedCarservices = localStorage.getItem('carservicesInfo');
     if (cachedCarservices) {
         this.carservicesList = JSON.parse(cachedCarservices);
@@ -95,14 +95,14 @@ export class CarservicesListComponent implements OnInit, OnDestroy {
    * @param specializationId - The ID of the specialization.
    * @param subSpecializationId - The ID of the sub-specialization.
    */
-ngOnDestroy(): void {
+ngOnDestroy(){
     this.clearAutoScroll();
 }
 
   /**
    * Starts automatic scrolling of the image carousel.
    */
-startAutoScroll(): void {
+startAutoScroll(){
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
@@ -111,7 +111,7 @@ startAutoScroll(): void {
  /**
    * Stops automatic scrolling of the image carousel.
    */
-clearAutoScroll(): void {
+clearAutoScroll(){
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
@@ -145,7 +145,7 @@ prevImage() {
    * Loads a specific page of data based on pagination settings.
    * @param page - The page number to load.
    */
-loadPage(page: number): void {
+loadPage(page: number){
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; 
       const startIndex = (page - 1) * this.pageSize;
@@ -166,7 +166,7 @@ loadPage(page: number): void {
   /**
    * Checks if scrolling is close to the bottom and loads more data if available.
    */
-scrollHandler(): void {
+scrollHandler(){
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -182,23 +182,23 @@ scrollHandler(): void {
     }
 }
 
-openWhatsAppChat(whatsappNumber: string): void {
+openWhatsAppChat(whatsappNumber: string) {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
 }
 
-makePhoneCall(contactNumber: string): void {
+makePhoneCall(contactNumber: string){
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
 }
 
-showErrorDialog(errorMessage: string): void {
+showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
 }
 
-closeErrorDialog(): void {
+closeErrorDialog(){
     this.dialog.closeAll();
 }
 
@@ -215,7 +215,7 @@ isWeekday(day: string): boolean {
     return today !== 'Sunday';
 }
 
-onGetDirection(address: string): void {
+onGetDirection(address: string){
     this.router.navigate(['/map-view'], { queryParams: { address } });
 }
 
@@ -231,7 +231,7 @@ onMouseOut() {
  * Navigates to the car services details page with the selected car service information.
  * @param id - The ID of the car service to display details for.
  */
-navigateToCarservicesDetails(carservices: UserType): void {
+navigateToCarservicesDetails(carservices: UserType){
     this.carservicesService.setSelectedCarServices(carservices);
     this.router.navigate(['/carservices-details']);
 }

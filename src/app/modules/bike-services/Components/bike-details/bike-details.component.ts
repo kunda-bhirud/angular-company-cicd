@@ -43,7 +43,9 @@ constructor(private bikeService: BikeService) {}
 parseServices(servicesString: string): string[] {
   return JSON.parse(servicesString);
 }
-
+BikeDetails(): void{
+this.getBikeDetails(2);
+}
 ngOnInit()
 {
   this.getBikeDetails(2);

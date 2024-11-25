@@ -47,6 +47,10 @@ export class BikeHomeComponent implements OnInit {
     public dialog: MatDialog
   ) { }
 
+  bikeHome( ): void{
+    this.getBike();
+  }
+
   ngOnInit() {
     this.getBike();
   }

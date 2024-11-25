@@ -29,7 +29,9 @@ export class GymDetailsComponent implements OnInit {
   parseServices(servicesString: string): string[] {
     return JSON.parse(servicesString);
   }
-
+  GymDetails(): void {
+    this.getGymDetails(1);
+  }
 
   ngOnInit() {
     this.getGymDetails(1);
@@ -78,7 +80,7 @@ export class GymDetailsComponent implements OnInit {
     if (input.files) {
       const files = Array.from(input.files);
       this.uploadedImages = [];
-        files.forEach(file => {
+      files.forEach(file => {
         const reader = new FileReader();
         reader.onload = (e: ProgressEvent<FileReader>) => {
           if (e.target && e.target.result) {

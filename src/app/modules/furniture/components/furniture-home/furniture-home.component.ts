@@ -39,7 +39,7 @@ export class FurnitureHomeComponent implements OnInit {
   }
   
    /** Fetch furniture specialization data either from local storage or from the server. */
-  getFurnitureSpecialization(): void {
+  getFurnitureSpecialization() {
     this.loading = true; // Start the spinner before checking local storage
     const cachedFurniture = localStorage.getItem('furnitureData');
     if (cachedFurniture) {
@@ -53,7 +53,7 @@ export class FurnitureHomeComponent implements OnInit {
   }
   
     /** Fetch the furniture specialization data from the server and update the UI accordingly. */
-  fetchFurnitureSpecializationFromServer(): void {
+  fetchFurnitureSpecializationFromServer(){
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
     this.furnitureService.getFurnitureSpecialization().subscribe(
@@ -80,7 +80,7 @@ export class FurnitureHomeComponent implements OnInit {
   
   
   /** Filter the furniture list based on the search term provided by the user. */
-  filterFurniture(): void {
+  filterFurniture() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.furnitureList = this.originalFurnitureList.filter((furniture: UserType) =>
         furniture.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -97,7 +97,7 @@ export class FurnitureHomeComponent implements OnInit {
    * Called when the user enters a search term in the search input.
    * @param searchvalue The search term entered by the user.
    */
-  onSearchServiceEntered(searchvalue: string): void {
+  onSearchServiceEntered(searchvalue: string){
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterFurniture();
   }
@@ -106,7 +106,7 @@ export class FurnitureHomeComponent implements OnInit {
    * Navigate to the furniture list page with the specified specialization ID.
    * @param specialization_id The ID of the furniture specialization to navigate to.
    */
-  loadFurniture(specialization_id: number): void {
+  loadFurniture(specialization_id: number){
     this.router.navigate(['/furniture-list', specialization_id]); 
   }
 
@@ -114,7 +114,7 @@ export class FurnitureHomeComponent implements OnInit {
    * Display an error dialog with the specified message.
    * @param message The error message to display.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -122,7 +122,7 @@ export class FurnitureHomeComponent implements OnInit {
   }
 
   /** Close the error dialog. */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 

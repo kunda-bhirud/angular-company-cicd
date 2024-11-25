@@ -46,7 +46,7 @@ export class CarservicesHomeComponent implements OnInit {
    * Fetches car services specialization data.
    * Attempts to retrieve data from local storage first; if unavailable, fetches from server.
    */
-  getCarservicesSpecialization(): void {
+  getCarservicesSpecialization() {
     this.loading = true; 
     const cachedCarservices = localStorage.getItem('carservicesData');
     if (cachedCarservices) {
@@ -64,7 +64,7 @@ export class CarservicesHomeComponent implements OnInit {
    * Fetches car services specialization data from the server.
    * Updates the local storage and UI with fetched data or shows an error dialog on failure.
    */
-  fetchCarservicesSpecializationFromServer(): void {
+  fetchCarservicesSpecializationFromServer() {
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
     this.carservicesService.getCarServicesSpecialization().subscribe(
@@ -93,7 +93,7 @@ export class CarservicesHomeComponent implements OnInit {
    * Filters car services list based on the search term.
    * If the search term is empty, the original list is restored.
    */
-  filterCarservices(): void {
+  filterCarservices(){
     if (this.filterData.searchTerm.trim() !== '') {
       this.carservicesList = this.originalCarservicesList.filter((carservice: UserType)=>
         carservice.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -110,7 +110,7 @@ export class CarservicesHomeComponent implements OnInit {
    * Triggers the car services filter on search input change.
    * @param searchvalue The search term entered by the user.
    */
-  onSearchServiceEntered(searchvalue: string): void {
+  onSearchServiceEntered(searchvalue: string){
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterCarservices();
   }
@@ -119,7 +119,7 @@ export class CarservicesHomeComponent implements OnInit {
    * Navigates to the car services list based on the given specialization ID.
    * @param specialization_id ID of the car service specialization.
    */
-  loadCarservices(specialization_id: number): void {
+  loadCarservices(specialization_id: number) {
     this.router.navigate(['/carservices-list', specialization_id]); 
   }
 
@@ -128,7 +128,7 @@ export class CarservicesHomeComponent implements OnInit {
    * Shows an error dialog with the specified message.
    * @param message The error message to display.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -138,7 +138,7 @@ export class CarservicesHomeComponent implements OnInit {
   /**
    * Closes any open error dialog when the user dismisses it.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
 

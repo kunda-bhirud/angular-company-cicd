@@ -46,7 +46,7 @@ export class SanitaryDetailsComponent implements OnInit {
    * Lifecycle hook called on component initialization.
    * Fetches sanitary details and subscribes to selected sanitary changes.
    */
-  getSanitaryDetails(sanitaryId: number): void {
+  getSanitaryDetails(sanitaryId: number) {
     this.loading = true; // Show spinner before data load
     this.sanitaryService.getSanitaryDetails(sanitaryId).subscribe(
       (response: ApiResponse) => {
@@ -67,17 +67,17 @@ export class SanitaryDetailsComponent implements OnInit {
   
           // Store the details in localStorage
           localStorage.setItem('sanitaryDetails', JSON.stringify(this.sanitaryDetails));
-          console.log('Sanitary Details:', this.sanitaryDetails[0]?.offered_services); // Log the details
+          console.log('Sanitary Details:', this.sanitaryDetails[0]?.offered_services); 
         } else {
           console.error('No data found');
         }
         this.loading = false; // Hide spinner after data is loaded
       },
       (error: string) => {
-        console.error('Error fetching sanitary details:', error); // Log error if any
-        this.errorMessage = 'Error fetching sanitary details. Please try again later.'; // Set the error message
-        this.loading = false; // Hide spinner on error
-        this.showErrorDialog(this.errorMessage); // Display error dialog
+        console.error('Error fetching sanitary details:', error); 
+        this.errorMessage = 'Error fetching sanitary details. Please try again later.'; 
+        this.loading = false; 
+        this.showErrorDialog(this.errorMessage); 
       }
     );
   }
@@ -86,21 +86,21 @@ export class SanitaryDetailsComponent implements OnInit {
    * Sets the error message for display in the component.
    * @param errorMessage - The error message to display.
    */
-  setErrorMessage(errorMessage: string): void {
-    this.errorMessage = errorMessage; // Set the error message string
+  setErrorMessage(errorMessage: string) {
+    this.errorMessage = errorMessage; 
   }
 
    /**
    * Displays an error dialog with the provided error message.
    * @param errorMessage - The error message to display in the dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string){
     // Implementation for displaying the error dialog
     console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
   }
 
    /** Toggles the visibility of the booking form. */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
