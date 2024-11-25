@@ -57,11 +57,11 @@ export class BikeListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
 
-    /**
-   * Angular lifecycle hook that is called after data-bound properties are initialized.
-   * It triggers the bike data retrieval.
-   */
-  ngOnInit() {
+  ngOnInit()  {
+      this.BikeList();
+  }
+
+  BikeList(): void{
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       this.bikeId = params.get('specialization_id');
       this.currentPage = 1;
@@ -75,6 +75,15 @@ export class BikeListComponent implements OnInit, OnDestroy {
       this.nextImage();
     }, 3000);
    }
+
+
+  
+
+    /**
+   * Angular lifecycle hook that is called after data-bound properties are initialized.
+   * It triggers the bike data retrieval.
+   */
+ 
 
   
   

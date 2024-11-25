@@ -44,14 +44,10 @@ export class DoctorListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
 
-<<<<<<< HEAD
-  ngOnInit() {
-=======
    /**
    * Lifecycle hook to initialize the component, sets up the route subscription and image slider
    */
   ngOnInit(): void {
->>>>>>> 153435afa8ce4d64ab522a78f5f66a8763c7c1fa
     this.routeSubscription = this.route.paramMap.subscribe((params) => {
       const specializationId = params.get('specializationId');
       this.doctorId = specializationId ? parseInt(specializationId, 10) : undefined;
