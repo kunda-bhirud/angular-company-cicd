@@ -72,7 +72,7 @@ export class ElectricalHomeComponent implements OnInit {
    * Retrieves the list of electricians.
    * Checks local storage for cached data before fetching from server.
    */
-  getElectricians(): void {
+  getElectricians() {
     const cachedElectricians = localStorage.getItem('electriciansData');
     if (cachedElectricians) {
       this.electriciansList = JSON.parse(cachedElectricians) as ReadonlyArray<ElectricalUserType>;
@@ -88,7 +88,7 @@ export class ElectricalHomeComponent implements OnInit {
    * Fetches the list of electricians from the server.
    * Updates the list and caches data if successful, otherwise shows error dialog.
    */
-  fetchElectriciansFromServer(): void {
+  fetchElectriciansFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.electricalService.getElectricians().subscribe(
@@ -113,7 +113,7 @@ export class ElectricalHomeComponent implements OnInit {
    * Filters the list of electricians based on the search term.
    * Updates the list to display only matching entries.
    */
-  filterElectricians(): void {
+  filterElectricians() {
     this.electriciansList = this.filterData.searchTerm.trim() !== ''
       ? this.originalElectriciansList.filter((electrician) =>
           electrician.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -128,7 +128,7 @@ export class ElectricalHomeComponent implements OnInit {
    * Loads electricians by specialization and navigates to the list page.
    * @param Specialization_id - ID of the specialization to filter electricians
    */
-  loadElectricians(Specialization_id: number): void {
+  loadElectricians(Specialization_id: number) {
     this.loading = true;
     this.cdr.detectChanges();
     this.electricalService.getElectricalBySpecialization(Specialization_id).subscribe(
@@ -152,7 +152,7 @@ export class ElectricalHomeComponent implements OnInit {
    * Handles input changes in the search bar and triggers filtering.
    * @param searchValue - The search term entered by the user
    */
-  onSearchServiceEntered(searchValue: string): void {
+  onSearchServiceEntered(searchValue: string) {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterElectricians();
   }
@@ -161,7 +161,7 @@ export class ElectricalHomeComponent implements OnInit {
    * Opens an error dialog with the specified message.
    * @param message - The error message to display
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -171,7 +171,7 @@ export class ElectricalHomeComponent implements OnInit {
   /**
    * Closes all open error dialogs.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 }

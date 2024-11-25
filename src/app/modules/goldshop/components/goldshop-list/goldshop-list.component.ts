@@ -69,7 +69,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
   /**
    * Cleans up subscriptions and event listeners when the component is destroyed.
    */
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -82,7 +82,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
   /**
    * Switches to the next image in the carousel.
    */
-  nextImage(): void {
+  nextImage() {
     if (this.images && this.images.length > 0) {
       this.currentIndex = (this.currentIndex + 1) % this.images.length;
     }
@@ -91,7 +91,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
   /**
    * Handles infinite scroll by loading the next page of items when reaching the bottom of the page.
    */
-  scrollHandler(): void {
+  scrollHandler() {
     if (
       window.innerHeight + window.scrollY >= document.body.offsetHeight &&
       this.currentPage < this.totalPages
@@ -105,7 +105,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
    * Fetches the list of gold shops based on the selected category ID.
    * @param categoryId - The ID of the selected category.
    */
-  getGoldshopCategory(categoryId: number): void {
+  getGoldshopCategory(categoryId: number) {
     this.loading = true;
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('goldshopList');
@@ -146,7 +146,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
    * Loads a specific page of data, appending it to the displayed list.
    * @param page - The page number to load.
    */
-  loadPage(page: number): void {
+  loadPage(page: number) {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.goldshopList.length);
@@ -166,7 +166,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
    * Opens a WhatsApp chat window with the given number.
    * @param number - The phone number to initiate chat with.
    */
-  openWhatsAppChat(number?: number): void {
+  openWhatsAppChat(number?: number) {
     if (number) {
       window.open(`https://wa.me/${number}`, '_blank');
     } else {
@@ -178,7 +178,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
    * Makes a phone call to the given number.
    * @param number - The phone number to call.
    */
-  makePhoneCall(number: number): void {
+  makePhoneCall(number: number) {
     if (number) {
       window.open(`tel:${number}`, '_self');
     } else {
@@ -190,7 +190,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
    * Opens a dialog displaying an error message.
    * @param errorMessage - The message to display in the error dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
@@ -199,7 +199,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
   /**
    * Closes any open dialogs.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
@@ -220,21 +220,21 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
    * Navigates to the map view with the provided address as a query parameter.
    * @param address - The address to navigate to on the map.
    */
-  onGetDirection(address: string): void {
+  onGetDirection(address: string) {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
 
   /**
    * Triggers a "shake" animation on mouse over.
    */
-  onMouseOver(): void {
+  onMouseOver() {
     this.isShaking = true;
   }
 
   /**
    * Stops the "shake" animation on mouse out.
    */
-  onMouseOut(): void {
+  onMouseOut() {
     this.isShaking = false;
   }
 
@@ -242,7 +242,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
    * Navigates to the goldshop details page for the selected goldshop.
    * @param goldshop - The goldshop to view details for.
    */
-  navigateToGoldshopDetails(goldshop: GoldshopUserType): void {
+  navigateToGoldshopDetails(goldshop: GoldshopUserType) {
     this.goldshopService.setSelectedGoldshop(goldshop); // Set the selected goldshop in the service
     this.router.navigate(['/goldshop-details']); // Navigate to the goldshop details page
     this.loading = true;

@@ -69,7 +69,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
   /**
    * Angular lifecycle hook to initialize component and fetch initial data.
    */
-  ngOnInit() {
+  ngOnInit() : void {
     this.getStainlessSteelDetails(1); // Fetch initial stainless steel details
 
     // Subscribe to service's selected stainless steel observable
@@ -100,8 +100,8 @@ export class StainlessSteelDetailsComponent implements OnInit {
                 ...item,
                 offered_services: Array.isArray(item.offered_services)
                   ? item.offered_services
-                  : JSON.parse(item.offered_services || "[]"),
-                mode_of_payment: Array.isArray(item.mode_of_payment)
+                  : JSON.parse(item.offered_services || "[]"), 
+                mode_of_payment: Array.isArray(item.mode_of_payment)   
                   ? item.mode_of_payment
                   : JSON.parse(item.mode_of_payment || "[]"),
                 email: item.email ? item.email.replace(/"/g, "") : ""

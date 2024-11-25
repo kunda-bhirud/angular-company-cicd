@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
-
+import { GlodShopApiResponse,GoldshopUserType } from '../goldshop-interface';
 @Injectable({
   providedIn: 'root'
 })
@@ -29,7 +29,7 @@ export class GoldshopService {
   
   constructor(private http: HttpClient) {}
  
-  getGoldshops(): Observable<any> {
+  getGoldshops(): Observable<GlodShopApiResponse> {
     return this.http.get<any>(this.goldshopsUrl, { headers: this.headers }).pipe(
       tap((data: any) => console.log('Goldshops data:', data)),
       catchError(error => {
@@ -41,9 +41,9 @@ export class GoldshopService {
 
   
  // Method to fetch goldshop information by specialization and subspecialization IDs
-getGoldshopsBySpecialization(specialization_id: number): Observable<any> {
+getGoldshopsBySpecialization(specialization_id: number): Observable<GlodShopApiResponse> {
   const url = `${this.goldshopInfoUrl}/${specialization_id}`; // Ensure slash between base URL and ID
-  return this.http.get<any>(url, { headers: this.goldshopInfokey }).pipe(
+  return this.http.get<GlodShopApiResponse>(url, { headers: this.goldshopInfokey }).pipe(
     tap(data => {
       if (!data || data.length === 0) {
         console.log('No goldshops found for the given specialization.');
@@ -62,7 +62,7 @@ getGoldshopsBySpecialization(specialization_id: number): Observable<any> {
  
 
 // Method to fetch goldshop details by ID
-getGoldshopDetails(goldshopDetailsId: number): Observable<any> {
+getGoldshopDetails(goldshopDetailsId: number): Observable<GlodShopApiResponse> {
   // Check if the details are already cached
   if (this.goldshopCache[goldshopDetailsId]) {
     return of(this.goldshopCache[goldshopDetailsId]);
@@ -70,7 +70,7 @@ getGoldshopDetails(goldshopDetailsId: number): Observable<any> {
 
   // Form the URL with the goldshopDetailsId
   const url = `${this.goldshopDetailsUrl}?id=${goldshopDetailsId}`; // Use query parameter
-  return this.http.get<any>(url, { headers: this.goldshopDetailskey }).pipe(
+  return this.http.get<GlodShopApiResponse>(url, { headers: this.goldshopDetailskey }).pipe(
     tap(data => {
       this.goldshopCache[goldshopDetailsId] = data; // Cache the data
     }),
@@ -82,17 +82,17 @@ getGoldshopDetails(goldshopDetailsId: number): Observable<any> {
 }
 
   // BehaviorSubject to hold the selected goldshop's data
-  private selectedGoldshopSource = new BehaviorSubject<any>(null);
+  private selectedGoldshopSource = new BehaviorSubject<GoldshopUserType | undefined>(undefined);
   selectedGoldshop$ = this.selectedGoldshopSource.asObservable();
 
   // Method to update the selected goldshop
-  setSelectedGoldshop(goldshop: any): void {
+  setSelectedGoldshop(goldshop: GoldshopUserType) {
     this.selectedGoldshopSource.next(goldshop);
   }
 
   // Method to clear the selected goldshop
-  clearSelectedGoldshop(): void {
-    this.selectedGoldshopSource.next(null);
+  clearSelectedGoldshop() {
+    this.selectedGoldshopSource.next(undefined);
   }
 
 }

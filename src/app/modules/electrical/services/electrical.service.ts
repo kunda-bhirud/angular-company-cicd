@@ -80,7 +80,7 @@ getElectricianDetails(electricianDetailsId: number): Observable<ElectricalApiRes
   selectedElectrical$ = this.selectedElectricalSource.asObservable();
 
   // Method to update the selected trader
-  setSelectedElectrical(electrical: any): void {
+  setSelectedElectrical(electrical: ElectricalUserType): void {
     this.selectedElectricalSource.next(electrical);
   }
 

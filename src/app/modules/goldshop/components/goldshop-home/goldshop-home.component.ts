@@ -59,7 +59,7 @@ export class GoldshopHomeComponent implements OnInit {
   /**
    * Retrieves gold shop data, either from cache or the server.
    */
-  getGoldshops(): void {
+  getGoldshops() {
     const cachedGoldshops = localStorage.getItem("goldshopsData");
     if (cachedGoldshops) {
       this.goldshopsList = JSON.parse(cachedGoldshops);
@@ -75,7 +75,7 @@ export class GoldshopHomeComponent implements OnInit {
    * Fetches gold shop data from the server.
    * @remarks This method updates the cached data and handles error dialogs for failed requests.
    */
-  fetchGoldshopsFromServer(): void {
+  fetchGoldshopsFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.goldshopservice.getGoldshops().subscribe(
@@ -101,7 +101,7 @@ export class GoldshopHomeComponent implements OnInit {
    * Filters gold shops based on the search term entered by the user.
    * Modifies a filtered array without changing the original list.
    */
-  filterGoldshops(): void {
+  filterGoldshops() {
     if (this.filterData.searchTerm.trim() !== "") {
       this.goldshopsList = this.originalGoldshopsList.filter((goldshop: { name: string }) =>
         goldshop.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -118,7 +118,7 @@ export class GoldshopHomeComponent implements OnInit {
    * Loads gold shops filtered by specialization.
    * @param specialization_id - The specialization identifier.
    */
-  loadGoldshops(specialization_id: number): void {
+  loadGoldshops(specialization_id: number) {
     this.loading = true;
     this.cdr.detectChanges();
     this.goldshopservice.getGoldshopsBySpecialization(specialization_id).subscribe(
@@ -142,7 +142,7 @@ export class GoldshopHomeComponent implements OnInit {
    * Handles search input and initiates filtering.
    * @param searchValue - The search term entered by the user.
    */
-  onSearchServiceEntered(searchValue: string): void {
+  onSearchServiceEntered(searchValue: string) {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterGoldshops();
   }
@@ -151,7 +151,7 @@ export class GoldshopHomeComponent implements OnInit {
    * Opens an error dialog with the specified message.
    * @param message - The error message to display.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -161,7 +161,7 @@ export class GoldshopHomeComponent implements OnInit {
   /**
    * Closes all open error dialogs.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 }
