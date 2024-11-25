@@ -6,7 +6,7 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { BehaviorSubject } from "rxjs";
 import { StainlessSteelService } from "../../services/stainless-steel.service";
-import { ApiResponse, UserType } from "../../stainless-steel-interface";
+import { ISteel, IStainlessSteelApiResponse } from '../../stainless-steel-interface';
 
 /**
  * Component for displaying stainless steel services and managing related actions.
@@ -22,15 +22,15 @@ import { ApiResponse, UserType } from "../../stainless-steel-interface";
 export class StainlessSteelListComponent implements OnInit, OnDestroy {
   /**
    * List of stainless steel services.
-   * @type {ReadonlyArray<UserType>}
+   * @type {ReadonlyArray<ISteel>}
    */
-  stainlessSteelList: ReadonlyArray<UserType> = [];
+  stainlessSteelList: ReadonlyArray<ISteel> = [];
 
   /**
    * List of stainless steel services to display in pagination.
    * @type {ReadonlyArray<UserType>}
    */
-  displayedStainlessSteelList: ReadonlyArray<UserType> = [];
+  displayedStainlessSteelList: ReadonlyArray<ISteel> = [];
 
   stainlessSteelId: number | undefined;
   componentStateFlags = {
@@ -44,7 +44,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   pageSize = 10;
   totalPages = 2;
 
-  @ViewChild("errorDialog") errorDialog!: TemplateRef<ApiResponse>;
+  @ViewChild("errorDialog") errorDialog!: TemplateRef<string>;
   errorMessage: string = "";
 
   /**
@@ -60,7 +60,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   currentIndex = 0;
   autoSwipeInterval: number | undefined;
   loadedPages: Set<number> = new Set();
-  steel: UserType[] = [];
+  steel: ISteel[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -92,7 +92,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * Fetch data for a specific stainless steel category.
    * @param {number} categoryId - ID of the category to fetch data for
    */
-  getStainlessSteelCategory(categoryId: number): void {
+  getStainlessSteelCategory(categoryId: number) {
     this.componentStateFlags.loading = true;
 
     const cachedCategoryId = localStorage.getItem("categoryId");
@@ -105,7 +105,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
       this.loadPage(1);
     } else {
       this.stainlessSteelService.getStainlessSteelBySpecialization(categoryId).subscribe(
-        (data: ApiResponse) => {
+        (data: IStainlessSteelApiResponse) => {
           this.stainlessSteelList = data.body;
           localStorage.setItem("stainlessSteelList", JSON.stringify(this.stainlessSteelList));
           localStorage.setItem("categoryId", categoryId.toString());
@@ -114,7 +114,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
           this.componentStateFlags.dataLoaded = true;
           this.loadPage(1);
         },
-        (error: ApiResponse) => {
+        (error: IStainlessSteelApiResponse) => {
           console.error("Error fetching stainless steel services by category:", error);
           this.errorMessage = "Error fetching stainless steel services by category. Please try again later.";
           this.componentStateFlags.loading = false;
@@ -127,7 +127,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   /**
    * Cleanup resources when the component is destroyed.
    */
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
     }
@@ -155,7 +155,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   /**
    * Navigate to the previous image in the carousel.
    */
-  prevImage(): void {
+  prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
@@ -163,7 +163,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * Load data for a specific page of stainless steel services.
    * @param {number} page - The page number to load
    */
-  loadPage(page: number): void {
+  loadPage(page: number) {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.stainlessSteelList.length);
@@ -181,7 +181,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   /**
    * Handle scroll events for infinite scrolling.
    */
-  scrollHandler(): void {
+  scrollHandler() {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -201,7 +201,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * Open a WhatsApp chat for a given number.
    * @param {number | undefined} number - The WhatsApp number to contact
    */
-  openWhatsAppChat(number?: number): void {
+  openWhatsAppChat(number?: number) {
     if (number !== undefined) {
       window.open(`https://wa.me/${number}`, "_blank");
     } else {
@@ -213,7 +213,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * Make a phone call to a given number.
    * @param {number} number - The phone number to call
    */
-  makePhoneCall(number: number): void {
+  makePhoneCall(number: number) {
     if (number !== undefined) {
       window.open(`tel:${number}`, "_self");
     } else {
@@ -225,7 +225,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * Show an error dialog with the given message.
    * @param {string} errorMessage - The error message to display
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
@@ -254,25 +254,25 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * Navigate to the map view page with a given address.
    * @param {string} address - The address to show on the map
    */
-  onGetDirection(address: string): void {
+  onGetDirection(address: string) {
     this.router.navigate(["/map-view"], { queryParams: { address } });
   }
 
   /**
    * Start a shake animation on mouse over.
    */
-  onMouseOver(): void {
+  onMouseOver() {
     this.componentStateFlags.isShaking = true;
   }
 
   /**
    * Stop the shake animation on mouse out.
    */
-  onMouseOut(): void {
+  onMouseOut() {
     this.componentStateFlags.isShaking = false;
   }
 
-  navigateToStainlessSteelDetails(stainlessSteel: UserType): void {
+  navigateToStainlessSteelDetails(stainlessSteel: ISteel) {
     this.stainlessSteelService.setSelectedStainlessSteel(stainlessSteel);
     this.router.navigate(["/stainless-steel-details"]);
   }

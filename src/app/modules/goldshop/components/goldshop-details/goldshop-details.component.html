@@ -22,7 +22,7 @@
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
   
     <div class="main">
-      <img src="{{ selectedGoldshop.image1 }}" style="width: 500px; height: 300px;" alt="Goldshop Image"> <!-- Updated variable -->
+      <img src="{{ selectedGoldshop?.image1 }}" style="width: 500px; height: 300px;" alt="Goldshop Image"> <!-- Updated variable -->
   
       <div class="details">
         <div *ngIf="selectedGoldshop"> <!-- Updated variable -->
@@ -56,8 +56,8 @@
     
       <div class="additional-details">
         <h4>Shop Website</h4>
-        <p>{{ goldshopDetails[0]?.shop_website}}</p> <!-- Updated variable -->
-        <a href="mailto:{{ goldshopDetails[0]?.gmail }}" class="enquiry-link">
+        <p>{{ goldshopDetails[0].shop_website}}</p> <!-- Updated variable -->
+        <a href="mailto:{{ goldshopDetails[0].email }}" class="enquiry-link">
           <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
         </a>
       </div>
@@ -66,13 +66,6 @@
     <div class="container-details" *ngIf="goldshopDetails.length > 0"> <!-- Updated variable -->
       <div class="details">
         <div class="sub-container">
-          <!-- <div class="timing-container">
-            <div class="timing">
-              <h3>Timing</h3>
-              <p>Opening Time: {{ goldshopDetails[0]?.another_opening_time }}</p>
-              <p>Closing Time: {{ goldshopDetails[0]?.another_closing_time }}</p> 
-            </div>
-          </div> -->
         </div>
     
         <h4>Quick Information</h4>
@@ -82,7 +75,7 @@
               <div class="section">
                 <p>Offered Services:</p>
                 <ul>
-                  <li *ngFor="let service of (goldshopDetails[0]?.offered_services)">{{ service }}</li> <!-- Updated variable -->
+                  <li *ngFor="let service of goldshopDetails[0]?.offered_services">{{ service }}</li> <!-- Updated variable -->
                 </ul>
               </div>
             </div>
@@ -91,7 +84,7 @@
           <div class="soide">
             <p>Jwellery Type:</p>
             <ul>
-              <li *ngFor="let type of (goldshopDetails[0]?.type)">{{ type }}</li> <!-- Updated variable -->
+              <li *ngFor="let type of goldshopDetails[0]?.type">{{ type }}</li> <!-- Updated variable -->
             </ul>
           </div>
         </div>

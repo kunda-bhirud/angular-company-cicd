@@ -15,7 +15,6 @@ import { NgxPaginationModule } from 'ngx-pagination';
 @NgModule({
   declarations: [
     SalonListComponent,
-    SalonDetailsComponent,
     SalonHomeComponent
 
   ],
@@ -23,7 +22,8 @@ import { NgxPaginationModule } from 'ngx-pagination';
     CommonModule,
     SalonRoutingModule,
     MatPaginatorModule,
-    NgxPaginationModule
+    NgxPaginationModule,
+    SalonDetailsComponent
   ],
   exports:
   [

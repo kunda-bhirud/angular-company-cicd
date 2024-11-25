@@ -83,7 +83,7 @@ export class HotelService {
    * @param hotel - The hotel data to be selected.
    */
   setSelectedHotel(hotel: UserType): void {
-    this.selectedHotelSource.next(hotel);
+    this.selectedHotelSource.next(hotel);   
   }
   /** Clears the currently selected hotel. */
   clearSelectedHotel(): void {

@@ -1,5 +1,5 @@
 // UserType interface for the bike data response
-export interface UserType {
+export interface ISteel {
     specialization_id: number;
     name: string;
     icon: string;
@@ -31,10 +31,10 @@ export interface UserType {
   }
   
   // ApiResponse interface
-  export interface ApiResponse {
+  export interface IStainlessSteelApiResponse {
     statusCode: number;
-    body:UserType[];
+    body:ISteel[];
     status?: string;
     message?: string;
-    data: UserType ;
+    data: ISteel ;
   }
