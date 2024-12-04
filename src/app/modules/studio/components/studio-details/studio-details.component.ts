@@ -17,7 +17,7 @@ export class StudioDetailsComponent implements OnInit {
    */
   studioDetails: UserType[] = []; 
 
-  /**
+  /** 
    * Controls the visibility of the booking form.
    * Initially, the booking form is hidden.
    */

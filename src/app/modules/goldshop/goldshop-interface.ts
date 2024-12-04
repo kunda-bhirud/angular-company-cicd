@@ -37,6 +37,7 @@ export interface GoldshopUserType
   
   // ApiResponse interface
   export interface GlodShopApiResponse {
+    length: number;
     statusCode: number;
     body:GoldshopUserType [];
     status?: string;

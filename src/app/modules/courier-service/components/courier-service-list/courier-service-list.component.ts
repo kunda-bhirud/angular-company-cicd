@@ -83,7 +83,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * @param specializationId - ID of the specialization.
    * @param subSpecializationId - ID of the sub-specialization.
    */
-  loadCarservicesInfo(specializationId: number, subSpecializationId: number): void {
+  loadCarservicesInfo(specializationId: number, subSpecializationId: number) {
     const cachedCarservices = localStorage.getItem('carservicesInfo');
     if (cachedCarservices) {
       this.courierservicesList = JSON.parse(cachedCarservices);
@@ -114,14 +114,14 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Lifecycle hook for cleanup.
    * Clears the auto-scroll interval for the carousel.
    */
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     this.clearAutoScroll();
   }
 
   /**
    * Starts auto-scrolling for the image carousel.
    */
-  startAutoScroll(): void {
+  startAutoScroll() {
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
@@ -130,7 +130,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
   /**
    * Clears the auto-scroll interval.
    */
-  clearAutoScroll(): void {
+  clearAutoScroll() {
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
@@ -140,7 +140,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Navigates to a specific image in the carousel.
    * @param index - Index of the image to navigate to.
    */
-  goToImage(index: number): void {
+  goToImage(index: number) {
     this.clearAutoScroll();
     this.currentIndex = index;
     this.startAutoScroll();
@@ -150,14 +150,14 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
   /**
    * Advances to the next image in the carousel.
    */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
   /**
    * Moves to the previous image in the carousel.
    */
-  prevImage(): void {
+  prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
@@ -165,7 +165,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Loads a specific page in the list of courier services.
    * @param page - Page number to load.
    */
-  loadPage(page: number): void {
+  loadPage(page: number) {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true;
       const startIndex = (page - 1) * this.pageSize;
@@ -182,7 +182,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Opens a WhatsApp chat window with the given number.
    * @param number - The phone number to initiate chat with.
    */
-  openWhatsAppChat(number?: number): void {
+  openWhatsAppChat(number?: number) {
     if (number) {
       window.open(`https://wa.me/${number}`, '_blank');
     } else {
@@ -194,7 +194,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Makes a phone call to the given number.
    * @param number - The phone number to call.
    */
-  makePhoneCall(number: number): void {
+  makePhoneCall(number: number) {
     if (number) {
       window.open(`tel:${number}`, '_self');
     } else {
@@ -206,7 +206,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Shows an error dialog with the provided error message.
    * @param errorMessage - The error message to display.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
@@ -215,7 +215,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
   /**
    * Closes any open error dialogs.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
@@ -236,21 +236,21 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Navigates to the map view with the given address.
    * @param address - The address for navigation.
    */
-  onGetDirection(address: string): void {
+  onGetDirection(address: string) {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
 
   /**
    * Triggers a shake animation on mouse hover.
    */
-  onMouseOver(): void {
+  onMouseOver() {
     this.isShaking = true;
   }
 
   /**
    * Stops the shake animation on mouse leave.
    */
-  onMouseOut(): void {
+  onMouseOut() {
     this.isShaking = false;
   }
 
@@ -258,7 +258,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Navigates to the details page of the selected courier service.
    * @param courierservices - The selected courier service object.
    */
-  navigateToCarservicesDetails(courierservices: UserType): void {
+  navigateToCarservicesDetails(courierservices: UserType) {
     this.CourierServicesService.setSelectedCourierServices(courierservices);
     this.router.navigate(['/courierService-details']);
   }

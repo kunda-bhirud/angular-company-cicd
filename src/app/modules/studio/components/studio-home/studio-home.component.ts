@@ -65,7 +65,7 @@ export class StudioHomeComponent implements OnInit {
    * Lifecycle hook that is executed when the component is initialized.
    * Fetches studios from either cache or the server.
    */
-  ngOnInit() {
+  ngOnInit() : void {
     this.getStudios();
   }
 

@@ -62,7 +62,7 @@ export class CourierServiceHomeComponent implements OnInit {
    * Uses local storage as a cache to minimize server requests.
    * @note Treats fetched data as immutable, avoiding direct modifications.
    */
-  getCourierServicesSpecialization(): void {
+  getCourierServicesSpecialization() {
     this.loading = true;
     const cachedCourierServices = localStorage.getItem('courierServicesData');
     if (cachedCourierServices) {
@@ -80,7 +80,7 @@ export class CourierServiceHomeComponent implements OnInit {
    * Makes a server request to fetch courier services data.
    * Updates local storage with fetched data and treats them as immutable.
    */
-  fetchCourierServicesSpecializationFromServer(): void {
+  fetchCourierServicesSpecializationFromServer() {
     this.loading = true;
     this.cdr.detectChanges();
     this.courierServicesService.getCourierServicesSpecialization().subscribe(
@@ -110,7 +110,7 @@ export class CourierServiceHomeComponent implements OnInit {
    * Filters the courier services list based on search term.
    * Creates a filtered list without altering the original array.
    */
-  filterCourierServices(): void {
+  filterCourierServices() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.courierServicesList = this.originalCourierServicesList.filter((courierService: { name: string }) =>
         courierService.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -127,7 +127,7 @@ export class CourierServiceHomeComponent implements OnInit {
    * Updates the search term and triggers the filter function.
    * @param searchvalue The input search term from the user
    */
-  onSearchServiceEntered(searchvalue: string): void {
+  onSearchServiceEntered(searchvalue: string) {
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterCourierServices();
   }
@@ -136,7 +136,7 @@ export class CourierServiceHomeComponent implements OnInit {
    * Navigates to the courier service details page.
    * @param specialization_id The ID of the courier service specialization
    */
-  loadCourierServices(specialization_id: number): void {
+  loadCourierServices(specialization_id: number) {
     this.router.navigate(['/courierService-list', specialization_id]);
   }
 
@@ -144,7 +144,7 @@ export class CourierServiceHomeComponent implements OnInit {
    * Displays an error dialog with a custom message.
    * @param message The error message to display
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string) {
     this.loading = false;
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -152,7 +152,7 @@ export class CourierServiceHomeComponent implements OnInit {
   }
 
   /** Closes any open error dialogs. */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 

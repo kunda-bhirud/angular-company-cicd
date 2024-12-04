@@ -75,7 +75,7 @@ export class ElectricalDetailsComponent implements OnInit {
   /**
    * Toggles the visibility of the booking form.
    */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -83,7 +83,7 @@ export class ElectricalDetailsComponent implements OnInit {
    * Fetches details of a specific electrician by ID.
    * @param electricianId ID of the electrician to fetch details for.
    */
-  getElectricianDetails(electricianId: number): void {
+  getElectricianDetails(electricianId: number) {
     this.electricalService.getElectricianDetails(electricianId).subscribe(
       (data: ElectricalApiResponse) => {
         this.electricianDetails = data.body || [];
@@ -103,7 +103,7 @@ export class ElectricalDetailsComponent implements OnInit {
    * Displays an error dialog with a specific message.
    * @param errorMessage Message to display in the error dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
@@ -112,7 +112,7 @@ export class ElectricalDetailsComponent implements OnInit {
   /**
    * Closes all open dialogs.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
@@ -120,7 +120,7 @@ export class ElectricalDetailsComponent implements OnInit {
    * Handles the file input change event for uploading images.
    * @param event Event object from the file input.
    */
-  onFileChange(event: Event): void {
+  onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {
