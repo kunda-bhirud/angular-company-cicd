@@ -1,0 +1,242 @@
+/* Container */
+.container {
+    display: flex;
+    height: 100vh;
+    flex-direction: row;
+    margin: 0; /* Remove default margin */
+    padding: 0; /* Remove default padding */
+    box-sizing: border-box; 
+  }
+  
+  /* Left Section (Sky Blue Background) */
+  .left-section {
+    flex: 1;
+    background-color: rgb(6, 190, 252);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    margin: 0; /* Ensure no margin */
+    box-sizing: border-box;
+  }
+  
+  .centered-content {
+    text-align: center;
+  }
+  
+  .icon {
+    font-size: 1rem;
+    margin: 10px 0;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+    margin: 20px 0;
+  }
+  .heading {
+    font-size: 2.2rem;
+    margin: 10px 0;
+    margin-bottom: 20px;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .input-field {
+    padding: 10px;
+    width: 80%;
+    margin: 5px;
+    border: 1px solid #ccc;
+  }
+  .error-message {
+    color: red;
+    font-size: 12px;
+  }
+  /* Add color for valid and invalid checks */
+.invalid {
+  color: red;
+  display: inline;
+}
+
+.valid {
+  color: green;
+  display: inline;
+}
+input[type="password"]:focus {
+  border-color: #4CAF50; /* Focus border green */
+}
+  .create-account-btn {
+    padding: 10px 20px;
+    background-color: yellow;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 60%; /* Adjust the percentage or use a specific value like 300px */
+    max-width: 400px; /* Optional: Set a maximum width to prevent it from being too wide */
+    text-align: center; /* Center-align the text inside the button */
+  }
+  
+  .create-account-btn:hover {
+    background-color: #f1c40f;
+  }
+  
+  .login-prompt {
+    margin-top: 20px;
+  }
+  
+  .terms {
+    margin-top: 10px;
+    font-size: 0.8rem;
+  }
+  
+  .or-signup {
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+  
+  .social-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  
+  .google-btn {
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+  
+  .google-btn {
+    background-color: white;
+    color: black;
+    border-color: white;
+  }
+  
+  .google-btn:hover {
+    opacity: 0.8;
+  }
+  
+  /* Right Section (White Background) */
+  .right-section {
+    flex: 1;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    margin-top: 8%;
+    box-sizing: border-box;
+    margin-right: -13%;
+  }
+
+  .title{
+    font-weight: 800;
+    font-size:x-large;
+    font-family: sans-serif;
+    margin-bottom: 5%;
+  }
+  .title p {
+    margin: 0; /* Removes default margin for paragraphs */
+    line-height: 1.5; /* Adjusts line spacing, optional */
+  }
+  .highlight {
+    background-color: yellow;
+    padding: 2px 5px; /* Optional: Adjust padding for better spacing */
+    border-radius: 3px; /* Optional: Adds rounded corners to the highlight */
+  }
+ 
+  .icon-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 icons per row */
+    gap: 20px;
+    margin: 20px 0;
+  }
+  
+  .icon img {
+    width: 50px; /* Adjust this size to fit your design */
+    height: 50px; /* Maintain proportional height */
+    margin-bottom: 10px; /* Space between image and text */
+    object-fit: contain; /* Prevents image distortion */
+  }
+
+  
+  .start-info {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: rgb(31, 31, 95);
+  }
+  
+  .dot {
+    font-size: 1.5rem;
+    margin: 0 5px;
+  }
+  
+  /* Adjustments for Laptop Screens */
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .container {
+      flex-direction: row;
+      padding: 0 10px;
+  }
+
+  .left-section, .right-section {
+      flex: 1;
+      padding: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+      flex-direction: column;
+  }
+
+  .left-section, .right-section {
+      width: 100%;
+  }
+
+  .icon-row {
+      grid-template-columns: repeat(3, 1fr);
+  }
+
+  h2 {
+      font-size: 1.3rem;
+  }
+
+  .heading {
+      font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+      flex-direction: column;
+  }
+
+  .icon-row {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+  }
+
+  h2 {
+      font-size: 1rem;
+  }
+
+  .heading {
+      font-size: 1.5rem;
+  }
+
+  .create-account-btn {
+      width: 80%;
+  }
+}

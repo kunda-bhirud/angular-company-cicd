@@ -11,6 +11,7 @@ import { MainSectionComponent } from './layout/mainBody/main-section.component';
 import { AddBusinessComponent } from './shared/components/add-business/add-business.component';
 import { UserProfileComponent } from './shared/components/user-profile/user-profile.component';
 import { NewsComponent } from './shared/components/news/news.component';
+import { SignUpComponent } from './shared/components/sign-up/sign-up.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
 import { SearchComponent } from './shared/components/search/search.component';
 import { TapbarComponent } from './Components/tapBarComponet/tapBar.component';
@@ -59,6 +60,7 @@ import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.modul
 import { CourierServiceModule } from './modules/courier-service/courier-service.module';
 import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
+import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
 
 @NgModule({
   declarations: [
@@ -116,7 +118,9 @@ import { CourierServiceRoutingModule } from './modules/courier-service/courier-s
     GoldshopRoutingModule,
     CharteredAccountantRoutingModule,
     CourierServiceRoutingModule,
-    BikeServicesRoutingModule
+    BikeServicesRoutingModule,
+    WeddingRoutingModule,
+    SignUpComponent
   ],
   providers: [],
   bootstrap: [AppComponent]
