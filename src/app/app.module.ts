@@ -56,9 +56,10 @@ import { GymRoutingModule } from './modules/gym/gym-routing.module';
 import { GoldshopModule } from './modules/goldshop/goldshop.module';
 import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.module';
 
-import { CourierServiceModule } from './modules/courier-service/courier-service.module';
 import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
+import { LoginPageComponent } from './shared/components/login-page/login-page.component';
+import { FacebookLoginProvider, GoogleLoginProvider, SocialAuthServiceConfig, SocialLoginModule } from 'angularx-social-login';
 
 @NgModule({
   declarations: [
@@ -75,7 +76,8 @@ import { CourierServiceRoutingModule } from './modules/courier-service/courier-s
     HomeComponent,
     ViewProfileComponent,
     BusinessSelectionComponent,
-    TapbarComponent
+    TapbarComponent,
+    LoginPageComponent
   ],
   imports: [
     BrowserModule,
@@ -116,9 +118,28 @@ import { CourierServiceRoutingModule } from './modules/courier-service/courier-s
     GoldshopRoutingModule,
     CharteredAccountantRoutingModule,
     CourierServiceRoutingModule,
-    BikeServicesRoutingModule
+    BikeServicesRoutingModule,
+    SocialLoginModule,
+    
   ],
-  providers: [],
+  providers: [
+    {
+      provide: 'SocialAuthServiceConfig',
+      useValue: {
+        autoLogin: true,  // Optionally set to true if you want auto-login
+        providers: [
+          {
+            id: GoogleLoginProvider.PROVIDER_ID,
+            provider: new GoogleLoginProvider('YOUR_GOOGLE_CLIENT_ID'),  // Replace with your Google client ID
+          },
+          {
+            id: FacebookLoginProvider.PROVIDER_ID,
+            provider: new FacebookLoginProvider('YOUR_FACEBOOK_APP_ID'),  // Replace with your Facebook app ID
+          }
+        ]
+      } as SocialAuthServiceConfig
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -1,0 +1,171 @@
+/* Container Styles */
+.login-container {
+    display: flex;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+  }
+  
+  /* Left Section: Login Form */
+  .login-form {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+  }
+  
+  .logo-section {
+    text-align: left;
+    margin-bottom: 20px;
+  }
+  
+  .logo {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+  }
+  
+  .logo-section h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222222;
+  }
+  
+  .logo-section p {
+    font-size: 14px;
+    color: #555555;
+    margin-top: 4px;
+  }
+  
+  .social-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .social-btn {
+    flex: 1;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+    color: #555555;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .social-btn img {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+  }
+  
+  .social-btn:last-child {
+    margin-right: 0;
+  }
+  
+  .google:hover {
+    border-color: #4285f4;
+  }
+  
+  .facebook:hover {
+    border-color: #1877f2;
+  }
+  
+  .divider {
+    text-align: center;
+    color: #888888;
+    font-size: 12px;
+    margin: 10px 0;
+  }
+  
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  .input-group label {
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 5px;
+    display: block;
+  }
+  
+  .input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  
+  .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  
+  .forgot-password {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  .btn-primary {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0056b3;
+  }
+  
+  .create-account {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  
+  .create-account .link {
+    color: #007bff;
+    text-decoration: none;
+  }
+  
+  /* Right Section: Illustration */
+  .illustration {
+    flex: 1;
+    background-color: #007bff;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .illustration img {
+    width: 200px;
+    margin-bottom: 20px;
+  }
+  
+  .illustration h3 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .illustration p {
+    font-size: 14px;
+    max-width: 300px;
+  }
+  
