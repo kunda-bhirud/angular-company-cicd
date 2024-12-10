@@ -1,37 +1,29 @@
-
-
 .parlour-details {
   max-width: 100%;
   margin: 0 auto;
   background-color: #f8f9fa;
 }
-
 .parlour-details h2 {
   font-weight: 400;
   color: #007bff;
   padding: 5px;
 }
-
 .parlour-details .details {
   margin-top: 20px;
 }
-
 .parlour-details .details p {
   font-weight: bold;
   margin-bottom: 10px;
 }
-
 .parlour-details .details ul {
   list-style-type: none;
   padding-left: 0;
 }
-
 .parlour-details .details ul li {
   margin-left: 20px;
   position: relative;
   padding-left: 20px;
 }
-
 .parlour-details .details ul li:before {
   content: "\2713";
   color: green;
@@ -39,13 +31,11 @@
   position: absolute;
   left: 0;
 }
-
 .timing-container,
 .fees-container {
   flex: 1;
   margin-right: 20px; 
 }
-
 .timing {
   padding: 20px;
   border-radius: 8px;
@@ -57,45 +47,36 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   height: 125px;
 }
-
 .timing h3,
 .fees h3 {
   font-size: 20px;
   margin-bottom: 10px;
 }
-
 .timing p,
 .fees p {
   margin: 5px 0;
   line-height: 1.4;
 }
-
 .timing p:last-child,
 .fees p:last-child {
   margin-bottom: 0;
 }
-
 .timing-container {
   background-color: #f9f9f9; 
 }
-
 .fees-container {
   background-color: #f8f9fa; 
 }
 
-
 .timing p {
   color: gray;
 }
-
 .timing h3 {
   color: red; 
 }
-
 .fees p {
   color: gray;
 }
-
 .fees h3 {
   color: green; 
 }
@@ -135,7 +116,6 @@
   margin-top: 15px;
   transition: background-color 0.3s ease;
 }
-
 .contact-button {
   background-color: #2f70d0; 
   color: white;
@@ -147,12 +127,10 @@
   margin-top: 15px;
   transition: background-color 0.3s ease;
 }
-
 .whatsapp-button:hover {
   background-color: darkgreen; 
   transform: translateY(-3px);
 }
-
 .contact-button:hover {
   background-color: darkblue; 
   transform: translateY(-3px);
@@ -197,7 +175,6 @@
       flex-direction: column;
   }
 }
-
 .image-list {
   display: flex;
   flex-wrap: wrap;
@@ -246,20 +223,17 @@
 .dot:hover {
   background-color: #555;
 }
-
 .electcontainer {
   max-width: 100%;
   margin: 0 auto;
   padding: 20px;
   background-color: #f8f9fa;
 }
-
 .electcontainer h4 {
   font-weight: 400;
   color: #007bff;
   padding: 25px 0 10px 0;
 }
-
 .electimage-container {
   display: flex;
   justify-content: center;
@@ -268,7 +242,6 @@
   position: relative;
   
 }
-
 .electimage-container img {
   width: 40%;
   max-width: 100%;
@@ -276,7 +249,6 @@
   object-fit: cover; /* This will maintain aspect ratio and crop if necessary */
   margin: 0 2.5%;
 }
-
 .more-photo-upload {
   display: block;
   text-align: center;
@@ -286,7 +258,6 @@
   left: 50%;
   transform: translateX(-50%);
 }
-
 .upload-label {
   display: inline-block;
   padding: 10px 20px;
@@ -296,11 +267,9 @@
   cursor: pointer;
   border-radius: 5px;
 }
-
 .upload-label i {
   margin-right: 5px;
 }
-
 .more-photo-upload input[type="file"] {
   display: none;
 }
@@ -310,13 +279,11 @@
       padding: 8px 16px;
   }
 }
-
 @media (max-width: 576px) {
   .upload-label {
       padding: 6px 12px;
   }
 }
-
 @media only screen and (min-width: 768px) {
   .electimage-container img {
       width: 100%;
@@ -327,7 +294,6 @@
       margin: 0 10px;
   }
 }
-
 .side-container {
   max-width: 96.5%;
   margin: 10px auto;
@@ -340,17 +306,13 @@
   border-radius: 8px;
   border: 1px solid #ccc;
   margin-left: 20px;
-
 }
-
 .side-container > div {
   margin-bottom: 20px;
 }
-
 .side-container h4 {
   margin-bottom: 10px;
 }
-
 .side-container a {
   display: inline-block;
   padding: 10px 20px;
@@ -360,22 +322,18 @@
   border-radius: 5px;
   transition: background-color 0.3s ease;
 }
-
 .side-container a:hover {
   background-color: rgb(3, 3, 75);
   transform: translateY(-3px);
 }
 
-
 .side-container .address {
   margin-bottom: 10px; /* Added margin to separate the address and directions */
 }
-
 .side-container .direction-mode {
   display: flex;
   justify-content: left;
 }
-
 .side-container .direction-mode a {
   display: inline-block;
   padding: 10px 20px;
@@ -385,11 +343,9 @@
   border-radius: 5px;
   transition: background-color 0.3s ease;
 }
-
 .side-container .direction-mode a:hover {
   background-color: #0056b3;
 }
-
 /* For larger screens, keep address and direction mode in a column */
 @media only screen and (min-width: 768px) {
   .side-container {
@@ -404,9 +360,7 @@
   .sections-container {
     grid-template-columns: 1fr 1fr;
 }
-
 }
-
 
 /* Details Section */
 .electcontainer-details {
@@ -421,7 +375,6 @@
   border-radius: 8px;
   border: 1px solid #ccc;
 }
-
 .Details {
   max-width: 96.5%;
   background-color: #f9f9f9;
@@ -431,12 +384,10 @@
   border: 1px solid #ccc;
   margin-left: 20px;
 }
-
 .Details h2 {
   font-size: 24px;
   margin-bottom: 20px;
 }
-
 .main-container {
   display: flex;
   justify-content: space-between; /* Distribute space between containers */
@@ -444,7 +395,6 @@
   width: 100%; /* Full width of the parent container */
   gap: 10px; /* Add space between the containers */
 }
-
 .section, .soide {
   flex: 1; /* Ensures equal width for both divs */
   border: 1px solid #ccc;
@@ -468,29 +418,24 @@
   font-weight: bold;
   margin-bottom: 10px;
 }
-
 .section ul, .soide ul {
   list-style-type: disc;
   padding-left: 20px;
 }
-
 .section ul li, .soide ul li {
   padding-top: 5px;
 }
-
 .electcontainer {
   max-width: 100%;
   margin: 0 auto;
   padding: 20px;
   background-color: #f8f9fa;
 }
-
 .electcontainer h4 {
   font-weight: 400;
   color: #007bff;
   padding: 25px 0 10px 0;
 }
-
 .electimage-container {
   display: flex;
   justify-content: center;
@@ -499,7 +444,6 @@
   position: relative;
   
 }
-
 .electimage-container img {
   width: 40%;
   max-width: 100%;
@@ -507,7 +451,6 @@
   object-fit: cover; /* This will maintain aspect ratio and crop if necessary */
   margin: 0 2.5%;
 }
-
 .more-photo-upload {
   display: block;
   text-align: center;
@@ -517,7 +460,6 @@
   left: 50%;
   transform: translateX(-50%);
 }
-
 .upload-label {
   display: inline-block;
   padding: 10px 20px;
@@ -527,15 +469,12 @@
   cursor: pointer;
   border-radius: 5px;
 }
-
 .upload-label i {
   margin-right: 5px;
 }
-
 .more-photo-upload input[type="file"] {
   display: none;
 }
-
 @media (max-width: 768px) {
   .upload-label {
       padding: 8px 16px;
@@ -547,7 +486,6 @@
       padding: 6px 12px;
   }
 }
-
 @media only screen and (min-width: 768px) {
   .electimage-container img {
       width: 100%;
@@ -558,7 +496,6 @@
       margin: 0 10px;
   }
 }
-
 .side-container {
   max-width: 96.5%;
   margin: 10px auto;
@@ -571,17 +508,13 @@
   border-radius: 8px;
   border: 1px solid #ccc;
   margin-left: 20px;
-
 }
-
 .side-container > div {
   margin-bottom: 20px;
 }
-
 .side-container h4 {
   margin-bottom: 10px;
 }
-
 .side-container a {
   display: inline-block;
   padding: 10px 20px;
@@ -591,22 +524,18 @@
   border-radius: 5px;
   transition: background-color 0.3s ease;
 }
-
 .side-container a:hover {
   background-color: rgb(3, 3, 75);
   transform: translateY(-3px);
 }
 
-
 .side-container .address {
   margin-bottom: 10px; /* Added margin to separate the address and directions */
 }
-
 .side-container .direction-mode {
   display: flex;
   justify-content: left;
 }
-
 .side-container .direction-mode a {
   display: inline-block;
   padding: 10px 20px;
@@ -616,11 +545,9 @@
   border-radius: 5px;
   transition: background-color 0.3s ease;
 }
-
 .side-container .direction-mode a:hover {
   background-color: #0056b3;
 }
-
 /* For larger screens, keep address and direction mode in a column */
 @media only screen and (min-width: 768px) {
   .side-container {
@@ -635,9 +562,7 @@
   .sections-container {
     grid-template-columns: 1fr 1fr;
 }
-
 }
-
 
 /* Details Section */
 .electcontainer-details {
@@ -652,7 +577,6 @@
   border-radius: 8px;
   border: 1px solid #ccc;
 }
-
 .Details {
   max-width: 96.5%;
   background-color: #f9f9f9;
@@ -662,12 +586,10 @@
   border: 1px solid #ccc;
   margin-left: 20px;
 }
-
 .Details h2 {
   font-size: 24px;
   margin-bottom: 20px;
 }
-
 .main-container {
   display: flex;
   justify-content: space-between; /* Distribute space between containers */
@@ -675,7 +597,6 @@
   width: 100%; /* Full width of the parent container */
   gap: 10px; /* Add space between the containers */
 }
-
 .section, .soide {
   flex: 1; /* Ensures equal width for both divs */
   border: 1px solid #ccc;
@@ -699,16 +620,13 @@
   font-weight: bold;
   margin-bottom: 10px;
 }
-
 .section ul, .soide ul {
   list-style-type: disc;
   padding-left: 20px;
 }
-
 .section ul li, .soide ul li {
   padding-top: 5px;
 }
-
 
 
 .additional-details {
@@ -717,17 +635,14 @@
   border: 1px solid #ccc;
   border-radius: 8px;
 }
-
 .additional-details h4 {
   margin-top: 0;
   margin-bottom: 10px;
   font-weight: 400;
 }
-
 .additional-details p {
   margin: 0;
 }
-
 .additional-details a {
   display: block;
   width: 70%;
@@ -735,19 +650,15 @@
   color: white;
   text-decoration: none;
 }
-
 .additional-details a:hover {
   text-decoration: underline;
 }
-
-
 
 @media only screen and (min-width: 768px) {
   .additional-details a {
       width: 46%;
   }
 }
-
 .enquiry-link {
   display: inline-block;
   padding: 10px 20px;
@@ -757,21 +668,17 @@
   border-radius: 5px;
   transition: background-color 0.3s ease;
 }
-
 .enquiry-link:hover {
   background-color: #0056b3;
 }
-
 .section ul {
   list-style-type: none;
   padding: 0;
 }
-
 .section ul li {
   padding-left: 30px;
   position: relative;
 }
-
 .section ul li:before {
   content: "\2713";
   color: green;
@@ -780,7 +687,6 @@
   left: 0;
   padding-left: 10px;
 }
-
 .main {
   display: flex;
   flex-direction: column;
@@ -791,17 +697,14 @@
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
-
 .main img {
  width: 200%;
   height: auto;
 }
-
 .details {
   margin-top: 10px;
   margin-left: -20px;
 }
-
 
 
 .location {
@@ -809,7 +712,6 @@
   display: flex;
   align-items: center;
 }
-
 .location img {
   width: 20px;
   height: auto;
@@ -824,80 +726,64 @@
       width: 96%;
       margin-left: 28px;
   }
-
   .main img {
       max-width: 50%;
       margin-right: 20px;
   }
-
   .details {
       margin-top: 0;
       padding: 20px;
   }
-
   .location {
       margin-top: 10px;
   }
 }
-
 @media only screen and (min-width: 1024px) {
   .main img {
       max-width: 100%;
       margin-right: 0;
   }
 }
-
 .sections-container {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
 }
-
 @media only screen and (min-width: 768px) {
 }
-
 @media only screen and (min-width: 1024px) {
   
 }
-
 .sub-container {
   display: flex;
   flex-direction: column;
 }
-
 @media only screen and (min-width: 768px) {
   .sub-container {
       flex-direction: row;
   }
 }
-
 .timing-container{
   flex: 1;
   margin-bottom: 20px;
   margin-left: 10px;
-
 }
-
 .timing {
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
-
 .timing h3 {
   font-size: 20px;
   margin-bottom: 10px;
 }
-
 .timing p {
   margin: 5px 0;
   line-height: 1.4;
 }
-
 .timing p:last-child {
   margin-bottom: 0;
 }
-
 .timing-container {
   background-color: #f9f9f9;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -906,15 +792,12 @@
 }
 
 
-
 .timing p {
   color: gray;
 }
-
 .timing h3 {
   color: red;
 }
-
 
 
 @media only screen and (min-width: 1024px) {
@@ -922,7 +805,6 @@
       margin-right: 20px;
   }
 }
-
 .side-container,
 .container-details,
 .details,
@@ -930,7 +812,6 @@
   width: 100%;
   box-sizing: border-box;
 }
-
 @media only screen and (max-width: 576px) {
   .side-container,
   .container-details,
@@ -945,36 +826,30 @@
       margin: 6px;
   }
 }
-
 .direction-mode p {
   text-align: center;
   margin-top: 0;
   margin-bottom: 1rem;
 }
-
 @media only screen and (min-width: 768px) {
   .side-container {
       flex-direction: row;
       justify-content: space-between;
   }
   
-
   .address,
   .direction-mode,
   .additional-details {
       flex: 1;
   }
-
   .address {
       margin-right: 10px;
   }
-
   .direction-mode,
   .additional-details {
       margin-left: 10px;
   }
 }
-
 .whatsapp-button {
   background-color: #1ea21e;
   color: white;
@@ -985,7 +860,6 @@
   margin-top: 15px;
   transition: background-color 0.3s ease;
 }
-
 .contact-button {
   background-color: #2f70d0;
   color: white;
@@ -997,17 +871,14 @@
   margin-top: 15px;
   transition: background-color 0.3s ease;
 }
-
 .whatsapp-button:hover {
   background-color: darkgreen;
   transform: translateY(-3px);
 }
-
 .contact-button:hover {
   background-color: darkblue;
   transform: translateY(-3px);
 }
-
 /* Main section to display primary details */
 /* General container */ 
 .main { 
@@ -1049,7 +920,6 @@
   display: flex;
   margin-left: 20px;
 }
-
 .main img {
   width:200px;
   height: auto;
@@ -1067,7 +937,6 @@ justify-content: center;
 align-items: center;
 z-index: 9999;
 }
-
 .spinner {
 border: 4px solid rgba(255, 255, 255, 0.3);
 border-radius: 50%;
@@ -1076,26 +945,21 @@ width: 50px;
 height: 50px;
 animation: spin 1s linear infinite;
 }
-
 @keyframes spin {
 0% { transform: rotate(0deg); }
 100% { transform: rotate(360deg); }
 }
-
 /*Upload more photos*/
-
 
 .uploaded-images {
 margin-top: 20px;
 }
-
 .success-message {
 color: rgb(24, 27, 24);
 font-weight: bold;
 align-items: center;
 margin-top: 10px;
 }
-
 .image-list {
 display: flex;
 flex-wrap: wrap;
@@ -1175,7 +1039,6 @@ background-color: #555;
 }
 }
 @media (max-width: 767px) {
-
 .carousel-container {
   width: 100%; 
   margin: 0; 
@@ -1185,6 +1048,3 @@ background-color: #555;
   bottom: 2.5%; 
 }
 }
-
-
-

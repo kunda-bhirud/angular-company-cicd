@@ -100,6 +100,10 @@ const routes: Routes = [
     path: 'courierService',
     loadChildren: () => import('./modules/courier-service/courier-service.module').then(m => m.CourierServiceModule)
   },
+  {
+    path: 'driving-school',
+    loadChildren: () => import('./modules/driving-school/driving-school.module').then(m => m.DrivingSchoolModule)
+  },
 
   {
     path: 'add-business',

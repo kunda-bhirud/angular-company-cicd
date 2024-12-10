@@ -7,6 +7,7 @@
   padding: 1.3rem 0px;
   gap: 10px;
 }
+
 .search-bar {
   width: 38%;
   position: relative;
@@ -41,6 +42,7 @@
 .search-bar input:hover,
 .location input:hover {
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  
 }
 .location input,
 .search-bar input {
@@ -57,6 +59,7 @@
   right: -7px;
   transform: translateY(-50%);
   display: flex;
+  cursor: pointer;
 }
 .search-icons .iconName{
   margin-right: 20px;
@@ -100,11 +103,10 @@
   .search-bar input {
     padding: 15px; 
   }
+  
 }
 @media (min-width: 768px) and (max-width: 1024px) {
-  .search-bar {
-    width: calc(80% - 40px); 
-  }
+ 
   .location input,
   .search-bar input,
   .location button,
@@ -117,13 +119,35 @@
     width: 100%;
     flex-direction: row;
     gap: 5px; 
+    position: fixed; /* Fixes the position */
+    top: 0; /* Position at the top */
+    left: 0; /* Align to the left */
+    z-index: 999; /* Ensures it's above other elements */
+    background-color: #fff; /* Set background to avoid overlap issues */
+    padding: 10px; /* Adjust padding for spacing */
+    padding-top: 20px;
+  
   }
-  .search-bar, .location {
-    width: 47%; 
+  .location,
+  .search-bar {
+    width: 90%; /* Adjust width for mobile */
+    margin: 0 auto;
+  }
+   .location{
+    width: 90%;
+    
+    margin-bottom: 70px;
+  
+  }
+  .search-bar{
+    margin-top: 55px;
+    margin-left: -95%;
+    
+  
   }
   .location button {
     width: 100%; 
-    padding: 12px; 
+    
   }
   .search-icons {
     right: -6px;
@@ -135,3 +159,4 @@
     font-size: 12px;
   }
 }
+

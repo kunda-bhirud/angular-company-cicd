@@ -42,3 +42,32 @@
     </ul>
   </div>
 </div>
+
+<!-- Mobile Tapbar Footer -->
+<div class="tapbar">
+  <div class="tapbar-icons">
+    <a routerLink="/">
+      <i class="fa-solid fa-home"></i>
+    </a>
+    <a routerLink="/notifications" (click)="notificationClicked()">
+      <i class="fa-solid fa-bell"></i>
+    </a>
+    <a routerLink="/news">
+      <i class="fa-solid fa-newspaper"></i>
+    </a>
+    <a routerLink="/business-selection">
+      <i class="fa-solid fa-square-plus"></i>
+    </a>
+    <div class="profile-menu">
+      <i class="fa-solid fa-user" (click)="toggleDropdown()"></i>
+      <div class="dropdown-menu" *ngIf="isDropdownVisible">
+        <button (click)="navigateTo('signup')">Sign Up</button>
+        <button (click)="navigateTo('login')">Log In</button>
+        <button (click)="logOut()">Log Out</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+
+

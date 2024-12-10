@@ -60,6 +60,7 @@ import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.modul
 import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
 import { LoginPageComponent } from './shared/components/login-page/login-page.component';
+import { DrivingSchoolRoutingModule } from './modules/driving-school/driving-school-routing.module';
 import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
 import { SocialLoginModule } from 'angularx-social-login';
 
@@ -121,6 +122,7 @@ import { SocialLoginModule } from 'angularx-social-login';
     CourierServiceRoutingModule,
     BikeServicesRoutingModule,
     SocialLoginModule,
+    DrivingSchoolRoutingModule,
     WeddingRoutingModule,
     SignUpComponent,
     LoginPageComponent

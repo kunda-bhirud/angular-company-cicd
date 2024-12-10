@@ -456,6 +456,50 @@ color: gray;
 .timing h3 {
 color: red;
 }
+
+.spinner-container {
+  position: fixed;       
+  top: 0;                
+  left: 0;               
+  width: 100%;           
+  height: 100%;          
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+
+.spinner {
+  border: 4px solid #f3f3f3; /* Light grey */
+  border-top: 4px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 2s linear infinite;
+}
+
+.sections-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+
+
+.sub-container {
+  display: flex;
+  flex-direction: column;
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+
 @media (min-width: 768px) and (max-width: 1024px) {
   .restaurant-item {
     flex-direction: column;
@@ -485,9 +529,12 @@ color: red;
     padding: 8px;
     width: 29%;
   }
+  
 }
 @media (max-width: 767px) {
-  
+ .container-details {
+  margin-bottom: 30px;
+ }
   .carousel-container {
     width: 100%; 
     margin: 0; 
@@ -496,138 +543,36 @@ color: red;
   .carousel-dots {
     bottom: 2.5%; 
   }
+  .upload-label {
+    padding: 8px 16px;
+}
+.whatsapp-button,
+.contact-button {
+  padding: 8px 16px;  
+}
+.soide {
+  margin-top: -12px;
+}
+.soide1 {
+  height: 200px;
+  margin-bottom: 50px;
+  
+}
+.soide2 {
+  margin-top: -90px;
+  height: 200px;
+}
+.section {
+  height: 170px;
 }
 
-@media (max-width: 768px) {
-  .upload-label {
-      padding: 8px 16px;
-  }
 }
+
 
 @media (max-width: 576px) {
   .upload-label {
       padding: 6px 12px;
   }
-}
-
-@media only screen and (min-width: 768px) {
-  .image-container img {
-      width: 100%;
-      max-width: 335px;
-      margin-bottom: 20px;
-      border-radius: 8px;
-      display: block;
-      margin: 0 10px;
-  }
-}
-
-
-@media only screen and (min-width: 768px) {
-  .side-container {
-    flex-direction: row; 
-  }
-}
-@media only screen and (min-width: 768px) {
-  .additional-details a {
-      width: 46%;
-  }
-}
-
-@media only screen and (min-width: 768px) {
-  .main {
-      flex-direction: row;
-      align-items: flex-start;
-      text-align: left;
-      width: 96%;
-      margin-left: 28px;
-  }
-
-  .main img {
-      max-width: 50%;
-      margin-right: 20px;
-  }
-
-  .details {
-      margin-top: 0;
-      padding: 20px;
-  }
-
-  .location {
-      margin-top: 10px;
-  }
-}
-
-@media only screen and (min-width: 1024px) {
-  .main img {
-      max-width: 100%;
-      margin-right: 0;
-  }
-}
-
-.sections-container {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-@media only screen and (min-width: 768px) {
-}
-
-@media only screen and (min-width: 1024px) {
-  
-}
-
-.sub-container {
-  display: flex;
-  flex-direction: column;
-}
-
-@media only screen and (min-width: 768px) {
-  .sub-container {
-      flex-direction: row;
-  }
-}
-
-
-@media only screen and (max-width: 768px) {
-.timing-container,
-.fees-container {
-  width: 100%; 
-  margin-right: 0;
-  margin-left: 0;
-}
-
-.sub-container {
-  flex-direction: column;
-}
-}
-
-/* Desktop View: Place timing and fees side by side */
-@media only screen and (min-width: 768px) {
-.sub-container {
-  display: flex;
-  flex-direction: row; 
-}
-
-.timing-container,
-.fees-container {
-  width: 50%; 
-  margin-right: 10px; 
-}
-
-.fees-container {
-  margin-left: 10px; 
-}
-}
-
-@media (max-width: 768px) {
-  .whatsapp-button,
-  .contact-button {
-    padding: 8px 16px;  
-  }
-}
-
-@media (max-width: 576px) {
   .whatsapp-button,
   .contact-button {
     padding: 6px 12px;  
@@ -635,58 +580,71 @@ color: red;
   }
 }
 
+
+
+
 @media only screen and (min-width: 768px) {
-  .main {
-    flex-direction: row;
-    align-items: flex-start;
-    text-align: left;
-    width: 96%;
-    margin-left: 28px;
+  .side-container {
+    flex-direction: row; 
   }
-
-  .main img {
-    width: 45%; 
-    margin-right: 20px;
+  .sub-container {
+    flex-direction: column;
   }
-
-  .details {
-    margin-top: 0;
-    padding: 20px;
-    flex-grow: 1; 
-  }
+  .additional-details a {
+    width: 46%;
 }
 
+.image-container img {
+  width: 100%;
+  max-width: 335px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  display: block;
+  margin: 0 10px;
+}
+.main {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  width: 96%;
+  margin-left: 28px;
+}
+
+.main img {
+  max-width: 50%;
+  margin-right: 20px;
+}
+
+.details {
+  margin-top: 0;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+.location {
+  margin-top: 10px;
+}
+.sub-container {
+  flex-direction: row;
+  display: flex;
+}
+.timing-container,
+.fees-container {
+  width: 100%; 
+  margin-right: 0;
+  margin-left: 0;
+}
+}
+
+
+
+
 @media only screen and (min-width: 1024px) {
+  .main img {
+      max-width: 100%;
+      margin-right: 0;
+  }
   .main img {
     width: 40%; 
   }
 }
-
-.spinner-container {
-  position: fixed;       
-  top: 0;                
-  left: 0;               
-  width: 100%;           
-  height: 100%;          
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-}
-
-
-.spinner {
-  border: 4px solid #f3f3f3; /* Light grey */
-  border-top: 4px solid #3498db; /* Blue */
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: spin 2s linear infinite;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-
