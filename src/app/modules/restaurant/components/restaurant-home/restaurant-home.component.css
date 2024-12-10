@@ -124,12 +124,13 @@
   .restaurantHome {
       grid-template-columns: repeat(1, 1fr);
       gap: 10px;
-      padding: 2rem 0px 4rem 0px !important;
+      padding: 0.5rem 0px 4rem 0px !important;
   }
   .restaurant-cover-image img {
       width: 100%;
       height: 25vh;
       padding: 0px 16px;
       border-radius: 20px;
+      margin-top: 10px;
   }
 }

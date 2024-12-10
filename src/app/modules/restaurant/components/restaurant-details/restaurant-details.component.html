@@ -59,7 +59,7 @@
       </a>
     </div>
   </div>
-  <div class="container-details" *ngIf="restaurantDetails.length > 0">
+  <div class="container-details"   *ngIf="restaurantDetails.length > 0">
     <div class="sub-container">
       <div class="timing-container">
         <div class="timing">
@@ -97,7 +97,7 @@
   </div>
   
 
-    <div class="soide1">
+    <div class="soide1" style="width: 48%;">
       <p>Mode Of Payments:</p>
       <ul>
         <li *ngFor="let payment of restaurantDetails[0]?.mode_of_payment">
@@ -106,8 +106,8 @@
       </ul>
     </div>
 
-    <div class="seating-type">
-      <div class="soide2">
+    <div class="seating-type" style="height: 100px;">
+      <div class="soide2" style="width: 95%; margin-left: 10px; ">
       
         <p>Seating Type:</p>
         <ul>

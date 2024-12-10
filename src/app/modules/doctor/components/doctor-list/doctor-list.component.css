@@ -324,7 +324,25 @@
   .carousel-dots {
     bottom: 3%;  
   }
-
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
   .whatsapp-button,
   .contact-button,
   .location-button {
@@ -374,23 +392,47 @@
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem;
+    
     padding: 8px;
     width: 30%;
   }
-
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
   .carousel-dots {
     bottom: 2.5%;
   }
 }
 
 @media (max-width: 500px) and (min-width: 400px) {
+ 
   .whatsapp-button,
   .contact-button,
   .location-button {
-      width: 100%;
-      font-size: 14px;
-      padding: 10px;
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
   }
 
   .doctor-item {
@@ -401,7 +443,7 @@
       padding: 10px;
   }
 
-  .contact-button {
+  /* .contact-button {
       margin: 5px 0;
   }
 
@@ -411,7 +453,7 @@
 
   .whatsapp-button {
       margin: 5px 0;
-  }
+  } */
 }
 
 .spinner {

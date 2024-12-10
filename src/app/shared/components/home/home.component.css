@@ -20,6 +20,7 @@
     width: 11vh;
     transition: box-shadow 0.3s ease; 
     cursor: pointer; 
+    width: 11.5vh;
 }
 
 .feature-item:hover {

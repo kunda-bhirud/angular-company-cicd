@@ -60,6 +60,7 @@ import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.modul
 import { CourierServiceModule } from './modules/courier-service/courier-service.module';
 import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
+import { DrivingSchoolRoutingModule } from './modules/driving-school/driving-school-routing.module';
 import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
 
 
@@ -120,6 +121,7 @@ import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
     CharteredAccountantRoutingModule,
     CourierServiceRoutingModule,
     BikeServicesRoutingModule,
+    DrivingSchoolRoutingModule,
     WeddingRoutingModule,
     SignUpComponent,
    

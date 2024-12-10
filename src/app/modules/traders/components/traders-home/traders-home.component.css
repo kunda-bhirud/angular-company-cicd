@@ -125,10 +125,7 @@
         height: 30vh;
     }
 
-    .traders-cover-image {
-       
-        margin-right: 5px;
-    }
+
 }
 
 /* Styles for Mobile (max-width: 767px) */
@@ -136,17 +133,15 @@
     .tradersHome {
         grid-template-columns: repeat(1, 1fr);
         gap: 10px;
-        padding: 2rem 0px 4rem 0px !important;
+        padding: 0rem 0px 4rem 0px !important;
     }
 
     .traders-cover-image img {
         height: 25vh;
-        padding: 0px 16px;
-        border-radius: 20px;
+        padding: 0px;
+        border-radius: 10px;
+        margin-left: 5px;
     }
 
-    .traders-cover-image {
-        margin-left: 5px;
-        margin-right: 5px;
-    }
+   
 }

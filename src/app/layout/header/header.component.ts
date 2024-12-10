@@ -1,6 +1,7 @@
 import { Component, HostListener, Input, OnInit } from '@angular/core';
-import { NotificationService } from 'src/app/shared/components/notification.service';
 import { Router } from '@angular/router';
+import { NotificationService } from 'src/app/shared/components/notification.service';
+
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -18,10 +19,16 @@ export class HeaderComponent implements OnInit {
   successPopupVisible: boolean = false;
   isProfileOpen: boolean=false;
   profileLogo: string = 'https://cdn-icons-png.flaticon.com/128/6997/6997662.png'; 
+  isDropdownVisible: boolean | undefined;
   
   
   // router: any;
 
+  // isDropdownVisible = false;
+  // router: any;
+  
+  
+  
   @HostListener('window:scroll', [])
   onWindowScroll() {
     this.isFixed = window.pageYOffset > 100;
@@ -145,4 +152,20 @@ viewProfile() {
   // You can add routing to navigate to the profile page
 }
 
+  toggleDropdown() {
+    this.isDropdownVisible = !this.isDropdownVisible;
+  }
+
+  navigateTo(route: string) {
+    this.isDropdownVisible = false; // Close dropdown
+    this.router.navigate([`/${route}`]);
+  }
+
+  logOut() {
+    this.isDropdownVisible = false; // Close dropdown
+    console.log('Logged out');
+    // Implement logout logic here (e.g., clearing tokens, redirecting to login)
+    this.router.navigate(['/login']);
+  }
+ 
 }
