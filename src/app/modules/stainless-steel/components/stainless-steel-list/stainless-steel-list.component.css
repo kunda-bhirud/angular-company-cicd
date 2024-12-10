@@ -3,7 +3,7 @@
   display: table;
   clear: both;
 }
-.stainlessSteelHome {
+.stainless-steel-Home {
   width: 98%;
   min-height: auto;
   margin-top: 1rem;
@@ -236,111 +236,91 @@
 .traders-details p {
   line-height: 1;
 }
+
+
 /* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
-  .traders-item {
+  .stainless-steel-item {
     flex-direction: column;
     height: auto;
   }
-  .tradersHome {
+  .stainless-steel-Home {
     width: 90%;
   }
   .col-md-6 {
-    min-width: 48%; /* Adjust for spacing */
+    min-width: 48%;
   }
-  .traders-details {
+  .stainless-steel-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }
   .carousel-container {
-    min-width: 95%; 
+    min-width: 95%;
     left: 11px;
   }
   .carousel-dots {
-    bottom: 3%;  
+    bottom: 3%;
   }
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem; /* Adjust font size */
+    font-size: 1rem;
     padding: 8px;
     width: 29%;
   }
+    
+  /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
+  }
 }
+
 @media (max-width: 767px) {
   .row {
-    gap: 12px; /* Adjust gap to avoid overflow */
+    gap: 12px;
     margin: 0;
     padding: 0;
   }
   .col-md-6 {
     flex-basis: 100%;
     max-width: 100%;
-    margin: 0; 
+    margin: 0;
     padding: 0;
   }
-  .traders-item {
+  .stainless-steel-item {
     width: 100%;
     flex-direction: column;
-    margin: 0; 
-    padding: 10px; 
+    margin: 0;
+    padding: 10px;
   }
-  .tradersHome {
+  .stainless-steel-Home {
     width: 97%;
-    padding: 0 1rem; 
+    padding: 0 1rem;
   }
-  .traders-details {
-    padding: 10px; 
-    margin-left: 0; 
+  .stainless-steel-details {
+    padding: 10px;
+    margin-left: 0;
   }
   .carousel-container {
-    width: 100%; 
-    margin: 0; 
+    width: 100%;
+    margin: 0;
     height: auto;
   }
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem; /* Base font size */
-    padding: 8px; 
-    width: 30%; 
+    font-size: 1rem;
+    padding: 8px;
+    width: 29%;
+    margin: 5px 5px;
   }
-  .carousel-dots {
-    bottom: 2.5%; 
-  }
-}
-@media (max-width: 500px) and (min-width: 400px) {
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-      width: 100%; /* Make buttons full width */
-      font-size: 14px; /* Adjust font size */
-  }
-}
 
-@media (-ms-high-contrast: active) {
-  /* Styles for high contrast mode */
-  body {
-    background-color: black;
-    color: white;
+ /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
   }
-}
-
-.modal {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-  z-index: 10000;
-}
-.close {
-  position: absolute;
-  top: 10px;
-  right: 20px;
-  cursor: pointer;
-  font-size: 20px;
 }

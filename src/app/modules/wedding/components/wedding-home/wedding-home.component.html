@@ -1,0 +1,37 @@
+<!-- Wedding Cover Image -->
+<div class="wedding-cover-image">
+  <img [src]="images[0]" alt="wedding-cover-image" />
+</div>
+
+<!-- Search Component -->
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
+<!-- Wedding Categories -->
+<div class="wedding-categories">
+  <div *ngFor="let category of weddingCategories" class="category-section">
+    <h2 class="category-title" (click)="navigateToWeddingDetails(category.category)">
+      {{ category.category }}
+    </h2>
+    <div class="category-types">
+      <div *ngFor="let type of category.types" class="type-item" (click)="navigateToWeddingDetails(type)">
+        <p>{{ type }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Spinner for Loading State -->
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Error Dialog Modal -->
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
+    </div>
+  </div>
+</ng-template>

@@ -38,14 +38,7 @@ body, html {
     flex-basis: calc(50% - 0.5rem);
     margin: 0;
     padding: 0;
-  }
-  
-  @media (max-width: 768px) {
-    .col-md-6 {
-      flex-basis: 100%;
-    }
-  }
-  
+  }  
     
     .electrical-item {
       width: 99%;
@@ -143,6 +136,7 @@ body, html {
       font-size: 1rem; /* Base font size for buttons */
       font-weight: 500;
     }
+
     
     .contact-button {
       background-color: #2f70d0;
@@ -354,6 +348,13 @@ body, html {
         padding: 8px;
         width: 29%;
       }
+
+        /* Specifically hide the text inside the buttons */
+      .whatsapp-button span,
+      .contact-button span,
+      .location-button span {
+        display: none; /* Hides the text */
+      }
     }
     
     @media (max-width: 767px) {
@@ -400,11 +401,18 @@ body, html {
         padding: 8px; 
         width: 30%; 
       }
-    
+     /* Specifically hide the text inside the buttons */
+      .whatsapp-button span,
+      .contact-button span,
+      .location-button span {
+        display: none; /* Hides the text */
+      }
       .carousel-dots {
         bottom: 2.5%; 
       }
     }
+
+
     @media (max-width: 500px) and (min-width: 400px) {
       .whatsapp-button,
       .contact-button,
@@ -412,6 +420,13 @@ body, html {
           width: 100%; /* Make buttons full width */
           font-size: 14px; /* Adjust font size */
           padding: 10px; /* Adjust padding for better touch targets */
+      }
+
+      /* Specifically hide the text inside the buttons */
+      .whatsapp-button span,
+      .contact-button span,
+      .location-button span {
+        display: none; /* Hides the text */
       }
     
       .electrical-item {
@@ -435,5 +450,9 @@ body, html {
       }
     }
     
-  
+    @media (max-width: 768px) {
+      .col-md-6 {
+        flex-basis: 100%;
+      }
+    }
     

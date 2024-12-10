@@ -11,6 +11,7 @@ import { MainSectionComponent } from './layout/mainBody/main-section.component';
 import { AddBusinessComponent } from './shared/components/add-business/add-business.component';
 import { UserProfileComponent } from './shared/components/user-profile/user-profile.component';
 import { NewsComponent } from './shared/components/news/news.component';
+import { SignUpComponent } from './shared/components/sign-up/sign-up.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
 import { SearchComponent } from './shared/components/search/search.component';
 import { TapbarComponent } from './Components/tapBarComponet/tapBar.component';
@@ -59,7 +60,8 @@ import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.modul
 import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
 import { LoginPageComponent } from './shared/components/login-page/login-page.component';
-import { FacebookLoginProvider, GoogleLoginProvider, SocialAuthServiceConfig, SocialLoginModule } from 'angularx-social-login';
+import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
+import { SocialLoginModule } from 'angularx-social-login';
 
 @NgModule({
   declarations: [
@@ -77,7 +79,6 @@ import { FacebookLoginProvider, GoogleLoginProvider, SocialAuthServiceConfig, So
     ViewProfileComponent,
     BusinessSelectionComponent,
     TapbarComponent,
-    LoginPageComponent
   ],
   imports: [
     BrowserModule,
@@ -120,26 +121,11 @@ import { FacebookLoginProvider, GoogleLoginProvider, SocialAuthServiceConfig, So
     CourierServiceRoutingModule,
     BikeServicesRoutingModule,
     SocialLoginModule,
-    
+    WeddingRoutingModule,
+    SignUpComponent,
+    LoginPageComponent
   ],
-  providers: [
-    {
-      provide: 'SocialAuthServiceConfig',
-      useValue: {
-        autoLogin: true,  // Optionally set to true if you want auto-login
-        providers: [
-          {
-            id: GoogleLoginProvider.PROVIDER_ID,
-            provider: new GoogleLoginProvider('YOUR_GOOGLE_CLIENT_ID'),  // Replace with your Google client ID
-          },
-          {
-            id: FacebookLoginProvider.PROVIDER_ID,
-            provider: new FacebookLoginProvider('YOUR_FACEBOOK_APP_ID'),  // Replace with your Facebook app ID
-          }
-        ]
-      } as SocialAuthServiceConfig
-    }
-  ],
+  providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

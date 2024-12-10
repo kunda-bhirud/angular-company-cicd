@@ -1,7 +1,7 @@
-<div class="electricalHome" *ngIf="displayedBeautyspaList && displayedBeautyspaList.length">
+<div class="beautyspaHome" *ngIf="displayedBeautyspaList && displayedBeautyspaList.length">
   <div class="row">
     <div class="col-md-6" *ngFor="let beautyspa of displayedBeautyspaList">
-      <div class="electrical-item" (click)="navigateToBeautyspaDetails(beautyspa)">
+      <div class="beautyspa-item" (click)="navigateToBeautyspaDetails(beautyspa)">
         <div class="carousel-container">
           <div class="carousel-images">
             <img class="carousel-slide-container"
@@ -15,8 +15,8 @@
           </div>
         </div>
 
-        <div class="electrical-details">
-          <div class="electrical-name">
+        <div class="beautyspa-details">
+          <div class="beautyspa-name">
             <h4>{{ beautyspa.parlour_name }}</h4>
           </div>
 

@@ -1,24 +1,24 @@
+<h1>mi alooo</h1>
 <div class="login-container">
     <!-- Left Section: Login Form -->
     <div class="login-form">
       <div class="logo-section">
-        <img src="assets/login_logo.png" alt="Logo" class="logo" />
+        <img src="assets\login_logo.png" alt="Logo" class="logo" />
         <h2>Log in to your Account</h2>
         <p>Welcome back! Select method to log in:</p>
-      </div>
+      </div>                                       
   
       <!-- Social Login Buttons -->
       <div class="social-buttons">
-        <button class="social-btn google" (click)="loginWithGoogle()">
-          <img src="assets/google-icon.png" alt="Google" />
+        <button class="social-btn google">
+          <img src="assets\google.png" alt="Google" />
           Google
         </button>
-        <button class="social-btn facebook" (click)="loginWithFacebook()">
-          <img src="assets/facebook-icon.png" alt="Facebook" />
+        <button class="social-btn facebook">
+          <img src="assets\facebook.png" alt="Facebook" />
           Facebook
         </button>
       </div>
-      >
   
       <p class="divider">or continue with email</p>
   
@@ -43,7 +43,7 @@
       </form>
   
       <p class="create-account">
-        Don't have an account? <a href="#" class="link">Create an account</a>
+        Don't have an account? <a routerLink="/sign-up" class="link">Create an account</a>
       </p>
     </div>
   
