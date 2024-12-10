@@ -117,7 +117,6 @@ export class TradersHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching trader by specialization:', error);
         this.showErrorDialog('Error fetching data');
       }
     );

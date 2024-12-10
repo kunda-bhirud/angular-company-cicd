@@ -106,7 +106,6 @@ export class StudioHomeComponent implements OnInit {
       },
       error => {
         this.showErrorDialog("Error fetching data");
-        console.error("Error fetching studio data:", error);
       }
     );
   }
@@ -150,7 +149,6 @@ export class StudioHomeComponent implements OnInit {
       },
       error => {
         this.showErrorDialog("Error fetching data");
-        console.error("Error fetching studio by specialization:", error);
       }
     );
   }

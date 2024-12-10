@@ -92,7 +92,6 @@ export class PlywoodHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching plywood services by specialization:', error);
         this.showErrorDialog('Error fetching data');
       }
     );

@@ -62,7 +62,6 @@ export class RestaurantHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.restaurantList = data.body;
           this.originalRestaurantList = data.body;
-          console.log('Restaurant data fetched:', this.restaurantList);
           localStorage.setItem('restaurantData', JSON.stringify(this.restaurantList));
         } else {
           this.showErrorDialog('No data found');
@@ -71,7 +70,6 @@ export class RestaurantHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: string) => {
-        console.error('Error fetching restaurant specialization:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false;
         this.cdr.detectChanges();

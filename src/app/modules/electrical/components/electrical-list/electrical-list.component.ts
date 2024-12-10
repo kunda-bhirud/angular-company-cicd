@@ -123,7 +123,6 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
           this.loadPage(1);
         },
         (error: ElectricalApiResponse) => {
-          console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);
@@ -214,7 +213,6 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`https://wa.me/${number}`, '_blank');
     } else {
-      console.warn('WhatsApp number is not available.');
     }
   }
 
@@ -226,7 +224,6 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`tel:${number}`, '_self');
     } else {
-      console.warn('Contact number is not available.');
     }
   }
 

@@ -73,7 +73,6 @@ export class HotelHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.hotelList = data.body;
           this.originalHotelList = data.body;
-          console.log('Hotel data fetched:', this.hotelList);
           localStorage.setItem('hotelsData', JSON.stringify(this.hotelList));
         } else {
           this.showErrorDialog('No data found');
@@ -82,7 +81,6 @@ export class HotelHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: Error) => {
-        console.error('Error fetching hotel:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false;
         this.cdr.detectChanges();

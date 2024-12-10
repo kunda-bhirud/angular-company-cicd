@@ -89,7 +89,6 @@ export class CourierServiceHomeComponent implements OnInit {
           const fetchedData = data.body as ReadonlyArray<UserType>;
           this.courierServicesList = fetchedData;
           this.originalCourierServicesList = fetchedData;
-          console.log('Courier services data fetched:', this.courierServicesList);
           localStorage.setItem('courierServicesData', JSON.stringify(this.courierServicesList));
         } else {
           this.showErrorDialog('No data found');
@@ -98,7 +97,6 @@ export class CourierServiceHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: ApiResponse) => {
-        console.error('Error fetching courier services specialization:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false;
         this.cdr.detectChanges();

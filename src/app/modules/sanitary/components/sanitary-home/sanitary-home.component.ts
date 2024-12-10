@@ -56,7 +56,6 @@ export class SanitaryHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.sanitaryList = data.body;
           this.originalSanitaryList = data.body;
-          console.log('Sanitary data fetched:', this.sanitaryList); 
           localStorage.setItem('sanitaryData', JSON.stringify(this.sanitaryList));
         } else {
           this.showErrorDialog('No data found');
@@ -65,7 +64,6 @@ export class SanitaryHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: string) => {
-        console.error('Error fetching sanitary specialization:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false; // Stop the spinner on error
         this.cdr.detectChanges();

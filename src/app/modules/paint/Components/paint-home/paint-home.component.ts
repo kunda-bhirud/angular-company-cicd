@@ -134,7 +134,6 @@ export class PaintHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching paint by specialization:', error);
         this.showErrorDialog('Error fetching data');
       }
     );
@@ -145,7 +144,6 @@ export class PaintHomeComponent implements OnInit {
    * @param {string} searchText - The search text entered by the user.
    */
   onSearchServiceEntered(searchText: string) {
-    console.log(searchText);
   }
 
   /**

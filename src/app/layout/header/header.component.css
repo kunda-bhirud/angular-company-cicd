@@ -147,3 +147,567 @@
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
 }
+.nav-links button {
+    background-color: rgb(25, 104, 224); 
+    color: white;
+    border: none;
+    margin-top: -4rem;
+    border-radius: 5px; 
+    padding: 10px 20px;
+    font-size: 16px; 
+    cursor: pointer; 
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links button:hover {
+    background-color: rgb(30, 90, 200); 
+    transform: scale(1.05); 
+}
+
+.nav-links button:active {
+    background-color: rgb(20, 70, 180); 
+    transform: scale(0.95); 
+}
+
+/* Medium devices (tablets, 768px to 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .nav-links button {
+        font-size: 14px; 
+        padding: 8px 16px;
+    }
+}
+
+/* Small devices (mobile phones, less than 768px) */
+@media (max-width: 767px) {
+    .nav-links button {
+        font-size: 12px;
+        padding: 6px 12px; 
+        width: 100%; 
+        text-align: center; 
+    }
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.pop-modals-Confirm {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    position: relative;
+    width: 500px;
+    max-width: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.askme-container {
+    background-color: #fff;
+    padding: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+.askme-header {
+    margin-bottom: 20px;
+    justify-content: space-between;
+    display: flex;
+    text-align: center;
+}
+
+.askme-logo1 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #FFA500;
+    text-align: left;
+}
+
+.askme-header h6 {
+    font-size: 20px;
+    color: #333;
+    margin: 10px 0;
+}
+
+.askme-header p {
+    font-size: 16px;
+    color: #555;
+    margin-top: 5px;
+    text-align: right;
+}
+
+.askme-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    background-color: #fff;
+}
+
+.country-code {
+    font-size: 16px;
+    color: #555;
+    margin-right: 10px;
+}
+
+.input-group input {
+    border: none;
+    flex: 1;
+    outline: none;
+    font-size: 16px;
+}
+
+.terms {
+    font-size: 12px;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.checkbox-container label {
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+.terms a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.btn-primary {
+    background-color: #0056d2;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: #0044a3;
+}
+
+.divider {
+    font-size: 14px;
+    color: #777;
+    margin: 10px 0;
+}
+
+.btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #555;
+    transition: box-shadow 0.3s;
+    width: 100%;
+}
+
+.btn-secondary img {
+    height: 20px;
+    margin-right: 10px;
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.skip-link {
+    font-size: 14px;
+    color: #007bff;
+    text-decoration: none;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.skip-link:hover {
+    text-decoration: underline;
+}
+
+/* otp css */
+/* OTP Container */
+.otp-container {
+    background-color: #fff;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    flex-direction: column; /* Stack header elements */
+    /* justify-content: center; */
+    align-items: center;
+    margin-bottom: 20px;
+}
+.text{
+    display:flex;
+    justify-content: space-between;
+}
+.text h1 {
+    font-size: 28px;
+    color: #FFA500; /* Brand color for askMe */
+    margin: 0;
+}
+
+.text h6 {
+    font-size: 18px;
+    color: #555;
+    margin: 5px 0;
+}
+
+.text h2 {
+    font-size: 14px;
+    color: #555;
+    margin-top: 5px;
+}
+
+/* Close Button */
+.close-button {
+    font-size: 20px;
+    color: #555;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* Text Content */
+p {
+    font-size: 14px;
+    color: #333;
+    margin-top: 15px;
+}
+
+.edit-number {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* OTP Input Fields */
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 10px; /* Add space between inputs */
+}
+
+.otp-inputs input {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 18px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.otp-inputs input:focus {
+    border-color: #007bff; /* Highlight input on focus */
+}
+
+/* OTP Info */
+.otp-info {
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+.otp-info p {
+    color: #555;
+    margin: 0;
+}
+
+.otp-info .resend-otp {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+/* Continue Button */
+.continue-button {
+    width: 100%;
+    margin-top: 20px;
+    background-color:hsl(0, 1%, 43%); /* Match brand color */
+    color: #fff;
+    font-size: 16px;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.continue-button:hover {
+    background-color: #333131; /* Darken on hover */
+}
+/* Editable Number Input and Save Button */
+.edit-number-input {
+    width: 60%; /* Adjust width to fit nicely in the popup */
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    margin-top: 10px;
+    text-align: center;
+    transition: border-color 0.3s;
+}
+
+.edit-number-input:focus {
+    border-color: #007bff; /* Highlight border on focus */
+}
+
+.save-icon {
+    color: green;
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 10px;
+  }
+  
+  .otp-info span {
+    font-weight: bold;
+  }
+  
+
+/* Layout for Input and Button */
+.otp-edit-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Space between input and button */
+    margin-top: 10px;
+    flex-wrap: wrap; /* Wrap on smaller screens */
+}
+.disabled-link {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+/* 
+  css for profile */
+  .profile-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    z-index: 10; /* Ensure it is clickable */
+    cursor: pointer; /* Change cursor to indicate it's clickable */
+  }
+  
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .pop-modals-Confirm {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+  }
+  
+  .pop-modals-Confirm h1 {
+    margin-bottom: 10px;
+  }
+  
+  /* CSS for success message popup */
+  .overlay-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  
+  .modal-content {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px 35px;
+    text-align: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+  }
+  
+  .close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .close-button:hover {
+    color: #ff0000; /* Red color for hover state */
+  }
+  
+  .success-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px auto;
+    display: block;
+  }
+  
+  .modal-content h1 {
+    font-size: 26px;
+    font-weight: bold;
+    color: black;
+  }
+  
+  .modal-content p {
+    font-size: 16px;
+    color: #333333;
+    margin-bottom: 10px;
+  }
+  
+  
+  /* css for profile details */
+  .profile-popup {
+    position: absolute;
+    top: 70px; /* Adjust based on the profile icon's position */
+    right: 20px; /* Align with the profile icon */
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 20px; /* Increase padding for better spacing */
+    display: block;
+    z-index: 1000; /* Ensure it appears above other elements */
+    width: 350px; /* Increase width */
+    height: auto; /* Allow height to adjust based on content */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add a subtle shadow */
+    border-radius: 8px; /* Add rounded corners for a modern look */
+  }
+  
+  .profile-popup .profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px; /* Add spacing below the header */
+  }
+  
+  .profile-popup .profile-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .profile-popup .profile-logo {
+    width: 50px; /* Increase size */
+    height: 50px; /* Increase size */
+    border-radius: 50%;
+    margin-right: 10px; /* Adjust margin for spacing */
+  }
+  
+  .profile-popup button {
+    background: none;
+    border: none;
+    color: blue;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .profile-popup .profile-actions {
+    margin-top: 15px; /* Add more spacing */
+  }
+  
+  .profile-popup .action-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px; /* Increase spacing between items */
+    cursor: pointer;
+  }
+  
+  .profile-popup .action-item i {
+    margin-right: 20px;
+    font-size: 16px; /* Adjust icon size */
+  }
+  
+  .profile-popup .language-dropdown {
+    margin-left: 10px;
+  }
+  
+  .profile-popup hr {
+    margin: 15px 0; /* Add more spacing around separators */
+  }
+  
+  .profile-popup .profile-actions select {
+    width: 100%;
+  }
+  
+  .close-popup-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px; /* Move to the left side */
+    background: transparent;
+    border: none;
+    font-size: 18px; /* Increase size for better visibility */
+    cursor: pointer;
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  

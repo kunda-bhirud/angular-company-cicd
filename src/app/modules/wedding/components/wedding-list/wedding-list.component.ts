@@ -61,8 +61,6 @@ export class WeddingListComponent {
    * @param wedding - The selected wedding to navigate to.
    */
   navigateToWeddingDetails(wedding: Wedding): void {
-    // Log to verify the wedding object before navigating
-    console.log('Navigating to:', wedding);
     // Navigate to the wedding details page, passing wedding information as query parameters or state
     this.router.navigate(['/wedding-details'], { state: { wedding } });
   }
@@ -76,7 +74,6 @@ export class WeddingListComponent {
   }
 
   onGetDirection(address: string): void {
-    console.log('Getting directions to:', address);
   }
   
 }

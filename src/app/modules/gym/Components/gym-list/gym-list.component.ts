@@ -66,7 +66,6 @@ GymList(): void{
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('gymList');
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      console.log('Using cached data:', cachedData);
       this.gymList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
@@ -75,8 +74,6 @@ GymList(): void{
       this.gymService.getGymsBySpecialization(categoryId).subscribe(
         (data: GymApiResponse) => {
           this.displayedGymList = data.gym;
-          console.log('paint Data:', this.displayedGymList);
-          console.log('Fetched data from API:', data);
 
           if (data && data.body && data.body.length > 0) {
             this.gymList = data.body;
@@ -95,7 +92,6 @@ GymList(): void{
 
 
         (error: GymApiResponse) => {
-          console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);

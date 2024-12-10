@@ -63,7 +63,6 @@ export class BeautySpaHomeComponent {
         if (data.body && data.body.length > 0) {
           this.beautySpaList = data.body;
           this.originalBeautySpaList = data.body;
-          console.log('BeautySpa data fetched:', this.beautySpaList);
           localStorage.setItem('beautySpaData', JSON.stringify(this.beautySpaList));
         } else {
           this.showErrorDialog('No data found');
@@ -105,7 +104,6 @@ export class BeautySpaHomeComponent {
         }
       },
       error => {
-        console.error('Error fetching beauty spas by specialization:', error);
         this.showErrorDialog('Error fetching data');
       }
     );
@@ -113,7 +111,7 @@ export class BeautySpaHomeComponent {
   onSearchServiceEntered(searchText: string) {
     /** Handle the search text here
     You can process or log the search text */
-    console.log(searchText);
+
   }
 
 

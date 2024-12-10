@@ -72,7 +72,6 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
         // If no data in local storage, fetch from the server
         this.sanitaryService.getSanitaryInfo(specializationId, subSpecializationId).subscribe(
             (response) => {
-                console.log('Sanitary Information:', response);
                 this.sanitaryList = response.body || response ;
                 this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
                 localStorage.setItem('sanitaryInfo', JSON.stringify(this.sanitaryList));
@@ -80,7 +79,6 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
                 this.dataLoaded = true;
             },
             (error) => {
-                console.error('Error fetching sanitary information:', error);
                 this.errorMessage = 'Error loading sanitary data';
                 this.loading = false; 
                 this.showErrorDialog(this.errorMessage); 

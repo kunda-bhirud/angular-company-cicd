@@ -84,14 +84,11 @@ export class FurnitureDetailsComponent implements OnInit {
           
 
           localStorage.setItem('furnitureDetails', JSON.stringify(this.furnitureDetails));
-          console.log('Furniture Details:', this.furnitureDetails[0]?.offered_services);
         } else {
-          console.error('No data found');
         }
         this.loading = false;
       },
       (error: string) => {
-        console.error('Error fetching furniture services by category:', error);
         this.errorMessage = 'Error fetching furniture services by category. Please try again later.';
         this.loading = false;
         this.showErrorDialog(this.errorMessage);

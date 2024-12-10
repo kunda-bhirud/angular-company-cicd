@@ -62,6 +62,7 @@ import { CharteredAccountantRoutingModule } from './modules/chartered-accountant
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
 import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
 
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -120,7 +121,8 @@ import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
     CourierServiceRoutingModule,
     BikeServicesRoutingModule,
     WeddingRoutingModule,
-    SignUpComponent
+    SignUpComponent,
+   
   ],
   providers: [],
   bootstrap: [AppComponent]

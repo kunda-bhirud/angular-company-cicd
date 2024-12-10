@@ -71,7 +71,6 @@ export class SchoolHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.schoolList = data.body;
           this.originalSchoolList = data.body;
-          console.log('School data fetched:', this.schoolList); 
           localStorage.setItem('schoolData', JSON.stringify(this.schoolList));
         } else {
           this.showErrorDialog('No data found');
@@ -80,7 +79,6 @@ export class SchoolHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: string) => {
-        console.error('Error fetching school:', error);
         this.showErrorDialog('Error fetching data');
       }
     );

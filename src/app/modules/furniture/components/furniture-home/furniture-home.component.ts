@@ -61,7 +61,6 @@ export class FurnitureHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.furnitureList = data.body;
           this.originalFurnitureList = data.body;
-          console.log('Furniture data fetched:', this.furnitureList); 
           localStorage.setItem('furnitureData', JSON.stringify(this.furnitureList));
         } else {
           this.showErrorDialog('No data found');
@@ -70,7 +69,6 @@ export class FurnitureHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: string) => {
-        console.error('Error fetching furniture specialization:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false; // Stop the spinner on error
         this.cdr.detectChanges();

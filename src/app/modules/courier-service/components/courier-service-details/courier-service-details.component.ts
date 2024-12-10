@@ -82,15 +82,12 @@ export class CourierServiceDetailsComponent implements OnInit {
           })) as unknown as readonly UserType[]; // Assign as readonly
 
           localStorage.setItem('courierservicesDetails', JSON.stringify(this.courierservicesDetails));
-          console.log('Courier Services Details:', this.courierservicesDetails[0]?.offered_services);
         } else {
-          console.error('No data found');
           this.setErrorMessage('No data available for courier services.');
         }
         this.loading = false;
       },
       (error: UserType) => {
-        console.error('Error fetching courier services details:', error);
         this.setErrorMessage('Error fetching courier services details. Please try again later.');
         this.loading = false;
         this.showErrorDialog(this.errorMessage);
@@ -107,7 +104,6 @@ export class CourierServiceDetailsComponent implements OnInit {
     try {
       return JSON.parse(data || '[]') as readonly UserType[];
     } catch (e) {
-      console.error('Error parsing JSON:', e);
       return [];
     }
   }
@@ -125,7 +121,6 @@ export class CourierServiceDetailsComponent implements OnInit {
    * @param {string} errorMessage - Error message to show in the dialog.
    */
   showErrorDialog(errorMessage: string) {
-    console.log('Error Dialog:', errorMessage);
   }
 
   /**

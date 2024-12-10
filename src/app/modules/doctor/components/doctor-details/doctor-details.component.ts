@@ -60,7 +60,6 @@ export class DoctorDetailsComponent implements OnInit {
         }
       },
       (error: string) => {
-        console.error('Error fetching hospital details:', error);
       }
     );
   }

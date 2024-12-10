@@ -72,7 +72,6 @@ export class SchoolListComponent implements OnInit, OnDestroy {
       // If no data in local storage, fetch from the server
       this.schoolService.getSchoolInfo(specializationId).subscribe(
         (response: ApiResponse) => {
-          console.log('School Information:', response);
           this.schoolList = response.body || response;
           this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); 
           localStorage.setItem('schoolInfo', JSON.stringify(this.schoolList)); 
@@ -80,7 +79,6 @@ export class SchoolListComponent implements OnInit, OnDestroy {
           this.dataLoaded = true; 
         },
         (error) => {
-          console.error('Error fetching school information:', error);
           this.errorMessage = 'Error loading school data';
           this.loading = false; // Stop loading spinner in case of error
           this.showErrorDialog(this.errorMessage); 
@@ -210,7 +208,6 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
     if (!address) {
-      console.error('Address is not available');
       return;
     }
   }

@@ -58,14 +58,11 @@ export class GymDetailsComponent implements OnInit {
             };
           });
           localStorage.setItem('gymDetails', JSON.stringify(this.gymDetails));
-          console.log('Gym Details:', this.gymDetails[0]?.offered_services);
         } else {
-          console.error('No data found');
         }
         this.loading = false;
       },
       (error: string) => {
-        console.error('Error fetching trader services by category:', error);
         this.errorMessage = 'Error fetching trader services by category. Please try again later.';
         this.loading = false;
         /* this.showErrorDialog(this.errorMessage);*/

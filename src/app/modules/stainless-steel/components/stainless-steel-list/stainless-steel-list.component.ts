@@ -117,7 +117,6 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
           this.loadPage(1);
         },
         (error: IStainlessSteelApiResponse) => {
-          console.error("Error fetching stainless steel services by category:", error);
           this.errorMessage = "Error fetching stainless steel services by category. Please try again later.";
           this.componentStateFlags.loading = false;
           this.showErrorDialog(this.errorMessage);
@@ -207,7 +206,6 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
     if (number !== undefined) {
       window.open(`https://wa.me/${number}`, "_blank");
     } else {
-      console.warn("WhatsApp number is not available.");
     }
   }
 
@@ -219,7 +217,6 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
     if (number !== undefined) {
       window.open(`tel:${number}`, "_self");
     } else {
-      console.warn("Contact number is not available.");
     }
   }
 

@@ -69,7 +69,6 @@ export class TradersListComponent implements OnInit, OnDestroy {
   
     /**Check if cached data is being used */
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      console.log('Using cached data:', cachedData); // Add this for debugging
       this.tradersList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
@@ -78,8 +77,6 @@ export class TradersListComponent implements OnInit, OnDestroy {
       this.tradersService.getTradersBySpecialization(categoryId).subscribe(
         (data: ITradApiResponse) => {
            /**Log the response to see what is being returned */
-          console.log('Fetched data from API:', data);
-          
           if (data && data.body && data.body.length > 0) {
             this.tradersList = data.body;
             localStorage.setItem('tradersList', JSON.stringify(this.tradersList));
@@ -95,7 +92,6 @@ export class TradersListComponent implements OnInit, OnDestroy {
           }
         },
         (error: string) => {
-          console.error('Error fetching traders services by category:', error);
           this.errorMessage = 'Error fetching traders services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);

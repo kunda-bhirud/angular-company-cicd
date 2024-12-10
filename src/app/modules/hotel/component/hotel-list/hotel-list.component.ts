@@ -61,7 +61,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
     } else {
       this.hotelService.getHotelInfo(specializationId).subscribe( 
         (response: ApiResponse) => {
-          console.log('Hotel Information:', response); 
           this.hotelList = response.body || response; 
           this.displayedHotelList = this.hotelList.slice(0, this.pageSize); 
           localStorage.setItem('hotelInfo', JSON.stringify(this.hotelList)); 
@@ -69,7 +68,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
           this.dataLoaded = true;
         },
         (error) => {
-          console.error('Error fetching hotel information:', error); 
           this.errorMessage = 'Error loading hotel data'; 
           this.loading = false;
           this.showErrorDialog(this.errorMessage); 
@@ -191,7 +189,6 @@ export class HotelListComponent implements OnInit, OnDestroy {
   onGetDirection(address: string) {
     this.router.navigate(['/map-view'], { queryParams: { address } });
     if (!address) {
-      console.error('Address is not available');
       return;
     }
   }

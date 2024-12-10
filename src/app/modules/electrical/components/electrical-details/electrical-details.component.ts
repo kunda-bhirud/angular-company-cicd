@@ -88,7 +88,6 @@ export class ElectricalDetailsComponent implements OnInit {
       (data: ElectricalApiResponse) => {
         this.electricianDetails = data.body || [];
         localStorage.setItem('electricianDetails', JSON.stringify(this.electricianDetails));
-        console.log('Electrician Details:', this.electricianDetails[0]?.offered_services);
         this.loading = false;
       },
       (error: any) => {

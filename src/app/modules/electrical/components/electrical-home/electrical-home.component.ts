@@ -142,7 +142,6 @@ export class ElectricalHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching electrician by specialization:', error);
         this.showErrorDialog('Error fetching data');
       }
     );

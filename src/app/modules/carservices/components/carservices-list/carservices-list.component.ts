@@ -72,7 +72,6 @@ export class CarservicesListComponent implements OnInit, OnDestroy {
     } else {
         this.carservicesService.getCarServicesInfo(specializationId, subSpecializationId).subscribe(
             (response: ApiResponse) => { // Use ApiResponse type for the response
-                console.log('Carservices Information:', response);
                 this.carservicesList = response.body as UserType[];
                 this.displayedCarservicesList = this.carservicesList.slice(0, this.pageSize);
                 localStorage.setItem('carservicesInfo', JSON.stringify(this.carservicesList));
@@ -80,7 +79,6 @@ export class CarservicesListComponent implements OnInit, OnDestroy {
                 this.dataLoaded = true;
             },
             (error) => {
-                console.error('Error fetching carservices information:', error);
                 this.errorMessage = 'Error loading carservices data';
                 this.loading = false;
                 this.showErrorDialog(this.errorMessage);

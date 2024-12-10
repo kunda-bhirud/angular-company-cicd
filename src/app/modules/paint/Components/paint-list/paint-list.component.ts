@@ -75,7 +75,6 @@ export class PaintListComponent implements OnInit, OnDestroy {
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('paintList');
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      console.log('Using cached data:', cachedData);
       this.paintList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
@@ -83,7 +82,6 @@ export class PaintListComponent implements OnInit, OnDestroy {
     } else {
       this.paintService.getPaintBySpecialization(categoryId).subscribe(
         (data: PaintApiResponse) => {
-          console.log('Fetched data from API:', data);
 
           // Assuming the correct property is 'body'
           if (data && data.body && data.body.length > 0) {
@@ -104,7 +102,6 @@ export class PaintListComponent implements OnInit, OnDestroy {
           }
         },
         (error: string) => {
-          console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);
