@@ -69,7 +69,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Component initialization method.
    * Loads studio information when the component initializes.
    */
-  ngOnInit() {
+  ngOnInit() : void {
     this.loading = true;
     // Load studio information on component initialization
     this.loadStudioinfo(1);

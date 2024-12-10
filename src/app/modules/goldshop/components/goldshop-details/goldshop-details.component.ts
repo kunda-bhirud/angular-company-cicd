@@ -95,7 +95,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * Toggles the visibility of the booking form.
    * This method is used to show or hide the booking form.
    */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -105,7 +105,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * @returns {void} - This method does not return anything.
    * It fetches data using the GoldshopService and updates the component state.
    */
-  getGoldshopDetails(goldshopId: number): void {
+  getGoldshopDetails(goldshopId: number) {
     this.loading = true; // Start loading indicator
     this.goldshopService.getGoldshopDetails(goldshopId).subscribe(
       (data: { body: GoldshopUserType[] }) => {
@@ -142,7 +142,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * Sets the error message to display.
    * @param {string} errorMessage - The error message to be displayed
    */
-  setErrorMessage(errorMessage: string): void {
+  setErrorMessage(errorMessage: string) {
     this.errorMessage = errorMessage;
   }
 
@@ -150,7 +150,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * Displays the error dialog with the specified message.
    * @param {string} errorMessage - The error message to be displayed
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     if (this.dialog) {
       this.dialog.open(this.errorDialog, {
         data: { message: errorMessage }
@@ -163,7 +163,7 @@ export class GoldshopDetailsComponent implements OnInit {
   /**
    * Closes the error dialog if it is open.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     if (this.dialog) {
       this.dialog.closeAll();
     } else {
@@ -177,7 +177,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * @returns {void} - This method does not return anything.
    * It reads the selected files and updates the uploadedImages array.
    */
-  onFileChange(event: Event): void {
+  onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
 
     if (input.files) {
@@ -207,7 +207,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * Updates the current image index to view a specific image.
    * @param {number} index - The index of the image to view
    */
-  goToImage(index: number): void {
+  goToImage(index: number) {
     this.currentIndex = index;
   }
 
@@ -215,7 +215,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * Goes to the next image in the images array.
    * Wraps around to the first image when at the end.
    */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
@@ -223,7 +223,7 @@ export class GoldshopDetailsComponent implements OnInit {
    * Goes to the previous image in the images array.
    * Wraps around to the last image when at the beginning.
    */
-  prevImage(): void {
+  prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

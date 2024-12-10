@@ -68,7 +68,7 @@ export class CourierServiceDetailsComponent implements OnInit {
    * Fetches the courier service details from the server.
    * @param {number} courierservicesId - ID of the courier service to fetch.
    */
-  getCourierServicesDetails(courierservicesId: number): void {
+  getCourierServicesDetails(courierservicesId: number) {
     this.loading = true;
     this.courierservicesService.getCourierServicesDetails(courierservicesId).subscribe(
       (response: ApiResponse) => {
@@ -116,7 +116,7 @@ export class CourierServiceDetailsComponent implements OnInit {
    * Sets the error message to display.
    * @param {string} errorMessage - Error message to display.
    */
-  setErrorMessage(errorMessage: string): void {
+  setErrorMessage(errorMessage: string) {
     this.errorMessage = errorMessage;
   }
 
@@ -124,14 +124,14 @@ export class CourierServiceDetailsComponent implements OnInit {
    * Displays an error dialog.
    * @param {string} errorMessage - Error message to show in the dialog.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     console.log('Error Dialog:', errorMessage);
   }
 
   /**
    * Toggles the visibility of the booking form.
    */
-  toggleBookingFormVisibility(): void {
+  toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -139,21 +139,21 @@ export class CourierServiceDetailsComponent implements OnInit {
    * Sets the carousel to display a specific image by index.
    * @param {number} index - Index of the image to display.
    */
-  goToImage(index: number): void {
+  goToImage(index: number) {
     this.currentIndex = index;
   }
 
   /**
    * Advances the carousel to the next image.
    */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
   /**
    * Moves the carousel to the previous image.
    */
-  prevImage(): void {
+  prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 }

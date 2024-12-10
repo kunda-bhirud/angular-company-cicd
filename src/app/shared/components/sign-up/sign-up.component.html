@@ -1,0 +1,131 @@
+<div class="container">
+    <!-- First Part (Sky Blue Background) -->
+    <div class="left-section">
+      <div class="centered-content">
+        <h2><i class="fa fa-paper-plane icon"></i>&nbsp;&nbsp;GetResponse</h2>
+        <h1 class="heading">Create a free account now</h1>
+  
+     <!-- Input Fields -->
+     <div class="input-group">
+      <input type="text" placeholder="Full Name" class="input-field" />
+
+      <!-- Email Input with Validation Error -->
+      <input type="email" placeholder="Email" class="input-field" [(ngModel)]="email" name="email" required #emailInput="ngModel" />
+
+    <!-- Error Message for Email -->
+    <div *ngIf="emailInput.invalid && emailInput.touched" class="error-message">
+      <p *ngIf="emailInput.errors?.['required']">Email is required.</p>
+      <p *ngIf="emailInput.errors?.['email']">Please enter a valid email address.</p>
+    </div>
+
+    <!-- Password Input with Validation -->
+      <input type="password" [(ngModel)]="password" (input)="validatePassword()" placeholder="Password" class="input-field" required 
+             pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" 
+             title="Password must contain at least one uppercase letter, one lowercase letter, one number, one special character, and be at least 8 characters long." />
+     </div>
+    
+    <!-- Password Validation Message -->
+    <div id="message">
+      <p [ngClass]="{'invalid': !isLowerCase, 'valid': isLowerCase}">1.&nbsp;lowercase letter</p>
+      <p [ngClass]="{'invalid': !isUpperCase, 'valid': isUpperCase}">2.&nbsp;capital letter</p>
+      <p [ngClass]="{'invalid': !isNumber, 'valid': isNumber}">3.&nbsp;Number</p>
+      <p [ngClass]="{'invalid': !isSpecialChar, 'valid': isSpecialChar}">4.&nbsp;special character</p>
+      <p [ngClass]="{'invalid': !isLengthValid, 'valid': isLengthValid}">5.&nbsp;8 characters</p>
+    </div>
+    
+  
+  
+        <button class="create-account-btn">Create Account</button>
+        <p class="login-prompt">
+          Already have an account? <a href="#">Log in</a>
+        </p>
+  
+        <p class="terms">
+          By clicking "Create Account" I accept the <a href="#">Terms of Service</a>, <a href="#">Anti-Spam Policy</a>, and <a href="#">Privacy Policy</a>
+        </p>
+  
+        <div class="or-signup">
+          <p>-- or sign up with --</p>
+        </div>
+  
+        <!-- Social Media Buttons -->
+        <div class="social-buttons">
+            <button class="google-btn">
+              <img 
+                src="https://cdn-icons-png.flaticon.com/128/3992/3992606.png" 
+                alt="Microsoft Icon" 
+                style="width: 20px; height: 20px; margin-right: 10px;">
+              Linkdin
+            </button>
+            <button class="google-btn">
+                <img 
+                  src="https://cdn-icons-png.flaticon.com/128/6507/6507901.png" 
+                  alt="Microsoft Icon" 
+                  style="width: 25px; height: 25px; margin-right: 10px;">
+                Facebook
+              </button>
+            <button class="google-btn">
+              <img 
+                src="https://cdn-icons-png.flaticon.com/128/300/300221.png" 
+                alt="Google Icon" 
+                style="width: 20px; height: 20px; margin-right: 10px;">
+              Google
+            </button>
+          </div>
+          
+      </div>
+    </div>
+  
+    <!-- Second Part (White Background) -->
+    <div class="right-section">
+        <div class="title">
+        <p>Email</p>
+        <p><span class="highlight">Marketing platform</span></p>
+        <p>To grow your business</p>
+        </div>
+  
+      <!-- Icons -->
+      <div class="icon-row">
+        <div class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/2099/2099100.png" alt="">
+          <p>Email Marketing</p>
+        </div>
+        <div class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/747/747376.png" alt="">
+          <p>Advanced Segmentation</p>
+        </div>
+        <div class="icon">
+         <img src="https://cdn-icons-png.flaticon.com/128/9078/9078604.png" alt="">
+          <p>AI Powered,code-free website builder</p>
+        </div>
+        <div class="icon">
+         <img src="https://cdn-icons-png.flaticon.com/128/3524/3524636.png" alt="">
+          <p>Marketing automation</p>
+        </div>
+      </div>
+      <div class="icon-row">
+        <div class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/8332/8332552.png" alt="">
+          <p>Heighly engaging webinars</p>
+        </div>
+        <div class="icon">
+        <img src="https://cdn-icons-png.flaticon.com/128/1285/1285982.png" alt="">
+          <p>Signup Forms & Popups</p>
+        </div>
+        <div class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/7044/7044677.png" alt="">
+          <p>Advanced Analytics and testing tools</p>
+        </div>
+        <div class="icon">
+          <img src="https://cdn-icons-png.flaticon.com/128/1160/1160766.png" alt="">
+          <p>Automated sales,lead and webinar funnels</p>
+        </div>
+      </div>
+  
+      <!-- Text Below Icons -->
+      <div class="start-info">
+        <p>Start for me <span class="dot">&nbsp; • &nbsp;</span> No credit card required <span class="dot">&nbsp; • &nbsp;</span> Cancel anytime</p>
+      </div>
+    </div>
+  </div>
+  

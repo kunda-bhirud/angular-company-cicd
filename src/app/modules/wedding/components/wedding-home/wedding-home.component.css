@@ -1,0 +1,56 @@
+/* Wedding Cover Image Styles */
+.wedding-cover-image img {
+  width: 100%;
+  height: 45vh;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Categories Section */
+.wedding-categories {
+  width: 90%;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+.category-section {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  /* border: 1px solid #ddd; */
+  /* border-radius: 0.5rem; */
+  background-color: #fff;
+}
+
+.category-title {
+  font-size: 1.5rem;
+  margin-bottom: 3rem;
+  color: #333;
+}
+
+.category-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.type-item {
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.type-item:hover {
+  transform: scale(1.05);
+}
+
+.type-item p {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+}
+

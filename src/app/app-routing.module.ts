@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AddBusinessComponent } from './shared/components/add-business/add-business.component';
 import { UserProfileComponent } from './shared/components/user-profile/user-profile.component';
 import { NewsComponent } from './shared/components/news/news.component';
+import { SignUpComponent } from './shared/components/sign-up/sign-up.component';
 import { NotificationsComponent } from './shared/components/notifications/notifications.component';
 import { HomeComponent } from './shared/components/home/home.component';
 import { ViewProfileComponent } from './shared/components/user-profile/view-profile/view-profile.component';
@@ -11,6 +12,7 @@ import { RestaurantRegistrationComponent } from './shared/components/restaurant-
 import { BeautySpaRegistrationComponent } from './shared/components/beauty-spa-registration/beauty-spa-registration.component';
 import { SalonRegistrationComponent } from './shared/components/salon-registration/salon-registration.component';
 import { StainlessSteelModule } from './modules/stainless-steel/stainless-steel.module';
+
 
 
 
@@ -93,6 +95,10 @@ const routes: Routes = [
     loadChildren: () => import('./modules/chartered-accountant/chartered-accountant.module').then(m => m.CharteredAccountantModule)
   },
   {
+    path: 'wedding',
+    loadChildren: () => import('./modules/wedding/wedding.module').then(m => m.WeddingModule)
+  },
+  {
     path: 'courierService',
     loadChildren: () => import('./modules/courier-service/courier-service.module').then(m => m.CourierServiceModule)
   },
@@ -131,6 +137,10 @@ const routes: Routes = [
   {
     path: 'news',
     component: NewsComponent
+  },
+  {
+    path: 'sign-up',
+    component: SignUpComponent
   },
   {
     path: 'notifications',

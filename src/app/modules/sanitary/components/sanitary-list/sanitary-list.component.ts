@@ -49,8 +49,8 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   
   /** Initializes the component, loads sanitary information, and starts the image auto-scrolling. */
   ngOnInit(): void {
-    this.loading = true; // Show the spinner initially
-    const subSpecializationId = 0; // You can change this to the appropriate value as needed
+    this.loading = true; 
+    const subSpecializationId = 0; 
     this.loadSanitaryInfo(1, subSpecializationId);
     this.startAutoScroll();
 }
@@ -60,13 +60,13 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
    * @param specializationId - The specialization ID to filter the sanitary information.
    * @param subSpecializationId - The sub-specialization ID to further filter the sanitary information.
    */
-  loadSanitaryInfo(specializationId: number, subSpecializationId: number): void {
+  loadSanitaryInfo(specializationId: number, subSpecializationId: number){
     const cachedSanitary = localStorage.getItem('sanitaryInfo');
     if (cachedSanitary) {
         // If data is available in local storage, use it and hide the spinner
         this.sanitaryList = JSON.parse(cachedSanitary)as UserType [];
         this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
-        this.loading = false; // Stop the spinner since the data is already available
+        this.loading = false; 
         this.dataLoaded = true;
     } else {
         // If no data in local storage, fetch from the server
@@ -76,33 +76,33 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
                 this.sanitaryList = response.body || response ;
                 this.displayedSanitaryList = this.sanitaryList.slice(0, this.pageSize);
                 localStorage.setItem('sanitaryInfo', JSON.stringify(this.sanitaryList));
-                this.loading = false; // Stop the spinner after data is fetched
+                this.loading = false; 
                 this.dataLoaded = true;
             },
             (error) => {
                 console.error('Error fetching sanitary information:', error);
                 this.errorMessage = 'Error loading sanitary data';
-                this.loading = false; // Stop the spinner in case of error
-                this.showErrorDialog(this.errorMessage); // Show error dialog
+                this.loading = false; 
+                this.showErrorDialog(this.errorMessage); 
             }
         );
     }
 }
 
   /** Clears the auto-scroll interval when the component is destroyed. */
-   ngOnDestroy(): void {
+   ngOnDestroy() {
     this.clearAutoScroll();
   }
 
    /** Starts the auto-scrolling of images every 3 seconds. */
-  startAutoScroll(): void {
+  startAutoScroll(){
     this.autoScrollInterval = setInterval(() => {
       this.nextImage();
     }, 3000); // Change image every 3 seconds
   }
 
     /** Clears the auto-scroll interval. */
-  clearAutoScroll(): void {
+  clearAutoScroll() {
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
@@ -113,9 +113,9 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
    * @param index - The index of the image to navigate to.
    */
   goToImage(index: number) {
-    this.clearAutoScroll(); // Clear interval to prevent interference
+    this.clearAutoScroll(); 
     this.currentIndex = index;
-    this.startAutoScroll(); // Restart interval after manual change
+    this.startAutoScroll(); 
   }
 
    /** Shows the next image in the carousel. */
@@ -132,7 +132,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
    * Loads a specific page of sanitary information.
    * @param page - The page number to load.
    */
-  loadPage(page: number): void {
+  loadPage(page: number){
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
@@ -151,7 +151,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   }
   
    /** Handles scrolling behavior to load new data when the user reaches the bottom of the page.*/
-  scrollHandler(): void {
+  scrollHandler(){
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
@@ -171,7 +171,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
    * Opens a WhatsApp chat for the given phone number.
    * @param whatsappNumber - The phone number to open a WhatsApp chat with.
    */
-  openWhatsAppChat(whatsappNumber: string): void {
+  openWhatsAppChat(whatsappNumber: string) {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
@@ -180,7 +180,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
    * Initiates a phone call to the given contact number.
    * @param contactNumber - The phone number to call.
    */
-  makePhoneCall(contactNumber: string): void {
+  makePhoneCall(contactNumber: string){
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
@@ -189,14 +189,14 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
    * Opens an error dialog with the specified error message.
    * @param errorMessage - The error message to display.
    */
-  showErrorDialog(errorMessage: string): void {
+  showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: {message: errorMessage },
     });
   }
 
    /** Closes the error dialog. */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
@@ -212,7 +212,7 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
     const today = daysOfWeek[dayOfWeek];
     return today !== 'Sunday';
   }
-  onGetDirection(address: string): void {
+  onGetDirection(address: string){
     this.router.navigate(['/map-view'], {queryParams: {address }});
   }
   onMouseOver() {
@@ -221,9 +221,9 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
-  navigateToSanitaryDetails(sanitary: any): void {
-    this.sanitaryService.setSelectedSanitary(sanitary); // Set the selected trader in the service
-    this.router.navigate(['/sanitary-details']); // Navigate to the trader details page
+  navigateToSanitaryDetails(sanitary: UserType){
+    this.sanitaryService.setSelectedSanitary(sanitary); 
+    this.router.navigate(['/sanitary-details']); 
   }
   
   

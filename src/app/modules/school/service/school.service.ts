@@ -87,14 +87,14 @@ selectedSchool$ = this.selectedSchoolSource.asObservable();
    * 
    * @param {UserType} school The school object to set as the selected school.
    */
-setSelectedSchool(school: UserType): void {
+setSelectedSchool(school: UserType) {
     this.selectedSchoolSource.next(school);
 }
 
  /**
    * Clears the selected school data.
    */
-clearSelectedSchool(): void {
+clearSelectedSchool() {
     this.selectedSchoolSource.next(undefined);
 }
 

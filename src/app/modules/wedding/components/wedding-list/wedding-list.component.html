@@ -1,0 +1,40 @@
+<div class="wedding-list">
+  <div class="row">
+    <div class="col-md-6 mb-4" *ngFor="let wedding of mockWeddingList">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <div class="wedding-item card">
+        <div class="carousel-container">
+          <div class="carousel-images">
+            <img
+              *ngFor="let image of [wedding.image1, wedding.image2, wedding.image3]"
+              [src]="image"
+              [alt]="wedding.wedding_name"
+              class="img-fluid carousel-slide"
+            />
+          </div>
+        </div>
+        <div class="card-body">
+          <h4 class="card-title">{{ wedding.wedding_name }}</h4>
+          <p>Established in: {{ wedding.year_of_establishment }}</p>
+          <p>
+            Opens At: <span>{{ wedding.opening_time }}</span>, Closes At:
+            <span>{{ wedding.closing_time }}</span>
+          </p>
+          <p *ngIf="wedding.closing_day">Closed On: {{ wedding.closing_day }}</p>
+          <p>Curriculum: {{ wedding.curriculum }}</p>
+          <p>Address: {{ wedding.address }}</p>
+          <div class="button-group">
+            <button class="btn btn-success btn-sm" (click)="openWhatsAppChat(wedding.whatsapp_number)">
+              WhatsApp
+            </button>&nbsp;&nbsp;
+            <button class="btn btn-primary btn-sm" (click)="makePhoneCall(wedding.contact_number1)">
+              Contact
+            </button>&nbsp;&nbsp;
+            <button class="btn btn-info btn-sm" (click)="onGetDirection(wedding.address)">
+              Get Directions
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

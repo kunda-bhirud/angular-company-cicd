@@ -30,25 +30,25 @@ export class SanitaryHomeComponent implements OnInit {
 
     /** Initializes the component and fetches sanitary specialization data.*/
   ngOnInit(): void {
-    this.getSanitarySpecialization();// Fetch sanitary specialization data on initialization
+    this.getSanitarySpecialization();
   }
   
   /** Retrieves sanitary specialization data from local storage or the server.*/
-  getSanitarySpecialization(): void {
+  getSanitarySpecialization() {
     this.loading = true; // Start the spinner before checking local storage
     const cachedSanitary = localStorage.getItem('sanitaryData');
     if (cachedSanitary) {
       this.sanitaryList = JSON.parse(cachedSanitary);
       this.originalSanitaryList = this.sanitaryList;
-      this.loading = false; // Stop the spinner since data is already available
-      this.cdr.detectChanges(); // Update the view
+      this.loading = false; 
+      this.cdr.detectChanges(); 
     } else {
       this.fetchSanitarySpecializationFromServer(); // Fetch from server if data is not in local storage
     }
   }
   
     /** Fetches sanitary specialization data from the server and updates local storage */
-  fetchSanitarySpecializationFromServer(): void {
+  fetchSanitarySpecializationFromServer(){
     this.loading = true; // Ensure the spinner is running while fetching
     this.cdr.detectChanges();
     this.sanitaryService.getSanitarySpecialization().subscribe(
@@ -75,7 +75,7 @@ export class SanitaryHomeComponent implements OnInit {
   
   
   /** Filters the sanitary list based on the search term */
-  filterSanitary(): void {
+  filterSanitary() {
     if (this.filterData.searchTerm.trim() !== '') {
       this.sanitaryList = this.originalSanitaryList.filter((sanitary: UserType) =>
         sanitary.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -92,7 +92,7 @@ export class SanitaryHomeComponent implements OnInit {
    * Handles the input from the search bar component.
    * @param searchValue - The value entered in the search bar.
    */
-  onSearchServiceEntered(searchvalue: string): void {
+  onSearchServiceEntered(searchvalue: string){
     this.filterData.searchTerm = searchvalue.toLowerCase();
     this.filterSanitary();
   }
@@ -101,7 +101,7 @@ export class SanitaryHomeComponent implements OnInit {
    * Navigates to the sanitary list page based on specialization ID.
    * @param specialization_id - The ID of the sanitary specialization.
    */
-  loadSanitary(specialization_id: number): void {
+  loadSanitary(specialization_id: number) {
     this.router.navigate(['/sanitary-list', specialization_id]); 
   }
 
@@ -109,7 +109,7 @@ export class SanitaryHomeComponent implements OnInit {
    * Opens the error dialog with the specified message.
    * @param message - The message to display in the error dialog.
    */
-  showErrorDialog(message: string): void {
+  showErrorDialog(message: string){
     this.loading = false; // Hide spinner
     this.cdr.detectChanges();
     this.errorMessage = message;
@@ -117,7 +117,7 @@ export class SanitaryHomeComponent implements OnInit {
   }
 
    /** Closes the currently open error dialog. */
-  closeErrorDialog(): void {
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
 

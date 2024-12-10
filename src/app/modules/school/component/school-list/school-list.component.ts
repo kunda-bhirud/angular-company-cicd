@@ -250,6 +250,4 @@ export class SchoolListComponent implements OnInit, OnDestroy {
     }
     return address;
   }
-  
-  
 }

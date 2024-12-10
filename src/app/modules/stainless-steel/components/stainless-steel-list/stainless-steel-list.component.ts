@@ -77,16 +77,18 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
       this.currentPage = 1;
       this.stainlessSteelList = [];
       this.loadedPages.clear();
-
+  
       if (this.stainlessSteelId !== undefined) {
         this.getStainlessSteelCategory(this.stainlessSteelId);
       }
     });
-
+  
     this.autoSwipeInterval = setInterval(() => {
       this.nextImage();
     }, 3000);
+    return; // Explicit return statement for clarity.
   }
+  
 
   /**
    * Fetch data for a specific stainless steel category.
@@ -141,14 +143,14 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * Navigate to a specific image index in the carousel.
    * @param {number} index - Index of the image to navigate to
    */
-  goToImage(index: number): void {
+  goToImage(index: number) {
     this.currentIndex = index;
   }
 
   /**
    * Navigate to the next image in the carousel.
    */
-  nextImage(): void {
+  nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
@@ -234,7 +236,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   /**
    * Close the error dialog.
    */
-  closeErrorDialog(): void {
+  closeErrorDialog() {
     this.dialog.closeAll();
   }
 
