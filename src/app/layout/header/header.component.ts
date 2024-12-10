@@ -1,6 +1,6 @@
 import { Component, HostListener, Input, OnInit } from '@angular/core';
 import { NotificationService } from 'src/app/shared/components/notification.service';
-import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -9,7 +9,11 @@ import { Router } from '@angular/router';
 export class HeaderComponent implements OnInit {
   isSearchVisible: boolean = false;
   isFixed: boolean = false;
-
+  isDropdownVisible = false;
+  router: any;
+  
+  
+  
   @HostListener('window:scroll', [])
   onWindowScroll() {
     this.isFixed = window.pageYOffset > 100;
@@ -36,4 +40,20 @@ export class HeaderComponent implements OnInit {
      this.notificationService.clearNotifications();
   }
 
+  toggleDropdown() {
+    this.isDropdownVisible = !this.isDropdownVisible;
+  }
+
+  navigateTo(route: string) {
+    this.isDropdownVisible = false; // Close dropdown
+    this.router.navigate([`/${route}`]);
+  }
+
+  logOut() {
+    this.isDropdownVisible = false; // Close dropdown
+    console.log('Logged out');
+    // Implement logout logic here (e.g., clearing tokens, redirecting to login)
+    this.router.navigate(['/login']);
+  }
+ 
 }

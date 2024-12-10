@@ -59,6 +59,7 @@ import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.modul
 import { CourierServiceModule } from './modules/courier-service/courier-service.module';
 import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
+import { DrivingSchoolRoutingModule } from './modules/driving-school/driving-school-routing.module';
 
 @NgModule({
   declarations: [
@@ -116,7 +117,8 @@ import { CourierServiceRoutingModule } from './modules/courier-service/courier-s
     GoldshopRoutingModule,
     CharteredAccountantRoutingModule,
     CourierServiceRoutingModule,
-    BikeServicesRoutingModule
+    BikeServicesRoutingModule,
+    DrivingSchoolRoutingModule
   ],
   providers: [],
   bootstrap: [AppComponent]

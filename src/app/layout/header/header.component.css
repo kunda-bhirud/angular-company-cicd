@@ -12,6 +12,29 @@
     z-index: 10; /* Ensure navbar is above other elements */
 }
 
+
+.tapbar {
+    display: none; /* Default: hidden on desktop */
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    background-color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    z-index: 10;
+  }
+
+  .tapbar-icons {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+  }
+  
+  .tapbar i {
+    font-size: 1.5rem;
+    color: rgb(44, 43, 43);
+  }
+
 .askme-logo {
     text-decoration: none;
     font-size: 45px;
@@ -80,7 +103,7 @@
         display: none;
     }
     .tapbar {
-        display: block;
+        display: flex;
         width: 100%;
         margin: 0 auto;
         position: fixed;
@@ -109,6 +132,19 @@
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
 }
+@media (min-width: 1025px) {
+    .navbar {
+        display: flex; /* Ensure it's visible */
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #fff; /* Optional for clarity */
+    }
+    .tapbar {
+        display: none; /* Hide tapbar on desktop */
+    }
+}
+
 
 @media (max-width: 767px) {
     .navbar {
@@ -119,12 +155,18 @@
         width: 5rem;
     }
     .tapbar {
-        display: block;
+        display: flex;
         width: 100%;
         position: fixed;
         bottom: 0;
-        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+        background: #f9f9f9;
+        justify-content: space-between;
+        padding: 10px 5px;
+        height: 50px;
+        box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.1);
     }
+      
+   
     .tapbar-icons {
         width: 100%;
         margin: 0 auto;
@@ -135,7 +177,7 @@
     }
     .tapbar i {
         font-size: 1.5rem;
-        color: #6ab6f1;
+        color: black;
     }
     .top-bar {
         height: 10vh;
@@ -146,4 +188,54 @@
         justify-content: space-between;
         box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
+
+    .profile-menu {
+        position: relative;
+        display: inline-block;
+      }
+      
+      .profile-menu i {
+        font-size: 1.5rem;
+        color: black;
+        cursor: pointer;
+      }
+
+
+.dropdown-menu {
+    position: absolute;
+    bottom: 50px; /* Adjust for tapbar position */
+    right: 0;
+    background-color: #fff;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    z-index: 20;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .dropdown-menu button {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 0.5rem;
+    width: 100%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: none;
+  }
+  
+  
+.dropdown-menu button:hover,
+.dropdown-menu button:focus {
+  background-color: #f0f0f0;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2); /* Raised effect */
+  transform: translateY(-2px); /* Slight lift effect */
+  outline: none; /* Remove focus outline */
 }
+
+}
+
+  

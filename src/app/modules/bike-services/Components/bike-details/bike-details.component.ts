@@ -28,6 +28,7 @@ loading: boolean = true;
 uploadedImages: string[] = []; 
 successMessage: string = ''; 
 selectedBike: IBikeUser| undefined = undefined;
+j: any;
 
   /**
    * Initializes component dependencies.

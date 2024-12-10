@@ -80,7 +80,7 @@
   }
   
   .side-container {
-    max-width: 96.6%;
+    max-width: 100%;
     margin: 10px auto;
     display: flex;
     flex-direction: column;
@@ -161,7 +161,7 @@
   
   /* Details Section */
   .container-details {
-    max-width: 96.6%;
+    max-width: 100%;
     margin: 10px auto;
     display: flex;
     flex-direction: column;
@@ -357,7 +357,7 @@
         flex-direction: row;
         align-items: flex-start;
         text-align: left;
-        width: 96%;
+        width: 100%;
         margin-left: 28px;
     }
   
@@ -586,7 +586,7 @@
   .main {
     flex: 2;
     display: flex;
-    margin-left: 20px;
+    
   }
   
   .main img {
@@ -714,7 +714,7 @@
   }
 
   .carousel-container {
-    min-width: 95%; 
+    min-width: 100%; 
     left: 11px;
   }
 

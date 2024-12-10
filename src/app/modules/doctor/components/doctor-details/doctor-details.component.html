@@ -15,7 +15,6 @@
   <div class="main">
     <img src="{{ selectedDoctor?.image1 || 'assets/default-image.jpg' }}" style="width: 500px; height: 340px;" alt="Doctor's image">
 
-
     <div class="details">
       <div *ngIf=" selectedDoctor">
         <h2>{{  selectedDoctor.hospital_name  }}</h2>
@@ -46,9 +45,8 @@
         <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank"><i class="fa-solid fa-location-dot"></i>&nbsp;Get Directions</a></p>
       </div>
     </div>
-  
-    <div class="additional-details">
-      <h4>Email</h4>
+ <div class="additional-details">
+      <h4>Email :</h4>
       <p>{{ hospitalDetails[0].gmail }}</p>
       <a href="mailto:{{ hospitalDetails[0].gmail }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
@@ -117,4 +115,3 @@
           </ul>
         </div>
       </div>
-      

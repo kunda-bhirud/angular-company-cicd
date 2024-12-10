@@ -134,7 +134,7 @@
     .paintHome {
       grid-template-columns: repeat(1, 1fr);
       gap: 10px;
-      padding: 2rem 0 4rem !important;
+      padding: 0rem 0 4rem !important;
     }
     .paint-cover-image{
       margin-left: 3px;
