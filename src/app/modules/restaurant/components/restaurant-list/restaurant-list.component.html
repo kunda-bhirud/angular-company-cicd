@@ -70,16 +70,15 @@
         </div>
 
         
-        <button *ngIf="restaurant.whatsapp_number" class="whatsapp-button" (click)="openWhatsAppChat(restaurant.whatsapp_number.toString())">
-        <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
-      </button>
-      <button *ngIf="restaurant.contact_number1" class="contact-button" (click)="makePhoneCall(restaurant.contact_number1.toString())">
-        <i class="fa-solid fa-phone"></i> <span>Contact</span>
-      </button>
-      <button *ngIf="restaurant.address" mat-raised-button class="location-button" (click)="onGetDirection(restaurant.address)">
-        <i class="fa-solid fa-location-dot"></i> <span>Get Direction</span>
-      </button>
-
+        <button class="whatsapp-button" (click)="openWhatsAppChat(restaurant.whatsapp_number || '')">
+          <i class="fa-brands fa-whatsapp"></i>&nbsp;<span>WhatsApp</span> 
+        </button>
+        <button class="contact-button" (click)="makePhoneCall(restaurant.contact_number1)">
+          <i class="fa-solid fa-phone"></i>&nbsp; <span>Contact</span>
+        </button>
+        <button mat-raised-button class="location-button" (click)="onGetDirection(restaurant.address)">
+          <i class="fa-solid fa-location-dot"></i>&nbsp; <span>Direction</span> 
+        </button>
       </div>
     </div>
   </div>
