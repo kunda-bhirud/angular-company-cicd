@@ -71,13 +71,13 @@
 
         
         <button class="whatsapp-button" (click)="openWhatsAppChat(restaurant.whatsapp_number || '')">
-          <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+          <i class="fa-brands fa-whatsapp"></i>&nbsp;<span>WhatsApp</span> 
         </button>
         <button class="contact-button" (click)="makePhoneCall(restaurant.contact_number1)">
-          <i class="fa-solid fa-phone"></i>&nbsp; Contact
+          <i class="fa-solid fa-phone"></i>&nbsp; <span>Contact</span>
         </button>
         <button mat-raised-button class="location-button" (click)="onGetDirection(restaurant.address)">
-          <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+          <i class="fa-solid fa-location-dot"></i>&nbsp; <span>Direction</span> 
         </button>
       </div>
     </div>

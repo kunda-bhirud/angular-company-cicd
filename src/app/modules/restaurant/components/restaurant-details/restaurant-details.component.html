@@ -1,9 +1,28 @@
 <div class="container">
   <div class="image-container">
+    <div class="desktop-images">
     <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg" alt="Image 1">
     <img src="https://d4t7t8y8xqo0t.cloudfront.net/resized/720X480/restaurant%2F682095%2Frestaurant020211116065508.jpg" alt="Image 2">
     <img src="https://i.dailymail.co.uk/1s/2019/01/16/17/8608506-0-image-a-5_1547658845908.jpg" alt="Image 3">
     <img src="https://zaykaindiancuisine.files.wordpress.com/2013/11/2017-01-14.jpg?w=535&h=401" alt="Image 4">
+  </div>
+
+  <div class="slideshow-container">
+    <div class="mySlides fade">
+      <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg" alt="Image 1">
+    </div>
+    <div class="mySlides fade">
+      <img src="https://d4t7t8y8xqo0t.cloudfront.net/resized/720X480/restaurant%2F682095%2Frestaurant020211116065508.jpg" alt="Image 2">
+    </div>
+    <div class="mySlides fade">
+      <img src="https://i.dailymail.co.uk/1s/2019/01/16/17/8608506-0-image-a-5_1547658845908.jpg" alt="Image 3">
+    </div>
+    <div class="mySlides fade">
+      <img src="https://zaykaindiancuisine.files.wordpress.com/2013/11/2017-01-14.jpg?w=535&h=401" alt="Image 4">
+    </div>
+  </div>
+
+
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple>
       <label for="morePhotoUpload" class="upload-label">
@@ -59,6 +78,8 @@
       </a>
     </div>
   </div>
+
+
   <div class="container-details"   *ngIf="restaurantDetails.length > 0">
     <div class="sub-container">
       <div class="timing-container">
@@ -81,12 +102,10 @@
             </li>
           </ul>
         </div>
-      </div>
-    </div>
+      
   
-    <div class="facilities">
-  <div class="soide">
-    
+   
+        <div class="section">
       <p>Facilities:</p>
       <ul>
         <li *ngFor="let facility of restaurantDetails[0]?.facilities">
@@ -95,9 +114,17 @@
       </ul>
     </div>
   </div>
-  
+  <div class="sub-1">
+  <div class="section">
+    <p>Seating Type:</p>
+     <ul>
+       <li *ngFor="let seating of restaurantDetails[0]?.seating_type">
+         {{ seating }}
+       </li>
+     </ul>
+   </div>
 
-    <div class="soide1" style="width: 48%;">
+    <div class="section">
       <p>Mode Of Payments:</p>
       <ul>
         <li *ngFor="let payment of restaurantDetails[0]?.mode_of_payment">
@@ -105,20 +132,10 @@
         </li>
       </ul>
     </div>
-
-    <div class="seating-type" style="height: 100px;">
-      <div class="soide2" style="width: 95%; margin-left: 10px; ">
-      
-        <p>Seating Type:</p>
-        <ul>
-          <li *ngFor="let seating of restaurantDetails[0]?.seating_type">
-            {{ seating }}
-          </li>
-        </ul>
-      </div>
-    </div>
+   </div>
   </div>
-
+</div>
+</div>
   
 
 

@@ -17,6 +17,7 @@ export class DoctorDetailsComponent implements OnInit {
   successMessage: string | undefined;
   uploadedImages: string[] = [];
   dialog: any;
+  slideIndex = 0;
 
   constructor(private route: ActivatedRoute, private doctorsService: DoctorsService) { }
 
@@ -39,8 +40,21 @@ export class DoctorDetailsComponent implements OnInit {
     this.getHospitalDetails(1);
     this.doctorsService.selectedDoctor$.subscribe((doctor) => {
       this.selectedDoctor = doctor;
+      this.showSlides();
     });
   }
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  }
+
 
    /** Toggles the visibility of the booking form. */
   toggleBookingFormVisibility(){
