@@ -75,7 +75,6 @@ loading: undefined;
         if (data.body && data.body.length > 0) {
           this.salonList = [...data.body]; // Create a new array
           this.originalSalonList = [...data.body]; // Create a new array
-          console.log("Salon data fetched:", this.salonList);
           localStorage.setItem("salonData", JSON.stringify(this.salonList));
         } else {
           this.showErrorDialog(this.getLocalizedMessage("noDataFound"));
@@ -84,7 +83,6 @@ loading: undefined;
         this.cdr.detectChanges();
       },
       (error) => {
-        console.error("Error fetching beauty spas:", error);
         this.showErrorDialog(this.getLocalizedMessage("errorFetchingData"));
       }
     );
@@ -108,7 +106,6 @@ loading: undefined;
         }
       },
       (error) => {
-        console.error("Error fetching salon by specialization:", error);
         this.showErrorDialog(this.getLocalizedMessage("errorFetchingData"));
       }
     );

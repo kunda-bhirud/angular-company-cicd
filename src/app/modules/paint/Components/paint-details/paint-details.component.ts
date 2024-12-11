@@ -42,7 +42,6 @@ export class PaintDetailsComponent implements OnInit {
      * Entry point function for initializing the component's logic.
      */
   entryPoint(): void {
-    console.log('PaintDetailsComponent initialized.');
     this.getPaintDetails(1); // Example of initial data load
   }
   
@@ -75,14 +74,11 @@ export class PaintDetailsComponent implements OnInit {
           }));
 
           localStorage.setItem('paintDetails', JSON.stringify(this.paintDetails));
-          console.log('Paint Details:', this.paintDetails[0]?.offered_services);
         } else {
-          console.error('No data found');
         }
         this.loading = false;
       },
       (error: string) => {
-        console.error('Error fetching trader services by category:', error);
         this.errorMessage = 'Error fetching trader services by category. Please try again later.';
         this.loading = false;
       }

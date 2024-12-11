@@ -72,7 +72,6 @@ export class CarservicesHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.carservicesList = data.body;
           this.originalCarservicesList = data.body;
-          console.log('Carservices data fetched:', this.carservicesList); 
           localStorage.setItem('carservicesData', JSON.stringify(this.carservicesList));
         } else {
           this.showErrorDialog('No data found');
@@ -81,7 +80,6 @@ export class CarservicesHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error: string) => {
-        console.error('Error fetching carservices specialization:', error);
         this.showErrorDialog('Error fetching data');
         this.loading = false; // Stop the spinner on error
         this.cdr.detectChanges();

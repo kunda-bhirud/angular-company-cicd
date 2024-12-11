@@ -91,7 +91,6 @@ export class StainlessSteelHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       (error) => {
-        console.error("Error fetching stainless steel services:", error);
         this.showErrorDialog("Error fetching data");
       }
     );
@@ -132,7 +131,6 @@ export class StainlessSteelHomeComponent implements OnInit {
         }
       },
       (error) => {
-        console.error("Error fetching stainless steel by specialization:", error);
         this.showErrorDialog("Error fetching data");
       }
     );

@@ -132,7 +132,6 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
           }
         },
         (error) => {
-          console.error('Error fetching goldshop services by category:', error);
           this.errorMessage =
             'Error fetching goldshop services by category. Please try again later.';
           this.loading = false;
@@ -170,7 +169,6 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`https://wa.me/${number}`, '_blank');
     } else {
-      console.warn('WhatsApp number is not available.');
     }
   }
 
@@ -182,7 +180,6 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`tel:${number}`, '_self');
     } else {
-      console.warn('Contact number is not available.');
     }
   }
 

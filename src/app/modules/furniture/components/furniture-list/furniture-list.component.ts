@@ -67,7 +67,6 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
       // If no data in local storage, fetch from the server
       this.furnitureService.getFurnitureInfo(specializationId, subSpecializationId).subscribe( // Updated service method
         (response: ApiResponse) => {
-          console.log('Furniture Information:', response); 
           this.furnitureList = response.body || response; 
           this.displayedFurnitureList = this.furnitureList.slice(0, this.pageSize); 
           localStorage.setItem('furnitureInfo', JSON.stringify(this.furnitureList)); 
@@ -75,7 +74,6 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
           this.dataLoaded = true;
         },
         (error) => {
-          console.error('Error fetching furniture information:', error); 
           this.errorMessage = 'Error loading furniture data'; 
           this.loading = false; // Stop the spinner in case of error
           this.showErrorDialog(this.errorMessage); 

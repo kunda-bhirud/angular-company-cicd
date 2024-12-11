@@ -93,7 +93,6 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
     } else {
       this.CourierServicesService.getCourierServicesInfo(specializationId, subSpecializationId).subscribe(
         (response: ApiResponse) => {
-          console.log('Courierservices Information:', response);
           this.courierservicesList = response.body || response;
           this.displayedCarservicesList = this.courierservicesList.slice(0, this.pageSize);
           localStorage.setItem('CourierservicesInfo', JSON.stringify(this.courierservicesList));
@@ -101,7 +100,6 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
           this.dataLoaded = true;
         },
         (error: ApiResponse) => {
-          console.error('Error fetching carservices information:', error);
           this.errorMessage = 'Error loading carservices data';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);
@@ -186,7 +184,6 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`https://wa.me/${number}`, '_blank');
     } else {
-      console.warn('WhatsApp number is not available.');
     }
   }
 
@@ -198,7 +195,6 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`tel:${number}`, '_self');
     } else {
-      console.warn('Contact number is not available.');
     }
   }
 

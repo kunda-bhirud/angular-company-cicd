@@ -53,14 +53,11 @@ export class PlywoodDetailsComponent implements OnInit {
           });
           /**Store in localStorage */
           localStorage.setItem('plywoodDetails', JSON.stringify(this.plywoodDetails));  
-          console.log('Plywood Details:', this.plywoodDetails[0]?.offered_services);
         } else {
-          console.error('No data found');
         }
         this.loading = false;
       },
       (error: string) => {
-        console.error('Error fetching plywood services by category:', error);
         this.errorMessage = 'Error fetching plywood services by category. Please try again later.';
         this.loading = false;
         this.showErrorDialog(this.errorMessage);

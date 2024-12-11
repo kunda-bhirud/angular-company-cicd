@@ -1,5 +1,5 @@
-<div class="traderscontainer">
-   <div class="tradersimage-container">
+<div class="container">
+   <div class="image-container">
         <img src="https://img.freepik.com/free-photo/man-using-tablet-work-connect-with-others_23-2149369110.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" alt="Image 1">
         <img src="https://img.freepik.com/free-photo/beautiful-cryptocurrency-hologram-design_23-2149250220.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" alt="Image 2">
         <img src="https://img.freepik.com/free-photo/yes-i-did-it-successful-stock-broker-made-good-business-deal-online-excited-freelance-woman-buying-stocks-celebrating-victory-work_662251-706.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" alt="Image 3">
@@ -10,7 +10,7 @@
         <label for="morePhotoUpload" class="upload-label">
           <i class="fas fa-upload"></i> Upload More Photos </label>
       </div>
-  
+    
       <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
         <div class="image-list">
           <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
@@ -59,13 +59,13 @@
         <h4>Email</h4>
         <p>{{ traderDetails[0].gmail }}</p>
         <a href="mailto:{{ traderDetails[0].gmail }}" class="enquiry-link">
-          <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
+          <i class="fas fa-envelope"></i>&nbsp; Send Enquiry by Email
         </a>
       </div>
     </div>
     
     <div class="container-details" *ngIf="traderDetails.length > 0">
-      <div class="Details">
+    
         <div class="sub-container">
           <div class="timing-container">
             <div class="timing">
@@ -86,7 +86,7 @@
                   <li *ngFor="let service of traderServices">{{ service }}</li>
                 </ul>
               </div>
-            </div>
+            </div> 
           </div>
     
           <div class="soide">
@@ -96,7 +96,7 @@
             </ul>
           </div>
         </div>
-      </div>
+      
     </div>
   
     <div *ngIf="loading" class="spinner-overlay">

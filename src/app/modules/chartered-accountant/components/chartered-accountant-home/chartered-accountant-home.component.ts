@@ -48,7 +48,6 @@ export class CharteredAccountantHomeComponent implements OnInit { // Updated com
         if (data.body && data.body.length > 0) {
           this.charteredAccountantList = data.body;
           this.originalCharteredAccountantList = data.body;
-          console.log('Chartered Accountant data fetched:', this.charteredAccountantList); // Updated log message
           localStorage.setItem('charteredAccountantData', JSON.stringify(this.charteredAccountantList)); // Updated cache key
         } else {
           this.showErrorDialog('No data found');
@@ -57,7 +56,6 @@ export class CharteredAccountantHomeComponent implements OnInit { // Updated com
         this.cdr.detectChanges();
       },
       (error: any) => {
-        console.error('Error fetching chartered accountant:', error); // Updated error message
         this.showErrorDialog('Error fetching data');
       }
     );

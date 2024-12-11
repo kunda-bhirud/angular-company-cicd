@@ -75,7 +75,6 @@ export class BikeHomeComponent implements OnInit {
     this.cdr.detectChanges();
     this.bikeService.getBike().subscribe(
       response => {
-        console.log('API Data:', response);
         if (response && response.body && response.body.length > 0) {
           this.bikeList = response.body;
           this.originalBikeList = response.body;
@@ -106,7 +105,6 @@ export class BikeHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching bike by specialization:', error);
         this.showErrorDialog('Error fetching data');
 
       }
@@ -118,7 +116,6 @@ export class BikeHomeComponent implements OnInit {
    * @param searchText - The search text entered by the user.
    */
    onSearchServiceEntered(searchText: string) {
-    console.log(searchText);
   }
 
   showErrorDialog(message: string) {

@@ -70,7 +70,6 @@ export class BeautySpaDetailsComponent implements OnInit {
             try {
               this.parlour[0].mode_of_payment = JSON.parse(this.parlour[0].mode_of_payment);
             } catch (error) {
-              console.error('Error parsing mode_of_payment:', error);
               this.parlour[0].mode_of_payment = [];
             }
           }
@@ -81,10 +80,8 @@ export class BeautySpaDetailsComponent implements OnInit {
               this.parlour[0].massage = this.parseServices(this.parlour[0].massage);
             } else if (Array.isArray(this.parlour[0].massage)) {
               // If it's already an array, do nothing
-              console.log('Massage is already an array:', this.parlour[0].massage);
             } else {
               // Handle unexpected cases
-              console.error('Unexpected type for massage:', typeof this.parlour[0].massage);
               this.parlour[0].massage = [];
             }
           }
@@ -92,7 +89,6 @@ export class BeautySpaDetailsComponent implements OnInit {
             try {
               this.parlour[0].makeup = JSON.parse(this.parlour[0].makeup);
             } catch (error) {
-              console.error('Error parsing mode_of_payment:', error);
               this.parlour[0].makeup = [];
             }
           }
@@ -100,7 +96,6 @@ export class BeautySpaDetailsComponent implements OnInit {
             try {
               this.parlour[0].hair_care = JSON.parse(this.parlour[0].hair_care);
             } catch (error) {
-              console.error('Error parsing mode_of_payment:', error);
               this.parlour[0].hair_care = [];
             }
           }
@@ -108,7 +103,6 @@ export class BeautySpaDetailsComponent implements OnInit {
             try {
               this.parlour[0].skin_care_treatments = JSON.parse(this.parlour[0].skin_care_treatments);
             } catch (error) {
-              console.error('Error parsing mode_of_payment:', error);
               this.parlour[0].skin_care_treatments = [];
             }
           }
@@ -116,7 +110,6 @@ export class BeautySpaDetailsComponent implements OnInit {
             try {
               this.parlour[0].nails = JSON.parse(this.parlour[0].nails);
             } catch (error) {
-              console.error('Error parsing mode_of_payment:', error);
               this.parlour[0].nails = [];
             }
           }
@@ -124,10 +117,8 @@ export class BeautySpaDetailsComponent implements OnInit {
 
         }
         localStorage.setItem('ParlourDetails', JSON.stringify(this.parlour));
-        console.log('Parlour Details:', this.parlour[0]);
       },
       (error) => {
-        console.error('Error fetching parlour details:', error);
       }
     );
 
@@ -151,7 +142,6 @@ export class BeautySpaDetailsComponent implements OnInit {
 
       this.successMessage = 'Files uploaded successfully!';
     } else {
-      console.error('No files selected.');
     }
   }
 

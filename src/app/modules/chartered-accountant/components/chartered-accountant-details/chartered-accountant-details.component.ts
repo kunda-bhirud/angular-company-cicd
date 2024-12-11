@@ -40,10 +40,8 @@ export class CharteredAccountantDetailsComponent implements OnInit {
         this.charteredAccountantDetails = data.body || []; // Changed variable name
         localStorage.setItem('CharteredAccountantDetails', JSON.stringify(this.charteredAccountantDetails));  // Store data in localStorage
         this.loading = false;  // Hide spinner after data is loaded
-        console.log('Chartered Accountant Details:', this.charteredAccountantDetails); // Changed console log
       },
       (error: any) => {
-        console.error('Error fetching chartered accountant details:', error); // Changed error log
         this.loading = false;  // Hide spinner on error
       }
     );

@@ -132,7 +132,6 @@ export class GoldshopHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error("Error fetching goldshop by specialization:", error);
         this.showErrorDialog("Error fetching data");
       }
     );

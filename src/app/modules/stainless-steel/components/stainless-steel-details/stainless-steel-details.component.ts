@@ -109,14 +109,12 @@ export class StainlessSteelDetailsComponent implements OnInit {
             })
           );
           localStorage.setItem("steelDetails", JSON.stringify(this.steelDetails));
-          console.log("Stainless Steel Details:", this.steelDetails[0]?.offered_services);
         } else {
           this.steelDetails = [];
         }
         this.loading = false;
       },
       (error) => {
-        console.error("Error fetching stainless steel details:", error);
         this.errorMessage = "Error fetching stainless steel details. Please try again later.";
         this.loading = false;
         this.showErrorDialog(this.errorMessage);

@@ -29,7 +29,7 @@
           <i class="fa-solid fa-square-plus"></i>&nbsp;Business
         </a>
       </li>
-      <li>
+      <!-- <li>
         <a routerLink="/login">
           <i class="fa-solid fa-sign-in-alt"></i>&nbsp;Login
         </a>
@@ -38,11 +38,167 @@
         <a routerLink="/sign-up">
           <i class="fa-solid fa-user-plus"></i>&nbsp;Sign Up
         </a>
+      </li> -->
+      <!-- Login/Signup Button -->
+       <li *ngIf="!isLoggedIn">
+        <button (click)="onclick()">Login/Signup</button>
+      </li>
+      <!-- Profile Icon -->
+       <li *ngIf="isLoggedIn">
+        <img src="https://cdn-icons-png.flaticon.com/128/6997/6997662.png" alt="Profile" class="profile-icon" (click)="showProfilePopup()"/>
       </li>
     </ul>
   </div>
 </div>
 
+<!-- code for login/signup popup -->
+<div class="popup-overlay" *ngIf="brandConfirmationVisible">
+  <div class="pop-modals-Confirm">
+    <div class="askme-container">
+      <div class="askme-header">
+          <h1><span class="askme-logo1">askMe</span></h1>
+          <h6>Welcome  <p>Login for a seamless experience</p> </h6>
+      </div>
+      <form class="askme-form">
+          <div class="input-group">
+              <span class="country-code">+91</span>
+              <input type="text" [(ngModel)]="mobileNumber" name="mobileNumber" placeholder="Enter Mobile Number*" required />
+          </div>
+          <div class="terms">
+              <div class="checkbox-container">
+                  <input type="checkbox" id="terms" required />
+                  <label for="terms">I Agree to Terms and Conditions</label>
+              </div>
+              <a href="#">T&C's Privacy Policy</a>
+          </div>        
+          <button type="submit" class="btn-primary" (click)="onLogin()">Login with OTP</button>
+          <p class="divider">Or Login Using</p>
+          <button type="button" class="btn-secondary google-login">
+              <img 
+              src="https://cdn-icons-png.flaticon.com/128/281/281764.png" 
+              alt="Google Icon" 
+              style="width: 20px; height: 20px; margin-right: 10px;"> Google
+          </button>
+      </form>
+      <a href="#" class="skip-link">Skip</a>
+  </div>
+</div>
+</div>
+
+<!-- code for otp popup -->
+  <div class="popup-overlay" *ngIf="otpvisible">
+  <div class="pop-modals-Confirm">
+    <div class="otp-container">
+        <div class="text">
+          <h1>askMe</h1>
+          <h2><h6>Welcome</h6>Login for a seamless experience</h2>
+        </div>
+        <div class="header">
+          <button class="close-button" (click)="closeOtpPopup()">×</button>
+      </div>
+    
+      <p>  Enter the code sent to <span>+91 - {{ mobileNumber }}</span>
+        <input *ngIf="isEditingNumber" type="text" [(ngModel)]="mobileNumber" maxlength="10" pattern="[0-9]*" class="edit-number-input" />
+      <a href="#" *ngIf="!isEditingNumber" class="edit-number" (click)="editNumber()">✎</a>
+      <i *ngIf="isEditingNumber" (click)="saveNumber()" class="fas fa-check save-icon" title="Save"></i>
+    </p>
+    
+      <div class="otp-inputs">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+      </div>
+    
+      <div class="otp-info">
+        <p>Didn't Receive the OTP? Retry in <span [ngStyle]="{ color: retryTime === 0 ? 'red' : 'inherit' }"> {{ retryTime | number: '2.0' }}</span></p>
+        <a href="#" class="resend-otp" (click)="retryTime === 0 && sendOtp(mobileNumber)" [ngClass]="{ 'disabled-link': retryTime > 0 }">
+        Resend OTP
+      </a>
+      </div>
+    
+      <button class="continue-button" (click)="onContinue()">Continue</button>
+    </div>
+    
+  </div>
+  </div>
+
+<!-- Success Popup -->
+<div class="overlay-popup" *ngIf="successPopupVisible">
+  <div class="modal-content">
+    <button class="close-button" (click)="closeSuccessPopup()">&times;</button>
+    <img src="https://cdn-icons-png.flaticon.com/128/190/190411.png" alt="Success Icon" class="success-icon">
+    <h1>Login Successful!</h1>
+    <p>Welcome to askMe! You have successfully logged in.</p>
+  </div>
+</div>
+
+
+<!-- Profile Popup -->
+<div class="profile-popup" *ngIf="isProfileOpen">
+  <button class="close-popup-btn" (click)="closeProfilePopup()">X</button>
+  <div class="profile-header">
+    <div class="profile-info">
+      <!-- <span class="username">{{ username }}</span> -->
+      <img [src]="profileLogo" alt="Profile Logo" class="profile-logo"/>
+    </div>
+    <button (click)="viewProfile()">Click to view profile</button>
+  </div>
+
+  <hr>
+
+  <div class="profile-actions">
+    <div class="action-item">
+      <i class="bi bi-heart"></i> <span>Favorites</span>
+    </div>
+    <div class="action-item">
+      <i class="bi bi-bookmark"></i> <span>Saved</span>
+    </div>
+    <div class="action-item">
+      <i class="bi bi-pencil-square"></i> <span>Edit Profile</span>
+    </div>
+    <div class="action-item">
+      <i class="bi bi-credit-card"></i> <span>My Transactions</span>
+    </div>
+    <div class="action-item">
+      <i class="bi bi-translate"></i> <span>Change Language</span>
+      <select class="language-dropdown">
+        <option>English</option>
+        <option>Marathi</option>
+        <option>Hindi</option>
+      </select>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="profile-actions">
+    <div class="action-item">
+      <i class="bi bi-bell"></i> <span>Notifications</span>
+    </div>
+    <div class="action-item">
+      <i class="bi bi-headset"></i> <span>Customer Service</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="profile-actions">
+    <div class="action-item">
+      <i class="bi bi-briefcase"></i> <span>Investor Relations</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="profile-actions">
+    <div class="action-item">
+      <i class="bi bi-file-earmark"></i> <span>Policy</span>
+    </div>
+  </div>
+</div>
 <!-- Mobile Tapbar Footer -->
 <div class="tapbar">
   <div class="tapbar-icons">

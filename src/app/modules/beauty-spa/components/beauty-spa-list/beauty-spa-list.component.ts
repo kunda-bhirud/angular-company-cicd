@@ -79,7 +79,6 @@ export class BeautySpaListComponent implements OnInit, OnDestroy {
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem(' beautyspaList');
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      console.log('Using cached data:', cachedData);
       this.beautyspaList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
@@ -89,9 +88,6 @@ export class BeautySpaListComponent implements OnInit, OnDestroy {
       this.beautyspaService.getBeautyspaSpecialization(categoryId).subscribe(
         (data: IBeautyApiResponse) => {
           this.displayedBeautyspaList = data.parlour;
-
-          console.log('beautyspa Data:', this.displayedBeautyspaList);
-          console.log('Fetched data from API:', data);
 
           if (data && data.body && data.body.length > 0) {
             this.beautyspaList = data.body;
@@ -107,7 +103,6 @@ export class BeautySpaListComponent implements OnInit, OnDestroy {
           }
         },
         (error: string) => {
-          console.error('Error fetching electrical services by category:', error);
           this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);

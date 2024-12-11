@@ -80,14 +80,11 @@ export class RestaurantDetailsComponent implements OnInit {
 
           // Store the details in localStorage
           localStorage.setItem('restaurantDetails', JSON.stringify(this.restaurantDetails));
-          console.log('Restaurant Details:', this.restaurantDetails[0]?.offered_services); // Log the details
         } else {
-          console.error('No data found');
         }
         this.loading = false; // Hide spinner after data is loaded
       },
       (error: string) => {
-        console.error('Error fetching restaurant details:', error); // Log error if any
         this.errorMessage = 'Error fetching restaurant details. Please try again later.'; // Set the error message
         this.loading = false; // Hide spinner on error
         this.showErrorDialog(this.errorMessage); // Display error dialog
@@ -109,7 +106,6 @@ export class RestaurantDetailsComponent implements OnInit {
    */
   showErrorDialog(errorMessage: string){
     // Implementation for displaying the error dialog
-    console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
   }
 
   toggleBookingFormVisibility() {

@@ -60,10 +60,8 @@ export class HotelDetailsComponent implements OnInit {
         this.hotelDetails = data.body || [];
         localStorage.setItem('HotelDetails', JSON.stringify(this.hotelDetails));  // Store data in localStorage
         this.loading = false;  // Hide spinner after data is loaded
-        console.log('Hotel Details:', this.hotelDetails);
       },
       (error) => {
-        console.error('Error fetching hotel details:', error);
         this.loading = false;  // Hide spinner on error
       }
     );

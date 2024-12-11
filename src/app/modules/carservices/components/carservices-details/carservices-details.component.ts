@@ -76,15 +76,12 @@ export class CarServicesDetailsComponent implements OnInit {
 
           // Store the details in localStorage
           localStorage.setItem('carservicesDetails', JSON.stringify(this.carservicesDetails));
-          console.log('Car Services Details:', this.carservicesDetails);
         } else {
-          console.error('No data found');
           this.setErrorMessage('No data available for car services.');
         }
         this.loading = false; // Hide spinner after data is loaded
       },
       (error: string) => {
-        console.error('Error fetching car services details:', error); // Log error
         this.setErrorMessage('Error fetching car services details. Please try again later.');
         this.loading = false; // Hide spinner on error
         this.showErrorDialog(this.errorMessage); // Display error dialog
@@ -102,7 +99,6 @@ export class CarServicesDetailsComponent implements OnInit {
     try {
       return JSON.parse(data || '[]');
     } catch (e) {
-      console.error('Error parsing JSON:', e);
       return [];
     }
   }
@@ -122,7 +118,6 @@ export class CarServicesDetailsComponent implements OnInit {
    * @param {string} errorMessage - The error message to display in the dialog.
    */
   showErrorDialog(errorMessage: string){
-    console.log('Error Dialog:', errorMessage); // Replace with actual dialog logic
   }
 
     /**

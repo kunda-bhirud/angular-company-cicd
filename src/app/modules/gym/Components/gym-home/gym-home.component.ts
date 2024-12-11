@@ -111,7 +111,6 @@ export class GymHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching electrician by specialization:', error);
         this.showErrorDialog('Error fetching data');
 
       }
@@ -123,7 +122,6 @@ export class GymHomeComponent implements OnInit {
    * You can process or log the search text
    */
   onSearchServiceEntered(searchText: string) {
-    console.log(searchText);
   }
 
   showErrorDialog(message: string) {

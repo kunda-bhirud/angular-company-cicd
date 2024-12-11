@@ -67,14 +67,11 @@ export class SanitaryDetailsComponent implements OnInit {
   
           // Store the details in localStorage
           localStorage.setItem('sanitaryDetails', JSON.stringify(this.sanitaryDetails));
-          console.log('Sanitary Details:', this.sanitaryDetails[0]?.offered_services); 
         } else {
-          console.error('No data found');
         }
         this.loading = false; // Hide spinner after data is loaded
       },
       (error: string) => {
-        console.error('Error fetching sanitary details:', error); 
         this.errorMessage = 'Error fetching sanitary details. Please try again later.'; 
         this.loading = false; 
         this.showErrorDialog(this.errorMessage); 

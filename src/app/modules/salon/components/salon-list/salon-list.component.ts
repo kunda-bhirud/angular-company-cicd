@@ -92,7 +92,6 @@ export class SalonListComponent implements OnInit {
     } else {
       this.SalonService.getSalonSpecialization(specializationId).subscribe(
         (response: ISalonApiResponse) => {
-          console.log('Salon Information:', response);
           this.salonservicesList = response.body || response;
           this.salonservicesList = this.salonservicesList.slice(0, this.pageSize);
           localStorage.setItem('SalonvicesInfo', JSON.stringify(this.salonservicesList));
@@ -100,7 +99,6 @@ export class SalonListComponent implements OnInit {
           this.dataLoaded = true;
         },
         (error: ISalonApiResponse) => {
-          console.error('Error fetching carservices information:', error);
           this.errorMessage = 'Error loading carservices data';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);
@@ -185,7 +183,6 @@ export class SalonListComponent implements OnInit {
     if (number) {
       window.open(`https://wa.me/${number}`, '_blank');
     } else {
-      console.warn('WhatsApp number is not available.');
     }
   }
 
@@ -197,7 +194,6 @@ export class SalonListComponent implements OnInit {
     if (number) {
       window.open(`tel:${number}`, '_self');
     } else {
-      console.warn('Contact number is not available.');
     }
   }
 

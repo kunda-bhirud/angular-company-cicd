@@ -92,7 +92,6 @@ export class BikeListComponent implements OnInit, OnDestroy {
     const cachedCategoryId = localStorage.getItem('categoryId');
     const cachedData = localStorage.getItem('bikeList');
     if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      console.log('Using cached data:', cachedData);
       this.bikeList = JSON.parse(cachedData);
       this.loading = false;
       this.dataLoaded = true;
@@ -114,7 +113,6 @@ export class BikeListComponent implements OnInit, OnDestroy {
           }
         },
         (error: IApiResponse) => {
-          console.error('Error fetching bike services by category:', error);
           this.errorMessage = 'Error fetching bike services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);

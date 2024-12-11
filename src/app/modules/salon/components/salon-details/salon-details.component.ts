@@ -86,10 +86,8 @@ export class SalonDetailsComponent implements OnInit {
       (data) => {
         this.parlour = [...data.body]; // Immutable assignment
         localStorage.setItem('ParlourDetails', JSON.stringify(this.parlour));
-        console.log('Parlour Details:', this.parlour[0]?.offered_services);
       },
       (error) => {
-        console.error('Error fetching parlour details:', error);
       }
     );
   }

@@ -84,7 +84,6 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
           this.loadPage(1);
         },
         (error: string) => {
-          console.error('Error fetching plywood services by category:', error);
           this.errorMessage = 'Error fetching plywood services by category. Please try again later.';
           this.loading = false;
           this.showErrorDialog(this.errorMessage);

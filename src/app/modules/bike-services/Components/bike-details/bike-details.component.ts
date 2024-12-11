@@ -78,14 +78,11 @@ getBikeDetails(paintId: number)
         });
         
         localStorage.setItem('bikeDetails', JSON.stringify(this.bikeDetails));  
-        console.log('bike Details:', this.bikeDetails[0]?.offered_services);
       } else {
-        console.error('No data found');
       }
       this.loading = false;
     },
     (error: string) => {
-      console.error('Error fetching trader services by category:', error);
       this.errorMessage = 'Error fetching trader services by category. Please try again later.';
       this.loading = false;
       

@@ -123,14 +123,11 @@ export class GoldshopDetailsComponent implements OnInit {
           this.goldshopDetails = [...this.goldshopDetails, updatedDetails]; // Using spread to ensure immutability
 
           localStorage.setItem('goldshopDetails', JSON.stringify(this.goldshopDetails));
-          console.log('Goldshop Details:', this.goldshopDetails[0]?.offered_services);
         } else {
-          console.error('No data found');
         }
         this.loading = false; // Stop loading indicator
       },
       (error) => {
-        console.error('Error fetching goldshop details:', error);
         this.errorMessage = 'Error fetching goldshop details. Please try again later.';
         this.loading = false;
         this.showErrorDialog(this.errorMessage); // Show the error dialog if there's an error
@@ -156,7 +153,6 @@ export class GoldshopDetailsComponent implements OnInit {
         data: { message: errorMessage }
       });
     } else {
-      console.error('Dialog service is not available.');
     }
   }
 
@@ -167,7 +163,6 @@ export class GoldshopDetailsComponent implements OnInit {
     if (this.dialog) {
       this.dialog.closeAll();
     } else {
-      console.error('Dialog service is not available.');
     }
   }
 

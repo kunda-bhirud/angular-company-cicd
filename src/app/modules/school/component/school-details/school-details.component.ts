@@ -59,10 +59,8 @@ export class SchoolDetailsComponent implements OnInit {
         this.schoolDetails = data.body || [];
         localStorage.setItem('SchoolDetails', JSON.stringify(this.schoolDetails));  // Store data in localStorage
         this.loading = false;  // Hide spinner after data is loaded
-        console.log('School Details:', this.schoolDetails);
       },
       (error) => {
-        console.error('Error fetching school details:', error);
         this.loading = false;  // Hide spinner on error
       }
     );

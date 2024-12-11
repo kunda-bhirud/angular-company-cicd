@@ -57,12 +57,12 @@ import { GymRoutingModule } from './modules/gym/gym-routing.module';
 import { GoldshopModule } from './modules/goldshop/goldshop.module';
 import { GoldshopRoutingModule } from './modules/goldshop/goldshop-routing.module';
 
+import { CourierServiceModule } from './modules/courier-service/courier-service.module';
 import { CharteredAccountantRoutingModule } from './modules/chartered-accountant/chartered-accountant-routing.module';
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
-import { LoginPageComponent } from './shared/components/login-page/login-page.component';
 import { DrivingSchoolRoutingModule } from './modules/driving-school/driving-school-routing.module';
 import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
-import { SocialLoginModule } from 'angularx-social-login';
+
 
 @NgModule({
   declarations: [
@@ -79,9 +79,9 @@ import { SocialLoginModule } from 'angularx-social-login';
     HomeComponent,
     ViewProfileComponent,
     BusinessSelectionComponent,
-    TapbarComponent,
+    TapbarComponent
   ],
-  imports: [
+  imports: [    
     BrowserModule,
     AppRoutingModule,
     FormsModule,
@@ -121,13 +121,13 @@ import { SocialLoginModule } from 'angularx-social-login';
     CharteredAccountantRoutingModule,
     CourierServiceRoutingModule,
     BikeServicesRoutingModule,
-    SocialLoginModule,
     DrivingSchoolRoutingModule,
     WeddingRoutingModule,
     SignUpComponent,
-    LoginPageComponent
+   
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+ 

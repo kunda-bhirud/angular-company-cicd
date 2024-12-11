@@ -65,7 +65,6 @@ export class CharteredAccountantListComponent implements OnInit, OnDestroy {
       // If no data in local storage, fetch from the server
       this.charteredAccountantService.getCharteredAccountantInfo(specializationId).subscribe(
         (response: any) => {
-          console.log('Chartered Accountant Information:', response);
           this.charteredAccountantList = response.body || response;
           this.displayedCharteredAccountantList = this.charteredAccountantList.slice(0, this.pageSize); // Load initial data
           localStorage.setItem('charteredAccountantInfo', JSON.stringify(this.charteredAccountantList)); // Store data in local storage
@@ -73,7 +72,6 @@ export class CharteredAccountantListComponent implements OnInit, OnDestroy {
           this.dataLoaded = true; // Mark data as loaded
         },
         (error) => {
-          console.error('Error fetching chartered accountant information:', error);
           this.errorMessage = 'Error loading chartered accountant data';
           this.loading = false; // Stop loading spinner in case of error
           this.showErrorDialog(this.errorMessage); // Show error dialog

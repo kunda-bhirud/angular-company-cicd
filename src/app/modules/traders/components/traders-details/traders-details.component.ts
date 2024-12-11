@@ -68,14 +68,11 @@ export class TradersDetailsComponent implements OnInit {
           }));
           
           localStorage.setItem('trader', JSON.stringify(this.traderDetails));  
-          console.log('trader Details:', this.traderDetails[0]?.offered_services);
         } else {
-          console.error('No data found');
         }
         this.loading = false;
       },
       (error: string) => {
-        console.error('Error fetching trader services by category:', error);
         this.errorMessage = 'Error fetching trader services by category. Please try again later.';
         this.loading = false;
       }

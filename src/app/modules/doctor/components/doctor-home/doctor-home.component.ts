@@ -66,7 +66,6 @@ export class DoctorHomeComponent implements OnInit {
         if (data.body && data.body.length > 0) {
           this.doctorsList = data.body;
           this.originalDoctorsList = data.body;
-          console.log('Doctors data fetched:', this.doctorsList); // Log the data here
           localStorage.setItem('doctorsData', JSON.stringify(this.doctorsList));
         } else {
           this.showErrorDialog('No data found');
@@ -75,7 +74,6 @@ export class DoctorHomeComponent implements OnInit {
         this.cdr.detectChanges();
       },
       error => {
-        console.error('Error fetching doctors:', error);
         this.showErrorDialog('Error fetching data');
       }
     );
@@ -128,7 +126,6 @@ export class DoctorHomeComponent implements OnInit {
         }
       },
       error => {
-        console.error('Error fetching beauty spas by specialization:', error);
         this.showErrorDialog('Error fetching data');
       }
     );

@@ -91,7 +91,6 @@ export class StudioListComponent implements OnInit, OnDestroy {
       // If no data in local storage, fetch from the server
       this.studioService.getStudioBySpecialization(specializationId).subscribe(
         (response: ApiResponse) => {
-          console.log("Studio Information:", response);
           this.studioList = response.body || response;
           this.displayedStudioList = this.studioList.slice(0, this.pageSize); // Load initial data
           localStorage.setItem("studioInfo", JSON.stringify(this.studioList)); // Store data in local storage
@@ -99,7 +98,6 @@ export class StudioListComponent implements OnInit, OnDestroy {
           this.dataLoaded = true; // Mark data as loaded
         },
         (error: ApiResponse) => {
-          console.error("Error fetching studio information:", error);
           this.errorMessage = "Error loading studio data.";
           this.loading = false; // Stop loading spinner in case of error
           this.showErrorDialog(this.errorMessage); // Show error dialog
@@ -191,7 +189,6 @@ export class StudioListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`https://wa.me/${number}`, "_blank");
     } else {
-      console.warn("WhatsApp number is not available.");
     }
   }
 
@@ -203,7 +200,6 @@ export class StudioListComponent implements OnInit, OnDestroy {
     if (number) {
       window.open(`tel:${number}`, "_self");
     } else {
-      console.warn("Contact number is not available.");
     }
   }
 
@@ -227,8 +223,6 @@ export class StudioListComponent implements OnInit, OnDestroy {
         data: { message: errorMessage },
       });
     } else {
-      // Handle the case where errorDialog is undefined (optional)
-      console.error("Error dialog template is not defined.");
     }
   }
 

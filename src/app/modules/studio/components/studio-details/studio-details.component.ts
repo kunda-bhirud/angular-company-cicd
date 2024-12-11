@@ -78,10 +78,8 @@ export class StudioDetailsComponent implements OnInit {
         this.studioDetails = data.body || [];  // Store the fetched details
         localStorage.setItem('StudioDetails', JSON.stringify(this.studioDetails)); // Cache data
         this.loading = false;  // Hide loading spinner
-        console.log('Studio Details:', this.studioDetails);
       },
       (error: any) => {
-        console.error('Error fetching studio details:', error);
         this.loading = false;  // Hide loading spinner on error
       }
     );

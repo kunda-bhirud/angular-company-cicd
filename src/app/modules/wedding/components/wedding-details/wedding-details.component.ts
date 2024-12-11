@@ -59,10 +59,8 @@ export class WeddingDetailsComponent {
         this.weddingDetails = data.body || [];
         localStorage.setItem('WeddingDetails', JSON.stringify(this.weddingDetails));  // Store data in localStorage
         this.loading = false;  // Hide spinner after data is loaded
-        console.log('Wedding Details:', this.weddingDetails);
       },
       (error) => {
-        console.error('Error fetching wedding details:', error);
         this.loading = false;  // Hide spinner on error
       }
     );
@@ -71,7 +69,6 @@ export class WeddingDetailsComponent {
   onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
     if (input.files) {
-      console.log(input.files); // Handle the file change logic here
     }
   }
   /** Toggles the visibility of the booking form. */
