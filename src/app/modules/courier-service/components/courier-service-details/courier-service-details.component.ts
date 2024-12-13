@@ -25,7 +25,7 @@ export class CourierServiceDetailsComponent implements OnInit {
 
   /** Currently selected courier service (Immutable outside this component) */
   selectedCourierServices: UserType | undefined; 
-
+  slideIndex = 0;
   /**
    * Input property for image carousel
    * @type {{ url: string }[]}
@@ -61,9 +61,21 @@ export class CourierServiceDetailsComponent implements OnInit {
     this.courierservicesService.selectedCourierServices$.subscribe((courierservices) => { 
       // Keep selectedCourierServices immutable outside this component
       this.selectedCourierServices = courierservices ?? undefined; 
+      this.showSlides();
     });
   }
 
+  
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  }
   /**
    * Fetches the courier service details from the server.
    * @param {number} courierservicesId - ID of the courier service to fetch.

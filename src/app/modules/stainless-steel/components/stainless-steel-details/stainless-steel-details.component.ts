@@ -43,6 +43,7 @@ export class StainlessSteelDetailsComponent implements OnInit {
 
   /** Holds selected stainless steel item details */
   selectedStainlessSteel: ISteel | undefined = undefined;
+  slideIndex = 0;
 
   /** Input property to accept an array of images for carousel */
   @Input() images: readonly { url: string }[] = [
@@ -75,7 +76,20 @@ export class StainlessSteelDetailsComponent implements OnInit {
     // Subscribe to service's selected stainless steel observable
     this.stainlessSteelService.selectedStainlessSteel$.subscribe((stainlessSteel) => {
       this.selectedStainlessSteel = stainlessSteel ?? undefined;
+      this.showSlides();
     });
+  }
+
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
   }
 
   /**

@@ -552,3 +552,68 @@
     width: 50px;
   }
 }
+
+
+/* Desktop images */
+.desktop-images {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-right: 30%;
+}
+
+.desktop-images img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  
+  
+}
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: none; /* Hidden by default */
+}
+
+.mySlides {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive styles for mobile view */
+@media (max-width: 768px) {
+  .desktop-images {
+    display: none; /* Hide static images in mobile view */
+  }
+
+  .slideshow-container {
+    display: block; /* Show slideshow in mobile view */
+    height: 220px;
+  }
+}

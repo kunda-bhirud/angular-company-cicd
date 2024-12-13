@@ -1,10 +1,28 @@
 <div class="container">
 
     <div class="image-container">
+      <div class="desktop-images">
       <img src="https://www.strideedutech.com/wp-content/uploads/2023/07/iStock-1286326382.jpg" alt="Image 1">
       <img src="https://wallpapercave.com/wp/wp7041938.jpg" alt="Image 2">
       <img src="https://wallpapercave.com/wp/wp7042123.jpg" alt="Image 3">
       <img src="https://regent.ac.za/wp-content/uploads/2020/06/Chartered_Accounting-1024x691.jpg" alt="Image 4">
+      </div>
+
+      <div class="slideshow-container">
+        <div class="mySlides fade">
+          <img src="https://www.strideedutech.com/wp-content/uploads/2023/07/iStock-1286326382.jpg" alt="Image 1">
+        </div>
+        <div class="mySlides fade">
+          <img src="https://wallpapercave.com/wp/wp7041938.jpg" alt="Image 2">
+        </div>
+        <div class="mySlides fade">
+          <img src="https://wallpapercave.com/wp/wp7042123.jpg" alt="Image 3">
+        </div>
+        <div class="mySlides fade">
+          <img src="https://regent.ac.za/wp-content/uploads/2020/06/Chartered_Accounting-1024x691.jpg" alt="Image 4">
+        </div>
+      </div>  
+    
       <div class="more-photo-upload">
         <input type="file" id="morePhotoUpload" accept="image/*" multiple>
         <label for="morePhotoUpload" class="upload-label">
@@ -80,7 +98,7 @@
         <h4>Email</h4>
         <p>{{ charteredAccountantDetails[0]?.email }}</p>
         <a href="mailto:{{ charteredAccountantDetails[0]?.gmail }}" class="enquiry-link">
-          <i class="fas fa-envelope"></i> Send Enquiry by Email
+          <i class="fas fa-envelope"> </i>&nbsp; Send Enquiry by Email
         </a>
       </div>
     </div>

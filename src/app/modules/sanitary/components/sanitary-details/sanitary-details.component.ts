@@ -18,6 +18,7 @@ export class SanitaryDetailsComponent implements OnInit {
   loading: boolean = true; // Add loading variable for spinner
   errorMessage: string = ''; // Define errorMessage as a string property
   selectedSanitary: UserType | undefined;
+  slideIndex = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -40,8 +41,20 @@ export class SanitaryDetailsComponent implements OnInit {
   ngOnInit(): void {
       this.getSanitaryDetails(2);
       this.sanitaryService.selectedSanitary$.subscribe((sanitary) => { this.selectedSanitary = sanitary;});
+      this.showSlides();
   }
 
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  }
     /**
    * Lifecycle hook called on component initialization.
    * Fetches sanitary details and subscribes to selected sanitary changes.

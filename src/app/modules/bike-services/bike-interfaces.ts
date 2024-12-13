@@ -3,6 +3,8 @@
  * It represents the details of a bike service including its specialization, shop information, and offered services.
  */
 export interface IBikeUser {
+experience: any;
+ another_opening_time: string;
   specialization_id: number;
   name: string;
   icon: string;
@@ -25,6 +27,7 @@ export interface IBikeUser {
   email: string;
   offered_services: string[];
   facilities: string[];
+  mode_of_payment :  string[];
 
 }
 

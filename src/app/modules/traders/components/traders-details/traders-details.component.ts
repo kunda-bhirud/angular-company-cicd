@@ -23,6 +23,7 @@ export class TradersDetailsComponent implements OnInit {
   successMessage: string = ''; 
   traderServices: string[] = [];
   paymentMethods: string[] = [];
+  slideIndex = 0;
 
   constructor(private tradersService: TradersService) {}
 
@@ -35,12 +36,26 @@ export class TradersDetailsComponent implements OnInit {
     this.getTraderDetails(1);
     this.tradersService.selectedTrader$.subscribe((trader) => {
       this.selectedTrader = trader;
+      this.showSlides();
       const servicesString = 'ServiceA,ServiceB';
       const paymentString = 'Cash,Credit Card, Mobile Payment';
       this.traderServices = servicesString.split(',').map(s => s.trim());
       this.paymentMethods = paymentString.split(',').map(s => s.trim());
+
     });
   }
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  }
+
 
   toggleBookingFormVisibility()
    {
