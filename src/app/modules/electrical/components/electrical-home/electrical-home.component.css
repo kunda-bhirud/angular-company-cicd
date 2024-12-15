@@ -2,7 +2,7 @@
 .electrician-cover-image {
   max-width: 100%; /* Ensures the image container does not exceed the available width */
   height: auto; /* Maintains the aspect ratio of the container */
-  margin-left: 35px; /* Adds left margin */
+ /* Adds left margin */
 }
 
 /* Styling for the actual image inside the cover image container */
@@ -138,6 +138,7 @@
   }
   .electrician-cover-image img {
     height: 30vh;
+    margin-top: 10px;
   }
 }
 
@@ -152,5 +153,7 @@
     height: 25vh;
     padding: 0 16px;
     border-radius: 20px;
+    margin-top: 15px;
+    margin-right: 10px;
   }
 }

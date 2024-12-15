@@ -119,6 +119,7 @@
     .salon-cover-image img {
       width: 100%;
       height: 30vh;
+      margin-top: 15px;
     }
   }
   
@@ -132,6 +133,7 @@
       width: 100%;
       height: 25vh;
       padding: 0px 16px;
+      margin-top: 15px;
     }
   }
   

@@ -24,7 +24,7 @@ export class ElectricalDetailsComponent implements OnInit {
 
   /** Boolean to toggle booking form visibility */
   bookingFormVisible: boolean = false;
-
+  slideIndex = 0;
   /** Reference to the error dialog template */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<ElectricalApiResponse>;
 
@@ -69,9 +69,25 @@ export class ElectricalDetailsComponent implements OnInit {
     this.getElectricianDetails(1);
     this.electricalService.selectedElectrical$.subscribe((electrical) => {
       this.selectedElectrical = electrical ?? undefined;
+    this.showSlides();
     });
   }
-
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+  }
+ 
   /**
    * Toggles the visibility of the booking form.
    */

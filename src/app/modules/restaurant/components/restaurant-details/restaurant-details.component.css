@@ -450,12 +450,19 @@ color: red;
   height: 300px;
   overflow: hidden;
   display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .mySlides {
-  display: none;
+  position: absolute; /* Stack images on top of each other */
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  opacity: 0; /* Start with images invisible */
+  transition: opacity 1.5s ease-in-out;
 }
 
 .mySlides img {
@@ -463,7 +470,15 @@ color: red;
   height: 100%;
   object-fit: cover;
 }
-
+.mySlides.active {
+  opacity: 1;
+  z-index: 1; /* Bring the active image to the front */
+}
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .fade {
   animation-name: fade;
   animation-duration: 1.5s;
@@ -503,10 +518,6 @@ color: red;
 
 
 
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
 
 
 
@@ -560,7 +571,10 @@ color: red;
 .contact-button {
   padding: 8px 16px;  
 }
-
+.more-photo-upload {
+  z-index: 999;
+  margin-left: 50px;
+}
 
 }
 
@@ -651,15 +665,12 @@ color: red;
   .slideshow-container {
     display: block; /* Show slideshow in mobile view */
     height: 220px;
-    
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   }
   
   
-    .upload-label {
-        
-        margin-right: 40px;
-        
-    }
+    
     .image-container {
       margin-left: 5px;
       margin-right: 5px;
@@ -674,7 +685,13 @@ color: red;
       flex: none;
       scroll-snap-align: unset;
     }
-
+    .mySlides {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
 }
 
 
@@ -736,5 +753,8 @@ color: red;
   .enquiry-link {
     height: 40px;
     width: 50px;
+  }
+  .container {
+    margin-left: 10px;
   }
 }

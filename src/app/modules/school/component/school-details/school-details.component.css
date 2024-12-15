@@ -116,7 +116,70 @@
 .dot:hover {
   background-color: #555;
 }
+.desktop-images {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
 
+  margin-left: 25%;
+  margin-right: 25%;
+}
+
+.desktop-images img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  
+  
+  
+}
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.mySlides {
+  position: absolute; /* Stack images on top of each other */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0; /* Start with images invisible */
+  transition: opacity 1.5s ease-in-out;
+}
+.mySlides.active {
+  opacity: 1;
+  z-index: 1; /* Bring the active image to the front */
+}
+
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @media (min-width: 768px) and (max-width: 1024px) {
   .school-item {
     flex-direction: column;
@@ -148,7 +211,26 @@
   }
 }
 @media (max-width: 767px) {
-  
+  .desktop-images {
+    display: none; /* Hide static images in mobile view */
+  }
+.main {
+  margin-top: 10px;
+}
+  .slideshow-container {
+    margin-top: -10px;
+    display: block; /* Show slideshow in mobile view */
+    height: 220px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  .mySlides {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
   .carousel-container {
     width: 100%; 
     margin: 0; 
@@ -468,7 +550,25 @@
         padding: 6px 12px;
     }
   }
-  
+  @media (max-width: 768px) {
+    .additional-details {
+      height: 25%;
+    }
+    .additional-details h4 {
+      margin-top: -20px;
+    }
+    .additional-details p {
+      margin-top: -45px;
+      margin-left: 70px;
+    }
+    .enquiry-link {
+      height: 40px;
+      width: 50px;
+    }
+    .soide  {
+      font-size: 10.5px;
+    }
+  }
   @media only screen and (min-width: 768px) {
     .image-container img {
         width: 100%;
@@ -476,7 +576,7 @@
         margin-bottom: 20px;
         border-radius: 8px;
         display: block;
-        margin: 0 10px;
+        
     }
   }
   
@@ -529,12 +629,7 @@
     gap: 10px;
   }
   
-  @media only screen and (min-width: 768px) {
-  }
-  
-  @media only screen and (min-width: 1024px) {
-    
-  }
+
   
   .sub-container {
     display: flex;
@@ -584,6 +679,10 @@
     .contact-button {
       padding: 8px 16px;  
     }
+    .more-photo-upload {
+      z-index: 999;
+    }
+  
   }
   
   @media (max-width: 576px) {

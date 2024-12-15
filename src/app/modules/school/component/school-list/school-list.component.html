@@ -36,15 +36,15 @@
               <span class="school-experience">Established in: &nbsp;{{ school.year_of_establishment }}&nbsp;</span>
             </p>
             
-
-            
             <p class="timing-details">
               <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-              <span class="timing">Opens At:&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ school.opening_time }}</span>
-              <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ school.closing_time }}</span>
-            </p>
+              <span class="timing">OpensAt:&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ school.opening_time }}</span><br>
+              <span  class="timing" style="margin-left: 25px;">&nbsp;&nbsp;ClosesAt:&nbsp;&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{school.closing_time }}</span>
+          </p>
+            
+            
             <p *ngIf="isWeekday(school.closing_day)" class="closing-day">
               <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
               Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ school.closing_day }}</span>
@@ -64,14 +64,14 @@
           
           
           <button class="whatsapp-button" (click)="openWhatsAppChat(school.whatsapp_number)">
-            <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+            <i class="fa-brands fa-whatsapp"></i>&nbsp; <span>WhatsApp</span>
           </button>
           <button class="contact-button" (click)="makePhoneCall(school.contact_number1)">
-            <i class="fa-solid fa-phone"></i>&nbsp; Contact
+            <i class="fa-solid fa-phone"></i>&nbsp; <span>contact</span>
           </button>
           <button mat-raised-button class="location-button" 
-          (click)="onGetDirection(school.address || '')">
-          Get Directions
+          (click)="onGetDirection(school.address || '')"><i class="fa-solid fa-location-dot"></i>&nbsp;
+          <span>Get Directions</span>
           </button>
   
         

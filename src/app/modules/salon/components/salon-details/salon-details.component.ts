@@ -14,6 +14,7 @@ import { ISalon, ISalonApiResponse } from '../../salon-interface';
 export class SalonDetailsComponent implements OnInit {
   /** Array to store fetched parlour details, immutable by default */
    parlour: ISalon[] = [];
+   slideIndex = 0;
 
   /** Stores parsed details for a single parlour */
   readonly ParlourDetails: ISalon[] = [];
@@ -61,9 +62,25 @@ export class SalonDetailsComponent implements OnInit {
     // Observing salon service for updates
     this.SalonService.selectedSalonServices$.subscribe((salon) => {
       this.selectedSalon = salon;
+      this.showSlides();
     });
   }
-
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+  }
+ 
   onFileChange($event: Event) {
     throw new Error('Method not implemented.');
     }

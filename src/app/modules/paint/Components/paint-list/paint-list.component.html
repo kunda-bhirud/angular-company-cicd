@@ -54,14 +54,16 @@
             
             <button class="whatsapp-button" 
         (click)="openWhatsAppChat(paint.whatsapp_number ? paint.whatsapp_number.toString() : '')">
-  <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+  <i class="fa-brands fa-whatsapp"></i>&nbsp; <span>WhatsApp</span>
 </button>
 <button class="contact-button" 
         (click)="makePhoneCall(paint.contact_number1.toString())">
-  <i class="fa-solid fa-phone"></i>&nbsp; Contact
+  <i class="fa-solid fa-phone"></i>&nbsp; <span>WhatsApp</span>
 </button>
             <button mat-raised-button class="location-button" (click)="onGetDirection(paint.address)">
-              <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+              <i class="fa-solid fa-location-dot"></i>&nbsp; <span>WhatsApp</span>
+
+            
             </button>
           
           </div>

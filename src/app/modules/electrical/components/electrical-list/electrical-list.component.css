@@ -363,7 +363,26 @@
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem; /* Adjust font size */
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    font-size: 1rem;
     padding: 8px;
     width: 29%;
   }
@@ -409,11 +428,22 @@
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem; /* Base font size */
-    padding: 8px; 
-    width: 30%; 
+    
+    padding: 8px;
+    width: 30%;
   }
-
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
   .carousel-dots {
     bottom: 2.5%; 
   }
@@ -422,9 +452,21 @@
   .whatsapp-button,
   .contact-button,
   .location-button {
-      width: 100%; /* Make buttons full width */
-      font-size: 14px; /* Adjust font size */
-      padding: 10px; /* Adjust padding for better touch targets */
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
   }
 
   .electrical-item {
@@ -435,17 +477,7 @@
       padding: 10px; /* Adjust padding to keep consistency */
   }
 
-  .contact-button {
-      margin: 5px 0; /* Add some vertical margin between buttons */
-  }
-
-  .location-button {
-      margin: 5px 0; /* Add some vertical margin between buttons */
-  }
-
-  .whatsapp-button {
-      margin: 5px 0; /* Add some vertical margin between buttons */
-  }
+ 
 }
 .spinner {
   border: 4px solid rgba(255, 255, 255, 0.3);

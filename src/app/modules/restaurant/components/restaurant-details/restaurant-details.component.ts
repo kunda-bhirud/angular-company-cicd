@@ -53,14 +53,20 @@ export class RestaurantDetailsComponent implements OnInit {
   }
   showSlides() {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
     for (let i = 0; i < slides.length; i++) {
-      slides[i].style.display = "none";  
+      slides[i].classList.remove("active");  // Remove active class from all images
     }
+  
     this.slideIndex++;
-    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
-    slides[this.slideIndex - 1].style.display = "block";  
-    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
   }
+ 
    /**
    * Fetches the details of a restaurant by its ID.
    * @param {number} restaurantId - The ID of the restaurant whose details are to be fetched.

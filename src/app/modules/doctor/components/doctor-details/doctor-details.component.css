@@ -385,11 +385,7 @@
   grid-template-columns: 1fr;
   gap: 10px;
 }
-@media only screen and (min-width: 768px) {
-}
-@media only screen and (min-width: 1024px) {
-  
-}
+
 .sub-container {
   display: flex;
   flex-direction: column;
@@ -567,7 +563,6 @@
     width: 50px;
   }
 }
-/* Desktop images */
 .desktop-images {
   display: flex;
   gap: 10px;
@@ -591,12 +586,23 @@
   height: 300px;
   overflow: hidden;
   display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .mySlides {
-  display: none;
+  position: absolute; /* Stack images on top of each other */
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  opacity: 0; /* Start with images invisible */
+  transition: opacity 1.5s ease-in-out;
+}
+.mySlides.active {
+  opacity: 1;
+  z-index: 1; /* Bring the active image to the front */
 }
 
 .mySlides img {
@@ -618,9 +624,9 @@
     opacity: 1;
   }
 }
-
 /* Responsive styles for mobile view */
 @media (max-width: 768px) {
+  
   .desktop-images {
     display: none; /* Hide static images in mobile view */
   }
@@ -628,5 +634,14 @@
   .slideshow-container {
     display: block; /* Show slideshow in mobile view */
     height: 220px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  .mySlides {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 }

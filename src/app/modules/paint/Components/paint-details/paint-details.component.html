@@ -1,9 +1,26 @@
 <div class="paintcontainer">
     <div class="paintimage-container">
+      <div class="desktop-images">
       <img src="https://assets.isu.pub/document-structure/221101061251-d1bbe819965695a10c722acff4022e9d/v1/7cc8b137e5157113e3d850fe5c2f48ff.jpeg" alt="Image 1">
       <img src="https://img.freepik.com/premium-photo/painters-urban-masterpiece_506134-10340.jpg" alt="Image 2">
       <img src="https://www.manilatimes.net/manilatimes/uploads/images/2023/05/26/196199.jpg" alt="Image 3">
       <img src="https://i.pinimg.com/originals/75/58/93/755893fe990674b36cb58a1f4c80f873.jpg" alt="Image 4">
+      </div>
+  <!-- Slideshow for mobile view -->
+  <div class="slideshow-container">
+    <div class="mySlides fade">
+      <img src="https://assets.isu.pub/document-structure/221101061251-d1bbe819965695a10c722acff4022e9d/v1/7cc8b137e5157113e3d850fe5c2f48ff.jpeg" alt="Image 1">
+    </div>
+    <div class="mySlides fade">
+      <img src="https://img.freepik.com/premium-photo/painters-urban-masterpiece_506134-10340.jpg" alt="Image 2">
+      </div>
+      <div class="mySlides fade">
+      <img src="https://www.manilatimes.net/manilatimes/uploads/images/2023/05/26/196199.jpg" alt="Image 3">
+      </div>
+      <div class="mySlides fade">
+      <img src="https://i.pinimg.com/originals/75/58/93/755893fe990674b36cb58a1f4c80f873.jpg" alt="Image 4">
+      </div>
+      </div>
       <div class="more-photo-upload">
         <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
         <label for="morePhotoUpload" class="upload-label"><i class="fas fa-upload"></i> Upload More Photos </label>
