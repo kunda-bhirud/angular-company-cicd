@@ -52,17 +52,21 @@
             </address>
           </div>
           
-          <button class="whatsapp-button" (click)="bike.whatsapp_number ? openWhatsAppChat(bike.whatsapp_number.toString()) : undefined">
-            <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
-          </button>
-          
-          <button class="contact-button" (click)="makePhoneCall(bike.contact_number1 ? bike.contact_number1.toString() : '')">
-            <i class="fa-solid fa-phone"></i>&nbsp; Contact
-          </button>
-          <button mat-raised-button class="location-button" (click)="onGetDirection(bike.address)">
-            <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
-          </button>
-        
+          <button *ngIf="bike.whatsapp_number" class="whatsapp-button" 
+          (click)="openWhatsAppChat(bike.whatsapp_number.toString())">
+        <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+      </button>
+      <button *ngIf="bike.contact_number1" class="contact-button" 
+              (click)="makePhoneCall(bike.contact_number1.toString())">
+        <i class="fa-solid fa-phone"></i> <span>Contact</span>
+      </button>
+      <button *ngIf="bike.address" mat-raised-button class="location-button" 
+              (click)="onGetDirection(bike.address)">
+        <i class="fa-solid fa-location-dot"></i> <span>Get Direction</span>
+      </button>
+      
+      
+            
         </div>
       </div>
     </div>

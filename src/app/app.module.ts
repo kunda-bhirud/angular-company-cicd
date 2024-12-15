@@ -80,7 +80,7 @@ import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
     BusinessSelectionComponent,
     TapbarComponent
   ],
-  imports: [
+  imports: [    
     BrowserModule,
     AppRoutingModule,
     FormsModule,
@@ -128,3 +128,4 @@ import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+ 

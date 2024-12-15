@@ -122,18 +122,19 @@
   .contact-button {
     background-color: #2f70d0;
     margin-left: 10px;
-    width: 22%;
+    width: 29%;
   }
   
   .contact-button:hover {
     background-color: darkblue;
     transform: translateY(-3px);
+    
   }
   
   .location-button {
     background-color: #164fb0;
     margin-left: 10px;
-    width: 30%;
+    width: 33%;
   }
   
   .location-button:hover {
@@ -143,7 +144,7 @@
   
   .whatsapp-button {
     background-color: #1ea21e;
-    width: 25%;
+    width: 33%;
   }
   
   .whatsapp-button:hover {

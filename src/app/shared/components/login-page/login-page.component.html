@@ -1,0 +1,57 @@
+<h1>mi alooo</h1>
+<div class="login-container">
+    <!-- Left Section: Login Form -->
+    <div class="login-form">
+      <div class="logo-section">
+        <img src="assets\login_logo.png" alt="Logo" class="logo" />
+        <h2>Log in to your Account</h2>
+        <p>Welcome back! Select method to log in:</p>
+      </div>                                       
+  
+      <!-- Social Login Buttons -->
+      <div class="social-buttons">
+        <button class="social-btn google">
+          <img src="assets\google.png" alt="Google" />
+          Google
+        </button>
+        <button class="social-btn facebook">
+          <img src="assets\facebook.png" alt="Facebook" />
+          Facebook
+        </button>
+      </div>
+  
+      <p class="divider">or continue with email</p>
+  
+      <!-- Login Form -->
+      <form>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Email" [(ngModel)]="email" />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Password" [(ngModel)]="password" />
+        </div>
+        <div class="form-options">
+          <label>
+            <input type="checkbox" [(ngModel)]="rememberMe" />
+            Remember me
+          </label>
+          <a href="#" class="forgot-password">Forgot Password?</a>
+        </div>
+        <button type="submit" class="btn-primary" (click)="login()">Log in</button>
+      </form>
+  
+      <p class="create-account">
+        Don't have an account? <a routerLink="/sign-up" class="link">Create an account</a>
+      </p>
+    </div>
+  
+    <!-- Right Section: Illustration -->
+    <div class="illustration">
+      <img src="assets/illustration.png" alt="Illustration" />
+      <h3>Connect with every application.</h3>
+      <p>Everything you need in an easily customizable dashboard.</p>
+    </div>
+  </div>
+  

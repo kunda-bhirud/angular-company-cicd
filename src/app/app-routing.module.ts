@@ -12,9 +12,7 @@ import { RestaurantRegistrationComponent } from './shared/components/restaurant-
 import { BeautySpaRegistrationComponent } from './shared/components/beauty-spa-registration/beauty-spa-registration.component';
 import { SalonRegistrationComponent } from './shared/components/salon-registration/salon-registration.component';
 import { StainlessSteelModule } from './modules/stainless-steel/stainless-steel.module';
-
-
-
+import { LoginPageComponent } from './shared/components/login-page/login-page.component';
 
 
 const routes: Routes = [
@@ -146,6 +144,10 @@ const routes: Routes = [
   {
     path: 'notifications',
     component: NotificationsComponent
+  },
+  {
+    path: 'login',
+    component: LoginPageComponent
   },
   {
     path: '',

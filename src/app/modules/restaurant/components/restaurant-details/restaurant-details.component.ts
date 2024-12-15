@@ -51,6 +51,7 @@ export class RestaurantDetailsComponent implements OnInit {
       this.showSlides();
     });
   }
+  
   showSlides() {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
   

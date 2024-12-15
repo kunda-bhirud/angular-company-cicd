@@ -563,6 +563,11 @@
     width: 50px;
   }
 }
+<<<<<<< HEAD
+=======
+
+/* Desktop images */
+>>>>>>> 16499b33873088f56475c9a703265fe99e3cf728
 .desktop-images {
   display: flex;
   gap: 10px;

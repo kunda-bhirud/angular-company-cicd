@@ -329,6 +329,12 @@
     padding: 8px;
     width: 29%;
   }
+    /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
+    }
 }
 
 @media (max-width: 767px) {
@@ -367,8 +373,16 @@
   .location-button {
     font-size: 1rem;
     padding: 8px;
-    width: 30%;
+    width: 29%;
   }
+
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+
   .carousel-dots {
     bottom: 2.5%;
   }
@@ -378,8 +392,16 @@
   .whatsapp-button,
   .contact-button,
   .location-button {
-    width: 100%;
+    width: 29%;
     font-size: 14px;
     padding: 10px;
   }
+
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+
 }

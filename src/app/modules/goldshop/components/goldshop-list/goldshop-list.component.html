@@ -52,15 +52,20 @@
               </address>
             </div>
   
-            <button class="whatsapp-button" (click)="openWhatsAppChat(goldshop.whatsapp_number)">
-              <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
-            </button>
-            <button class="contact-button" (click)="makePhoneCall(goldshop.contact_number1)">
-              <i class="fa-solid fa-phone"></i>&nbsp; Contact
-            </button>
-            <button mat-raised-button class="location-button" (click)="onGetDirection(goldshop.address)">
-              <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
-            </button>
+        <button *ngIf="goldshop.whatsapp_number" class="whatsapp-button" 
+        (click)="openWhatsAppChat(goldshop.whatsapp_number)">
+        <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+      </button>
+      <button *ngIf="goldshop.contact_number1" class="contact-button" 
+        (click)="makePhoneCall(goldshop.contact_number1)">
+      <i class="fa-solid fa-phone"></i> <span>Contact</span>
+     </button>
+
+      <button *ngIf="goldshop.address" mat-raised-button class="location-button" 
+        (click)="onGetDirection(goldshop.address)">
+       <i class="fa-solid fa-location-dot"></i> <span>Get Direction</span>
+      </button>
+
   
           </div>
         </div>

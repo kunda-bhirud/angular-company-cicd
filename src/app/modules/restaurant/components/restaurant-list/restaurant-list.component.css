@@ -348,8 +348,16 @@ body, html {
   .location-button {
     font-size: 1rem;
     padding: 8px;
-    width: 29%;
+    width: 27%;
+    margin-left: 5px;
   }
+
+    /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
+    }
 }
 
 @media (max-width: 767px) {
@@ -389,18 +397,7 @@ body, html {
   .location-button {
     
     padding: 8px;
-    width: 30%;
-  }
-  .whatsapp-button i,
-  .contact-button i,
-  .location-button i {
-    font-size: 1.2rem;
-  }
-  
-  /* Specifically hide the text inside the buttons */
-  .whatsapp-button span,
-  .contact-button span,
-  .location-button span {
-    display: none; /* Hides the text */
+    width: 95%;
+    margin: 5px 0;
   }
 }

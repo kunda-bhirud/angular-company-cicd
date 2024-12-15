@@ -15,6 +15,7 @@ export class CharteredAccountantDetailsComponent implements OnInit {
   bookingFormVisible: boolean = false;
   loading: boolean = true; // Add loading variable for spinner
   selectedCharteredAccountant: any; // Changed variable name
+  slideIndex = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -30,8 +31,22 @@ export class CharteredAccountantDetailsComponent implements OnInit {
     this.getCharteredAccountantDetails(charteredAccountantId); // Changed method call
     this.charteredAccountantService.selectedCharteredAccountant$.subscribe((charteredAccountant: any) => { 
       this.selectedCharteredAccountant = charteredAccountant; // Changed variable name
+      this.showSlides();
     });
   }
+
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  }
+
 
   getCharteredAccountantDetails(charteredAccountantId: number): void { // Changed method name
     this.loading = true;  // Show spinner before data load

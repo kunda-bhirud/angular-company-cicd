@@ -51,6 +51,7 @@ export class GoldshopDetailsComponent implements OnInit {
 
   /** Index of the current image being displayed */
   currentIndex = 0;
+  slideIndex = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -88,8 +89,21 @@ export class GoldshopDetailsComponent implements OnInit {
     this.getGoldshopDetails(1); // Fetch the goldshop details on component initialization
     this.goldshopService.selectedGoldshop$.subscribe((goldshop) => {
       this.selectedGoldshop = goldshop; // Listen for selected goldshop changes
+      this.showSlides();
     });
   }
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  }
+
 
   /**
    * Toggles the visibility of the booking form.

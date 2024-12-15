@@ -246,11 +246,11 @@
   
   .additional-details p {
     margin: 0;
-  }
+  } 
   
   .additional-details a {
     display: block;
-    width: 70%;
+    width: 78%;
     margin-top: 10px;
     color: white;
     text-decoration: none;
@@ -559,6 +559,7 @@
     width: 45%; /* Set the image width for larger screens */ 
     margin-right: 20px; 
   } 
+
   .details 
   { margin-top: 0; padding: 20px; flex-grow: 1; /* Allows the details section to grow */ } }
    @media only screen and (min-width: 1024px) { 
@@ -703,5 +704,97 @@
   }
   .carousel-dots {
     bottom: 2.5%; 
+  }
+}
+
+
+/* Desktop images */
+.desktop-images {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-right: 30%;
+  margin-left: 21%;
+}
+
+.desktop-images img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  
+  
+}
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: none; /* Hidden by default */
+}
+
+.mySlides {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive styles for mobile view */
+@media (max-width: 768px) {
+  .desktop-images {
+    display: none; /* Hide static images in mobile view */
+  }
+
+  .slideshow-container {
+    display: block; /* Show slideshow in mobile view */
+    height: 220px;
+  }
+}
+
+/* Styles for all mobile devices */
+@media only screen and (max-width: 768px) {
+  .main-container {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    gap: 1rem; /* Add space between sections */
+  }
+  .main
+  {
+    margin-left: 3px;
+  }
+
+  .sections-container, 
+  .soide {
+    width: 100%; /* Full width for each section */
+    text-align: left; /* Align text to the left for readability */
+  }
+
+  .side-container
+  {
+    margin-left: 4px;
+    width: 100%;
+  
   }
 }

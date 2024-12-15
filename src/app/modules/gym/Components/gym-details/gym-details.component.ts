@@ -23,7 +23,7 @@ export class GymDetailsComponent implements OnInit {
   uploadedImages: string[] = [];
   successMessage: string = '';
   selectedGym: GymUser | undefined = undefined;
-
+  slideIndex = 0;
 
   constructor(private gymService: GymService) { }
   parseServices(servicesString: string): string[] {
@@ -37,7 +37,19 @@ export class GymDetailsComponent implements OnInit {
     this.getGymDetails(1);
     this.gymService.selectedGym$.subscribe((gym) => {
       this.selectedGym = gym;
+      this.showSlides();
     });
+  }
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].style.display = "none";  
+    }
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
+    slides[this.slideIndex - 1].style.display = "block";  
+    setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
   }
 
   toggleBookingFormVisibility() {

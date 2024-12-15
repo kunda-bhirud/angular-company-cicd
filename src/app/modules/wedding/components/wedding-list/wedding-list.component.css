@@ -354,6 +354,13 @@ body, html {
         padding: 8px;
         width: 29%;
       }
+
+        /* Specifically hide the text inside the buttons */
+      .whatsapp-button span,
+      .contact-button span,
+      .location-button span {
+        display: none; /* Hides the text */
+      }
     }
     
     @media (max-width: 767px) {
@@ -398,9 +405,14 @@ body, html {
       .location-button {
         font-size: 1rem; /* Base font size */
         padding: 8px; 
-        width: 30%; 
+        width: 29%; 
       }
-    
+     /* Specifically hide the text inside the buttons */
+     .whatsapp-button span,
+     .contact-button span,
+     .location-button span {
+       display: none; /* Hides the text */
+     }
       .carousel-dots {
         bottom: 2.5%; 
       }
@@ -409,9 +421,16 @@ body, html {
       .whatsapp-button,
       .contact-button,
       .location-button {
-          width: 100%; /* Make buttons full width */
-          font-size: 14px; /* Adjust font size */
-          padding: 10px; /* Adjust padding for better touch targets */
+          width: 29%; /* Make buttons full width */
+          font-size: 10px; /* Adjust font size */
+          padding: 7px; /* Adjust padding for better touch targets */
+      }
+
+      /* Specifically hide the text inside the buttons */
+      .whatsapp-button span,
+      .contact-button span,
+      .location-button span {
+        display: none; /* Hides the text */
       }
     
       .wedding-item {

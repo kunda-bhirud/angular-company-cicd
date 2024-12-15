@@ -1,32 +1,56 @@
-.clearfix::after {
-  content: "";
-  display: table;
-  clear: both;
+body, html {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin-top: 35px;
 }
 
-.electricalHome {
-  width: 98%;
+.beautyspaHome {
+  width: 100%;
   min-height: auto;
-  margin-top: 1rem;
+  margin-top: 5rem;
   margin-left: 0.5rem;
   padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.beautyspa-item {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+  padding: 15px;
+  box-sizing: border-box;
+  margin: 1rem 0;
+  
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem; 
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1rem;
 }
 
 .col-md-6 {
   flex-basis: calc(50% - 0.5rem);
-  margin: 0; 
+  margin: 0;
   padding: 0;
 }
 
-.electrical-item {
+@media (max-width: 768px) {
+  .col-md-6 {
+    flex-basis: 100%;
+  }
+}
+
+.beautyspa-item {
   width: 99%;
-  height: auto; /* Changed to auto for better responsiveness */
+  height: auto; 
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
@@ -36,70 +60,75 @@
   background-color: white;
   padding: 15px; 
   box-sizing: border-box;
-  margin: 0.3rem 1rem; 
+  margin: 1rem 1rem -0.5rem; 
+  margin-left: 1.3rem;
 }
 
-.electrical-details {
+.beautyspa-details {
   flex: 1;
   padding: 16px 5px;
   animation: fadeIn 0.5s ease;
 }
 
-.electrical-details h4 {
-  font-size: 2rem; /* Adjusted for better responsiveness */
+.beautyspa-details h4 {
+  font-size: 2rem; 
   color: #001;
   margin-bottom: 18px; 
 }
 
-.electrical-name {
-  font-size: 1.5rem; /* Adjusted for better responsiveness */
+.beautyspa-name {
+  font-size: 1.5rem; 
   font-weight: 500;
   margin-top: -12px;
 }
 
-.electrical-details address,
+.beautyspa-details address,
 .Education-details {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.25rem; 
   color: #001;
 }
 
 .timing {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.25rem; 
   color: #001;
 }
 
-.electrical-details p {
+.beautyspa-details p {
   line-height: 1.5;
 }
 
-.electrical-details .icon-image {
+.beautyspa-details .icon-image {
   width: 25px;
   height: 25px;
   margin: 2px 5px 2px 0; 
 }
 
 .qualification-timing {
-  margin-top: 1.5rem; /* Decreased margin */
-  gap: 5px; /* Decreased gap */
+  margin-top: 1.5rem; 
+  gap: 5px; 
 }
-
+.qualification-timing p {
+  font-size: 1.3rem; 
+  color: #001;
+}
 .Education-details,
 .timing-details,
 .closing-day {
-  margin-bottom: 0.5rem; /* Decreased margin */
+  margin-bottom: 0.5rem; 
 }
 
-.electrical-details p {
-  line-height: 1.2; /* Adjust line height to reduce space between lines */
+.beautyspa-details p {
+  line-height: 1.2; 
 }
 
 .address-details {
-  margin-top: 1.2rem;
+  margin-top: -10px;
+  margin-bottom: 3vh;
 }
 
 .closing-day {
   color: #001;
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.25rem; 
 }
 
 .closing-day:hover {
@@ -115,14 +144,14 @@
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  font-size: 1rem; /* Base font size for buttons */
+  font-size: 1rem; 
   font-weight: 500;
 }
 
 .contact-button {
   background-color: #2f70d0;
   margin-left: 10px;
-  width: 22%;
+  width: 27%;
 }
 
 .contact-button:hover {
@@ -133,7 +162,7 @@
 .location-button {
   background-color: #164fb0;
   margin-left: 10px;
-  width: 30%;
+  width: 34%;
 }
 
 .location-button:hover {
@@ -143,7 +172,7 @@
 
 .whatsapp-button {
   background-color: #1ea21e;
-  width: 25%;
+  width: 29%;
 }
 
 .whatsapp-button:hover {
@@ -167,19 +196,15 @@
   0% {
     transform: translateX(0);
   }
-
   25% {
     transform: translateX(-5px);
   }
-
   50% {
     transform: translateX(5px);
   }
-
   75% {
     transform: translateX(-5px);
   }
-
   100% {
     transform: translateX(0);
   }
@@ -211,7 +236,6 @@
   0% {
     transform: rotate(0deg);
   }
-
   100% {
     transform: rotate(360deg);
   }
@@ -251,17 +275,19 @@
 
 .carousel-images {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  width: 100%;
   height: 100%;
-  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
 }
 
 .carousel-slide {
-  flex: 0 0 100%;
-  width: 98%;
-  height: 98%;
-  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.carousel-slide.active {
+  opacity: 1;
 }
 
 .carousel-dots {
@@ -290,44 +316,38 @@
   background-color: #555;
 }
 
-.electrical-details p {
-  line-height: 1;
-}
-
 /* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
-  .electrical-item {
+  .salon-item {
     flex-direction: column;
     height: auto;
   }
-
-  .electricalHome {
+  .salonHome {
     width: 90%;
   }
-
   .col-md-6 {
-    min-width: 48%; /* Adjust for spacing */
+    min-width: 48%;
   }
-
-  .electrical-details {
+  .salon-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }
-
   .carousel-container {
-    min-width: 95%; 
+    min-width: 95%;
     left: 11px;
   }
-
   .carousel-dots {
-    bottom: 3%;  
+    bottom: 3%;
   }
+<<<<<<< HEAD
  /* Specifically hide the text inside the buttons */
   .whatsapp-button span,
   .contact-button span,
   .location-button span {
     display: none; /* Hides the text */
   }
+=======
+>>>>>>> 16499b33873088f56475c9a703265fe99e3cf728
   .whatsapp-button,
   .contact-button,
   .location-button {
@@ -339,44 +359,39 @@
 
 @media (max-width: 767px) {
   .row {
-    gap: 12px; /* Adjust gap to avoid overflow */
+    gap: 12px;
     margin: 0;
     padding: 0;
   }
-
   .col-md-6 {
     flex-basis: 100%;
     max-width: 100%;
-    margin: 0; 
+    margin: 0;
     padding: 0;
   }
-
-  .electrical-item {
+  .salon-item {
     width: 100%;
     flex-direction: column;
-    margin: 0; 
-    padding: 10px; 
+    margin: 0;
+    padding: 10px;
   }
-
-  .electricalHome {
+  .salonHome {
     width: 97%;
-    padding: 0 1rem; 
+    padding: 0 1rem;
   }
-
-  .electrical-details {
-    padding: 10px; 
-    margin-left: 0; 
+  .salon-details {
+    padding: 10px;
+    margin-left: 0;
   }
-
   .carousel-container {
-    width: 100%; 
-    margin: 0; 
+    width: 100%;
+    margin: 0;
     height: auto;
   }
-
   .whatsapp-button,
   .contact-button,
   .location-button {
+<<<<<<< HEAD
     
     padding: 10px;
     width: 30%;
@@ -392,12 +407,18 @@
   .contact-button span,
   .location-button span {
     display: none; /* Hides the text */
+=======
+    font-size: 1rem;
+    padding: 8px;
+    width: 95%;
+    margin: 5px 0;
+>>>>>>> 16499b33873088f56475c9a703265fe99e3cf728
   }
-
   .carousel-dots {
     bottom: 2.5%; 
   }
 }
+<<<<<<< HEAD
 @media (max-width: 500px) and (min-width: 400px) {
   .whatsapp-button,
   .contact-button,
@@ -442,3 +463,6 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+=======
+
+>>>>>>> 16499b33873088f56475c9a703265fe99e3cf728
