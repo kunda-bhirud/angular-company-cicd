@@ -63,7 +63,6 @@ import { CourierServiceRoutingModule } from './modules/courier-service/courier-s
 import { DrivingSchoolRoutingModule } from './modules/driving-school/driving-school-routing.module';
 import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
 
-
 @NgModule({
   declarations: [
     AppComponent,
@@ -81,7 +80,7 @@ import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
     BusinessSelectionComponent,
     TapbarComponent
   ],
-  imports: [
+  imports: [    
     BrowserModule,
     AppRoutingModule,
     FormsModule,
@@ -123,10 +122,10 @@ import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
     BikeServicesRoutingModule,
     DrivingSchoolRoutingModule,
     WeddingRoutingModule,
-    SignUpComponent,
-   
+    SignUpComponent
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+ 

@@ -36,8 +36,8 @@
             <p class="timing-details">
               <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
               <span class="timing">Opens At:&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ traders.opening_time }}</span><br>
-              <span class="timing" style="margin-left: 30px;">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ traders.opening_time }}</span>
+              <span class="timing" style="margin-left: 30px;">Closes At:&nbsp;&nbsp;</span>
               <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ traders.closing_time }}</span>
             </p>
             <p *ngIf="isWeekday(traders.closing_day)" class="closing-day">
@@ -52,17 +52,16 @@
             </address>
           </div>
           
-          <button class="whatsapp-button" 
-          (click)="openWhatsAppChat(traders.whatsapp_number ? traders.whatsapp_number.toString() : '')">
-    <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
-  </button>
-  <button class="contact-button" 
-          (click)="makePhoneCall(traders.contact_number1.toString())">
-    <i class="fa-solid fa-phone"></i>&nbsp; Contact
-  </button>
-          <button mat-raised-button class="location-button" (click)="onGetDirection(traders.address)">
-            <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+          <button *ngIf="traders.whatsapp_number" class="whatsapp-button" (click)="openWhatsAppChat(traders.whatsapp_number.toString())">
+            <i class="fa-brands fa-whatsapp"></i> <span> WhatsApp</span>
           </button>
+          <button *ngIf="traders.contact_number1" class="contact-button" (click)="makePhoneCall(traders.contact_number1.toString())">
+            <i class="fa-solid fa-phone"></i> <span> Contact</span>
+          </button>
+          <button *ngIf="traders.address" mat-raised-button class="location-button" (click)="onGetDirection(traders.address)">
+            <i class="fa-solid fa-location-dot"></i> <span> Get Direction</span>
+          </button>
+          
         
         </div>
       </div>

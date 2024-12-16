@@ -16,6 +16,7 @@ export class SchoolDetailsComponent implements OnInit {
   schoolDetails: UserType[] = [];
   bookingFormVisible: boolean = false;
   loading: boolean = true; 
+  slideIndex = 0;
   selectedSchool: UserType | undefined = undefined;
 
   constructor(
@@ -45,8 +46,23 @@ export class SchoolDetailsComponent implements OnInit {
     this.getSchoolDetails(schoolId);
     this.schoolService.selectedSchool$.subscribe((school) => { 
       this.selectedSchool = school;});
+      this.showSlides();
   }
-
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+  }
     /**
    * Fetches school details based on the provided school ID.
    * 

@@ -22,19 +22,20 @@
           <p *ngIf="wedding.closing_day">Closed On: {{ wedding.closing_day }}</p>
           <p>Curriculum: {{ wedding.curriculum }}</p>
           <p>Address: {{ wedding.address }}</p>
-          <div class="button-group">
-            <button class="btn btn-success btn-sm" (click)="openWhatsAppChat(wedding.whatsapp_number)">
-              WhatsApp
-            </button>&nbsp;&nbsp;
-            <button class="btn btn-primary btn-sm" (click)="makePhoneCall(wedding.contact_number1)">
-              Contact
-            </button>&nbsp;&nbsp;
-            <button class="btn btn-info btn-sm" (click)="onGetDirection(wedding.address)">
-              Get Directions
-            </button>
+
+        <button *ngIf="wedding.whatsapp_number" class="whatsapp-button" (click)="openWhatsAppChat(wedding.whatsapp_number.toString())">
+          <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+        </button>
+        <button *ngIf="wedding.contact_number1" class="contact-button"(click)="makePhoneCall(wedding.contact_number1.toString())">
+          <i class="fa-solid fa-phone"></i> <span>Contact</span>
+        </button>
+        <button *ngIf="wedding.address" mat-raised-button class="location-button"(click)="onGetDirection(wedding.address)">
+          <i class="fa-solid fa-location-dot"></i> <span>Get Direction</span>
+        </button>
+
+
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>

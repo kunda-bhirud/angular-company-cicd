@@ -15,6 +15,7 @@ import { UserType,ApiResponse } from '../../restaurant-interface';
 export class RestaurantDetailsComponent implements OnInit {
   restaurantDetails: readonly UserType[] = []; // Declare as readonly to ensure immutability
   bookingFormVisible: boolean = false;
+  slideIndex = 0;
   loading: boolean = true; // Add loading variable for spinner
   errorMessage: string = ''; // Define errorMessage as a string property
   selectedRestaurant: Readonly<UserType> | undefined = undefined; // Use Readonly to ensure object immutability
@@ -47,9 +48,26 @@ export class RestaurantDetailsComponent implements OnInit {
     this.getRestaurantDetails(1);
     this.restaurantService.selectedRestaurant$.subscribe((restaurant) => {
       this.selectedRestaurant = restaurant ? { ...restaurant } : undefined; // Clone object to prevent external mutation
+      this.showSlides();
     });
   }
-
+  
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+  }
+ 
    /**
    * Fetches the details of a restaurant by its ID.
    * @param {number} restaurantId - The ID of the restaurant whose details are to be fetched.

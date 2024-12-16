@@ -26,6 +26,7 @@ export class BeautySpaDetailsComponent implements OnInit {
   uploadedImages: string[] = [];
   successMessage: string = '';
   selectedBeautyspa: IBeautySpa | undefined = undefined;
+  slideIndex = 0;
 
   constructor(private route: ActivatedRoute, private beautyspaService: BeautySpaService) { }
   beautyspaDetails(): void {
@@ -36,9 +37,26 @@ export class BeautySpaDetailsComponent implements OnInit {
     this.getBeautyspaDetails(1);
     this.beautyspaService.selectedBeautyspa$.subscribe((beautyspa) => {
       this.selectedBeautyspa = beautyspa;
+      this.showSlides();
     }
     );
   }
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+  }
+ 
   
   parseServices(services: string): string[] {
     // First, clean the string by removing square brackets, then split and trim each item

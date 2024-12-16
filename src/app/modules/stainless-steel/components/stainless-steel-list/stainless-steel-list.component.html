@@ -1,5 +1,5 @@
 <!-- Main container for the stainless steel home list, displayed only if there are items in the list -->
-<div class="stainlessSteelHome" *ngIf="displayedStainlessSteelList && displayedStainlessSteelList.length">
+<div class="stainless-steel-Home" *ngIf="displayedStainlessSteelList && displayedStainlessSteelList.length">
   <!-- Bootstrap row for layout -->
   <div class="row">
     <!-- Loop through each stainless steel item in the displayed list -->
@@ -67,18 +67,19 @@
             </address>
           </div>
           
-          <!-- Button to open WhatsApp chat with the specified number -->
-          <button class="whatsapp-button" (click)="openWhatsAppChat(stainlessSteel.whatsapp_number)">
-            <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
-          </button>
-          <!-- Button to initiate a phone call to the specified contact number -->
-          <button class="contact-button" (click)="makePhoneCall(stainlessSteel.contact_number1)">
-            <i class="fa-solid fa-phone"></i>&nbsp; Contact
-          </button>
-          <!-- Button to open directions to the specified address -->
-          <button mat-raised-button class="location-button" (click)="onGetDirection(stainlessSteel.address)">
-            <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
-          </button>
+          <button *ngIf="stainlessSteel.whatsapp_number" class="whatsapp-button" 
+           (click)="openWhatsAppChat(stainlessSteel.whatsapp_number)">
+        <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+      </button>
+      <button *ngIf="stainlessSteel.contact_number1" class="contact-button" 
+        (click)="makePhoneCall(stainlessSteel.contact_number1)">
+        <i class="fa-solid fa-phone"></i> <span>Contact</span>
+     </button>
+      <button *ngIf="stainlessSteel.address" mat-raised-button class="location-button" 
+         (click)="onGetDirection(stainlessSteel.address)">
+       <i class="fa-solid fa-location-dot"></i> <span>Get Direction</span>
+     </button>
+  
         
         </div>
       </div>

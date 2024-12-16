@@ -1,367 +1,132 @@
-<div class="bikecontainer max-w-full mx-auto p-5 bg-gray-100">
-  <h4 class="font-medium text-blue-600 py-6">Your Title</h4>
+<div class="container">
 
-  <div class="bikeimage-container flex flex-wrap justify-center relative mb-5">
-    <img
-      class="w-2/5 max-w-full h-48 object-cover mx-2.5"
-      src="https://img.uenicdn.com/image/upload/v1503675784/category/bicycle_repairs_shutterstock_239036593_bike_repair_bicycle_shop_service_maintenance_mechanic_cycle_workshop_work.jpg"
-      alt="Image 1"
-    />
-    <img
-      class="w-2/5 max-w-full h-48 object-cover mx-2.5"
-      src="http://www.outtherecycling.com.au/wp-content/uploads/2018/02/bike-service.jpg"
-      alt="Image 2"
-    />
-    <img
-      class="w-2/5 max-w-full h-48 object-cover mx-2.5"
-      src="https://ebike-centres.co.uk/wp-content/uploads/2013/02/workshop.jpg"
-      alt="Image 3"
-    />
-    <img
-      class="w-2/5 max-w-full h-48 object-cover mx-2.5"
-      src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180"
-      alt="Image 4"
-    />
-    <div class="more-photo-upload absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full text-center">
-      <input type="file" id="morePhotoUpload" accept="image/*" class="hidden" />
-      <label
-        for="morePhotoUpload"
-        class="inline-block px-5 py-2 bg-blue-500 text-white text-center cursor-pointer rounded"
-      >
-        <i class="fas fa-upload mr-1"></i> Upload More Photos
-      </label>
+  <div class="image-container">
+    <div class="desktop-images">
+    <img src="https://img.uenicdn.com/image/upload/v1503675784/category/bicycle_repairs_shutterstock_239036593_bike_repair_bicycle_shop_service_maintenance_mechanic_cycle_workshop_work.jpg" alt="Image 1"/>
+    <img src="http://www.outtherecycling.com.au/wp-content/uploads/2018/02/bike-service.jpg" alt="Image 2"/>
+    <img src="https://ebike-centres.co.uk/wp-content/uploads/2013/02/workshop.jpg" alt="Image 3" />
+    <img src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180" alt="Image 4" />
+    </div>
+
+  <div class="slideshow-container">
+    <div class="mySlides fade">
+      <img src="https://img.uenicdn.com/image/upload/v1503675784/category/bicycle_repairs_shutterstock_239036593_bike_repair_bicycle_shop_service_maintenance_mechanic_cycle_workshop_work.jpg" alt="Image 1"/>
+    </div>
+    <div class="mySlides fade">
+      <img src="http://www.outtherecycling.com.au/wp-content/uploads/2018/02/bike-service.jpg" alt="Image 2"/>
+    </div>
+    <div class="mySlides fade">
+      <img src="https://ebike-centres.co.uk/wp-content/uploads/2013/02/workshop.jpg" alt="Image 3" />
+    </div>
+    <div class="mySlides fade">
+      <img src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180" alt="Image 4" />
     </div>
   </div>
 
-  <div class="main flex flex-col md:flex-row gap-5">
-    <div class="carousel-container bg-white p-5 shadow-md rounded flex-1">
-      <div class="carousel-images flex">
-        <img
-          *ngFor="let image of [selectedBike?.image1, selectedBike?.image2, selectedBike?.image3]"
-          [src]="image"
-          class="w-[500px] h-[350px] object-cover"
-          [class.active]="j === currentIndex"
-        />
-      </div>
-      <div class="carousel-dots flex justify-center mt-3 space-x-2">
-        <span
-          *ngFor="let image of [selectedBike?.image1, selectedBike?.image2, selectedBike?.image3]; let j = index"
-          (click)="goToImage(j)"
-          class="dot w-4 h-4 bg-gray-300 rounded-full cursor-pointer"
-          [class.active]="j === currentIndex"
-        ></span>
-      </div>
-    </div>
+  <div class="more-photo-upload">
+    <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+    <label for="morePhotoUpload" class="upload-label">
+      <i class="fas fa-upload"></i> Upload More Photos </label>
+  </div>
 
-    <div class="details flex-1 bg-white p-5 shadow-md rounded">
-      <div *ngIf="selectedBike">
-        <h3 class="text-xl font-semibold mb-2">{{ selectedBike.shop_name }}</h3>
-        <p class="mb-1">Experience: {{ selectedBike.year_of_establishment }}</p>
-        <p class="mb-1">Opens at: {{ selectedBike.opening_time }}</p>
-        <p class="mb-1">Closes at: {{ selectedBike.closing_time }}</p>
-        <div class="location flex items-center text-gray-600 mb-4">
-          <i class="fa-solid fa-location-dot mr-2"></i>
-          <span>Address: {{ selectedBike.address }}</span>
-        </div>
-        <div class="flex gap-3">
-          <button class="whatsapp-button bg-green-500 text-white px-4 py-2 rounded flex items-center">
-            <i class="fa-brands fa-whatsapp mr-2"></i> WhatsApp
-          </button>
-          <button class="contact-button bg-blue-500 text-white px-4 py-2 rounded flex items-center">
-            <i class="fa-solid fa-phone mr-2"></i> Contact
-          </button>
-        </div>
-      </div>
+  <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+    <div class="image-list">
+      <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+    </div>
+  </div>
+</div>
+<div *ngIf="successMessage" class="success-message">{{ successMessage }}</div> <!-- Success message -->
+
+<div class="main">
+  <img src="{{ selectedBike?.image1 }}" style="width: 500px; height:300px;" alt=""> 
+  <!-- <img src="https://img.freepik.com/premium-vector/business-man-working-stock-financial-trade-market-diagram-vector_1090394-82139.jpg?size=626&ext=jpg&ga=GA1.1.1694419571.1727150374&semt=ais_hybrid-rr-similar" style="width: 500px; height:300px;" alt=""> -->
+  <div class="details">
+    <div *ngIf="selectedBike">
+      <h3>{{ selectedBike.shop_name }}</h3>
+      <p>Experience: {{ selectedBike.experience }}</p>
+      <p>Opens at:<span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time"> {{ selectedBike.opening_time }}</span></p>
+      <p>Closes at: <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ selectedBike.closing_time }}</span></p>
+      <p>Closed on :<span style="color: red; font-size: 18px;">{{ selectedBike.closing_day }}</span></p>
+      <!-- Add more fields as needed -->
+    
+    <div class="location">
+      <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
+      <span>Address: {{ selectedBike.address }}</span>
+    </div>
+    </div>
+    <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+    <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+  </div>
+</div>
+
+<div class="side-container" *ngIf="bikeDetails.length > 0">
+  <div class="address">
+    <h4>Address</h4>
+    <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
+    <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+    <div class="direction-mode">
+      <p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
+          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
+        </a>
+      </p>
     </div>
   </div>
 
-  <div class="side-container bg-white p-5 shadow-md rounded mt-5">
-    <h4 class="text-lg font-semibold mb-4">Address</h4>
-    <p class="text-gray-600 mb-2">32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
-    <p class="text-gray-600 mb-4">Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
-    <a
-      href="https://www.google.com/maps"
-      class="bg-blue-500 text-white px-4 py-2 rounded inline-block"
-    >
-      <i class="fa-solid fa-location-dot mr-2"></i> Get Directions
+  <div class="additional-details">
+    <h4>Email</h4>
+    <p>{{ bikeDetails[0].email }}</p>
+    <a href="mailto:{{ bikeDetails[0].email }}" class="enquiry-link">
+      <i class="fas fa-envelope"></i>&nbsp; Send Enquiry by Email
     </a>
   </div>
 </div>
 
-<!-- <div class="bikecontainer  max">
-  <div class="bikeimage-container">
-  <img src="https://img.uenicdn.com/image/upload/v1503675784/category/bicycle_repairs_shutterstock_239036593_bike_repair_bicycle_shop_service_maintenance_mechanic_cycle_workshop_work.jpg"alt="Image 1">
-  <img src="http://www.outtherecycling.com.au/wp-content/uploads/2018/02/bike-service.jpg" alt="Image 2">
-  <img src="https://ebike-centres.co.uk/wp-content/uploads/2013/02/workshop.jpg" alt="Image 3">
-  <img src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180" alt="Image 4">
-    <div class="more-photo-upload">
-      <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
-      <label for="morePhotoUpload" class="upload-label">
-        <i class="fas fa-upload"></i> Upload More Photos </label>
+<div class="container-details" *ngIf="bikeDetails.length > 0">
+
+    <div class="sub-container">
+      <div class="timing-container">
+        <div class="timing">
+          <h3>Timing</h3>
+          <p>Opening Time: {{ bikeDetails[0].another_opening_time }}</p>
+          <p>Closing Time: {{ bikeDetails[0].another_opening_time }}</p>
+        </div>
+      </div>
     </div>
 
-    <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
-      
-      <div class="image-list">
-        <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
-      </div>
-    </div>
-  </div>
-  <div *ngIf="successMessage" class="success-message">{{ successMessage }}
-  </div> 
-  <div class="main">
-    <div class="carousel-container">
-      <div class="carousel-images">
-        <img
-          class="carousel-slide-container"
-          *ngFor="let image of [selectedBike?.image1, selectedBike?.image2, selectedBike?.image3]; let j = index"
-          [src]="image"
-          style="width: 500px; height:350px;"
-          [class.active]="j === currentIndex"
-          class="carousel-slide"
-          alt="{{ selectedBike?.shop_name }}"
-        />
-      </div>
-      <div class="carousel-dots">
-        <span
-          class="dot"
-          [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedBike?.image1, selectedBike?.image2, selectedBike?.image3]; let j = index"
-          (click)="goToImage(j)"
-        ></span>
-      </div>
-    </div>
-    
-
-    <div class="details">
-   
-      <div *ngIf="selectedBike">
-      
-        <h3>{{selectedBike.shop_name}}</h3>
-        <p>Experience: {{ selectedBike.year_of_establishment }}</p>
-        <p>Opens at: {{ selectedBike.opening_time }}</p>
-        <p>Closes at: {{ selectedBike.closing_time }}</p>
-      
-          <div class="location">
-              <i class="fa-solid fa-location-dot"></i>&nbsp;
-              <span>Address: {{ selectedBike.address }}</span>
+    <h4>Quick Information</h4>
+    <div class="main-container">
+      <div class="sections-container">
+        <div class="sub">
+          <div class="section">
+            <p>Offered Services:</p>
+            <ul>
+              <li *ngFor="let service of bikeDetails">{{ service }}</li>
+            </ul>
           </div>
-          <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-  <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+        </div> 
+      </div>
+
+      <div class="soide">
+        <p>Modes of Payment:</p>
+        <ul>
+          <li *ngFor="let payment of mode_of_payment ">{{ payment }}</li>
+        </ul>
+      </div>
+    </div>
   
-      </div>
-    </div>
-  </div>
-    
-    <div class="side-container" *ngIf="bikeDetails.length > 0">
-      <div class="address">
-        <h4>Address</h4>
-        <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
-        <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
-        <div class="direction-mode">
-          <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
-            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
-        </div>
-      </div>
-    
-      <div class="additional-details">
-        <h4>Email</h4>
-        <p>{{ bikeDetails[0].email }}</p>
-        <a href="mailto:{{ bikeDetails[0].email }}" class="enquiry-link">
-          <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
-        </a>
-      </div>
-    </div>
-    
-    <div class="container-details" *ngIf="selectedBike">
-      <div class="Details">
-        <div class="sub-container">
-          <div class="timing-container">
-            <div class="timing">
-              <h3>Timing</h3>
-              <p>Opening Time: {{ selectedBike.opening_time }}</p>
-              <p>Closing Time: {{ selectedBike.closing_time }}</p>
-            </div>
-          </div>
-  </div>
-    
-         <h4>Quick Information</h4>
-        <div class="main-container">
-        <div class="sections-container">
-          <div class="sub">
-            <div class="section">
-              <p>offered services:</p>
-              <ul>
-               
-                <li *ngFor="let service of bikeDetails[0].offered_services">{{ service }}</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-    <div class="soide">
-          <p>facilities:</p>
-          <ul>
-            <li *ngFor="let facility of bikeDetails[0].facilities ">{{ facility }}</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>  
-      <div *ngIf="loading" class="spinner-overlay">
-      <div class="spinner">
-    </div>
-    <ng-template #errorDialog>
-      <div class="modal">
-        <div class="modal-content">
-         <p>{{ errorMessage }}</p>
-        </div>
-      </div>
-    </ng-template>
-  </div>
-  </div>  
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-<!-- <div class="bikecontainer">
-  <div class="bikeimage-container">
-    <img
-      src="https://img.uenicdn.com/image/upload/v1503675784/category/bicycle_repairs_shutterstock_239036593_bike_repair_bicycle_shop_service_maintenance_mechanic_cycle_workshop_work.jpg"
-      alt="Image 1">
-    <img src="http://www.outtherecycling.com.au/wp-content/uploads/2018/02/bike-service.jpg" alt="Image 2">
-    <img src="https://ebike-centres.co.uk/wp-content/uploads/2013/02/workshop.jpg" alt="Image 3">
-    <img src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180" alt="Image 4">
-    <div class="more-photo-upload">
-      <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
-      <label for="morePhotoUpload" class="upload-label">
-        <i class="fas fa-upload"></i> Upload More Photos </label>
-    </div>
-
-    <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
-
-      <div class="image-list">
-        <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
-      </div>
-    </div>
-  </div>
-
-  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
-
-
-  <div class="main" *ngIf="selectedBike">
-    <div class="carousel-container">
-      <div class="carousel-images">
-        
-        <img class="carousel-slide-container" *ngIf="selectedBike.image1" [src]="selectedBike.image1" [class.active]="currentIndex === 0" style="width: 500px; height:350px;">
-        <img class="carousel-slide-container" *ngIf="selectedBike.image2" [src]="selectedBike.image2" [class.active]="currentIndex === 1" style="width: 500px; height:350px;">
-        <img class="carousel-slide-container" *ngIf="selectedBike.image3" [src]="selectedBike.image3" [class.active]="currentIndex === 2" style="width: 500px; height:350px;">
-       </div>
-       <div class="carousel-dots">
-        <span class="dot" *ngFor="let img of [selectedBike.image1, selectedBike.image2, selectedBike.image3]; let j = index"
-          [class.active]="j === currentIndex" (click)="goToImage(j)"></span>
-      </div>
-    </div>
-    
-        <div  class="details">
-       <h3>{{ selectedBike.shop_name}}</h3>
-        <p>year_of_establishment : {{  selectedBike.year_of_establishment }}</p>
-        <p>Opens at : {{  selectedBike.opening_time }}</p>
-        <p>Closes at : {{  selectedBike.closing_time }}</p>
-        <div class="location">
-          <i class="fa-solid fa-location-dot"></i>&nbsp;
-          <span>Address: {{  selectedBike.address }}</span>
-        </div>
-        <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-        <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
-       </div>
-  </div>
 </div>
-  
 
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
 
-  <div *ngIf="selectedBike" class="side-container">
-    <div class="address">
-      <h4>Address</h4>
-      <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
-      <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
-      <div class="direction-mode">
-        <p><a [href]="'https://www.google.com/maps/dir/?api=1&destination=' + selectedBike.address" target="_blank">
-            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
-          </a></p>
-      </div>
-    </div> 
-
-     <div *ngIf="selectedBike"  class="additional-details">
-      <h4>Email</h4>
-      <p>{{ selectedBike.email }}</p>
-      <a href="mailto:{{ selectedBike.email }}" class="enquiry-link">
-        <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
-      </a>
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <!-- <span class="close" (click)="closeErrorDialog()">&times;</span> -->
+      <p>{{ errorMessage }}</p>
     </div>
-  </div> 
-
-  <div class="container-details" *ngIf="selectedBike" >
-    <div class="Details">
-      <div class="sub-container">
-        <div class="timing-container">
-          <div class="timing">
-            <h3>Timing</h3>
-            <p>Opening Time: {{ selectedBike.opening_time }}</p>
-            <p>Closing Time: {{ selectedBike.closing_time }}</p>
-          </div>
-        </div>
-      </div>
-
-  
-
-
-
-      
-      <h4>Quick Information</h4>
-      <div  class="main-container">
-        <div class="sections-container">
-          <div class="sub">
-            <div class="section">
-              <p>offered_services</p>
-
-              {{ formatArray(selectedBike.offered_services) }}
-            </div>
-          </div>
-          <div class="soide">
-            <p>facilities</p>
-            {{ formatArray(selectedBike.facilities) }}
-          </div>
-        </div>
-      </div>
-    </div>
-  
-  <div *ngIf="loading" class="spinner-overlay">
-    <div class="spinner">
-    </div>
-
-  </div> -->
-
-
-
-
- -->
+  </div>
+</ng-template>
+</div>

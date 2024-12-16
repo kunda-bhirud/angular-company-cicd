@@ -54,15 +54,16 @@
               </address>
             </div>
             
-            <button class="whatsapp-button" (click)="gym.whatsapp_number ? openWhatsAppChat(gym.whatsapp_number.toString()) : undefined">
-              <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
-            </button>
-            <button class="contact-button" (click)="makePhoneCall(gym.contact_number1 ? gym.contact_number1.toString() : '')">
-              <i class="fa-solid fa-phone"></i>&nbsp; Contact
-            </button>
-            <button mat-raised-button class="location-button" (click)="onGetDirection(gym.address)">
-              <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
-            </button>
+            <button *ngIf="gym.whatsapp_number" class="whatsapp-button"(click)="openWhatsAppChat(gym.whatsapp_number.toString())">
+             <i class="fa-brands fa-whatsapp"></i> <span> WhatsApp</span>
+          </button>
+          <button *ngIf="gym.contact_number1" class="contact-button"(click)="makePhoneCall(gym.contact_number1.toString())">
+            <i class="fa-solid fa-phone"></i> <span> Contact</span>
+          </button>
+          <button *ngIf="gym.address" mat-raised-button class="location-button"(click)="onGetDirection(gym.address)">
+            <i class="fa-solid fa-location-dot"></i> <span> Get Direction</span>
+          </button>
+
           </div>
         </div>
       </div>

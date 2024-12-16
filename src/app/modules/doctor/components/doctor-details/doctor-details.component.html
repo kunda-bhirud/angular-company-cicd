@@ -1,18 +1,46 @@
 <div class="container">
   <div class="image-container">
-    <img src="https://www.keralatourism.org/images/Rejuvenation-Therapy-640x360.jpg" alt="Image 1">
-    <img src="https://images.mid-day.com/images/images/2024/jan/ayurvedichomeremediesmidday1_d.jpg" alt="Image 2">
-    <img src="https://5.imimg.com/data5/WV/TF/WK/GLADMIN-27564070/selection-095-500x500.png" alt="Image 3"> 
-    <img src="https://thumbor.forbes.com/thumbor/fit-in/x/https://www.forbes.com/health/wp-content/uploads/2022/06/gettyimages-994810170-612x612-1-e1654255638425.jpg" alt="Image 4"> 
-    <div class="more-photo-upload">
-      <input type="file" id="morePhotoUpload" accept="image/*" multiple>
-      <label for="morePhotoUpload" class="upload-label">
-        <i class="fas fa-upload"></i> Upload More Photos </label>
-    </div>
-    
-  </div>
+    <!-- Static images for desktop view -->
+    <div class="desktop-images" style="margin-left: 35%;">
+      <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+      <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
+      <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
+      <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+      </div>
+      
+      <!-- Slideshow for mobile view -->
+      <div class="slideshow-container">
+        <div class="mySlides fade">
+      <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+      </div>
+      <div class="mySlides fade">
+      <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
+      </div>
+      <div class="mySlides fade">
+      <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
+      </div>
+      <div class="mySlides fade">
+      <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+      </div>
+      </div>
+      </div>
+
+      <div class="more-photo-upload" style="margin-top: 0%;">
+        <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+        <label for="morePhotoUpload" class="upload-label">
+          <i class="fas fa-upload"></i> Upload More Photos </label>
+        </div>
   
-  <div class="main">
+      <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+        <div class="image-list">
+          <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
+        </div>
+      </div>
+    
+    <div *ngIf="successMessage" class="success-message">{{ successMessage }}
+    </div> 
+ 
+ <div class="main">
     <img src="{{ selectedDoctor?.image1 || 'assets/default-image.jpg' }}" style="width: 500px; height: 340px;" alt="Doctor's image">
 
     <div class="details">
@@ -55,8 +83,7 @@
   </div>
   
   <div class="container-details" *ngIf="hospitalDetails.length > 0">
-    
-      <div class="sub-container">
+    <div class="sub-container">
         <div class="timing-container">
           <div class="timing">
             <h3>Timing</h3>
@@ -114,4 +141,5 @@
             <li *ngFor="let payment of parseServices(hospitalDetails[0]?.mode_of_payment || '')">{{ payment }}</li>
           </ul>
         </div>
+      </div>
       </div>

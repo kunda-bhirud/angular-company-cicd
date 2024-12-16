@@ -16,7 +16,7 @@ export class StudioDetailsComponent implements OnInit {
    * Consider this as an immutable object after initialization.
    */
   studioDetails: UserType[] = []; 
-
+  slideIndex = 0;
   /** 
    * Controls the visibility of the booking form.
    * Initially, the booking form is hidden.
@@ -57,13 +57,29 @@ export class StudioDetailsComponent implements OnInit {
   ngOnInit(): void {
     const studioId = 1;  // For now, using a fixed studio ID
     this.getStudioDetails(studioId);
-
+    this.showSlides();
     // Subscribe to selected studio observable
     this.studioService.selectedStudio$.subscribe((studio: UserType | undefined) => {
       this.selectedStudio = studio; // Store the selected studio
     });
   }
 
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+  }
+ 
   /**
    * Fetches studio details based on the provided studio ID.
    * This method assumes that studio details are immutable once fetched.

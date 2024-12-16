@@ -104,6 +104,54 @@
     .tapbar {
         display: flex;
         width: 100%;
+        margin: 0 auto;
+        position: fixed;
+        bottom: 0;
+        padding: 1rem 0;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+    .tapbar-icons {
+        width: 80%;
+        margin: 0 auto;
+        padding: 0.5rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+    }
+    .tapbar i {
+        font-size: 1.5rem;
+        color: black;
+    }
+    .top-bar {
+        height: 10vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    }
+}
+@media (min-width: 1025px) {
+    .navbar {
+        display: flex; /* Ensure it's visible */
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #fff; /* Optional for clarity */
+    }
+    .tapbar {
+        display: none; /* Hide tapbar on desktop */
+    }
+}
+
+
+@media (max-width: 767px) {
+    .navbar {
+        display: none;
+    }
+    .tapbar {
+        display: flex;
+        width: 100%;
         position: fixed;
         bottom: 0;
         background: #f9f9f9;

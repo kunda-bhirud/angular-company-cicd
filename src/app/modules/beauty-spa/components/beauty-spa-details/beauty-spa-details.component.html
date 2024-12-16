@@ -1,10 +1,30 @@
 <div class="electcontainer">
   <div class="electimage-container">
+     <!-- Static images for desktop view -->
+    <div class="desktop-images" style="margin-left: 35%;">
     <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
     <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
     <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
     <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
-    <div class="more-photo-upload">
+    </div>
+    
+    <!-- Slideshow for mobile view -->
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+    <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+    </div>
+    <div class="mySlides fade">
+    <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
+    </div>
+    <div class="mySlides fade">
+    <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
+    </div>
+    <div class="mySlides fade">
+    <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+    </div>
+    </div>
+    
+    <div class="more-photo-upload" style="margin-top: 0%;">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
         <i class="fas fa-upload"></i> Upload More Photos </label>
@@ -15,10 +35,10 @@
         <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
       </div>
     </div>
-  </div>
+  
   <div *ngIf="successMessage" class="success-message">{{ successMessage }}
   </div> 
-
+</div>
   <div class="main">
     <div class="carousel-container">
       <div class="carousel-images">
@@ -80,7 +100,7 @@
         </a>
       </div>
     </div>
-    
+    <div class = "main2">
     <div class="container">
       <div class="sub-container">
         <div class="timing-container">
@@ -164,6 +184,6 @@
         </div>
       </div>
     </div>
-  
-    
+  </div>
+  </div>  
      

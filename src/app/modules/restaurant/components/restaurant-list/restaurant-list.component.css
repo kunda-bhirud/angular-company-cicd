@@ -346,8 +346,16 @@ body, html {
   .location-button {
     font-size: 1rem;
     padding: 8px;
-    width: 29%;
+    width: 27%;
+    margin-left: 5px;
   }
+
+    /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
+    }
 }
 
 @media (max-width: 767px) {
@@ -385,7 +393,7 @@ body, html {
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem;
+    
     padding: 8px;
     width: 95%;
     margin: 5px 0;

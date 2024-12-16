@@ -1,6 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { DoctorsService } from '../../services/doctors.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 
 import { UserType,ApiResponse } from '../../doctor-interface';
 
@@ -9,7 +9,7 @@ import { UserType,ApiResponse } from '../../doctor-interface';
   templateUrl: './doctor-details.component.html',
   styleUrls: ['./doctor-details.component.css']
 })
-export class DoctorDetailsComponent implements OnInit {
+export class DoctorDetailsComponent implements OnInit{
   hospitalDetails: UserType[] = [];  
   pagedSections: UserType[] = []; 
   bookingFormVisible: boolean = false;
@@ -17,8 +17,36 @@ export class DoctorDetailsComponent implements OnInit {
   successMessage: string | undefined;
   uploadedImages: string[] = [];
   dialog: any;
+  slideIndex = 0;
 
   constructor(private route: ActivatedRoute, private doctorsService: DoctorsService) { }
+doctorDetails(): void {
+  this.getHospitalDetails(1);
+}
+ /** Lifecycle hook that is called after the component is initialized. */
+ ngOnInit(): void {
+  this.getHospitalDetails(1);
+  this.doctorsService.selectedDoctor$.subscribe((doctor) => {
+    this.selectedDoctor = doctor;
+    this.showSlides();
+  });
+}
+
+showSlides() {
+  const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove("active");  // Remove active class from all images
+  }
+
+  this.slideIndex++;
+  if (this.slideIndex > slides.length) {
+    this.slideIndex = 1;  // Reset to the first image after the last one
+  }
+
+  slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+  setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+}
 
     /**
    * Parses a string of services into an array of strings.
@@ -34,13 +62,11 @@ export class DoctorDetailsComponent implements OnInit {
       .map(service => service.trim()); // Trim whitespace from each item
   }
   
- /** Lifecycle hook that is called after the component is initialized. */
-  ngOnInit(): void {
-    this.getHospitalDetails(1);
-    this.doctorsService.selectedDoctor$.subscribe((doctor) => {
-      this.selectedDoctor = doctor;
-    });
-  }
+ 
+
+ 
+ 
+
 
    /** Toggles the visibility of the booking form. */
   toggleBookingFormVisibility(){

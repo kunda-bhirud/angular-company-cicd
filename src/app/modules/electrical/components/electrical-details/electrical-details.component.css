@@ -31,6 +31,71 @@
     object-fit: cover; /* This will maintain aspect ratio and crop if necessary */
     margin: 0 2.5%;
 }
+.desktop-images {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+
+  margin-left: 25%;
+  margin-right: 25%;
+}
+
+.desktop-images img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  margin-left: 25%;
+  margin-right: 25%;
+  
+  
+}
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.mySlides {
+  position: absolute; /* Stack images on top of each other */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0; /* Start with images invisible */
+  transition: opacity 1.5s ease-in-out;
+}
+.mySlides.active {
+  opacity: 1;
+  z-index: 1; /* Bring the active image to the front */
+}
+
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
   
 /* Button for uploading more photos */
   .more-photo-upload {
@@ -69,12 +134,35 @@
     .upload-label {
         padding: 8px 16px;
     }
+    .more-photo-upload {
+      z-index: 999;
+    }
+    .desktop-images {
+      display: none; /* Hide static images in mobile view */
+    }
+  
+    .slideshow-container {
+      display: block; /* Show slideshow in mobile view */
+      height: 220px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .mySlides {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
   }
   
   /* Adjustments for larger screens */
   @media (max-width: 576px) {
     .upload-label {
         padding: 6px 12px;
+    }
+    .more-photo-upload {
+      z-index: 999;
     }
   }
   
@@ -87,11 +175,14 @@
         display: block;
         margin: 0 10px;
     }
+    .more-photo-upload {
+      z-index: 999;
+    }
   }
   
   /* Sidebar container for additional information */
   .side-container {
-    max-width: 96.5%;
+    max-width: 100%;
     margin: 10px auto;
     display: flex;
     flex-direction: column;
@@ -101,8 +192,7 @@
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     border: 1px solid #ccc;
-    margin-left: 20px;
-
+    margin-right: 20px;
   }
   
   /* Margin for child elements in the sidebar */
@@ -179,7 +269,7 @@
   
 /* Details section styling */
   .container-details {
-    max-width: 96.5%;
+    max-width: 100%;
     margin: 10px auto;
     display: flex;
     flex-direction: column;
@@ -189,7 +279,7 @@
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     border: 1px solid #ccc;
-    margin-left: 20px;
+    margin-right: 20px;
   }
   
  /* Header style within the details section */
@@ -406,18 +496,9 @@
     }
   }
   
-  .sections-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
+
   
-  @media only screen and (min-width: 768px) {
-  }
-  
-  @media only screen and (min-width: 1024px) {
-    
-  }
+
   
   .sub-container {
     display: flex;
@@ -487,6 +568,7 @@
     .timing-container {
         margin-right: 20px;
     }
+  
   }
   
   .side-container,
@@ -500,15 +582,15 @@
   @media only screen and (max-width: 576px) {
     .side-container,
     .container-details,
-    .details,
-    .section {
+    .details
+    {
         padding: 10px;
         margin: 0;
     }
     
     .section {
-        width: 100%;
-        margin: 6px;
+      max-width: 100%;
+      display: flex;
     }
   }
   
@@ -764,8 +846,12 @@
 }
 
 @media (max-width: 767px) {
-  
-
+  .side-container {
+    margin-top: 10px;
+  }
+.container-details {
+  margin-top: 10px;
+}
   .carousel-container {
     width: 100%; 
     margin: 0; 
@@ -773,5 +859,15 @@
   }
   .carousel-dots {
     bottom: 2.5%; 
+  }
+  .section {
+    max-width: 100%;
+    display: flex;
+  }
+  .sections-container {
+    display: flex;
+    flex: 1;
+    
+    
   }
 }

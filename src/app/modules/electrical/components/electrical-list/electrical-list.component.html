@@ -43,11 +43,11 @@
             </p>
             <p class="timing-details">
               <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-              <span class="timing">Opens At:&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ electrical.opening_time }}</span>
-              <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ electrical.closing_time }}</span>
-            </p>
+              <span class="timing">OpensAt:&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ electrical.opening_time }}</span><br>
+              <span  class="timing" style="margin-left: 25px;">&nbsp;&nbsp;ClosesAt:&nbsp;&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{electrical.closing_time }}</span>
+          </p>
 
             <!-- Display closing day only if it's a weekday -->
             <p *ngIf="isWeekday(electrical.closing_day)" class="closing-day">
@@ -65,13 +65,13 @@
           
            <!-- Action buttons for WhatsApp, contact, and directions -->
           <button class="whatsapp-button" (click)="openWhatsAppChat(electrical.whatsapp_number)">
-            <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+            <i class="fa-brands fa-whatsapp"></i>&nbsp; <span>WhatsApp</span>
           </button>
           <button class="contact-button" (click)="makePhoneCall(electrical.contact_number1)">
-            <i class="fa-solid fa-phone"></i>&nbsp; Contact
+            <i class="fa-solid fa-phone"></i>&nbsp; <span>Contact</span>
           </button>
           <button mat-raised-button class="location-button" (click)="onGetDirection(electrical.address)">
-            <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+            <i class="fa-solid fa-location-dot"></i>&nbsp; <span>Get Direction</span>
           </button>
         
         </div>

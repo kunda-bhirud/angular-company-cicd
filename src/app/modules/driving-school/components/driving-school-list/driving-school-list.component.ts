@@ -184,6 +184,13 @@ export class DrivingSchoolListComponent {
     window.location.href = phoneUrl;
   }
 
+  navigateToAddress(address: string): void {
+    // Implement navigation logic here, e.g., Google Maps
+    console.log(`Navigating to: ${address}`);
+  }
+
+  
+
   showErrorDialog(errorMessage: string) {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },

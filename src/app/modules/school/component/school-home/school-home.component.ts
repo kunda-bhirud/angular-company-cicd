@@ -115,16 +115,16 @@ export class SchoolHomeComponent implements OnInit {
    * @param specialization_id ID of the specialization to filter by
    */
   loadSchool(specialization_id: number){
-      this.router.navigate(['/school-list', specialization_id]); 
+      this.router.navigate(['/school-list', specialization_id]);        
      }
 
    /**
    * Shows an error dialog with a specified message.
    * @param message Message to display in the error dialog
-   */   
+   */          
   showErrorDialog(message: string){
     this.loading = false; // Hide spinner
-    this.cdr.detectChanges();
+    this.cdr.detectChanges();    
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }

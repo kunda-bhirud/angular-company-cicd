@@ -1,38 +1,56 @@
-/* Utility class for clearfix hack */
-.clearfix::after {
-  content: "";
-  display: table;
-  clear: both;
+body, html {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin-top: 35px;
 }
 
-/* Styling for the electricalHome container */
 .electricalHome {
-  width: 98%;
+  width: 100%;
   min-height: auto;
-  margin-top: 1rem;
+  margin-top: 5rem;
   margin-left: 0.5rem;
   padding: 0 1rem;
+  box-sizing: border-box;
 }
 
+.electrical-item {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+  padding: 15px;
+  box-sizing: border-box;
+  margin: 1rem 0;
+  
+}
 
-/* Layout for rows in electricalHome */
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem; 
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1rem;
 }
 
-/* Column styling for each electrical item */
 .col-md-6 {
   flex-basis: calc(50% - 0.5rem);
-  margin: 0; 
+  margin: 0;
   padding: 0;
 }
 
-/* Main styling for individual electrical items */
+@media (max-width: 768px) {
+  .col-md-6 {
+    flex-basis: 100%;
+  }
+}
+
 .electrical-item {
   width: 99%;
-  height: auto; /* Changed to auto for better responsiveness */
+  height: auto; 
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
@@ -42,90 +60,81 @@
   background-color: white;
   padding: 15px; 
   box-sizing: border-box;
-  margin: 0.3rem 1rem; 
+  margin: 1rem 1rem -0.5rem; 
+  margin-left: 1.3rem;
 }
 
-/* Electrical details container styling */
 .electrical-details {
   flex: 1;
   padding: 16px 5px;
   animation: fadeIn 0.5s ease;
 }
 
-/* Styling for shop name */
 .electrical-details h4 {
-  font-size: 2rem; /* Adjusted for better responsiveness */
+  font-size: 2rem; 
   color: #001;
   margin-bottom: 18px; 
 }
 
-/* Additional styling for name and other details */
 .electrical-name {
-  font-size: 1.5rem; /* Adjusted for better responsiveness */
+  font-size: 1.5rem; 
   font-weight: 500;
   margin-top: -12px;
 }
 
-/* Styling for addresses and education details */
 .electrical-details address,
 .Education-details {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.25rem; 
   color: #001;
 }
 
-/* Styling for timing details */
 .timing {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.25rem; 
   color: #001;
 }
 
-/* Paragraph styling within electrical details */
 .electrical-details p {
   line-height: 1.5;
 }
 
-/* Styling for icon images */
 .electrical-details .icon-image {
   width: 25px;
   height: 25px;
   margin: 2px 5px 2px 0; 
 }
 
-/* Qualification and timing container */
 .qualification-timing {
-  margin-top: 1.5rem; /* Decreased margin */
-  gap: 5px; /* Decreased gap */
+  margin-top: 1.5rem; 
+  gap: 5px; 
 }
-
-/* Styling for education, timing, and closing day details */
+.qualification-timing p {
+  font-size: 1.3rem; 
+  color: #001;
+}
 .Education-details,
 .timing-details,
 .closing-day {
-  margin-bottom: 0.5rem; /* Decreased margin */
+  margin-bottom: 0.5rem; 
 }
 
-/* Additional paragraph styling for electrical details */
 .electrical-details p {
-  line-height: 1.2; /* Adjust line height to reduce space between lines */
+  line-height: 1.2; 
 }
 
-/* Styling for address details */
 .address-details {
-  margin-top: 1.2rem;
+  margin-top: -10px;
+  margin-bottom: 3vh;
 }
 
-/* Styling for closing day information */
 .closing-day {
   color: #001;
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.25rem; 
 }
 
-/* Hover effect for closing day */
 .closing-day:hover {
   color: greenyellow;
 }
 
-/* Styling for action buttons */
 .contact-button,
 .location-button,
 .whatsapp-button {
@@ -135,88 +144,72 @@
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  font-size: 1rem; /* Base font size for buttons */
+  font-size: 1rem; 
   font-weight: 500;
-  width: 22%;
 }
 
-/* Styling for contact button */
 .contact-button {
   background-color: #2f70d0;
   margin-left: 10px;
-  
+  width: 27%;
 }
 
-/* Hover effect for contact button */
 .contact-button:hover {
   background-color: darkblue;
   transform: translateY(-3px);
 }
 
-/* Styling for location button */
 .location-button {
   background-color: #164fb0;
   margin-left: 10px;
-  width: 30%;
+  width: 34%;
 }
 
-/* Hover effect for location button */
 .location-button:hover {
   background-color: darkblue;
   transform: translateY(-3px);
 }
 
-/* Styling for WhatsApp button */
 .whatsapp-button {
   background-color: #1ea21e;
-  width: 25%;
+  width: 29%;
 }
 
-/* Hover effect for WhatsApp button */
 .whatsapp-button:hover {
   background-color: darkgreen;
   transform: translateY(-3px);
 }
 
-/* Styling for the WhatsApp number container */
 .whatsapp-number {
   display: flex;
   align-items: center;
   margin-bottom: 10px;
 }
 
-/* Styling for the WhatsApp icon */
 .whatsapp-number img.icon {
   width: 25px;
   height: 25px;
   margin-right: 10px;
 }
 
-/* Keyframes for shake animation */
-
 @keyframes shake {
   0% {
     transform: translateX(0);
   }
-
   25% {
     transform: translateX(-5px);
   }
-
   50% {
     transform: translateX(5px);
   }
-
   75% {
     transform: translateX(-5px);
   }
-
   100% {
     transform: translateX(0);
   }
 }
 
-/* Styling for the spinner overlay */
 .spinner-overlay {
   position: fixed;
   top: 0;
@@ -230,7 +223,6 @@
   z-index: 9999;
 }
 
-/* Styling for the spinner */
 .spinner {
   border: 4px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
@@ -240,18 +232,15 @@
   animation: spin 1s linear infinite;
 }
 
-/* Keyframes for spin animation */
 @keyframes spin {
   0% {
     transform: rotate(0deg);
   }
-
   100% {
     transform: rotate(360deg);
   }
 }
 
-/* Styling for error popup message */
 .error-popup {
   position: fixed;
   top: 20px;
@@ -265,7 +254,6 @@
   z-index: 10000;
 }
 
-/* Styling for button inside the error popup */
 .error-popup button {
   background: #f5c6cb;
   color: #721c24;
@@ -276,7 +264,6 @@
   border-radius: 4px;
 }
 
-/* Styling for the carousel container */
 .carousel-container {
   position: relative;
   width: 35%;
@@ -288,17 +275,19 @@
 
 .carousel-images {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  width: 100%;
   height: 100%;
-  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
 }
 
 .carousel-slide {
-  flex: 0 0 100%;
-  width: 98%;
-  height: 98%;
-  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.carousel-slide.active {
+  opacity: 1;
 }
 
 .carousel-dots {
@@ -327,39 +316,29 @@
   background-color: #555;
 }
 
-.electrical-details p {
-  line-height: 1;
-}
-
 /* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
   .electrical-item {
     flex-direction: column;
     height: auto;
   }
-
   .electricalHome {
     width: 90%;
   }
-
   .col-md-6 {
-    min-width: 48%; /* Adjust for spacing */
+    min-width: 48%;
   }
-
   .electrical-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }
-
   .carousel-container {
-    min-width: 95%; 
+    min-width: 95%;
     left: 11px;
   }
-
   .carousel-dots {
-    bottom: 3%;  
+    bottom: 3%;
   }
-
   .whatsapp-button,
   .contact-button,
   .location-button {
@@ -371,41 +350,35 @@
 
 @media (max-width: 767px) {
   .row {
-    gap: 12px; /* Adjust gap to avoid overflow */
+    gap: 12px;
     margin: 0;
     padding: 0;
   }
-
   .col-md-6 {
     flex-basis: 100%;
     max-width: 100%;
-    margin: 0; 
+    margin: 0;
     padding: 0;
   }
-
   .electrical-item {
     width: 100%;
     flex-direction: column;
-    margin: 0; 
-    padding: 10px; 
+    margin: 0;
+    padding: 10px;
   }
-
   .electricalHome {
     width: 97%;
-    padding: 0 1rem; 
+    padding: 0 1rem;
   }
-
   .electrical-details {
-    padding: 10px; 
-    margin-left: 0; 
+    padding: 10px;
+    margin-left: 0;
   }
-
   .carousel-container {
-    width: 100%; 
-    margin: 0; 
+    width: 100%;
+    margin: 0;
     height: auto;
   }
-
   .whatsapp-button,
   .contact-button,
   .location-button {

@@ -158,7 +158,7 @@
 .contact-button {
     background-color: #2f70d0;
     margin-left: 10px;
-    width: 22%;
+    width: 27%;
   }
   
 .contact-button:hover {
@@ -169,7 +169,7 @@
 .location-button {
     background-color: #164fb0;
     margin-left: 10px;
-    width: 30%;
+    width: 33%;
   }
   
 .location-button:hover {
@@ -179,7 +179,7 @@
   
 .whatsapp-button {
     background-color: #1ea21e;
-    width: 25%;
+    width: 29%;
   }
   
 .whatsapp-button:hover {
@@ -285,6 +285,14 @@
       padding: 8px;
       width: 29%;
     }
+
+     /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+
   }
   
   @media (max-width: 767px) {
@@ -332,6 +340,13 @@
       padding: 8px; 
       width: 30%; 
     }
+
+     /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
   
     .carousel-dots {
       bottom: 2.5%; 
@@ -365,5 +380,12 @@
     .whatsapp-button {
         margin: 5px 0; /* Add some vertical margin between buttons */
     }
+
+     /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
   }
   

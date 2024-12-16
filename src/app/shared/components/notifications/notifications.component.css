@@ -1,116 +1,131 @@
-
-
-.notificationHome {
-  position: relative;
-  width: 90%;
-  min-height: auto;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: 20px;
-  padding: 2rem 0; /* Adjusted padding for top and bottom */
-  z-index: 0;
+.notifications-container {
+  width: 100%;
+  max-width: 90%; /* Restrict max width on larger screens */
+  height: auto; /* Let the container height adjust dynamically */
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  font-family: 'Arial', sans-serif;
+  margin: 15px auto; /* Center the container horizontally */
+  margin-left: 105px;
+  
+  box-sizing: border-box; /* Include padding in the width/height calculation */
 }
 
-.notification-item {
-  width: 100%; /* Adjusted width for responsiveness */
-  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-  border-radius: 6px;
-  cursor: pointer;
-  padding: 20px; /* Adjusted padding for all sides */
-  transition: transform 0.3s ease;
-  z-index: 0;
+.notifications-container h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #333;
+  text-align: center; /* Center align the header */
 }
 
-
-
-.notification-item:hover {
-  transform: scale(1.03);
-}
-
-.notification-item .close-icon {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  right: 10px;
-  width: 30px;
-  height: 30px;
-  color: red;
-  cursor: pointer;
+.notification {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  font-weight: bold;
-  font-size: 1.5em;
+  align-items: flex-start;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
 }
 
-.notification-item p {
-  margin: 1rem 0px !important;
-  padding: 0px 10px;
-  text-align: center;
+.notification:last-child {
+  border-bottom: none;
 }
 
-.notification-item.alert {
-  background-color: #dc3545;
-  padding: 0.5rem 20px;
+.notification-header {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping for smaller screens */
+  width: 100%;
 }
 
-.notification-item.warning {
-  background-color: #e6bb39;
-  padding: 0.5rem 20px;
-}
-
-.notification-item.info {
-  background-color: #3cafc1;
-  padding: 0.5rem 20px;
-}
-
-.notification-item.success {
-  background-color: #54ac68;
-  padding: 0.5rem 20px;
-}
-.notification-badge {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background-color: rgb(214, 81, 81);
-  color: white;
+.avatar {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  width: 25px;
-  height: 25px;
+  margin-right: 10px;
+  flex-shrink: 0; /* Prevent avatar from shrinking */
+}
+
+.notification-info {
+  flex: 1;
+}
+
+.notification-info p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5; /* Increase line height for better readability */
+}
+
+.notification-info p strong {
+  color: #333;
+}
+
+.project {
   display: flex;
-  justify-content: center;
   align-items: center;
+  font-size: 12px;
+  color: #666;
+  margin-top: 5px;
 }
 
-
-
-/* .notification-counter {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  animation: pulse 1.5s infinite;
+.project .green-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #28a745; /* Green color */
+  border-radius: 50%; /* Circular shape */
+  margin-right: 5px;
 }
 
-@keyframes pulse {
-  0% {
-    transform: scale(1);
+.time {
+  font-size: 12px;
+  color: #999;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+/* --- RESPONSIVE STYLES --- */
+
+/* For screens smaller than 768px (tablets and phones) */
+@media (max-width: 768px) {
+  .notifications-container {
+    width: 90%; /* Utilize more space on smaller screens */
+    padding: 15px;
   }
 
-  50% {
-    transform: scale(1.2);
+  .notification {
+    flex-direction: column; /* Stack items vertically */
+    align-items: flex-start;
   }
 
-  100% {
-    transform: scale(1);
+  .notification-header {
+    flex-direction: column;
+  }
+
+  .avatar {
+    margin-bottom: 10px;
+  }
+
+  .time {
+    margin-left: 0;
+    margin-top: 5px; /* Add space above the timestamp */
   }
 }
 
+/* For screens smaller than 480px (small phones) */
+@media (max-width: 480px) {
+  .notifications-container h3 {
+    font-size: 16px;
+  }
 
-.count {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 0.7em;
-} */
+  .notification-info p {
+    font-size: 13px; /* Slightly reduce text size */
+  }
+
+  .project {
+    font-size: 11px;
+  }
+
+  .time {
+    font-size: 10px;
+  }
+}

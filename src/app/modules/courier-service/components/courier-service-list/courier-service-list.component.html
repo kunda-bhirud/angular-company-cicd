@@ -114,14 +114,16 @@
          * @event click Triggers respective functions to handle WhatsApp chat, phone call, and navigation.
         -->
         <button class="whatsapp-button" (click)="openWhatsAppChat(courierservice.whatsapp_number)">
-          <i class="fa-brands fa-whatsapp"></i>&nbsp; WhatsApp
+          <i class="fa-brands fa-whatsapp"></i>&nbsp; <span> WhatsApp</span>
         </button>
         <button class="contact-button" (click)="makePhoneCall(courierservice.contact_number1)">
-          <i class="fa-solid fa-phone"></i>&nbsp; Contact
+          <i class="fa-solid fa-phone"></i>&nbsp; <span>Contact</span>
         </button>
         <button mat-raised-button class="location-button" (click)="onGetDirection(courierservice.address)">
-          <i class="fa-solid fa-location-dot"></i>&nbsp; Get Direction
+          <i class="fa-solid fa-location-dot"></i>&nbsp;<span> Get Direction</span>
         </button>
+
+
       </div>
     </div>
   </div>

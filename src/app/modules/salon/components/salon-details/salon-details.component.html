@@ -1,26 +1,37 @@
-
 <div class="electcontainer">
   <div class="electimage-container">
-
-  <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+     <!-- Static images for desktop view -->
+    <div class="desktop-images">
+    <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
     <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
     <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
     <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+    </div>
+    
+    <!-- Slideshow for mobile view -->
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+    <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+    </div>
+    <div class="mySlides fade">
+    <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
+    </div>
+    <div class="mySlides fade">
+    <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
+    </div>
+    <div class="mySlides fade">
+    <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+    </div>
+    </div>
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
         <i class="fas fa-upload"></i> Upload More Photos </label>
-    </div>
-
-    <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
-      
-      <div class="image-list">
-        <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
       </div>
-    </div>
-  </div>
+      </div>
   <div *ngIf="successMessage" class="success-message">{{ successMessage }}
-  </div> <!-- Success message -->
+  </div> 
+<!-- Success message -->
   <div class="main">
     <div class="carousel-container">
       <div class="carousel-images">
@@ -85,7 +96,7 @@
         </a>
       </div>
     </div>
-    
+    <div class="main2">
     <div class="container">
       <div class="sub-container">
         <div class="timing-container">
@@ -115,7 +126,7 @@
           </div>
           
           <div class="section">
-           </div> <p><strong>Facilities:</strong></p>
+            <p><strong>Facilities:</strong></p>
             <ul>
               <li *ngFor="let facility of parseServices(parlour[0].facilities)">{{facility }}</li>
             </ul>
@@ -170,6 +181,6 @@
         </div>
       </div>
     </div>
-  
+  </div></div>
     
         
