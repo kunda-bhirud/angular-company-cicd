@@ -408,17 +408,7 @@ body, html {
       padding: 10px; /* Adjust padding to keep consistency */
   }
 
-  .contact-button {
-      margin: 5px 0; /* Add some vertical margin between buttons */
-  }
-
-  .location-button {
-      margin: 5px 0; /* Add some vertical margin between buttons */
-  }
-
-  .whatsapp-button {
-      margin: 5px 0; /* Add some vertical margin between buttons */
-  }
+  
 }
 .spinner {
   border: 4px solid rgba(255, 255, 255, 0.3);
