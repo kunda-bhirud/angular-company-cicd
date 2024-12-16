@@ -22,13 +22,6 @@ export class HeaderComponent implements OnInit {
   isDropdownVisible: boolean | undefined;
   
   
-  // router: any;
-
-  // isDropdownVisible = false;
-  // router: any;
-  
-  
-  
   @HostListener('window:scroll', [])
   onWindowScroll() {
     this.isFixed = window.pageYOffset > 100;

@@ -56,7 +56,7 @@
 .search-icons {
   position: absolute;
   top: 50%;
-  right: -7px;
+  right: 10px;
   transform: translateY(-50%);
   display: flex;
   cursor: pointer;
@@ -65,7 +65,7 @@
   margin-right: 20px;
 }
 .search-icons i {
-  margin-right: 3vh;
+  margin-right: 10px;
 }
 
 .autocomplete {
@@ -150,7 +150,7 @@
     
   }
   .search-icons {
-    right: -6px;
+    right: 15px;
   }
   .location input,
   .search-bar input,
