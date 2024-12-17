@@ -1,39 +1,16 @@
-.navbar {
+/* .navbar {
     width: 100%;
-    padding: 1.5rem 0;
-    max-height: 12vh;
+    padding:-10px 0 1.5rem 0;
+    max-height: 80px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     box-shadow: rgba(50, 50, 93, 0.026) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
-    position: sticky;
+    position:fixed;  
     top: 0;
     background-color: #fff;
-    z-index: 10; /* Ensure navbar is above other elements */
+    z-index: 10; 
 }
-
-
-.tapbar {
-    display: none; /* Default: hidden on desktop */
-    width: 100%;
-    position: fixed;
-    bottom: 0;
-    background-color: #fff;
-    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
-    z-index: 10;
-  }
-
-  .tapbar-icons {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 30px;
-  }
-  
-  .tapbar i {
-    font-size: 1.5rem;
-    color: rgb(44, 43, 43);
-  }
 
 .askme-logo {
     text-decoration: none;
@@ -98,7 +75,29 @@
     font-weight: bold;
 }
 
-@media (min-width: 768px) and (max-width: 1024px) {
+.tapbar {
+    display: none; 
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    background-color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+    z-index: 10;
+  }
+
+  .tapbar-icons {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+  }
+  
+  .tapbar i {
+    font-size: 1.5rem;
+    color: rgb(44, 43, 43);
+  }
+
+ @media (max-width: 767px) {
     .navbar {
         display: none;
     }
@@ -134,14 +133,14 @@
 }
 @media (min-width: 1025px) {
     .navbar {
-        display: flex; /* Ensure it's visible */
+        display: flex;
         position: sticky;
         top: 0;
         z-index: 10;
-        background-color: #fff; /* Optional for clarity */
+        background-color: #fff; 
     }
     .tapbar {
-        display: none; /* Hide tapbar on desktop */
+        display: none; 
     }
 }
 
@@ -165,8 +164,6 @@
         height: 50px;
         box-shadow: 0 -1px 4px rgba(0, 0, 0, 0.1);
     }
-      
-   
     .tapbar-icons {
         width: 100%;
         margin: 0 auto;
@@ -175,20 +172,28 @@
         align-items: center;
         justify-content: space-around;
     }
-    .tapbar i {
-        font-size: 1.5rem;
-        color: black;
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    .navbar {
+        display: none;
     }
-    .top-bar {
-        height: 10vh;
-        width: 100%;
-        display: block;
+    .tapbar {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
     }
 }
+@media (min-width: 1025px) {
+    .navbar {
+        display: flex;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background-color: #fff;
+    }
+    .tapbar {
+        display: none;
+    }
+}
+
 .nav-links button {
     background-color: rgb(25, 104, 224); 
     color: white;
@@ -209,26 +214,41 @@
 .nav-links button:active {
     background-color: rgb(20, 70, 180); 
     transform: scale(0.95); 
-}
-
-/* Medium devices (tablets, 768px to 1024px) */
-@media (min-width: 768px) and (max-width: 1024px) {
-    .nav-links button {
-        font-size: 14px; 
-        padding: 8px 16px;
+} */
+/* Tapbar Styles */
+.tapbar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #f9f9f9;
+    padding: 0.5rem 0;
+    box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
+    justify-content: space-around;
+  }
+  
+  .tapbar-icons i {
+    font-size: 1.5rem;
+    color: #555;
+  }
+  
+  /* Responsive Styles */
+  @media (max-width: 767px) {
+    .navbar {
+      display: none;
     }
-}
-
-/* Small devices (mobile phones, less than 768px) */
-@media (max-width: 767px) {
-    .nav-links button {
-        font-size: 12px;
-        padding: 6px 12px; 
-        width: 100%; 
-        text-align: center; 
+    .tapbar {
+      display: flex;
     }
-}
+  }
+  
+  @media (min-width: 768px) {
+    .tapbar {
+      display: none;
+    }
+  }
 
+/* css for login/signup popup */
 .popup-overlay {
     position: fixed;
     top: 0;
@@ -800,7 +820,3 @@ p {
   transform: translateY(-2px); /* Slight lift effect */
   outline: none; /* Remove focus outline */
 }
-
-
-
-  

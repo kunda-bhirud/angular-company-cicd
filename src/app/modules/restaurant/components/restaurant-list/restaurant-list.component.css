@@ -282,16 +282,10 @@ body, html {
 }
 
 .carousel-slide {
-  position: absolute;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
-  width: 100%; /* Ensure the slide takes full width */
-  height: 100%; /* Ensure the slide takes full height */
-  object-fit: cover; /* Maintain aspect ratio and fill the container */
-}
-
-.carousel-slide.active {
-  opacity: 1;
+  flex: 0 0 auto;
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
 }
 
 .carousel-dots {

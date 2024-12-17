@@ -388,6 +388,21 @@ body, html {
     width: 95%;
     margin: 5px 0;
   }
+<<<<<<< HEAD
+  
+  .carousel-slide {
+    flex: 0 0 auto;
+    width: 98%;
+    height: 98%;
+    object-fit: cover;
+  }
+  
+  .carousel-slide.active {
+    opacity: 1;
+  }
+  
+=======
+>>>>>>> 0ea090d660aea10efd93bd4fcaa714d0a374bc0a
   .carousel-dots {
     bottom: 2.5%; 
   }

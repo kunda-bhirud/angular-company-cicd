@@ -1,28 +1,26 @@
 .all-modules {
     width: 90%;
+    max-width: 100%; /* Prevent overflow */
     margin: 0 auto;
     display: grid;
     grid-template-columns: repeat(10, 1fr);
     gap: 5px;
     padding: 16px 0;
     justify-content: center;
-    margin-left: 13vh;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
 }
-
 .feature-item {
-    height: 20vh;
+    height: 160px; /* Use fixed height instead of vh */
+    width: 90px; /* Use fixed width instead of vh */
     border-radius: 5px;
     text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    width: 11vh;
     transition: box-shadow 0.3s ease; 
     cursor: pointer; 
-    width: 11.5vh;
 }
-
 .feature-item:hover {
     box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
 }
@@ -31,41 +29,35 @@
     box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
                 rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
 }
-
 .all-modules a {
     text-decoration: none;
     display: inline-block;
 }
-
 .all-modules img {
     width: 50%;
+    object-fit: cover; /* Maintain image proportions */
     display: inline-block;
 }
-
 .iconName {
     margin-top: 1rem;
     font-size: 18px;
     color: #001;
 }
-
 @media (min-width: 1024px) {
     .all-modules {
         grid-template-columns: repeat(10, 1fr); 
     }
 }
-
 @media (min-width: 768px) and (max-width: 1023px) {
     .all-modules {
         grid-template-columns: repeat(4, 1fr); 
         gap: 10px;
         justify-content: center;
     }
-
     .feature-item {
-        height: 15vh;
+        height: 120px; /* Adjust for smaller screens */
     }
 }
-
 @media (max-width: 767px) {
     .all-modules {
         grid-template-columns: repeat(3, 1fr); 
@@ -73,8 +65,7 @@
         justify-content: center;
         margin-left: 1.5rem;
     }
-
     .feature-item {
-        min-height: 13vh;
+        min-height: 100px; /* Adjust for smaller screens */
     }
 }
