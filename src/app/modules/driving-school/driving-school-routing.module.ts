@@ -16,7 +16,7 @@ const routes: Routes = [
     component: DrivingSchoolListComponent
   },
   {
-    path: 'Driving-school-details',
+    path: 'driving-school-details',
     component: DrivingSchoolDetailsComponent
   }
 ];
