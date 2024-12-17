@@ -5,6 +5,8 @@ import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
+import { UserType,ApiResponse } from '../../ca-interface';
+
 @Component({
   selector: 'app-chartered-accountant-list',
   standalone: true,
@@ -14,19 +16,19 @@ import { CommonModule } from '@angular/common';
 })
 
 export class CharteredAccountantListComponent implements OnInit, OnDestroy {
-  charteredAccountantList: any[] = [];
-  displayedCharteredAccountantList: any[] = [];
-  charteredAccountantId: any;
+  charteredAccountantList: UserType[] = [];
+  displayedCharteredAccountantList: UserType[] = [];
+  charteredAccountantId: number | undefined;
   isShaking: boolean = false;
   loading: boolean = true;
   dataLoaded: boolean = false;
   private routeSubscription!: Subscription;
 
   currentPage = 1;
-  pageSize = 10; // Number of items to load per page
-  totalPages = 3; // Total number of pages based on data length
+  pageSize = 10; 
+  totalPages = 3; 
 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage: string = '';
 
   @Input() images: { url: string }[] = [
@@ -36,7 +38,7 @@ export class CharteredAccountantListComponent implements OnInit, OnDestroy {
   ];
 
   currentIndex = 0;
-  autoSwipeInterval: any;
+  autoSwipeInterval: number | undefined;
   loadedPages: Set<number> = new Set();
   specializationId: number = 1;
   
@@ -48,38 +50,44 @@ export class CharteredAccountantListComponent implements OnInit, OnDestroy {
     public dialog: MatDialog
   ) {}
   
+   /** Initializes the component and loads initial chartered accountant data. */
   ngOnInit(): void {
     this.loading = true;
     this.loadCharteredAccountantInfo(1);
   }
 
+    /**
+   * Loads chartered accountant information from the server or local storage.
+   * @param specializationId - The ID of the specialization to filter the chartered accountants.
+   */
   loadCharteredAccountantInfo(specializationId: number): void {
     const cachedCharteredAccountant = localStorage.getItem('charteredAccountantInfo');
     if (cachedCharteredAccountant) {
       // If data is available in local storage, use it and hide the spinner
       this.charteredAccountantList = JSON.parse(cachedCharteredAccountant);
-      this.displayedCharteredAccountantList = this.charteredAccountantList.slice(0, this.pageSize); // Load initial data
-      this.loading = false; // Stop the spinner since the data is already available
-      this.dataLoaded = true; // Mark data as loaded
+      this.displayedCharteredAccountantList = this.charteredAccountantList.slice(0, this.pageSize); 
+      this.loading = false;
+      this.dataLoaded = true; 
     } else {
       // If no data in local storage, fetch from the server
       this.charteredAccountantService.getCharteredAccountantInfo(specializationId).subscribe(
-        (response: any) => {
+        (response: ApiResponse) => {
           this.charteredAccountantList = response.body || response;
-          this.displayedCharteredAccountantList = this.charteredAccountantList.slice(0, this.pageSize); // Load initial data
-          localStorage.setItem('charteredAccountantInfo', JSON.stringify(this.charteredAccountantList)); // Store data in local storage
-          this.loading = false; // Stop loading spinner after data is fetched
-          this.dataLoaded = true; // Mark data as loaded
+          this.displayedCharteredAccountantList = this.charteredAccountantList.slice(0, this.pageSize); 
+          localStorage.setItem('charteredAccountantInfo', JSON.stringify(this.charteredAccountantList)); 
+          this.loading = false; 
+          this.dataLoaded = true; 
         },
         (error) => {
           this.errorMessage = 'Error loading chartered accountant data';
           this.loading = false; // Stop loading spinner in case of error
-          this.showErrorDialog(this.errorMessage); // Show error dialog
+          this.showErrorDialog(this.errorMessage); 
         }
       );
     }
   }
-
+  
+   /** Cleans up resources on component destruction. */
   ngOnDestroy(): void {
     if (this.autoSwipeInterval) {
       clearInterval(this.autoSwipeInterval);
@@ -90,72 +98,101 @@ export class CharteredAccountantListComponent implements OnInit, OnDestroy {
     window.removeEventListener('scroll', this.scrollHandler.bind(this));
   }
 
+    /**
+   * Navigates to a specific image in the list.
+   * @param index - Index of the image to navigate to.
+   */
   goToImage(index: number) {
     this.currentIndex = index;
   }
 
+   /** Moves to the next image in the list.*/
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
+   /** Moves to the previous image in the list. */
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
 
+    /**
+   * Loads a page of chartered accountant data for pagination.
+   * @param page - The page number to load.
+   */
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
       this.loading = true; // Show spinner when new page is loading
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.charteredAccountantList.length);
       const pageData = this.charteredAccountantList.slice(startIndex, endIndex);
-
+  
       if (page === 1) {
         this.displayedCharteredAccountantList = pageData;
       } else {
         this.displayedCharteredAccountantList = [...this.displayedCharteredAccountantList, ...pageData];
       }
-
+  
       this.loadedPages.add(page);
       this.loading = false; // Stop spinner when page load is complete
     }
   }
-
+  
+   /** Scroll event handler for loading more data when reaching the bottom.*/
   scrollHandler(): void {
     const scrollThreshold = 100;
     const scrollPosition = window.pageYOffset + window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
-
+  
     if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
       this.currentPage++;
       this.loading = true; 
       this.loadPage(this.currentPage);
-
+  
       setTimeout(() => {
         this.loading = false; 
       }, 1000); 
     }
   }
 
+    /**
+   * Opens a WhatsApp chat with the specified number.
+   * @param whatsappNumber - The WhatsApp number to chat with.
+   */
   openWhatsAppChat(whatsappNumber: string): void {
     const whatsappUrl = `https://wa.me/${whatsappNumber}`;
     window.open(whatsappUrl, '_blank');
   }
 
+   /**
+   * Initiates a phone call to the specified contact number.
+   * @param contactNumber - The phone number to call.
+   */
   makePhoneCall(contactNumber: string): void {
     const phoneUrl = `tel:${contactNumber}`;
     window.location.href = phoneUrl;
   }
 
+    /**
+   * Displays an error dialog with a specified message.
+   * @param errorMessage - The message to display in the dialog.
+   */
   showErrorDialog(errorMessage: string): void {
     this.dialog.open(this.errorDialog, {
       data: { message: errorMessage },
     });
   }
 
+   /** Closes the currently open error dialog. */
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
 
+    /**
+   * Checks if the current day is a weekday.
+   * @param day - The day to check (e.g., 'Monday').
+   * @returns True if it's a weekday, false otherwise.
+   */
   isWeekday(day: string): boolean {
     const date = new Date();
     const dayOfWeek = date.getDay();
@@ -164,23 +201,45 @@ export class CharteredAccountantListComponent implements OnInit, OnDestroy {
     return today !== 'Sunday';
   }
 
+   /**
+   * Navigates to the map view with the specified address.
+   * @param address - The address to navigate to on the map.
+   */
   onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
+    if (!address) {
+      return;
+    }
   }
-
+  /**
+   * Adds a shaking animation effect on mouse over.
+   */
   onMouseOver() {
     this.isShaking = true;
   }
 
+
+  /** Removes the shaking animation effect on mouse out.*/
   onMouseOut() {
     this.isShaking = false;
   }
 
-  navigateToCharteredAccountantDetails(charteredAccountant: any): void {
-    this.charteredAccountantService.setSelectedCharteredAccountant(charteredAccountant); // Set the selected chartered accountant in the service
-    this.router.navigate(['/chartered-accountant-details']); // Navigate to the chartered accountant details page
+   /**
+   * Navigates to chartered accountant details page for the selected chartered accountant.
+   * @param charteredAccountant - The selected chartered accountant to navigate to.
+   */
+  navigateToCharteredAccountantDetails(charteredAccountant: UserType): void {
+    this.charteredAccountantService.setSelectedCharteredAccountant(charteredAccountant);
+    this.router.navigate(['/chartered-accountant-details']); 
   }
 
+
+  /**
+   * Truncates the address to a specified word limit.
+   * @param address - The address string to truncate.
+   * @param wordLimit - The word limit for truncation.
+   * @returns Truncated address string.
+   */
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
     if (words.length > wordLimit) {
@@ -189,3 +248,4 @@ export class CharteredAccountantListComponent implements OnInit, OnDestroy {
     return address;
   }
 }
+

@@ -1,48 +1,35 @@
 <!-- Chartered Accountant Cover Image -->
 <div class="chartered-accountant-cover-image">
-    <img [src]="images[0]" alt="chartered-accountant-cover-image">
+  <img [src]="images[0]" alt="chartered-accountant-cover-image">
+</div>
+
+<!-- Search Component -->
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
+<!-- Display Filtered Search Category -->
+<div class="search-category" *ngIf="showSearchCategory">
+  {{ filterData.category }}
+</div>
+
+<!-- Chartered Accountant Grid Layout -->
+<div class="charteredAccountantHome">
+  <div *ngFor="let charteredAccountant of charteredAccountantList" class="chartered-accountant-item" (click)="loadCharteredAccountant(charteredAccountant.specialization_id)">
+    <img *ngIf="charteredAccountant.icon" [src]="charteredAccountant.icon" alt="{{ charteredAccountant.name }}">
+    <p>{{ charteredAccountant.name }}</p>
   </div>
-  <!-- Search Component -->
-  <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-  <!-- Display Filtered Search Category -->
-  <div class="search-category" *ngIf="showSearchCategory">
-    {{ filterData.category }}
-  </div>
-  <!-- Chartered Accountant Grid Layout -->
-  <div class="charteredAccountantHome">
-    <div *ngFor="let charteredAccountant of charteredAccountantList" class="chartered-accountant-item" (click)="loadCharteredAccountant(charteredAccountant.specialization_id)">
-      <img *ngIf="charteredAccountant.icon" [src]="charteredAccountant.icon" alt="{{ charteredAccountant.name }}">
-      <p>{{ charteredAccountant.name }}</p>
+</div>
+
+<!-- Spinner for Loading State -->
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Error Dialog Modal -->
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
     </div>
   </div>
-  <!-- Spinner for Loading State -->
-  <div *ngIf="loading" class="spinner-overlay">
-    <div class="spinner"></div>
-  </div>
-  <!-- Error Dialog Modal -->
-  <ng-template #errorDialog>
-    <div class="modal">
-      <div class="modal-content">
-        <span class="close" (click)="closeErrorDialog()">&times;</span>
-        <p>{{ errorMessage }}</p>
-      </div>
-    </div>
-  </ng-template>
-  
-  <!--
-  <div class="chartered-accountant-cover-image">
-      <img [src]="images[0]" alt="chartered-accountant-cover-image">
-    </div>
-    <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-    <div *ngIf="loading" class="spinner-overlay">
-      <div class="spinner"></div>
-    </div>
-    
-    <div class="chartered-accountant-category-grid">
-      <div *ngFor="let category of charteredAccountantCategories" class="category-item">
-          <img [src]="category.logo" alt="{{ category.viewValue }} logo" class="category-logo">
-        <span class="category-text">{{ category.viewValue }}</span>
-      </div>
-    </div>
-  -->
-  
+</ng-template>

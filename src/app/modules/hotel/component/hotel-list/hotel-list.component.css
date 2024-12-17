@@ -263,15 +263,11 @@
 }
 
 .carousel-slide {
-  position: absolute;
-  opacity: 0;
-  transition: opacity 1s ease-in-out;
+  flex: 0 0 auto;
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
 }
-
-.carousel-slide.active {
-  opacity: 1;
-}
-
 
 .carousel-dots {
   position: absolute;

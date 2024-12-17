@@ -3,65 +3,92 @@ import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { CharteredAccountantService } from '../../services/chartered-accountant.service';
 
+import { UserType,ApiResponse } from '../../ca-interface';
+
 @Component({
-  selector: 'app-chartered-accountant-home', // Updated selector
-  templateUrl: './chartered-accountant-home.component.html', // Updated template URL
-  styleUrls: ['./chartered-accountant-home.component.css'] // Updated style URL
+  selector: 'app-chartered-accountant-home',
+  templateUrl: './chartered-accountant-home.component.html',
+  styleUrls: ['./chartered-accountant-home.component.css']
 })
-export class CharteredAccountantHomeComponent implements OnInit { // Updated component name
+export class CharteredAccountantHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  charteredAccountantList: any; // Updated variable name
-  originalCharteredAccountantList: any; // Updated variable name
+  charteredAccountantList: UserType[] = [];
+  originalCharteredAccountantList: UserType[] = [];
   showSearchCategory: boolean = false;
   loading: boolean = true; 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
+
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
+
+  images: string[] = [
+    'https://tse3.mm.bing.net/th?id=OIP.OrZ6pBFLpoJNR-jQ-s6gogHaEK&pid=Api&P=0&h=180', 
+  ];
   errorMessage: string = '';
-  
+
+  /**
+   * Constructor for CharteredAccountantHomeComponent
+   * @param charteredAccountantService Service for fetching chartered accountant data
+   * @param router Angular Router for navigation
+   * @param cdr ChangeDetectorRef for managing UI updates
+   * @param dialog Angular Material dialog for displaying modals
+   */
   constructor(
-    private charteredAccountantService: CharteredAccountantService, // Updated service
+    private charteredAccountantService: CharteredAccountantService, 
     private router: Router,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
 
+  /**
+   * Angular lifecycle hook that runs after component initialization.
+   * Fetches the chartered accountant data from cache or server.
+   */
   ngOnInit(): void {
-    this.getCharteredAccountant(); // Updated method call
+    this.getCharteredAccountant();
   }
 
-  getCharteredAccountant(): void { // Updated method name
-    const cachedCharteredAccountant = localStorage.getItem('charteredAccountantData'); // Updated cache key
+  /** Retrieves the chartered accountant data from local storage if available, otherwise calls the server. */
+  getCharteredAccountant() {
+    const cachedCharteredAccountant = localStorage.getItem('charteredAccountantsData');
     if (cachedCharteredAccountant) {
       this.charteredAccountantList = JSON.parse(cachedCharteredAccountant);
       this.originalCharteredAccountantList = this.charteredAccountantList;
       this.loading = false; 
       this.cdr.detectChanges();
     } else {
-      this.fetchCharteredAccountantFromServer(); // Updated method call
+      this.fetchCharteredAccountantFromServer();
     }
   }
 
-  fetchCharteredAccountantFromServer(): void { // Updated method name
+  /**
+   * Fetches the chartered accountant data from the server.
+   * Sets loading state, handles errors, and updates the view accordingly.
+   */
+  fetchCharteredAccountantFromServer(){
     this.loading = true; 
     this.cdr.detectChanges();
-    this.charteredAccountantService.getCharteredAccountant().subscribe( // Updated service call
-      (data: any) => {
+    this.charteredAccountantService.getCharteredAccountant().subscribe(
+      (data: ApiResponse) => {
         if (data.body && data.body.length > 0) {
           this.charteredAccountantList = data.body;
           this.originalCharteredAccountantList = data.body;
-          localStorage.setItem('charteredAccountantData', JSON.stringify(this.charteredAccountantList)); // Updated cache key
+          localStorage.setItem('charteredAccountantsData', JSON.stringify(this.charteredAccountantList));
         } else {
           this.showErrorDialog('No data found');
         }
         this.loading = false; 
         this.cdr.detectChanges();
       },
-      (error: any) => {
+      (error: string) => {
         this.showErrorDialog('Error fetching data');
       }
     );
   }
 
-  filterCharteredAccountant(): void { // Updated method name
+  /**
+   * Filters the chartered accountant list based on the search term entered.
+   * If search term is empty, resets to the original chartered accountant list.
+   */
+  filterCharteredAccountant(){
     if (this.filterData.searchTerm.trim() !== '') {
       this.charteredAccountantList = this.originalCharteredAccountantList.filter((charteredAccountant: { name: string }) =>
         charteredAccountant.name.toLowerCase().includes(this.filterData.searchTerm.toLowerCase())
@@ -74,27 +101,37 @@ export class CharteredAccountantHomeComponent implements OnInit { // Updated com
     this.cdr.detectChanges();
   }
 
-  onSearchServiceEntered(searchValue: string): void {
-    this.filterData.searchTerm = searchValue.toLowerCase();
-    this.filterCharteredAccountant(); // Updated method call
+  /**
+   * Updates the search term and triggers the chartered accountant list filter.
+   * @param searchvalue Value entered for the search
+   */
+  onSearchServiceEntered(searchvalue: string){
+    this.filterData.searchTerm = searchvalue.toLowerCase();
+    this.filterCharteredAccountant();
   }
 
-  loadCharteredAccountant(specialization_id: number): void { // Updated method name
-    this.router.navigate(['/chartered-accountant-list', specialization_id]); // Updated route
+  /**
+   * Navigates to a detailed list of chartered accountants based on specialization ID.
+   * @param specialization_id ID of the specialization to filter by
+   */
+  loadCharteredAccountant(specialization_id: number){
+    this.router.navigate(['/chartered-accountant-list', specialization_id]);        
   }
 
-  showErrorDialog(message: string): void {
+  /**
+   * Shows an error dialog with a specified message.
+   * @param message Message to display in the error dialog
+   */          
+  showErrorDialog(message: string){
     this.loading = false; // Hide spinner
-    this.cdr.detectChanges();
+    this.cdr.detectChanges();    
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
 
-  closeErrorDialog(): void {
+  /** Closes any open error dialogs. */
+  closeErrorDialog(){
     this.dialog.closeAll();
   }
 
-  images: string[] = [
-    'https://www.taxscan.in/wp-content/uploads/2023/08/Chartered-Accountant-Advocate-Declare-Content-True-best-information-belief-ITAT-TAXSCAN.jpeg', // Updated image path
-  ];
 }

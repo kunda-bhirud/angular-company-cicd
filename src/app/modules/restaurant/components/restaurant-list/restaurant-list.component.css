@@ -288,10 +288,6 @@ body, html {
   object-fit: cover;
 }
 
-.carousel-slide.active {
-  opacity: 1;
-}
-
 .carousel-dots {
   position: absolute;
   bottom: 8%;
