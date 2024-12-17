@@ -1,11 +1,11 @@
 <div class="container">
   <div class="image-container">
     <!-- Static images for desktop view -->
-    <div class="desktop-images" style="margin-left: 35%;">
-      <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
-      <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
-      <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
-      <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+    <div class="desktop-images">
+      <img src="https://tse1.mm.bing.net/th?id=OIP.aRexzf3MgxUBmDdkUNGw1gHaEK&pid=Api&P=0&h=180" alt="Image 1">
+      <img src="https://4.bp.blogspot.com/-AJg83P6eLzo/Vbs2L1v-9_I/AAAAAAAAEG4/mfrxtVORCHI/s1600/doctor-with-childnurse.jpg" alt="Image 2">
+      <img src="https://wallpapercave.com/wp/wp2968502.jpg" alt="Image 3">
+      <img src="https://homerproject.org/wp-content/uploads/2018/05/doctors1-e1525235778125.jpg" alt="Image 4">
       </div>
       
       <!-- Slideshow for mobile view -->
@@ -14,16 +14,16 @@
       <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
       </div>
       <div class="mySlides fade">
-      <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
+      <img src="https://4.bp.blogspot.com/-AJg83P6eLzo/Vbs2L1v-9_I/AAAAAAAAEG4/mfrxtVORCHI/s1600/doctor-with-childnurse.jpg" alt="Image 2">
       </div>
       <div class="mySlides fade">
-      <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
+      <img src="https://wallpapercave.com/wp/wp2968502.jpg" alt="Image 3">
       </div>
       <div class="mySlides fade">
-      <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+      <img src="https://homerproject.org/wp-content/uploads/2018/05/doctors1-e1525235778125.jpg" alt="Image 4">
       </div>
       </div>
-      </div>
+      
 
       <div class="more-photo-upload" style="margin-top: 0%;">
         <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
@@ -36,7 +36,7 @@
           <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
         </div>
       </div>
-    
+    </div></div>
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}
     </div> 
  

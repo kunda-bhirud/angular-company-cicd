@@ -1,7 +1,7 @@
-<div class="electricalHome" *ngIf="displayedCharteredAccountantList && displayedCharteredAccountantList.length"></div>
+<div class="charteredAccountantHome" *ngIf="displayedCharteredAccountantList && displayedCharteredAccountantList.length"></div>
 <div class="row">
   <div class="col-md-6" *ngFor="let charteredAccountant of charteredAccountantList">
-    <div class="electrical-item" (click)="navigateToCharteredAccountantDetails(charteredAccountant)">
+    <div class="chartered-accountant-item" (click)="navigateToCharteredAccountantDetails(charteredAccountant)">
       <div class="carousel-container">
         <div class="carousel-images">
           <img
@@ -10,7 +10,7 @@
             [src]="image"
             [class.active]="j === currentIndex"
             class="carousel-slide"
-            alt="{{ charteredAccountant.ca_name }}"
+            alt="{{ charteredAccountant.office_name }}"
           />
         </div>
         <div class="carousel-dots">
@@ -23,63 +23,49 @@
         </div>
       </div>
 
-      <div class="electrical-details">
-        <div class="electrical-name">
-          <h4>{{ charteredAccountant.ca_name }}</h4>
+      <div class="chartered-accountant-details">
+        <div class="chartered-accountant-name">
+          <h4>{{ charteredAccountant.office_name }}</h4>
         </div>
 
         <div class="qualification-timing">
           <p class="Education-details">
             <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-            <span class="electrical-experience">Established in: &nbsp;{{ charteredAccountant.year_of_establishment }}&nbsp;</span>
+            <span class="chartered-accountant-experience">Experience: &nbsp;{{ charteredAccountant.experience }} years&nbsp;</span>
           </p>
 
           <p class="timing-details">
             <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
             <span class="timing">Opens At:&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ charteredAccountant.opening_time }}</span>
-            <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ charteredAccountant.closing_time }}</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ charteredAccountant.opening_time }}</span><br>
+            <span class="timing" style="margin-left: 25px;">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ charteredAccountant.closing_time }}</span>
           </p>
+
           <p *ngIf="isWeekday(charteredAccountant.closing_day)" class="closing-day">
             <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
             Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ charteredAccountant.closing_day }}</span>
           </p>
-          <p>
-            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-            <span class="timing">Specialization: {{ charteredAccountant.specialization }}</span> 
-          </p>
         </div>
-        
+
         <div class="address-details">
           <address>
             <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;
-            {{ truncateAddress(charteredAccountant.address, 5) }}
+            {{ truncateAddress(charteredAccountant.address || '', 5) }}
           </address>
         </div>
-        
+
         <button class="whatsapp-button" (click)="openWhatsAppChat(charteredAccountant.whatsapp_number)">
-          <i class="fa-brands fa-whatsapp"></i>&nbsp;  <span>WhatsApp</span>
+          <i class="fa-brands fa-whatsapp"></i>&nbsp; <span>WhatsApp</span>
         </button>
         <button class="contact-button" (click)="makePhoneCall(charteredAccountant.contact_number1)">
           <i class="fa-solid fa-phone"></i>&nbsp; <span>Contact</span>
         </button>
-        <button mat-raised-button class="location-button" (click)="onGetDirection(charteredAccountant.address)">
-          <i class="fa-solid fa-location-dot"></i>&nbsp; <span>Get Direction</span>
+        <button mat-raised-button class="location-button" 
+        (click)="onGetDirection(charteredAccountant.address || '')"><i class="fa-solid fa-location-dot"></i>&nbsp;
+        <span>Get Directions</span>
         </button>
-
       </div>
     </div>
   </div>
 </div>
-<div *ngIf="loading" class="spinner-overlay">
-  <div class="spinner"></div>
-</div>
-<ng-template #errorDialog>
-  <div class="modal">
-    <div class="modal-content">
-      <span class="close" (click)="closeErrorDialog()">&times;</span>
-      <p>{{ errorMessage }}</p>
-    </div>
-  </div>
-</ng-template>

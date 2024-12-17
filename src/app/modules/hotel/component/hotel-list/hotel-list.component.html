@@ -1,4 +1,4 @@
-<div class="hotelHome" *ngIf="displayedHotelList && displayedHotelList.length"></div>
+<div class="hotelHome" *ngIf="displayedHotelList && displayedHotelList.length">
 <div class="row">
   <div class="col-md-6" *ngFor="let hotel of hotelList">
     <div class="hotel-item" (click)="navigateToHotelDetails(hotel)">

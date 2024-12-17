@@ -1,32 +1,27 @@
-<div class="max-w-full mx-auto">
-    <div class="paint-cover-image">
-      <img [src]="images[0]" alt="paint-cover-image" class="w-full h-[45vh] object-cover p-4 rounded-lg mb-8">
-    </div>
-  
-    <app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
-  
-    <div *ngIf="showSearchCategory" class="text-center text-lg font-semibold mt-4">
-      {{ filterData.category }}
-    </div>
-  
-    <div class="paintHome grid gap-5 py-8 mx-auto max-w-6xl">
-      <div *ngFor="let paint of paintList" class="paint-item flex items-center shadow-md rounded-lg p-3 cursor-pointer transition-transform hover:scale-105" (click)="loadPaint(paint.specialization_id)">
-        <img *ngIf="paint.icon" [src]="paint.icon" alt="{{ paint.name }}" class="w-16 h-16 p-2">
-        <p class="ml-4 text-lg text-gray-800">{{ paint.name }}</p>
-      </div>
-    </div>
-  
-    <div *ngIf="loading" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div class="spinner border-4 border-gray-300 border-t-purple-600 rounded-full w-12 h-12 animate-spin"></div>
-    </div>
-  
-    <ng-template #errorDialog>
-      <div class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-        <div class="modal-content bg-white p-6 rounded-lg max-w-md mx-auto">
-          <span class="close text-xl font-bold text-gray-500 cursor-pointer hover:text-black" (click)="closeErrorDialog()">&times;</span>
-          <p>{{ errorMessage }}</p>
-        </div>
-      </div>
-    </ng-template>
+<div class="paint-cover-image">
+  <img [src]="images[0]" alt="paint-cover-image">
+</div>
+
+<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+
+<div class="search-category" *ngIf="showSearchCategory">
+  {{ filterData.category }}
+</div>
+
+<div class="paintHome">
+  <div *ngFor="let paint of paintList" class="paint-item" (click)="loadPaint(paint.specialization_id)">
+    <img *ngIf="paint.icon" [src]="paint.icon" alt="{{ paint.name }}">
+    <p>{{ paint.name }}</p>
   </div>
-  
+</div>
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+<ng-template #errorDialog>
+  <div class="modal">
+    <div class="modal-content">
+      <span class="close" (click)="closeErrorDialog()">&times;</span>
+      <p>{{ errorMessage }}</p>
+    </div>
+  </div>
+</ng-template>

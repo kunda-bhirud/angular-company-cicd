@@ -1,458 +1,471 @@
 body, html {
-    max-width: 100%;
-    overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.charteredAccountantHome {
+  width: 100%;
+  min-height: auto;
+  margin-top: 2rem;
+  margin-left: 0.5rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.chartered-accountant-item {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: white;
+  padding: 15px;
+  box-sizing: border-box;
+  margin: 1rem 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: -2rem;
+}
+
+.col-md-6 {
+  flex-basis: calc(50% - 0.5rem);
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .col-md-6 {
+    flex-basis: 100%;
   }
+}
+
   
-  .electricalHome {
-    width: 100%;
-    min-height: auto;
-    margin-top: 2rem;
-    margin-left: 0.5rem;
-    padding: 0 1rem;
-    box-sizing: border-box;
-  }
-  
-  .electrical-item {
-    width: 100%;
-    height: auto;
+  .chartered-accountant-item {
+    width: 99%;
+    height: auto; 
     display: flex;
     flex-direction: row;
     border: 1px solid #ccc;
     border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    position: relative;
     background-color: white;
-    padding: 15px;
+    padding: 15px; 
     box-sizing: border-box;
-    margin: 1rem 0;
+    margin: 1rem 1rem -0.5rem; 
+    margin-left: 1.3rem;
   }
   
-  .row {
+  .chartered-accountant-details {
+    flex: 1;
+    padding: 16px 5px;
+    animation: fadeIn 0.5s ease;
+  }
+  
+  .chartered-accountant-details h4 {
+    font-size: 2rem; /* Adjusted for better responsiveness */
+    color: #001;
+    margin-bottom: 18px; 
+  }
+  
+  .chartered-accountant-name {
+    font-size: 1.5rem; /* Adjusted for better responsiveness */
+    font-weight: 500;
+    margin-top: -12px;
+  }
+  
+  .chartered-accountant-details address,
+  .Education-details {
+    font-size: 1.25rem; /* Adjusted for better responsiveness */
+    color: #001;
+  }
+  
+  .timing {
+    font-size: 1.25rem; /* Adjusted for better responsiveness */
+    color: #001;
+  }
+  
+  .chartered-accountant-details p {
+    line-height: 1.5;
+  }
+  
+  .chartered-accountant-details .icon-image {
+    width: 25px;
+    height: 25px;
+    margin: 2px 5px 2px 0; 
+  }
+  
+  .qualification-timing {
+    margin-top: 1.5rem; /* Decreased margin */
+    gap: 5px; 
+  }
+  
+  .Education-details,
+  .timing-details,
+  .closing-day {
+    margin-bottom: 0.5rem; 
+  }
+  
+  .chartered-accountant-details p {
+    line-height: 1.2; /* Adjust line height to reduce space between lines */
+  }
+  
+  .address-details {
+    margin-top: -10px;
+    margin-bottom: 2vh;
+  }
+  
+  .closing-day {
+    color: #001;
+    font-size: 1.25rem; /* Adjusted for better responsiveness */
+  }
+  
+  .closing-day:hover {
+    color: greenyellow;
+  }
+  
+  .contact-button,
+  .location-button,
+  .whatsapp-button {
+    color: white;
+    border: none;
+    padding: 12px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 1rem; /* Base font size for buttons */
+    font-weight: 500;
+  }
+  
+  .contact-button {
+    background-color: #2f70d0;
+    margin-left: 10px;
+    width: 27%;
+  }
+  
+  .contact-button:hover {
+    background-color: darkblue;
+    transform: translateY(-3px);
+  }
+  
+  .location-button {
+    background-color: #164fb0;
+    margin-left: 10px;
+    width: 35%;
+  }
+  
+  .location-button:hover {
+    background-color: darkblue;
+    transform: translateY(-3px);
+  }
+  
+  .whatsapp-button {
+    background-color: #1ea21e;
+    width: 30%;
+  }
+  
+  .whatsapp-button:hover {
+    background-color: darkgreen;
+    transform: translateY(-3px);
+  }
+  
+  .whatsapp-number {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: -2rem;
+    align-items: center;
+    margin-bottom: 10px;
   }
   
-  .col-md-6 {
-    flex-basis: calc(50% - 0.5rem);
-    margin: 0;
-    padding: 0;
-  }  
-    
-    .electrical-item {
-      width: 99%;
-      height: auto; 
-      display: flex;
-      flex-direction: row;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      position: relative;
-      background-color: white;
-      padding: 15px; 
-      box-sizing: border-box;
-      margin: 1rem 1rem -0.5rem; 
-      margin-left: 1.3rem;
+  .whatsapp-number img.icon {
+    width: 25px;
+    height: 25px;
+    margin-right: 10px;
+  }
+  
+  @keyframes shake {
+    0% {
+      transform: translateX(0);
     }
-    
-    .electrical-details {
-      flex: 1;
-      padding: 16px 5px;
-      animation: fadeIn 0.5s ease;
+  
+    25% {
+      transform: translateX(-5px);
     }
-    
-    .electrical-details h4 {
-      font-size: 2rem; /* Adjusted for better responsiveness */
-      color: #001;
-      margin-bottom: 18px; 
+  
+    50% {
+      transform: translateX(5px);
     }
-    
-    .electrical-name {
-      font-size: 1.5rem; /* Adjusted for better responsiveness */
-      font-weight: 500;
-      margin-top: -12px;
+  
+    75% {
+      transform: translateX(-5px);
     }
-    
-    .electrical-details address,
-    .Education-details {
-      font-size: 1.25rem; /* Adjusted for better responsiveness */
-      color: #001;
+  
+    100% {
+      transform: translateX(0);
     }
-    
-    .timing {
-      font-size: 1.25rem; /* Adjusted for better responsiveness */
-      color: #001;
+  }
+  
+  .spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  .spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 4px solid #401eba;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
     }
-    
-    .electrical-details p {
-      line-height: 1.5;
+  
+    100% {
+      transform: rotate(360deg);
     }
-    
-    .electrical-details .icon-image {
-      width: 25px;
-      height: 25px;
-      margin: 2px 5px 2px 0; 
+  }
+  
+  .error-popup {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f8d7da;
+    color: #721c24;
+    padding: 10px 20px;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    z-index: 10000;
+  }
+  
+  .error-popup button {
+    background: #f5c6cb;
+    color: #721c24;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-left: 10px;
+    border-radius: 4px;
+  }
+  
+  .carousel-container {
+    position: relative;
+    width: 35%;
+    overflow: hidden;
+    height: auto;
+    margin-right: 15px;
+    box-sizing: border-box;
+  }
+  
+  .carousel-images {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  
+  .carousel-slide {
+    flex: 0 0 auto;
+    width: 98%;
+    height: 98%;
+    object-fit: cover;
+  }
+  
+  .carousel-dots {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .dot {
+    height: 10px;
+    width: 10px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .dot.active {
+    background-color: #333;
+  }
+  
+  .dot:hover {
+    background-color: #555;
+  }
+  
+  .chartered-accountant-details p {
+    line-height: 1;
+  }
+  
+  
+  /* Responsive Styles */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .chartered-accountant-item {
+      flex-direction: column;
+      height: auto;
     }
-    
-    .qualification-timing {
-      margin-top: 1.5rem; /* Decreased margin */
-      gap: 5px; 
+  
+    .charteredAccountantHome {
+      width: 90%;
     }
-    
-    .Education-details,
-    .timing-details,
-    .closing-day {
-      margin-bottom: 0.5rem; 
+  
+    .col-md-6 {
+      min-width: 48%; /* Adjust for spacing */
     }
-    
-    .electrical-details p {
-      line-height: 1.2; /* Adjust line height to reduce space between lines */
+  
+    .chartered-accountant-details {
+      padding-left: 1.1rem;
+      margin-left: 15px;
     }
-    
-    .address-details {
-      margin-top: -10px;
-      margin-bottom: 3vh;
+  
+    .carousel-container {
+      min-width: 95%; 
+      left: 11px;
     }
-    
-    .closing-day {
-      color: #001;
-      font-size: 1.25rem; /* Adjusted for better responsiveness */
+  
+    .carousel-dots {
+      bottom: 3%;  
     }
-    
-    .closing-day:hover {
-      color: greenyellow;
-    }
-    
+  
+    .whatsapp-button,
     .contact-button,
-    .location-button,
-    .whatsapp-button {
-      color: white;
-      border: none;
-      padding: 12px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      font-size: 1rem; /* Base font size for buttons */
-      font-weight: 500;
-    }
-
-    
-    .contact-button {
-      background-color: #2f70d0;
-      margin-left: 10px;
-      width: 27%;
-    }
-    
-    .contact-button:hover {
-      background-color: darkblue;
-      transform: translateY(-3px);
-    }
-    
     .location-button {
-      background-color: #164fb0;
-      margin-left: 10px;
-      width: 35%;
-    }
-    
-    .location-button:hover {
-      background-color: darkblue;
-      transform: translateY(-3px);
-    }
-    
-    .whatsapp-button {
-      background-color: #1ea21e;
+      
+      padding: 8px;
       width: 30%;
     }
-    
-    .whatsapp-button:hover {
-      background-color: darkgreen;
-      transform: translateY(-3px);
+    .whatsapp-button i,
+    .contact-button i,
+    .location-button i {
+      font-size: 1.2rem;
     }
     
-    .whatsapp-number {
-      display: flex;
-      align-items: center;
-      margin-bottom: 10px;
+    /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
     }
-    
-    .whatsapp-number img.icon {
-      width: 25px;
-      height: 25px;
-      margin-right: 10px;
+    .whatsapp-button,
+    .contact-button,
+    .location-button {
+      font-size: 1rem;
+      padding: 8px;
+      width: 29%;
     }
-    
-    @keyframes shake {
-      0% {
-        transform: translateX(0);
-      }
-    
-      25% {
-        transform: translateX(-5px);
-      }
-    
-      50% {
-        transform: translateX(5px);
-      }
-    
-      75% {
-        transform: translateX(-5px);
-      }
-    
-      100% {
-        transform: translateX(0);
-      }
+  }
+  
+  @media (max-width: 767px) {
+    .row {
+      gap: 12px; /* Adjust gap to avoid overflow */
+      margin: 0;
+      padding: 0;
     }
-    
-    .spinner-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
+  
+    .col-md-6 {
+      flex-basis: 100%;
+      max-width: 100%;
+      margin: 0; 
+      padding: 0;
+    }
+  
+    .chartered-accountant-item {
       width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.5);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
+      flex-direction: column;
+      margin: 0; 
+      padding: 10px; 
     }
-    .spinner {
-      border: 4px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      border-top: 4px solid #401eba;
-      width: 50px;
-      height: 50px;
-      animation: spin 1s linear infinite;
+  
+    .charteredAccountantHome {
+      width: 97%;
+      padding: 0 1rem; 
     }
-    
-    @keyframes spin {
-      0% {
-        transform: rotate(0deg);
-      }
-    
-      100% {
-        transform: rotate(360deg);
-      }
+  
+    .chartered-accountant-details {
+      padding: 10px; 
+      margin-left: 0; 
     }
-    
-    .error-popup {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #f8d7da;
-      color: #721c24;
-      padding: 10px 20px;
-      border: 1px solid #f5c6cb;
-      border-radius: 4px;
-      z-index: 10000;
-    }
-    
-    .error-popup button {
-      background: #f5c6cb;
-      color: #721c24;
-      border: none;
-      padding: 5px 10px;
-      cursor: pointer;
-      margin-left: 10px;
-      border-radius: 4px;
-    }
-    
+  
     .carousel-container {
-      position: relative;
-      width: 35%;
-      overflow: hidden;
+      width: 100%; 
+      margin: 0; 
       height: auto;
-      margin-right: 15px;
-      box-sizing: border-box;
+    }
+  
+    .whatsapp-button,
+    .contact-button,
+    .location-button {
+      
+      padding: 8px;
+      width: 30%;
+    }
+    .whatsapp-button i,
+    .contact-button i,
+    .location-button i {
+      font-size: 1.2rem;
     }
     
-    .carousel-images {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
+    /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
     }
-    
-    .carousel-slide {
-      flex: 0 0 auto;
-      width: 98%;
-      height: 98%;
-      object-fit: cover;
-    }
-    
+  
     .carousel-dots {
-      position: absolute;
-      bottom: 8%;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 2.5%; 
+    }
+  }
+  @media (max-width: 500px) and (min-width: 400px) {
+    .whatsapp-button,
+    .contact-button,
+    .location-button {
+      
+      padding: 8px;
+      width: 30%;
+    }
+    .whatsapp-button i,
+    .contact-button i,
+    .location-button i {
+      font-size: 1.2rem;
     }
     
-    .dot {
-      height: 10px;
-      width: 10px;
-      background-color: #bbb;
-      border-radius: 50%;
-      display: inline-block;
-      margin: 0 5px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
+    /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
     }
-    
-    .dot.active {
-      background-color: #333;
+  
+    .chartered-accountant-item {
+        padding: 15px; /* Ensure the item has adequate padding */
     }
-    
-    .dot:hover {
-      background-color: #555;
+  
+    .chartered-accountant-details {
+        padding: 10px; /* Adjust padding to keep consistency */
     }
-    
-    .electrical-details p {
-      line-height: 1;
-    }
-    
-    
-    /* Responsive Styles */
-    @media (min-width: 768px) and (max-width: 1024px) {
-      .electrical-item {
-        flex-direction: column;
-        height: auto;
-      }
-    
-      .electricalHome {
-        width: 90%;
-      }
-    
-      .col-md-6 {
-        min-width: 48%; /* Adjust for spacing */
-      }
-    
-      .electrical-details {
-        padding-left: 1.1rem;
-        margin-left: 15px;
-      }
-    
-      .carousel-container {
-        min-width: 95%; 
-        left: 11px;
-      }
-    
-      .carousel-dots {
-        bottom: 3%;  
-      }
-    
-      .whatsapp-button,
-      .contact-button,
-      .location-button {
-        font-size: 1rem; /* Adjust font size */
-        padding: 8px;
-        width: 29%;
-      }
+  
+  }
+  
 
-        /* Specifically hide the text inside the buttons */
-      .whatsapp-button span,
-      .contact-button span,
-      .location-button span {
-        display: none; /* Hides the text */
-      }
-    }
-    
-    @media (max-width: 767px) {
-      .row {
-        gap: 12px; /* Adjust gap to avoid overflow */
-        margin: 0;
-        padding: 0;
-      }
-    
-      .col-md-6 {
-        flex-basis: 100%;
-        max-width: 100%;
-        margin: 0; 
-        padding: 0;
-      }
-    
-      .electrical-item {
-        width: 100%;
-        flex-direction: column;
-        margin: 0; 
-        padding: 10px; 
-      }
-    
-      .electricalHome {
-        width: 97%;
-        padding: 0 1rem; 
-      }
-    
-      .electrical-details {
-        padding: 10px; 
-        margin-left: 0; 
-      }
-    
-      .carousel-container {
-        width: 100%; 
-        margin: 0; 
-        height: auto;
-      }
-    
-      .whatsapp-button,
-      .contact-button,
-      .location-button {
-        font-size: 1rem; /* Base font size */
-        padding: 8px; 
-        width: 30%; 
-      }
-     /* Specifically hide the text inside the buttons */
-      .whatsapp-button span,
-      .contact-button span,
-      .location-button span {
-        display: none; /* Hides the text */
-      }
-      .carousel-dots {
-        bottom: 2.5%; 
-      }
-    }
-
-
-    @media (max-width: 500px) and (min-width: 400px) {
-      .whatsapp-button,
-      .contact-button,
-      .location-button {
-          width: 100%; /* Make buttons full width */
-          font-size: 14px; /* Adjust font size */
-          padding: 10px; /* Adjust padding for better touch targets */
-      }
-
-      /* Specifically hide the text inside the buttons */
-      .whatsapp-button span,
-      .contact-button span,
-      .location-button span {
-        display: none; /* Hides the text */
-      }
-    
-      .electrical-item {
-          padding: 15px; /* Ensure the item has adequate padding */
-      }
-    
-      .electrical-details {
-          padding: 10px; /* Adjust padding to keep consistency */
-      }
-    
-      .contact-button {
-          margin: 5px 0; /* Add some vertical margin between buttons */
-      }
-    
-      .location-button {
-          margin: 5px 0; /* Add some vertical margin between buttons */
-      }
-    
-      .whatsapp-button {
-          margin: 5px 0; /* Add some vertical margin between buttons */
-      }
-    }
-    
-    @media (max-width: 768px) {
-      .col-md-6 {
-        flex-basis: 100%;
-      }
-    }
-    
+  

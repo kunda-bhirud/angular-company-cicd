@@ -3,36 +3,50 @@ import { CharteredAccountantService } from '../../services/chartered-accountant.
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
+import { UserType,ApiResponse } from '../../ca-interface';
+
 @Component({
-  selector: 'app-chartered-accountant-details', // Changed component selector
+  selector: 'app-chartered-accountant-details',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './chartered-accountant-details.component.html', // Changed template and style URLs
+  templateUrl: './chartered-accountant-details.component.html',
   styleUrls: ['./chartered-accountant-details.component.css']
 })
 export class CharteredAccountantDetailsComponent implements OnInit {
-  charteredAccountantDetails: any[] = []; // Changed variable name
+  charteredAccountantDetails: UserType[] = [];
   bookingFormVisible: boolean = false;
-  loading: boolean = true; // Add loading variable for spinner
-  selectedCharteredAccountant: any; // Changed variable name
+  loading: boolean = true; 
   slideIndex = 0;
+  selectedCharteredAccountant: UserType | undefined = undefined;
 
   constructor(
     private route: ActivatedRoute,
-    private charteredAccountantService: CharteredAccountantService // Changed service injection
+    private charteredAccountantService: CharteredAccountantService
   ) { }
 
-  parseServices(servicesString: string): string[] {
-    return servicesString ? servicesString.split(',') : [];
+  /**
+   * Parses the services data and converts it into an array of strings.
+   * 
+   * @param input - A string or array of strings representing services.
+   * @returns An array of services.
+   */
+  parseServices(input: string | string[] | undefined): string[] {
+    if (Array.isArray(input)) {
+      return input;
+    }
+    return input ? input.split(',') : [];
   }
 
+  /**
+   * Lifecycle hook that initializes the component by fetching chartered accountant details
+   * and subscribing to selected chartered accountant updates.
+   */
   ngOnInit(): void {
     const charteredAccountantId = 1;  // You can change this to fetch dynamically if needed
-    this.getCharteredAccountantDetails(charteredAccountantId); // Changed method call
-    this.charteredAccountantService.selectedCharteredAccountant$.subscribe((charteredAccountant: any) => { 
-      this.selectedCharteredAccountant = charteredAccountant; // Changed variable name
-      this.showSlides();
-    });
+    this.getCharteredAccountantDetails(charteredAccountantId);
+    this.charteredAccountantService.selectedCharteredAccountant$.subscribe((charteredAccountant) => { 
+      this.selectedCharteredAccountant = charteredAccountant; });
+    this.showSlides();
   }
 
 
@@ -53,22 +67,27 @@ export class CharteredAccountantDetailsComponent implements OnInit {
     setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
   }
 
-
-  getCharteredAccountantDetails(charteredAccountantId: number): void { // Changed method name
+  /**
+   * Fetches chartered accountant details based on the provided chartered accountant ID.
+   * 
+   * @param charteredAccountantId - The unique identifier for the chartered accountant to fetch details.
+   */
+  getCharteredAccountantDetails(charteredAccountantId: number){
     this.loading = true;  // Show spinner before data load
-    this.charteredAccountantService.getCharteredAccountantDetails(charteredAccountantId).subscribe( // Changed service call
-      (data: { body: any }) => {
-        this.charteredAccountantDetails = data.body || []; // Changed variable name
+    this.charteredAccountantService.getCharteredAccountantDetails(charteredAccountantId).subscribe(
+      (data: ApiResponse) => {
+        this.charteredAccountantDetails = data.body || [];
         localStorage.setItem('CharteredAccountantDetails', JSON.stringify(this.charteredAccountantDetails));  // Store data in localStorage
         this.loading = false;  // Hide spinner after data is loaded
       },
-      (error: any) => {
+      (error) => {
         this.loading = false;  // Hide spinner on error
       }
     );
   }
 
-  toggleBookingFormVisibility(): void {
+  /** Toggles the visibility of the booking form. */
+  toggleBookingFormVisibility(){
     this.bookingFormVisible = !this.bookingFormVisible;
   }
 
@@ -78,15 +97,22 @@ export class CharteredAccountantDetailsComponent implements OnInit {
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
   currentIndex = 0;
-  
+
+  /**
+   * Navigates to a specific image in the carousel.
+   * 
+   * @param index - The index of the image to display.
+   */
   goToImage(index: number) {
     this.currentIndex = index;
   }
 
+  /** Advances to the next image in the carousel. */
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
 
+  /** Returns to the previous image in the carousel. */
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
