@@ -342,13 +342,51 @@ body, html {
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem; /* Adjust font size */
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    font-size: 1rem;
     padding: 8px;
     width: 29%;
   }
 }
 
 @media (max-width: 767px) {
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
   .row {
     gap: 12px;
     margin: 0;
@@ -379,13 +417,7 @@ body, html {
     margin: 0;
     height: auto;
   }
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    font-size: 1rem; /* Base font size */
-    padding: 8px; 
-    width: 30%; 
-  }
+
 
   .carousel-dots {
     bottom: 2.5%; 
@@ -395,10 +427,23 @@ body, html {
   .whatsapp-button,
   .contact-button,
   .location-button {
-      width: 100%; /* Make buttons full width */
-      font-size: 14px; /* Adjust font size */
-      padding: 10px; /* Adjust padding for better touch targets */
+    
+    padding: 8px;
+    width: 30%;
   }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+
 
   .electrical-item {
       padding: 15px; /* Ensure the item has adequate padding */

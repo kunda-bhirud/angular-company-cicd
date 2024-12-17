@@ -229,7 +229,7 @@ export class DrivingSchoolListComponent {
  */
   navigateToPaintDetails(paint: PaintUserType) {
     this.paintService.setSelectedPaint(paint);
-    this.router.navigate(['/driving-school-details']);
+    this.router.navigate(['/Driving-school-details']);
     this.loading = true;
   }
 

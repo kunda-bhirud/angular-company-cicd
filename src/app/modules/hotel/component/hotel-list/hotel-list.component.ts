@@ -197,8 +197,8 @@ export class HotelListComponent implements OnInit, OnDestroy {
    * @param hotel - Selected hotel object.
    */
   navigateToHotelDetails(hotel: UserType) {
-    this.hotelService.setSelectedHotel(hotel);
-    this.router.navigate(['/hotel-details', hotel.id]);
+    this.hotelService.setSelectedHotel(Object.freeze(hotel));
+    this.router.navigate(['/hotel-details']);
   }
 
     /**

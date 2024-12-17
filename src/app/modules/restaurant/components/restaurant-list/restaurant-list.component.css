@@ -346,18 +346,29 @@ body, html {
   .whatsapp-button,
   .contact-button,
   .location-button {
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
     font-size: 1rem;
     padding: 8px;
-    width: 27%;
-    margin-left: 5px;
+    width: 29%;
   }
-
-    /* Specifically hide the text inside the buttons */
-    .whatsapp-button span,
-    .contact-button span,
-    .location-button span {
-      display: none; /* Hides the text */
-    }
 }
 
 @media (max-width: 767px) {
@@ -397,7 +408,41 @@ body, html {
   .location-button {
     
     padding: 8px;
-    width: 95%;
-    margin: 5px 0;
+    width: 30%;
   }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+}
+
+@media (max-width: 500px) and (min-width: 400px) {
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+
 }
