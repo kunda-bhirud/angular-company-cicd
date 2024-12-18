@@ -26,6 +26,7 @@
     object-fit: cover; 
     margin: 0 2.5%;
 }
+
 .more-photo-upload {
   display: block;
   text-align: center;
@@ -34,7 +35,9 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  z-index:999;
 }
+
 .upload-label {
   display: inline-block;
   padding: 10px 20px;
@@ -553,14 +556,12 @@
   }
 }
 
-
 .desktop-images {
   display: flex;
   gap: 10px;
   justify-content: center;
-
+  margin-right: 30%;
 }
-
 .desktop-images img {
   width: 300px;
   height: 200px;
@@ -569,7 +570,6 @@
   
   
 }
-
 /* Slideshow container */
 .slideshow-container {
   position: relative;
@@ -580,7 +580,6 @@
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
-
 .mySlides {
   position: absolute; /* Stack images on top of each other */
   top: 0;
@@ -595,18 +594,15 @@
   opacity: 1;
   z-index: 1; /* Bring the active image to the front */
 }
-
 .mySlides img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
 .fade {
   animation-name: fade;
   animation-duration: 1.5s;
 }
-
 @keyframes fade {
   from {
     opacity: 0.4;
@@ -616,13 +612,10 @@
   }
 }
 @media (max-width: 768px) {
-  .more-photo-upload {
-    z-index: 999;
-  }
+  
   .desktop-images {
     display: none; /* Hide static images in mobile view */
   }
-
   .slideshow-container {
     display: block; /* Show slideshow in mobile view */
     height: 220px;
