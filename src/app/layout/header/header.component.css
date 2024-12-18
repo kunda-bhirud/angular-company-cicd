@@ -1,4 +1,4 @@
-/* .navbar {
+.navbar {
     width: 100%;
     padding:-10px 0 1.5rem 0;
     max-height: 80px;
@@ -214,39 +214,8 @@
 .nav-links button:active {
     background-color: rgb(20, 70, 180); 
     transform: scale(0.95); 
-} */
-/* Tapbar Styles */
-.tapbar {
-    display: none;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    background: #f9f9f9;
-    padding: 0.5rem 0;
-    box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
-    justify-content: space-around;
-  }
-  
-  .tapbar-icons i {
-    font-size: 1.5rem;
-    color: #555;
-  }
-  
-  /* Responsive Styles */
-  @media (max-width: 767px) {
-    .navbar {
-      display: none;
-    }
-    .tapbar {
-      display: flex;
-    }
-  }
-  
-  @media (min-width: 768px) {
-    .tapbar {
-      display: none;
-    }
-  }
+}
+
 
 /* css for login/signup popup */
 .popup-overlay {

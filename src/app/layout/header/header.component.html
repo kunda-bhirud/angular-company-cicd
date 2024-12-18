@@ -1,70 +1,53 @@
-<div class="navbar bg-gradient-to-r from-gray-800 to-gray-900 text-white shadow-md py-4 px-6 flex justify-between items-center" [ngClass]="{'fixed-top': isFixed}">
-  <!-- Logo -->
+<div class="navbar" [ngClass]="{'fixed-top': isFixed}">
   <div class="navbar-logo">
-    <a href="#" class="text-4xl font-semibold text-orange-400 ml-20">
-      ask<span class="uppercase text-yellow-400">M</span>e
+    <a href="#" class="askme-logo">
+      ask<span style="text-transform: uppercase;">M</span>e
     </a>
   </div>
-
-  <!-- Navigation Links -->
   <div class="nav-links">
-    <ul class="flex space-x-8 items-center">
-      <!-- Home -->
+    <ul>
       <li>
-        <a routerLink="/" class="flex items-center hover:text-indigo-300 transition duration-300">
-          <i class="fa-solid fa-home"></i>
-          <span class="ml-2">Home</span>
+        <a routerLink="/">
+          <i class="fa-solid fa-home"></i>&nbsp;Home
         </a>
       </li>
-
-      <!-- Notifications -->
       <li>
-        <a routerLink="/notifications" routerLinkActive="active" (click)="notificationClicked()" class="relative flex items-center hover:text-indigo-300 transition duration-300">
-          <i class="fa-solid fa-bell"></i>
-          <span class="ml-2">Notifications</span>
-          <span *ngIf="notificationCount > 0" class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center transform translate-x-4 -translate-y-2">
-            {{ notificationCount }}
-          </span>
+      
+        <a routerLink="/notifications" routerLinkActive="active" (click)="notificationClicked()">
+          <span *ngIf="notificationCount > 0" class="notification-badge">{{ notificationCount }}</span>
+          <i class="fa-solid fa-bell"></i>&nbsp;Notifications
+          
         </a>
       </li>
-
-      <!-- News -->
       <li>
-        <a routerLink="/news" routerLinkActive="active" class="flex items-center hover:text-indigo-300 transition duration-300">
-          <i class="fa-solid fa-newspaper"></i>
-          <span class="ml-2">News</span>
+        <a routerLink="/news" routerLinkActive="active">
+          <i class="fa-solid fa-newspaper"></i>&nbsp;News
         </a>
       </li>
-
-      <!-- Business -->
       <li>
-        <a routerLink="/business-selection" class="flex items-center hover:text-indigo-300 transition duration-300">
-          <i class="fa-solid fa-square-plus"></i>
-          <span class="ml-2">Business</span>
+        <a routerLink="/business-selection">
+          <i class="fa-solid fa-square-plus"></i>&nbsp;Business
         </a>
       </li>
-
-      <!-- Login/Signup -->
-      <li *ngIf="!isLoggedIn">
-        <button class="bg-indigo-600 hover:bg-indigo-500 text-white py-2 px-6 rounded-md shadow-md transition duration-300" (click)="onclick()">Login/Signup</button>
+      <!-- <li>
+        <a routerLink="/login">
+          <i class="fa-solid fa-sign-in-alt"></i>&nbsp;Login
+        </a>
       </li>
-
+      <li>
+        <a routerLink="/sign-up">
+          <i class="fa-solid fa-user-plus"></i>&nbsp;Sign Up
+        </a>
+      </li> -->
+      <!-- Login/Signup Button -->
+       <li *ngIf="!isLoggedIn">
+        <button (click)="onclick()">Login/Signup</button>
+      </li>
       <!-- Profile Icon -->
-      <li *ngIf="isLoggedIn">
-        <img src="https://cdn-icons-png.flaticon.com/128/6997/6997662.png" alt="Profile" class="w-8 h-8 rounded-full border-2 border-indigo-500 hover:scale-110 transition duration-300 cursor-pointer" (click)="showProfilePopup()" />
+       <li *ngIf="isLoggedIn">
+        <img src="https://cdn-icons-png.flaticon.com/128/6997/6997662.png" alt="Profile" class="profile-icon" (click)="showProfilePopup()"/>
       </li>
     </ul>
-  </div>
-</div>
-
-
-
-<!-- Tapbar (Visible only on mobile) -->
-<div class="tapbar">
-  <div class="tapbar-icons">
-    <i class="fa-solid fa-home"></i>
-    <i class="fa-solid fa-bell"></i>
-    <i class="fa-solid fa-user"></i>
   </div>
 </div>
 <!-- code for login/signup popup -->
