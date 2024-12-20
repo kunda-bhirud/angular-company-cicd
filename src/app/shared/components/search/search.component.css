@@ -161,3 +161,37 @@
   }
 }
 
+@media (max-width: 767px) {
+  .combined-search {
+    width: 100%;
+    flex-direction: row; /* Keep both elements in a row */
+    gap: 5px; /* Set gap between elements */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    background-color: #fff;
+    padding: 10px;
+    padding-top: 20px;
+  }
+
+  .location,
+  .search-bar {
+    width: 48%; /* Adjust width to fit both in a row */
+    margin: 0; /* Remove unnecessary margins */
+  }
+
+  .location button,
+  .location input,
+  .search-bar input {
+    font-size: 12px;
+  }
+
+  .search-icons {
+    right: 15px;
+  }
+
+  .autocomplete {
+    width: 100%; /* Ensure autocomplete suggestions fit within the input field */
+  }
+}
