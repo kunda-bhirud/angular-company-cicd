@@ -35,11 +35,11 @@
             </p>
             <p class="timing-details">
               <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-              <span class="timing">Opens At:&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ bike.opening_time }}</span>
-              <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ bike.closing_time }}</span>
-            </p>
+              <span class="timing">OpensAt:&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ bike.opening_time }}</span><br>
+              <span  class="timing" style="margin-left: 25px;">&nbsp;&nbsp; ClosesAt:&nbsp;&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{bike.closing_time }}</span>
+          </p>
             <p *ngIf="isWeekday(bike.closing_day)" class="closing-day">
               <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
               Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ bike.closing_day }}</span>

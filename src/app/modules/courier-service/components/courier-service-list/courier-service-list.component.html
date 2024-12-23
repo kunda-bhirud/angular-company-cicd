@@ -84,11 +84,11 @@
           <!-- Operating Hours -->
           <p class="timing-details">
             <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-            <span class="timing">Opens At:&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ courierservice.opening_time }}</span>
-            <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ courierservice.closing_time }}</span>
-          </p>
+            <span class="timing">OpensAt:&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ courierservice.opening_time }}</span><br>
+            <span  class="timing" style="margin-left: 25px;">&nbsp;&nbsp; ClosesAt:&nbsp;&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{courierservice.closing_time }}</span>
+        </p>
 
           <!-- Closed Day -->
           <p *ngIf="isWeekday(courierservice.closing_day)" class="closing-day">
