@@ -30,18 +30,20 @@
   
           <div class="qualification-timing">
             <p class="Education-details">
-              <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-              <span>Year of establishment &nbsp;{{ bike.year_of_establishment }}&nbsp;</span>
+              <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />
+              <span class="bike-experience">
+                year_of_establish
+                : &nbsp;&nbsp;{{ bike.year_of_establishment }}&nbsp;</span>
             </p>
             <p class="timing-details">
-              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />
               <span class="timing">OpensAt:&nbsp;</span>
               <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ bike.opening_time }}</span><br>
-              <span  class="timing" style="margin-left: 25px;">&nbsp;&nbsp; ClosesAt:&nbsp;&nbsp;</span>
+              <span  class="timing" style="margin-left: 25px;"> ClosesAt:&nbsp;&nbsp;</span>
               <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{bike.closing_time }}</span>
           </p>
             <p *ngIf="isWeekday(bike.closing_day)" class="closing-day">
-              <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+              <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />
               Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ bike.closing_day }}</span>
             </p>
           </div>
@@ -54,15 +56,15 @@
           
           <button *ngIf="bike.whatsapp_number" class="whatsapp-button" 
           (click)="openWhatsAppChat(bike.whatsapp_number.toString())">
-        <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+        <i class="fa-brands fa-whatsapp"></i> <span> WhatsApp</span>
       </button>
       <button *ngIf="bike.contact_number1" class="contact-button" 
               (click)="makePhoneCall(bike.contact_number1.toString())">
-        <i class="fa-solid fa-phone"></i> <span>Contact</span>
+        <i class="fa-solid fa-phone"></i> <span> Contact</span>
       </button>
       <button *ngIf="bike.address" mat-raised-button class="location-button" 
               (click)="onGetDirection(bike.address)">
-        <i class="fa-solid fa-location-dot"></i> <span>Get Direction</span>
+        <i class="fa-solid fa-location-dot"></i> <span> Get Direction</span>
       </button>
       
       

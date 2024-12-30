@@ -347,6 +347,7 @@ height: auto;
 
 .details {
 margin-top: 10px;
+text-align: left;
 }
 
 .location {
@@ -400,6 +401,10 @@ margin-right: 20px;
 .fees-container {
 margin-left: 20px;
 }
+.button-container {
+  flex-direction: column; /* Stack buttons vertically */
+  gap: 10px;              /* Add space between buttons */
+}
 
 .whatsapp-button {
 background-color: #1ea21e;  
@@ -410,7 +415,7 @@ border-radius: 5px;
 cursor: pointer;
 margin-top: 15px;
 transition: background-color 0.3s ease, transform 0.3s ease;
-display: inline-block;  
+display: inline-block; 
 }
 
 .contact-button {

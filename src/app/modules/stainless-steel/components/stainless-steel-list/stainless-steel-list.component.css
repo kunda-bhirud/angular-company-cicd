@@ -22,7 +22,7 @@
 }
 .stainless-steel-item {
   width: 99%;
-  height: auto; /* Changed to auto for better responsiveness */
+  height: auto;
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
@@ -40,50 +40,50 @@
   animation: fadeIn 0.5s ease;
 }
 .stainless-steel-details h4 {
-  font-size: 2rem; /* Adjusted for better responsiveness */
+  font-size: 1.70rem;
   color: #001;
-  margin-bottom: 18px; 
+  margin-bottom: 6px; 
 }
 .stainless-steel-name {
-  font-size: 1.5rem; /* Adjusted for better responsiveness */
+  font-size: 1.25rem;
   font-weight: 500;
-  margin-top: -12px;
 }
 .stainless-steel-details address,
 .Education-details {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.2rem;
   color: #001;
+  font-weight: 300;
 }
 .timing {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.2rem;
   color: #001;
+  font-weight: 300;
 }
-.stainless-steel-details p {
-  line-height: 1.5;
-}
+
+
 .stainless-steel-details .icon-image {
-  width: 25px;
-  height: 25px;
+  width: 20px;
+  height: 20px;
   margin: 2px 5px 2px 0; 
 }
 .qualification-timing {
-  margin-top: 1.5rem; /* Decreased margin */
-  gap: 5px; /* Decreased gap */
+  margin-top: 1rem;   /* space in name and data 1.5 */
+  gap: 5px;
 }
 .Education-details,
 .timing-details,
 .closing-day {
-  margin-bottom: 0.5rem; /* Decreased margin */
+  margin-bottom: 0.5rem;
 }
-.stainless-steel-details p {
-  line-height: 1.2; /* Adjust line height to reduce space between lines */
-}
+
+
 .address-details {
-  margin-top: 1.2rem;
+  margin-top: 0.8rem;  /* space in address and data 1.2 */
 }
 .closing-day {
   color: #001;
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+  font-size: 1.2rem;
+  font-weight: 300;
 }
 .closing-day:hover {
   color: greenyellow;
@@ -97,13 +97,14 @@
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  font-size: 1rem; /* Base font size for buttons */
+  font-size: 1rem;
   font-weight: 500;
+  width: 25%;
+  margin-top: 20px;
 }
 .contact-button {
   background-color: #2f70d0;
   margin-left: 10px;
-  width: 25%;
 }
 .contact-button:hover {
   background-color: darkblue;
@@ -112,7 +113,7 @@
 .location-button {
   background-color: #164fb0;
   margin-left: 10px;
-  width: 33%;
+  width: 32%;
 }
 .location-button:hover {
   background-color: darkblue;
@@ -120,7 +121,7 @@
 }
 .whatsapp-button {
   background-color: #1ea21e;
-  width: 29%;
+  width: 28%;
 }
 .whatsapp-button:hover {
   background-color: darkgreen;
@@ -138,19 +139,19 @@
 }
 @keyframes shake {
   0% {
-      transform: translateX(0);
+    transform: translateX(0);
   }
   25% {
-      transform: translateX(-5px);
+    transform: translateX(-5px);
   }
   50% {
-      transform: translateX(5px);
+    transform: translateX(5px);
   }
   75% {
-      transform: translateX(-5px);
+    transform: translateX(-5px);
   }
   100% {
-      transform: translateX(0);
+    transform: translateX(0);
   }
 }
 .spinner-overlay {
@@ -163,23 +164,35 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  z-index: 9999;
 }
 .spinner {
   border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top: 4px solid #ffffff;
   border-radius: 50%;
+  border-top: 4px solid #401eba;
   width: 50px;
   height: 50px;
   animation: spin 1s linear infinite;
 }
 @keyframes spin {
   0% {
-      transform: rotate(0deg);
+    transform: rotate(0deg);
   }
   100% {
-      transform: rotate(360deg);
+    transform: rotate(360deg);
   }
+}
+.error-popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f8d7da;
+  color: #721c24;
+  padding: 10px 20px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  z-index: 10000;
 }
 .error-popup button {
   background: #f5c6cb;
@@ -203,7 +216,7 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
+  transition: transform 0.5s ease-in-out;
 }
 .carousel-slide {
   flex: 0 0 100%;
@@ -233,19 +246,17 @@
 .dot:hover {
   background-color: #555;
 }
-.traders-details p {
-  line-height: 1;
+.stainless-steel-details p {
+  line-height: 1.4;
 }
-
-
 /* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
   .stainless-steel-item {
     flex-direction: column;
-    height: auto;
+    height: 230px;
   }
-  .stainless-steel-Home {
-    width: 90%;
+  .stainless-steel {
+    width: 80%;
   }
   .col-md-6 {
     min-width: 48%;
@@ -255,11 +266,31 @@
     margin-left: 15px;
   }
   .carousel-container {
-    min-width: 95%;
+    min-width: 100%; 
     left: 11px;
   }
   .carousel-dots {
-    bottom: 3%;
+    bottom: 3%;  
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    
+    padding: 8px;
+    width: 25%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.1rem;
+  }
+ 
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
   }
   .whatsapp-button,
   .contact-button,
@@ -268,24 +299,16 @@
     padding: 8px;
     width: 29%;
   }
-    
-  /* Specifically hide the text inside the buttons */
-    .whatsapp-button span,
-    .contact-button span,
-    .location-button span {
-      display: none; /* Hides the text */
-  }
 }
-
 @media (max-width: 767px) {
   .row {
-    gap: 12px;
+    gap: 7x;
     margin: 0;
     padding: 0;
   }
   .col-md-6 {
     flex-basis: 100%;
-    max-width: 100%;
+    max-width:100%;
     margin: 0;
     padding: 0;
   }
@@ -293,35 +316,121 @@
     width: 100%;
     flex-direction: column;
     margin: 0;
-    padding: 10px;
+    padding: 5%;
+    
   }
-  .stainless-steel-Home {
-    width: 97%;
-    padding: 0 1rem;
+  .carousel-slide {
+    margin-top: 120px;
   }
-  .stainless-steel-details {
-    padding: 10px;
-    margin-left: 0;
-  }
+
   .carousel-container {
-    width: 100%;
-    margin: 0;
-    height: auto;
+    height: 100%;
+    width: 40%;
+    margin-top: -47px;
+    margin-left: -10px;
+    margin-bottom: +5px;
   }
+
+  .stainless-steel-Home {
+    width: 100%;
+    padding: 0 0.1em;
+  }
+  .carousel-images
+  {
+    height: 260px;
+  
+  }
+.stainless-steel-details h4{
+  margin-left: 35%;
+  font-size: 19.4px;
+  margin-top: -70%;
+}
+.stainless-steel-name {
+  margin-left: 12%;
+}
+.Education-details{
+  margin-left: 39%;
+}
+.stainless-steel-experience
+{
+  margin-left: 1%;
+  font-size: 19.4px;
+  margin-top: -70%;
+}
+
+.timing-details{
+  margin-left: 39%;
+ 
+}
+.closing-day
+{
+  margin-left: 39%;
+}
+.address-details{
+  margin-left: 39%;
+}
   .whatsapp-button,
   .contact-button,
   .location-button {
-    font-size: 1rem;
+    margin-top: -10px;
     padding: 8px;
-    width: 29%;
-    margin: 5px 5px;
+    width: 30%;   
+   
   }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.1rem;
 
- /* Specifically hide the text inside the buttons */
-    .whatsapp-button span,
-    .contact-button span,
-    .location-button span {
-      display: none; /* Hides the text */
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+  .carousel-dots {
+    bottom: 2.5%;
   }
 }
-
+@media (max-width: 500px) and (min-width: 400px) {
+ 
+  .whatsapp-button,
+  .contact-button,
+  .location-button {   
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
+  }
+  
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+  .stainless-steel-item {
+      padding: 15px;
+  }
+  .stainless-steel-details {
+      padding: 10px;
+  }
+ 
+}
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

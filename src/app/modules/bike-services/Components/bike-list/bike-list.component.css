@@ -1,3 +1,8 @@
+.clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
 .bikeHome {
   width: 98%;
   min-height: auto;
@@ -16,376 +21,410 @@
   padding: 0;
 }
 .bike-item {
-    width: 99%;
-    height: auto; /* Changed to auto for better responsiveness */
-    display: flex;
-    flex-direction: row;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    position: relative;
-    background-color: white;
-    padding: 15px; 
-    box-sizing: border-box;
-    margin: 0.3rem 1rem; 
-  }
-.carousel-container {
-    position: relative;
-    width: 35%;
-    overflow: hidden;
-    height: auto;
-    margin-right: 15px;
-    box-sizing: border-box;
-  }
-  
-.carousel-images {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
-  }
-  
-.carousel-slide {
-    flex: 0 0 100%;
-    width: 98%;
-    height: 98%;
-    object-fit: cover;
-  }
-  
-.carousel-dots {
-    position: absolute;
-    bottom: 8%;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  
-.dot {
-    height: 10px;
-    width: 10px;
-    background-color: #bbb;
-    border-radius: 50%;
-    display: inline-block;
-    margin: 0 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-.dot.active {
-    background-color: #333;
-  }
-  
-.dot:hover {
-    background-color: #555;
-  }
-
+  width: 99%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+  background-color: white;
+  padding: 15px; 
+  box-sizing: border-box;
+  margin: 0.3rem 1rem; 
+}
 .bike-details {
-    flex: 1;
-    padding: 16px 5px;
-    animation: fadeIn 0.5s ease;
-  }
-
-.bike-details p {
-    line-height: 1.2;
-  }
-
+  flex: 1;
+  padding: 16px 5px;
+  animation: fadeIn 0.5s ease;
+}
 .bike-details h4 {
-    font-size: 2rem; /* Adjusted for better responsiveness */
-    color: #001;
-    margin-bottom: 18px; 
-  }
-  
+  font-size: 1.70rem;
+  color: #001;
+  margin-bottom: 6px; 
+}
 .bike-name {
-    font-size: 1.5rem; /* Adjusted for better responsiveness */
-    font-weight: 500;
-    margin-top: -12px;
-  }
-
-.bike-details .icon-image {
-    width: 25px;
-    height: 25px;
-    margin: 2px 5px 2px 0; 
-  }
-
-.qualification-timing {
-    margin-top: 1.5rem; /* Decreased margin */
-    gap: 5px; /* Decreased gap */
-  }  
-  
+  font-size: 1.25rem;
+  font-weight: 500;
+}
 .bike-details address,
 .Education-details {
-    font-size: 1.25rem; /* Adjusted for better responsiveness */
-    color: #001;
-  }
-
-.Education-details,
-  .timing-details,
-  .closing-day {
-    margin-bottom: 0.5rem; /* Decreased margin */
-  }
-  
+  font-size: 1.2rem;
+  color: #001;
+  font-weight: 300;
+}
 .timing {
-    font-size: 1.25rem; /* Adjusted for better responsiveness */
-    color: #001;
-  }
+  font-size: 1.2rem;
+  color: #001;
+  font-weight: 300;
+}
 
+
+.bike-details .icon-image {
+  width: 20px;
+  height: 20px;
+  margin: 2px 5px 2px 0; 
+}
+.qualification-timing {
+  margin-top: 1rem;   /* space in name and data 1.5 */
+  gap: 5px;
+}
+.Education-details,
+.timing-details,
 .closing-day {
-    color: #001;
-    font-size: 1.25rem; /* Adjusted for better responsiveness */
-  }
-  
-.closing-day:hover {
-    color: greenyellow;
-  }
-  
+  margin-bottom: 0.5rem;
+}
+
+
 .address-details {
-    margin-top: 1.2rem;
-  }
-  
+  margin-top: 0.8rem;  /* space in address and data 1.2 */
+}
+.closing-day {
+  color: #001;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+.closing-day:hover {
+  color: greenyellow;
+}
 .contact-button,
 .location-button,
 .whatsapp-button {
-    color: white;
-    border: none;
-    padding: 12px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    font-size: 1rem; /* Base font size for buttons */
-    font-weight: 500;
-  }
-  
+  color: white;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 1rem;
+  font-weight: 500;
+  width: 25%;
+  margin-top: 20px;
+}
 .contact-button {
-    background-color: #2f70d0;
-    margin-left: 10px;
-    width: 27%;
-  }
-  
+  background-color: #2f70d0;
+  margin-left: 10px;
+}
 .contact-button:hover {
-    background-color: darkblue;
-    transform: translateY(-3px);
-  }
-  
+  background-color: darkblue;
+  transform: translateY(-3px);
+}
 .location-button {
-    background-color: #164fb0;
-    margin-left: 10px;
-    width: 33%;
-  }
-  
+  background-color: #164fb0;
+  margin-left: 10px;
+  width: 32%;
+}
 .location-button:hover {
-    background-color: darkblue;
-    transform: translateY(-3px);
-  }
-  
+  background-color: darkblue;
+  transform: translateY(-3px);
+}
 .whatsapp-button {
-    background-color: #1ea21e;
-    width: 29%;
-  }
-  
+  background-color: #1ea21e;
+  width: 28%;
+}
 .whatsapp-button:hover {
-    background-color: darkgreen;
-    transform: translateY(-3px);
-  }
-  
+  background-color: darkgreen;
+  transform: translateY(-3px);
+}
 .whatsapp-number {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-  
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
 .whatsapp-number img.icon {
-    width: 25px;
-    height: 25px;
-    margin-right: 10px;
+  width: 25px;
+  height: 25px;
+  margin-right: 10px;
+}
+@keyframes shake {
+  0% {
+    transform: translateX(0);
   }
-  
-  @keyframes shake {
-    0% {
-      transform: translateX(0);
-    }
-  
-    25% {
-      transform: translateX(-5px);
-    }
-  
-    50% {
-      transform: translateX(5px);
-    }
-  
-    75% {
-      transform: translateX(-5px);
-    }
-  
-    100% {
-      transform: translateX(0);
-    }
+  25% {
+    transform: translateX(-5px);
   }
-  
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
 .spinner-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-  }
-  
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
 .spinner {
-    border: 4px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    border-top: 4px solid #401eba;
-    width: 50px;
-    height: 50px;
-    animation: spin 1s linear infinite;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
   }
- 
- @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  100% {
+    transform: rotate(360deg);
   }
-  
+}
+.error-popup {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #f8d7da;
+  color: #721c24;
+  padding: 10px 20px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  z-index: 10000;
+}
+.error-popup button {
+  background: #f5c6cb;
+  color: #721c24;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  margin-left: 10px;
+  border-radius: 4px;
+}
+.carousel-container {
+  position: relative;
+  width: 35%;
+  overflow: hidden;
+  height: auto;
+  margin-right: 15px;
+  box-sizing: border-box;
+}
+.carousel-images {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 98%;
+  height: 98%;
+  object-fit: cover;
+}
+.carousel-dots {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.dot {
+  height: 10px;
+  width: 10px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.dot.active {
+  background-color: #333;
+}
+.dot:hover {
+  background-color: #555;
+}
+.electrical-details p {
+  line-height: 1.4;
+}
 /* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
-.bikeHome {
-      width: 90%;
-    }
+  .bike-item {
+    flex-direction: column;
+    height: 230px;
+  }
+  .bike {
+    width: 80%;
+  }
+  .col-md-6 {
+    min-width: 48%;
+  }
+  .bike-details {
+    padding-left: 1.1rem;
+    margin-left: 15px;
+  }
+  .carousel-container {
+    min-width: 100%; 
+    left: 11px;
+  }
+  .carousel-dots {
+    bottom: 3%;  
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    
+    padding: 8px;
+    width: 25%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.1rem;
+  }
+ 
+  /* Specifically hide the text inside the buttons */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none; /* Hides the text */
+  }
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    font-size: 1rem;
+    padding: 8px;
+    width: 29%;
+  }
+}
+@media (max-width: 767px) {
+  .row {
+    gap: 7x;
+    margin: 0;
+    padding: 0;
+  }
+  .col-md-6 {
+    flex-basis: 100%;
+    max-width:100%;
+    margin: 0;
+    padding: 0;
+  }
+  .bike-item {
+    width: 100%;
+    flex-direction: column;
+    margin: 0;
+    padding: 5%;
+    
+  }
+  .carousel-slide {
+    margin-top: 120px;
+  }
+
+  .carousel-container {
+    height: 100%;
+    width: 40%;
+    margin-top: -47px;
+    margin-left: -10px;
+    margin-bottom: +5px;
+  }
+
+  .bikeHome {
+    width: 100%;
+    padding: 0 0.1em;
+  }
+  .carousel-images
+  {
+    height: 260px;
   
-.bike-item {
-      flex-direction: column;
-      height: auto;
-    }
-  
+  }
+.bike-details h4{
+  margin-left: 35%;
+  font-size: 19.4px;
+  margin-top: -70%;
+}
+.bike-name {
+  margin-left: 12%;
+}
+.Education-details{
+  margin-left: 39%;
+}
+
+.timing-details{
+  margin-left: 39%;
+ 
+}
+.closing-day
+{
+  margin-left: 39%;
+}
+.address-details{
+  margin-left: 39%;
+}
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    margin-top: -10px;
+    padding: 8px;
+    width: 30%;   
    
-    .col-md-6 {
-      min-width: 48%; /* Adjust for spacing */
-    }
-  
-    .bike-details {
-      padding-left: 1.1rem;
-      margin-left: 15px;
-    }
-  
-    .carousel-container {
-      min-width: 95%; 
-      left: 11px;
-    }
-  
-    .carousel-dots {
-      bottom: 3%;  
-    }
-  
-    .whatsapp-button,
-    .contact-button,
-    .location-button {
-      font-size: 1rem; /* Adjust font size */
-      padding: 8px;
-      width: 29%;
-    }
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.1rem;
 
-     /* Specifically hide the text inside the buttons */
+  }
+  
+  /* Specifically hide the text inside the buttons */
   .whatsapp-button span,
   .contact-button span,
   .location-button span {
     display: none; /* Hides the text */
   }
-
+  .carousel-dots {
+    bottom: 2.5%;
+  }
+}
+@media (max-width: 500px) and (min-width: 400px) {
+ 
+  .whatsapp-button,
+  .contact-button,
+  .location-button {   
+    padding: 8px;
+    width: 30%;
+  }
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 1.2rem;
   }
   
-  @media (max-width: 767px) {
-    .bikeHome {
-      width: 97%;
-      padding: 0 1rem; 
-    }
-    .row {
-      gap: 12px; /* Adjust gap to avoid overflow */
-      margin: 0;
-      padding: 0;
-    }
-  
-    .col-md-6 {
-      flex-basis: 100%;
-      max-width: 100%;
-      margin: 0; 
-      padding: 0;
-    }
-  
-    .bike-item {
-      width: 100%;
-      flex-direction: column;
-      margin: 0; 
-      padding: 10px; 
-    }
-  
-  
-  
-    .bike-details {
-      padding: 10px; 
-      margin-left: 0; 
-    }
-  
-    .carousel-container {
-      width: 100%; 
-      margin: 0; 
-      height: auto;
-    }
-  
-    .whatsapp-button,
-    .contact-button,
-    .location-button {
-      font-size: 1rem; /* Base font size */
-      padding: 8px; 
-      width: 30%; 
-    }
-
-     /* Specifically hide the text inside the buttons */
+  /* Specifically hide the text inside the buttons */
   .whatsapp-button span,
   .contact-button span,
   .location-button span {
     display: none; /* Hides the text */
   }
-  
-    .carousel-dots {
-      bottom: 2.5%; 
-    }
+  .bike-item {
+      padding: 15px;
   }
-  @media (max-width: 500px) and (min-width: 400px) {
-    .whatsapp-button,
-    .contact-button,
-    .location-button {
-        width: 100%; /* Make buttons full width */
-        font-size: 14px; /* Adjust font size */
-        padding: 10px; /* Adjust padding for better touch targets */
-    }
-  
-    .bike-item {
-        padding: 15px; /* Ensure the item has adequate padding */
-    }
-  
-    .bike-details {
-        padding: 10px; /* Adjust padding to keep consistency */
-    }
-  
-    .contact-button {
-        margin: 5px 0; /* Add some vertical margin between buttons */
-    }
-  
-    .location-button {
-        margin: 5px 0; /* Add some vertical margin between buttons */
-    }
-  
-    .whatsapp-button {
-        margin: 5px 0; /* Add some vertical margin between buttons */
-    }
-
-     /* Specifically hide the text inside the buttons */
-  .whatsapp-button span,
-  .contact-button span,
-  .location-button span {
-    display: none; /* Hides the text */
+  .bike-details {
+      padding: 10px;
   }
-  }
-  
+ 
+}
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
