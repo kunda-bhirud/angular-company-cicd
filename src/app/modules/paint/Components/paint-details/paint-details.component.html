@@ -1,85 +1,115 @@
 <div class="paintcontainer">
-    <div class="paintimage-container">
-      <div class="desktop-images">
-      <img src="https://assets.isu.pub/document-structure/221101061251-d1bbe819965695a10c722acff4022e9d/v1/7cc8b137e5157113e3d850fe5c2f48ff.jpeg" alt="Image 1">
+  <div class="paintimage-container">
+    <div class="desktop-images">
+      <img
+        src="https://assets.isu.pub/document-structure/221101061251-d1bbe819965695a10c722acff4022e9d/v1/7cc8b137e5157113e3d850fe5c2f48ff.jpeg"
+        alt="Image 1">
       <img src="https://img.freepik.com/premium-photo/painters-urban-masterpiece_506134-10340.jpg" alt="Image 2">
       <img src="https://www.manilatimes.net/manilatimes/uploads/images/2023/05/26/196199.jpg" alt="Image 3">
       <img src="https://i.pinimg.com/originals/75/58/93/755893fe990674b36cb58a1f4c80f873.jpg" alt="Image 4">
-      </div>
-  <!-- Slideshow for mobile view -->
-  <div class="slideshow-container">
-    <div class="mySlides fade">
-      <img src="https://assets.isu.pub/document-structure/221101061251-d1bbe819965695a10c722acff4022e9d/v1/7cc8b137e5157113e3d850fe5c2f48ff.jpeg" alt="Image 1">
     </div>
-    <div class="mySlides fade">
-      <img src="https://img.freepik.com/premium-photo/painters-urban-masterpiece_506134-10340.jpg" alt="Image 2">
+    <!-- Slideshow for mobile view -->
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+        <img
+          src="https://assets.isu.pub/document-structure/221101061251-d1bbe819965695a10c722acff4022e9d/v1/7cc8b137e5157113e3d850fe5c2f48ff.jpeg"
+          alt="Image 1">
       </div>
       <div class="mySlides fade">
-      <img src="https://www.manilatimes.net/manilatimes/uploads/images/2023/05/26/196199.jpg" alt="Image 3">
+        <img src="https://img.freepik.com/premium-photo/painters-urban-masterpiece_506134-10340.jpg" alt="Image 2">
       </div>
       <div class="mySlides fade">
-      <img src="https://i.pinimg.com/originals/75/58/93/755893fe990674b36cb58a1f4c80f873.jpg" alt="Image 4">
+        <img src="https://www.manilatimes.net/manilatimes/uploads/images/2023/05/26/196199.jpg" alt="Image 3">
       </div>
-      </div>
-      <div class="more-photo-upload">
-        <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
-        <label for="morePhotoUpload" class="upload-label"><i class="fas fa-upload"></i> Upload More Photos </label>
-      </div>
-      <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
-        <div class="image-list">
-          <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
-        </div>
+      <div class="mySlides fade">
+        <img src="https://i.pinimg.com/originals/75/58/93/755893fe990674b36cb58a1f4c80f873.jpg" alt="Image 4">
       </div>
     </div>
-    <div *ngIf="successMessage" class="success-message">{{ successMessage }}
-    </div> 
-    <div class="main">
-      <div class="carousel-container">
-        <div class="carousel-images">
-          <img
-            class="carousel-slide-container"
-            *ngFor="let image of [selectedPaint?.image1, selectedPaint?.image2, selectedPaint?.image3]; let j = index"
-            [src]="image"
-            style="width: 500px; height:350px;"
-            [class.active]="j === currentIndex"
-            class="carousel-slide"
-            alt="{{ selectedPaint?.shop_name }}"/>
-        </div>
-        <div class="carousel-dots">
-          <span
-            class="dot"
-            [class.active]="j === currentIndex"
-            *ngFor="let image of [selectedPaint?.image1, selectedPaint?.image2, selectedPaint?.image3]; let j = index"
-            (click)="goToImage(j)"
-          ></span>
-        </div>
+    <div class="more-photo-upload">
+      <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
+      <label for="morePhotoUpload" class="upload-label"><i class="fas fa-upload"></i> Upload More Photos </label>
+    </div>
+    <div class="uploaded-images" *ngIf="uploadedImages.length > 0">
+      <div class="image-list">
+        <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
       </div>
-      <div class="details">
+    </div>
+  </div>
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}
+  </div>
+
+
+  <div class="main">
+    <div class="carousel-container">
+      <div class="carousel-images">
+        <img class="carousel-slide-container"
+          *ngFor="let image of [selectedPaint?.image1, selectedPaint?.image2, selectedPaint?.image3]; let j = index"
+          [src]="image" [class.active]="j === currentIndex" class="carousel-slide"
+          alt="{{ selectedPaint?.shop_name }}" />
+      </div>
+      <div class="carousel-dots">
+        <span class="dot" [class.active]="j === currentIndex"
+          *ngFor="let image of [selectedPaint?.image1, selectedPaint?.image2, selectedPaint?.image3]; let j = index"
+          (click)="goToImage(j)"></span>
+      </div>
+    </div>
+
+    <div class="details">
+     
         <div *ngIf="selectedPaint">
           <h3>{{selectedPaint.shop_name}}</h3>
           <p>Experience: {{ selectedPaint.experience }}</p>
           <p>Opens at: {{ selectedPaint.opening_time }}</p>
           <p>Closes at: {{ selectedPaint.closing_time }}</p>
-        <div class="location">
-          <i class="fa-solid fa-location-dot"></i>&nbsp;
+          <div class="location">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;
             <span>Address: {{ selectedPaint.address }}</span>
-        </div>
-            <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-            <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+          </div>
+          <div class="mobile">
+          <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+          <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
         </div>
       </div>
-    </div>
+      <div class="desktop">
+       
+          <div class="action-buttons1">
+            <button class="contact-button1" style="background-color: #007bff;">
+              <i class="fa-solid fa-phone"></i>&nbsp;
+            </button>
+            <button class="whatsapp-button1" style="background-color:  #25d366;">
+              <i class="fa-brands fa-whatsapp"></i>&nbsp;
+            </button>
+            <button class="direction-button1" style="color: gray;">
+              <i class="fa-solid fa-location-arrow"></i>&nbsp;
+            </button>
+            <button class="share-button1" style="color: gray;">
+              <i class="fa-solid fa-share-alt"></i>&nbsp;
+            </button>
+          </div>
+
+          <button class="enquire-now-button1" style="margin-top: 20px;">
+            Enquire Now
+            <br />
+            <span>Responds in 3 hrs</span>
+          </button>
+
+
+      </div>
+        </div>
+      </div>
       <div class="side-container" *ngIf="paintDetails.length > 0">
         <div class="address">
           <h4>Address</h4>
           <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
           <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
           <div class="direction-mode">
-            <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
-            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+            <p><a
+                href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062"
+                target="_blank">
+                <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
           </div>
         </div>
-      <div class="additional-details">
+        <div class="additional-details">
           <h4>Email</h4>
           <p>{{ paintDetails[0].gmail }}</p>
           <a href="mailto:{{ paintDetails[0].gmail }}" class="enquiry-link">
@@ -97,40 +127,80 @@
                 <p>Closing Time: {{ paintDetails[0].another_closing_time }}</p>
               </div>
             </div>
-         </div>
-      <h4>Quick Information</h4>
+          </div>
+          <h4>Quick Information</h4>
           <div class="main-container">
-          <div class="sections-container">
-            <div class="sub">
-              <div class="section">
-                <p>offered services:</p>
-                <ul>
-                  <li *ngFor="let service of(paintDetails[0]?.offered_services || [])">{{ service }}</li>
-                </ul>
+            <div class="sections-container">
+              <div class="sub">
+                <div class="section">
+                  <p>offered services:</p>
+                  <ul>
+                    <li *ngFor="let service of(paintDetails[0]?.offered_services || [])">{{ service }}</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
-    <div class="soide">
-            <p>Modes of Payment:</p>
-            <ul>
-              <li *ngFor="let payment of (paintDetails[0]?.mode_of_payment)">{{ payment }}</li>
-            </ul>
+          <div class="payment-container">
+            <h2 style="background-color:  #2f70d0; text-align: center; border-radius: 6px; color: #f1e7e7;">Select
+              Payment
+              Method</h2>
+
+            <!-- Payment Options -->
+            <div class="payment-options">
+              <div class="option" *ngFor="let method of paymentMethods" (click)="selectMethod(method)">
+                <img [src]="method.icon" alt="{{ method.name }}" />
+                <span>{{ method.name }}</span>
+              </div>
+            </div>
+
+            <!-- Payment Details Form -->
+            <div class="payment-details" *ngIf="selectedMethod">
+              <h3>{{ selectedMethod.name }}</h3>
+              <ng-container [ngSwitch]="selectedMethod.name">
+                <!-- UPI -->
+                <div *ngSwitchCase="'UPI'">
+                  <input type="text" placeholder="Enter UPI ID" [(ngModel)]="upiId" />
+                  <button (click)="processPayment()">Pay</button>
+                </div>
+                <!-- Card -->
+                <div *ngSwitchCase="'Credit/Debit Card'">
+                  <input type="text" placeholder="Card Number" [(ngModel)]="cardDetails.number"
+                    [class.invalid]="!isValidCardNumber(cardDetails.number)" />
+                  <span *ngIf="!isValidCardNumber(cardDetails.number)">Invalid card number</span>
+
+                  <input type="text" placeholder="Cardholder Name" [(ngModel)]="cardDetails.name" />
+                  <input type="text" placeholder="Expiry Date (MM/YY)" [(ngModel)]="cardDetails.expiry" />
+                  <input type="text" placeholder="CVV" [(ngModel)]="cardDetails.cvv" />
+                  <button (click)="processPayment()">Pay</button>
+                </div>
+                <!-- Net Banking -->
+                <div *ngSwitchCase="'Net Banking'">
+                  <select [(ngModel)]="bank">
+                    <option *ngFor="let bank of banks" [value]="bank">{{ bank }}</option>
+                  </select>
+                  <button (click)="processPayment()" [disabled]="loading">
+                    {{ loading ? 'Processing...' : 'Pay' }}
+                  </button>
+
+                </div>
+              </ng-container>
+            </div>
           </div>
         </div>
       </div>
+
     </div>
-      <div *ngIf="loading" class="spinner-overlay">
-        <div class="spinner">
+
+    <div *ngIf="loading" class="spinner-overlay">
+      <div class="spinner">
       </div>
       <ng-template #errorDialog>
         <div class="modal">
           <div class="modal-content">
-           <p>{{ errorMessage }}</p>
+            <p>{{ errorMessage }}</p>
           </div>
         </div>
       </ng-template>
     </div>
-    </div>
-    
-    
-    
+  

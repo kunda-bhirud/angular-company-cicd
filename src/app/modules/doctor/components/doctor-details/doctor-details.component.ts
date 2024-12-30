@@ -17,32 +17,30 @@ export class DoctorDetailsComponent implements OnInit{
   successMessage: string | undefined;
   uploadedImages: string[] = [];
   dialog: any;
-  slideIndex = 0;
+  myIndex: number = 0;
 
   constructor(private route: ActivatedRoute, private doctorsService: DoctorsService) { }
-doctorDetails(): void {
-  this.getHospitalDetails(1);
-}
+
  /** Lifecycle hook that is called after the component is initialized. */
  ngOnInit(): void {
   this.getHospitalDetails(1);
   this.doctorsService.selectedDoctor$.subscribe((doctor) => {
     this.selectedDoctor = doctor;
-    this.showSlides();
+    this.carousel();
   });
 }
 
-
-showSlides() {
-  const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+carousel(): void {
+  const slides: HTMLCollectionOf<HTMLElement> = document.getElementsByClassName('mySlides') as HTMLCollectionOf<HTMLElement>;
   for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
+    slides[i].style.display = 'none';
   }
-  this.slideIndex++;
-  if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
-  slides[this.slideIndex - 1].style.display = "block";  
-  setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  this.myIndex++;
+  if (this.myIndex > slides.length) { this.myIndex = 1; }
+  slides[this.myIndex - 1].style.display = 'block';
+  setTimeout(() => this.carousel(), 2000); // Change image every 2 seconds
 }
+
 
     /**
    * Parses a string of services into an array of strings.
@@ -130,6 +128,16 @@ onFileChange(event: Event){
     });
   }
 }
+paymentMethods = [
+  { name: 'AskME Wallet', icon: 'assets/11500009 (1).png' },
+  { name: 'Credit/Debit Card', icon: 'assets/8983163.png' },
+  { name: 'Phone Pe', icon: 'assets/OIP.jpeg' },
+  { name: 'Cash on Delivery', icon: 'assets/1052866.png' },
+  { name: 'Google Pay', icon: 'assets/google-pay-logo-transparent-free-png.webp' },
+
+];
+
+selectedMethod = 'Cash on Delivery';
 
 /** 
  * Array of images to display in the carousel.

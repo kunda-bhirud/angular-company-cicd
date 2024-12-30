@@ -1,7 +1,7 @@
 .paintcontainer {
     max-width: 100%;
     margin: 0 auto;
-    padding: 20px;
+    padding: 5px;
     background-color: #f8f9fa;
   }
   
@@ -177,7 +177,7 @@
   .Details {
     max-width: 100%;
     background-color: #f9f9f9;
-    padding: 20px;
+  padding-top: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
     border: 1px solid #ccc;
@@ -499,6 +499,7 @@
     cursor: pointer;
     margin-top: 15px;
     transition: background-color 0.3s ease;
+    width: 300px;
   }
   
   .contact-button {
@@ -508,9 +509,10 @@
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
-    margin-left: 15px;
+    
     margin-top: 15px;
     transition: background-color 0.3s ease;
+    width: 300px;
   }
   
   .whatsapp-button:hover {
@@ -549,6 +551,9 @@
        align-items: center; }
 /* Adjustments for larger screens */
  @media only screen and (min-width: 768px) {
+  .desktop {
+    display: none;
+  }
    .main{ flex-direction: row; align-items: flex-start; text-align: left; width: 96%; margin-left: 28px; } 
    .main img { 
     width: 45%; /* Set the image width for larger screens */ 
@@ -690,9 +695,16 @@
   }
 }
 @media (max-width: 767px) {
-  .location {
-    margin-left: 35px;
+  .details  {
+    /* margin-left: -70%; */
+    text-align: left;
   }
+  .details p{
+    margin-bottom: 1px;
+  }
+  .action-buttons1 i {
+    margin-left: 5px;
+  };
   .carousel-container {
     width: 100%; 
     margin: 0; 
@@ -708,6 +720,12 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+  .whatsapp-button1{
+   border-color: green;
+  }
+  .direction-button1{
+border-color: black;
   }
 }
 @media (max-width: 768px) {
@@ -802,6 +820,7 @@
   .more-photo-upload {
     z-index: 999;
   }
+ 
   .desktop-images {
     display: none; /* Hide static images in mobile view */
   }
@@ -819,4 +838,178 @@
     width: 100%;
     height: 100%;
   }
+}
+.payment-container {
+ max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.payment-options {
+  
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+
+}
+
+.option {
+  margin: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  width: 100%;
+}
+
+.option img {
+  width: 60px;
+  height: 50px;
+}
+.option span {
+  margin-left: 20px;
+}
+.option:hover {
+  background-color: #f1f1f1;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.payment-details {
+  margin-top: 20px;
+}
+
+input, select, button {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.invalid {
+  border-color: red;
+}
+button:hover {
+  background-color: #0056b3;
+}
+@media (max-width: 768px) {
+  .mobile {
+    display: none;
+  }
+  .payment-container {
+    width: 100%;
+    margin-bottom: 50px;
+    
+  }
+  .payment-options {
+    flex-direction: column;
+  }
+  .option {
+    margin-bottom: 10px;
+    width: 100%;
+  }
+  .option img {
+    width: 23%;
+    margin-right: 160px;
+    margin-bottom: -30px;
+  
+  }
+  .option span {
+    margin-left: 100px;
+  }
+}
+
+.action-buttons1 {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.action-buttons1 button {
+  background-color: #fff;
+  color: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  width: 24%; /* Equal width for all buttons */
+  justify-content: center;
+}
+
+.action-buttons1 button i {
+  font-size: 1rem;
+}
+
+.action-buttons1 button:hover {
+  background-color: #f5f5f5;
+}
+
+.contact-button1 {
+  color: #007bff;
+  border-color: #007bff;
+}
+
+
+.whatsapp-button1 {
+  color: #25d366;
+  background-color: green;
+
+  border-color: #25d366;
+}
+
+.whatsapp-button1 :hover {
+ background-color: #25d366;
+}
+.direction-button1 {
+  color: #ff5722;
+  border-color: #ff5722;
+}
+
+.share-button1 {
+  color: #03a9f4;
+  border-color: #03a9f4;
+}
+
+.enquire-now-button1 {
+  background-color: #007bff;
+  color: white;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.enquire-now-button1 span {
+  display: block;
+  font-size: 1rem;
+  font-weight: normal;
+  margin-top: -5px;
+  color: #e3f2fd;
+}
+
+.enquire-now-button1:hover {
+  background-color: #0056b3;
 }

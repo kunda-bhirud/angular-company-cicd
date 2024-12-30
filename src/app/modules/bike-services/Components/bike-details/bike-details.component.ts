@@ -29,8 +29,9 @@ uploadedImages: string[] = [];
 successMessage: string = ''; 
 selectedBike: IBikeUser| undefined = undefined;
 j: any;
-slideIndex = 0;
+
 mode_of_payment: any;
+myIndex: number = 0;
 
   /**
    * Initializes component dependencies.
@@ -56,19 +57,20 @@ ngOnInit()
     {
       this.selectedBike = bike;
     });
-    this.showSlides();
+    this.carousel();
 }
 
 
-showSlides() {
-  const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+
+carousel(): void {
+  const slides: HTMLCollectionOf<HTMLElement> = document.getElementsByClassName('mySlides') as HTMLCollectionOf<HTMLElement>;
   for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";  
+    slides[i].style.display = 'none';
   }
-  this.slideIndex++;
-  if (this.slideIndex > slides.length) { this.slideIndex = 1; }    
-  slides[this.slideIndex - 1].style.display = "block";  
-  setTimeout(() => this.showSlides(), 3000); // Change image every 3 seconds
+  this.myIndex++;
+  if (this.myIndex > slides.length) { this.myIndex = 1; }
+  slides[this.myIndex - 1].style.display = 'block';
+  setTimeout(() => this.carousel(), 2000); // Change image every 2 seconds
 }
 
 toggleBookingFormVisibility() {

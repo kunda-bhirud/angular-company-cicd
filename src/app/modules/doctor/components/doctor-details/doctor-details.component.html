@@ -1,5 +1,6 @@
 <div class="container">
   <div class="image-container">
+    
     <!-- Static images for desktop view -->
     <div class="desktop-images">
       <img src="https://tse1.mm.bing.net/th?id=OIP.aRexzf3MgxUBmDdkUNGw1gHaEK&pid=Api&P=0&h=180" alt="Image 1">
@@ -9,19 +10,11 @@
       </div>
       
       <!-- Slideshow for mobile view -->
-      <div class="slideshow-container">
-        <div class="mySlides fade">
-      <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
-      </div>
-      <div class="mySlides fade">
-      <img src="https://4.bp.blogspot.com/-AJg83P6eLzo/Vbs2L1v-9_I/AAAAAAAAEG4/mfrxtVORCHI/s1600/doctor-with-childnurse.jpg" alt="Image 2">
-      </div>
-      <div class="mySlides fade">
-      <img src="https://wallpapercave.com/wp/wp2968502.jpg" alt="Image 3">
-      </div>
-      <div class="mySlides fade">
-      <img src="https://homerproject.org/wp-content/uploads/2018/05/doctors1-e1525235778125.jpg" alt="Image 4">
-      </div>
+      <div class="w3-content w3-section" style="max-width:500px">
+        <img class="mySlides" src="https://4.bp.blogspot.com/-AJg83P6eLzo/Vbs2L1v-9_I/AAAAAAAAEG4/mfrxtVORCHI/s1600/doctor-with-childnurse.jpg" style="width:100%">
+        <img class="mySlides" src="https://tse1.mm.bing.net/th?id=OIP.aRexzf3MgxUBmDdkUNGw1gHaEK&pid=Api&P=0&h=180" style="width:100%">
+        <img class="mySlides" src="https://wallpapercave.com/wp/wp2968502.jpg" style="width:100%">
+        <img class="mySlides" src="https://homerproject.org/wp-content/uploads/2018/05/doctors1-e1525235778125.jpg" style="width: 100%;">
       </div>
       
 
@@ -36,10 +29,10 @@
           <img *ngFor="let image of uploadedImages" [src]="image" alt="Uploaded Image">
         </div>
       </div>
-    </div></div>
+    
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}
     </div> 
- 
+ </div>
  <div class="main">
     <img src="{{ selectedDoctor?.image1 || 'assets/default-image.jpg' }}" style="width: 500px; height: 340px;" alt="Doctor's image">
 
@@ -134,12 +127,94 @@
             </ul>
           </div>
         </div>
-      
+       
+        
         <div class="soide">
-          <p>Modes of Payment:</p>
-          <ul>
-            <li *ngFor="let payment of parseServices(hospitalDetails[0]?.mode_of_payment || '')">{{ payment }}</li>
-          </ul>
-        </div>
-      </div>
-      </div>
+         <div
+          class="payment-method-container">
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+              <div class="payment-option" *ngFor="let method of paymentMethods">
+                <img [src]="method.icon" [alt]="method.name" />
+                <p>{{ method.name }}</p>
+              </div>
+            </div>
+          
+            <!-- Payment Description -->
+            <div class="payment-description">
+              <p>
+                Pay using our <strong>{{ selectedMethod }}</strong> service. Full payment is
+                done directly to the courier. No partial down payments required.
+              </p>
+            </div>
+          
+            <!-- Pay Now Button -->
+            <div class="pay-now">
+              <button>Pay Now</button>
+            </div>
+          </div>
+
+
+
+
+
+
+
+          <div class="payment-container2">
+            <div class="payment-mode2" style="border-left: black;">
+              <h3>Select Payment Mode</h3>
+              <div class="payment-options2"  style="border: black;">
+                <label>
+                  <input type="radio" name="paymentMode" />
+                  Credit Card
+                </label>
+                <label>
+                  <input type="radio" name="paymentMode" />
+                  Debit Card
+                </label>
+                <label>
+                  <input type="radio" name="paymentMode" />
+                  Cash Cards/Wallets
+                </label>
+                <label>
+                  <input type="radio" name="paymentMode" />
+                  Net Banking
+                </label>
+                <label>
+                  <input type="radio" name="paymentMode" />
+                  Gift Cards
+                </label>
+                <label>
+                  <input type="radio" name="paymentMode" disabled />
+                  Cash on Delivery
+                </label>
+              </div>
+            </div>
+            <div class="debit-card-section2">
+              <h3>Debit Card</h3>
+              <div class="debit-card-options2">
+                <label>
+                  <input type="radio" name="debitCard" />
+                  <img src="assets/visa-hd-transparent-logo-6.6125175268389285" alt="VISA" />
+                </label>
+                <label>
+                  <input type="radio" name="debitCard" />
+                  <img src="assets/mastercard_PNG23.png" alt="MasterCard" />
+                </label>
+                <label>
+                  <input type="radio" name="debitCard" />
+                  <img src="assets/New-PhonePe-Logo.png" alt="PhonePe" />
+                </label>
+                <label>
+                  <input type="radio" name="debitCard" />
+                  <img src="assets/RuPay-Logo_High-Res.png" alt="RuPay" />
+                </label>
+              </div>
+              <button class="place-order-btn2">PAY NOW</button>
+            </div>
+          </div>
+</div></div></div></div> 
+        
+       
+     
+     

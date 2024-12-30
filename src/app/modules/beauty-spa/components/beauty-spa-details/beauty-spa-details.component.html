@@ -1,6 +1,266 @@
-<div class="electcontainer">
+<div class="beautycontainer">
+  <div class="img-contenar">
+    <div class="desktop-images">
+      <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+      <img
+        src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA="
+        alt="Image 2">
+      <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg"
+        alt="Image 3">
+      <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+
+    </div>
+
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+        <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
+      </div>
+      <div class="mySlides fade">
+        <img
+          src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA="
+          alt="Image 2">
+      </div>
+      <div class="mySlides fade">
+        <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg"
+          alt="Image 3">
+      </div>
+      <div class="mySlides fade">
+        <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="carousel-container">
+        <div class="carousel-images">
+          <img class="carousel-slide-container"
+            *ngFor="let image of [selectedBeautyspa?.image1, selectedBeautyspa?.image2, selectedBeautyspa?.image3]; let j = index"
+            [src]="image" [class.active]="j === currentIndex" class="carousel-slide"
+            alt="{{ selectedBeautyspa?.parlour_name}}" />
+        </div>
+        <div class="carousel-dots">
+          <span class="dot" [class.active]="j === currentIndex"
+            *ngFor="let image of [selectedBeautyspa?.image1, selectedBeautyspa?.image2, selectedBeautyspa?.image3]; let j = index"
+            (click)="goToImage(j)"></span>
+        </div>
+      </div>
+
+      <div class="details">
+        <div *ngIf="selectedBeautyspa">
+          <h3>{{selectedBeautyspa.parlour_name}}</h3>
+          <p>Experience: {{ selectedBeautyspa.experience }}</p>
+          <p>Opens at: {{ selectedBeautyspa.opening_time }}</p>
+          <p>Closes at: {{ selectedBeautyspa.closing_time }}</p>
+
+          <div class="location">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;
+            <span>Address: {{ selectedBeautyspa.address }}</span>
+          </div>
+          <div class="mobile">
+            <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+            <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+          </div>
+
+          <div class="desktop">
+            <div class="action-buttons1">
+              <button class="contact-button1" style="background-color: #007bff;">
+                <i class="fa-solid fa-phone"></i>&nbsp;
+              </button>
+              <button class="whatsapp-button1" style="background-color:  #25d366;">
+                <i class="fa-brands fa-whatsapp"></i>&nbsp;
+              </button>
+              <button class="direction-button1" style="color: gray;">
+                <i class="fa-solid fa-location-arrow"></i>&nbsp;
+              </button>
+              <button class="share-button1" style="color: gray;">
+                <i class="fa-solid fa-share-alt"></i>&nbsp;
+              </button>
+            </div>
+
+            <button class="enquire-now-button1" style="margin-top: 20px;">
+              Enquire Now
+              <br />
+              <span>Responds in 3 hrs</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side-container" *ngIf="getBeautyspaDetails.length > 0">
+    <div class="address">
+      <h4>Address</h4>
+      <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
+      <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+      <div class="direction-mode">
+        <p><a
+            href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062"
+            target="_blank">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
+      </div>
+    </div>
+    <div class="additional-details">
+      <h4>Email</h4>
+      <p>{{ parlour[0].gmail }}</p>
+      <a href="mailto:{{ parlour[0].gmail }}" class="enquiry-link">
+        <i class="fas fa-envelope"></i> Send Enquiry by Email
+      </a>
+    </div>
+ </div>
+
+ <div class="container">
+  <div class="sub-container">
+    <div class="timing-container">
+      <div class="timing">
+        <h3>Timing</h3>
+        <p>Another Opening Time: {{ parlour[0].another_opening_time }}</p>
+        <p> Another Closing Time: {{ parlour[0].another_closing_time }}</p>
+      </div>
+    </div>
+    <div class="fees-container">
+      <div class="fees">
+        <h3>Price Range</h3>
+        <p>{{ parlour[0].price_range }}</p>
+      </div>
+    </div>
+  </div>
+<h4>Quick Information</h4>
+  <div class="parlour-details">
+    <h2>{{parlour[0].parlour_name }}</h2>
+    <div class="first">
+      <div class="section">
+        <p><strong>Offered Services:</strong></p>
+        <ul>
+          <li *ngFor="let service of parlour[0].offered_services">{{service }}</li>
+        </ul>
+      </div>
+      
+      <div class="section">
+        <p><strong>Facilities:</strong></p>
+        <ul>
+          <li *ngFor="let facility of parlour[0].facilities">{{facility }}</li>
+        </ul>
+    </div>
+    </div>
+
+    
+    <div class="subside">
+      <div class="section">
+        <h4>Skin Care Treatments</h4>
+        <img src="https://www.shantiskinhospital.com/wp-content/uploads/2020/01/vb.jpg" class="beautyspa-image" alt="">
+        <ul>
+          <li *ngFor="let treatment of parlour[0].skin_care_treatments">{{treatment }}</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h4>Hair Care</h4>
+        <img src="https://images.healthshots.com/healthshots/en/uploads/2022/02/18183321/keratin.jpg" class="beautyspa-image" alt="">
+        <ul>
+          <li *ngFor="let haircare of parlour[0].hair_care">{{haircare }}</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h4>Makeup</h4>
+        <img src="https://images.shaadisaga.com/shaadisaga_production/photos/pictures/002/949/377/new_medium/BeFunky-collage.jpg?1633507401" alt="">
+        <ul>
+          <li *ngFor="let makeup of parlour[0].makeup">{{makeup }}</li>
+        </ul>
+      </div>
+    
+    <div class="sub">
+      <div class="section">
+        <h4>Nails</h4>
+        <img src="https://www.thelist.com/img/gallery/why-you-should-think-twice-before-getting-a-shellac-manicure/intro-1627048779.jpg" alt="">
+        <ul>
+          <li *ngFor="let nail of parlour[0].nails">{{nail }}</li>
+        </ul>
+      </div>
+      <div class="section">
+        <h4>Massage</h4>
+        <img src="https://florida-academy.edu/wp-content/uploads/2020/05/Head-Massage-FloridaAcademy-1500x1000.jpeg" alt="">
+        <ul>
+          <li *ngFor="let massage of parlour[0]?.massage">{{massage }}</li>
+        </ul>
+      </div>
+    </div>
+</div>
+  <div class="payment-container">
+    <h2 style="text-align: center; border-radius: 6px; color: #007bff;">
+      Select Payment Method
+    </h2>
+
+    <div class="payment-options">
+      <div 
+        class="option" 
+        *ngFor="let method of paymentMethods; let i = index" 
+        (click)="selectMethod(method, i)"
+      >
+        <img [src]="method.icon" alt="{{ method.name }}" />
+        <span>{{ method.name }}</span>
+      
+        <div 
+          class="payment-details" 
+          *ngIf="selectedMethodIndex === i"
+        >
+          <h3>{{ selectedMethod.name }}</h3>
+          <ng-container [ngSwitch]="selectedMethod.name">
+            
+            <div *ngSwitchCase="'UPI'">
+              <input type="text" placeholder="Enter UPI ID" [(ngModel)]="upiId" />
+              <button (click)="processPayment()">Pay</button>
+            </div>
+            
+            <div *ngSwitchCase="'Credit/Debit Card'">
+              <input
+                type="text"
+                placeholder="Card Number"
+                [(ngModel)]="cardDetails.number"
+                [class.invalid]="!isValidCardNumber(cardDetails.number)"
+              />
+              <span *ngIf="!isValidCardNumber(cardDetails.number)">
+                Invalid card number
+              </span>
+              <input 
+                type="text" 
+                placeholder="Cardholder Name" 
+                [(ngModel)]="cardDetails.name" 
+              />
+              <input 
+                type="text" 
+                placeholder="Expiry Date (MM/YY)" 
+                [(ngModel)]="cardDetails.expiry" 
+              />
+              <input 
+                type="text" 
+                placeholder="CVV" 
+                [(ngModel)]="cardDetails.cvv" 
+              />
+              <button (click)="processPayment()">Pay</button>
+            </div>
+            
+            <div *ngSwitchCase="'Net Banking'">
+              <select [(ngModel)]="bank">
+                <option *ngFor="let bank of banks" [value]="bank">
+                  {{ bank }}
+                </option>
+              </select>
+              <button (click)="processPayment()" [disabled]="loading">
+                {{ loading ? 'Processing...' : 'Pay' }}
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+
+
+
+
+  <!-- <div class="electcontainer">
   <div class="electimage-container">
-     <!-- Static images for desktop view -->
+    
     <div class="desktop-images" style="margin-left: 35%;">
     <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
     <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
@@ -8,7 +268,7 @@
     <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
     </div>
     
-    <!-- Slideshow for mobile view -->
+
     <div class="slideshow-container">
       <div class="mySlides fade">
     <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
@@ -39,6 +299,7 @@
   <div *ngIf="successMessage" class="success-message">{{ successMessage }}
   </div> 
 </div>
+
   <div class="main">
     <div class="carousel-container">
       <div class="carousel-images">
@@ -46,7 +307,7 @@
           class="carousel-slide-container"
           *ngFor="let image of [selectedBeautyspa?.image1, selectedBeautyspa?.image2, selectedBeautyspa?.image3]; let j = index"
           [src]="image"
-          style="width: 500px; height:350px;"
+        
           [class.active]="j === currentIndex"
           class="carousel-slide"
           alt="{{ selectedBeautyspa?.parlour_name}}"
@@ -74,13 +335,37 @@
               <i class="fa-solid fa-location-dot"></i>&nbsp;
               <span>Address: {{ selectedBeautyspa.address }}</span>
           </div>
-          <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
-  <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
-  
+          <div class="mobile">
+            <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
+            <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
+          </div>
+          </div>
+          <div class="desktop">
+          <div class="action-buttons1">
+            <button class="contact-button1" style="background-color: #007bff;">
+              <i class="fa-solid fa-phone"></i>&nbsp;
+            </button>
+            <button class="whatsapp-button1" style="background-color:  #25d366;">
+              <i class="fa-brands fa-whatsapp"></i>&nbsp; 
+            </button>
+            <button class="direction-button1" style="color: gray;">
+              <i class="fa-solid fa-location-arrow"></i>&nbsp; 
+            </button>
+            <button class="share-button1" style="color: gray;">
+              <i class="fa-solid fa-share-alt"></i>&nbsp; 
+            </button>
+          </div>
+          
+          <button class="enquire-now-button1" style="margin-top: 20px;">
+            Enquire Now
+            <br />
+            <span>Responds in 3 hrs</span>
+          </button>
+          
       </div>
     </div>
   </div>
-    
+ </div>   
     <div class="side-container" *ngIf="getBeautyspaDetails.length > 0">
       <div class="address">
         <h4>Address</h4>
@@ -176,14 +461,73 @@
             </ul>
           </div>
         </div>
-        <div class="section">
-          <p><strong>Mode of Payment:</strong></p>
-          <ul>
-            <li *ngFor="let payment of  parlour[0]?.mode_of_payment">{{payment }}</li>
-          </ul>
+        <div class="payment-container">
+          <h2 style="text-align: center; border-radius: 6px; color: #007bff;">
+            Select Payment Method
+          </h2>
+    
+          <div class="payment-options">
+            <div 
+              class="option" 
+              *ngFor="let method of paymentMethods; let i = index" 
+              (click)="selectMethod(method, i)"
+            >
+              <img [src]="method.icon" alt="{{ method.name }}" />
+              <span>{{ method.name }}</span>
+            
+              <div 
+                class="payment-details" 
+                *ngIf="selectedMethodIndex === i"
+              >
+                <h3>{{ selectedMethod.name }}</h3>
+                <ng-container [ngSwitch]="selectedMethod.name">
+                  
+                  <div *ngSwitchCase="'UPI'">
+                    <input type="text" placeholder="Enter UPI ID" [(ngModel)]="upiId" />
+                    <button (click)="processPayment()">Pay</button>
+                  </div>
+                  
+                  <div *ngSwitchCase="'Credit/Debit Card'">
+                    <input
+                      type="text"
+                      placeholder="Card Number"
+                      [(ngModel)]="cardDetails.number"
+                      [class.invalid]="!isValidCardNumber(cardDetails.number)"
+                    />
+                    <span *ngIf="!isValidCardNumber(cardDetails.number)">
+                      Invalid card number
+                    </span>
+                    <input 
+                      type="text" 
+                      placeholder="Cardholder Name" 
+                      [(ngModel)]="cardDetails.name" 
+                    />
+                    <input 
+                      type="text" 
+                      placeholder="Expiry Date (MM/YY)" 
+                      [(ngModel)]="cardDetails.expiry" 
+                    />
+                    <input 
+                      type="text" 
+                      placeholder="CVV" 
+                      [(ngModel)]="cardDetails.cvv" 
+                    />
+                    <button (click)="processPayment()">Pay</button>
+                  </div>
+                  
+                  <div *ngSwitchCase="'Net Banking'">
+                    <select [(ngModel)]="bank">
+                      <option *ngFor="let bank of banks" [value]="bank">
+                        {{ bank }}
+                      </option>
+                    </select>
+                    <button (click)="processPayment()" [disabled]="loading">
+                      {{ loading ? 'Processing...' : 'Pay' }}
+                    </button>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-  </div>  
-     
+         -->

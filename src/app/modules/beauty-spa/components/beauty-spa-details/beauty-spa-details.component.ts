@@ -2,13 +2,13 @@ import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core'
 import { BeautySpaService } from '../../services/beauty-spa.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
+import { FormsModule } from '@angular/forms';
 import { IBeautySpa } from '../../beauty-spa.interface';
 
 @Component({
   selector: 'app-beauty-spa-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './beauty-spa-details.component.html',
   styleUrls: ['./beauty-spa-details.component.css']
 })
@@ -22,7 +22,7 @@ export class BeautySpaDetailsComponent implements OnInit {
   errorMessage: string = '';
   dialog: unknown;
   loading: boolean = true;
-  /** Array to hold the URLs of uploaded images */
+
   uploadedImages: string[] = [];
   successMessage: string = '';
   selectedBeautyspa: IBeautySpa | undefined = undefined;
@@ -45,22 +45,22 @@ export class BeautySpaDetailsComponent implements OnInit {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
   
     for (let i = 0; i < slides.length; i++) {
-      slides[i].classList.remove("active");  // Remove active class from all images
+      slides[i].classList.remove("active");  
     }
   
     this.slideIndex++;
     if (this.slideIndex > slides.length) {
-      this.slideIndex = 1;  // Reset to the first image after the last one
+      this.slideIndex = 1;  
     }
   
-    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
-    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+    slides[this.slideIndex - 1].classList.add("active"); 
+    setTimeout(() => this.showSlides(), 3000);  
   }
  
   
   parseServices(services: string): string[] {
-    // First, clean the string by removing square brackets, then split and trim each item
-    const cleanedServices = services.replace(/[\[\]"']/g, ''); // Removes square brackets
+    
+    const cleanedServices = services.replace(/[\[\]"']/g, '');
     return cleanedServices.split(',').map((service) => service.trim());
   }
 
@@ -72,7 +72,7 @@ export class BeautySpaDetailsComponent implements OnInit {
         this.parlour = data.body;
 
         if (this.parlour.length > 0) {
-          /**Parse offered_services */
+          
           if (typeof this.parlour[0].offered_services === 'string') {
             this.parlour[0].offered_services = this.parseServices(this.parlour[0].offered_services);
           }
@@ -94,12 +94,12 @@ export class BeautySpaDetailsComponent implements OnInit {
 
           if (this.parlour[0].massage) {
             if (typeof this.parlour[0].massage === 'string') {
-              /**  Parse string input */
+             
               this.parlour[0].massage = this.parseServices(this.parlour[0].massage);
             } else if (Array.isArray(this.parlour[0].massage)) {
-              // If it's already an array, do nothing
+              
             } else {
-              // Handle unexpected cases
+             
               this.parlour[0].massage = [];
             }
           }
@@ -141,6 +141,32 @@ export class BeautySpaDetailsComponent implements OnInit {
     );
 
   }
+  paymentMethods = [
+    { name: 'UPI', icon: 'assets/th (3).jpeg' },
+    { name: 'Credit/Debit Card', icon: 'assets/mastercard_PNG23.png' },
+    { name: 'Net Banking', icon: 'assets/8983163.png' }
+  ];
+  selectedMethod: any = null;
+  selectedMethodIndex: number | null = null;
+  upiId: string = '';
+  cardDetails = { number: '', name: '', expiry: '', cvv: '' };
+  bank: string = '';
+  banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
+
+
+  selectMethod(method: any, index: number) {
+    this.selectedMethod = method;
+    this.selectedMethodIndex = index;
+  }
+
+  processPayment() {
+    console.log('Processing payment...');
+  }
+
+  isValidCardNumber(cardNumber: string): boolean {
+    return cardNumber.length >= 16;
+  }
+
 
   onFileChange(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -151,11 +177,11 @@ export class BeautySpaDetailsComponent implements OnInit {
         const reader = new FileReader();
         reader.onload = () => {
           if (reader.result) {
-            // Push the image URL to the uploadedImages array
+            
             this.uploadedImages.push(reader.result as string);
           }
         };
-        reader.readAsDataURL(file); // Read the file as a data URL
+        reader.readAsDataURL(file);
       });
 
       this.successMessage = 'Files uploaded successfully!';
