@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { BehaviorSubject } from 'rxjs';
 import { ISteel,IStainlessSteelApiResponse } from '../../stainless-steel-interface';
 import { MatDialog } from '@angular/material/dialog';
+import { FormsModule } from '@angular/forms';
 
 /**
  * Component displaying stainless steel details with booking form and image carousel.
@@ -12,7 +13,7 @@ import { MatDialog } from '@angular/material/dialog';
 @Component({
   selector: "app-stainless-steel-details",
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: "./stainless-steel-details.component.html",
   styleUrls: ["./stainless-steel-details.component.css"]
 })
@@ -197,4 +198,121 @@ export class StainlessSteelDetailsComponent implements OnInit {
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
+  paymentMethods = [
+    { name: 'UPI', icon: 'assets/th (3).jpeg' },
+    { name: 'Credit/Debit Card', icon: 'assets/mastercard_PNG23.png' },
+    { name: 'Net Banking', icon: 'assets/8983163.png' },
+    { name: 'Cash', icon: 'https://cdn-icons-png.freepik.com/512/8992/8992633.png' },  // Add Cash
+  ];
+  
+  selectedMethod: any = null;
+  selectedMethodIndex: number | null = null;
+  cardDetails = { number: '', name: '', expiry: '', cvv: '' };
+  bank: string = '';
+  banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
+  nameTouched = false;
+  expiryTouched = false;
+  cvvTouched = false;
+  cardNumberTouched: boolean = false;
+
+selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
+upiId: string = '';
+phonePeId: string = '';
+googlePayId: string = '';
+paytmId: string = '';
+
+selectedCashOption: string = '';
+selectedBank: string = '';
+customBankName: string = '';
+
+confirmCashPayment() {
+  alert('Cash payment confirmed. Thank you!');
+}
+onBankSelection() {
+  if (this.selectedBank !== 'Other') {
+    this.customBankName = ''; // Clear custom bank name if a predefined bank is selected
+  }
+}
+
+isBankSelected(): boolean {
+  // Ensure either a predefined or a custom bank name is selected
+  return !!this.selectedBank && (this.selectedBank !== 'Other' || this.customBankName.trim().length > 0);
+}
+  selectMethod(method: any, index: number) {
+    this.selectedMethod = method;
+    this.selectedMethodIndex = index;
+  }
+
+  processPayment() {
+    console.log('Processing payment...');
+  }
+  
+  allowOnlyNumbers(event: KeyboardEvent): void {
+    const charCode = event.key.charCodeAt(0);
+    // Allow only numbers (char codes 48-57)
+    if (charCode < 48 || charCode > 57) {
+      event.preventDefault();
+    }
+  }
+  allowOnlyString(event: KeyboardEvent): void {
+    const char = event.key;
+  
+    // Regex to allow letters and spaces only
+    const regex = /^[a-zA-Z\s]*$/;
+  
+    if (!regex.test(char)) {
+      event.preventDefault();
+    }
+  }
+  
+  isValidCardNumber(cardNumber: string): boolean {
+    const sanitizedNumber = cardNumber.replace(/\s+/g, ''); // Remove spaces
+    return /^[0-9]{14,16}$/.test(sanitizedNumber); // Check for 14-16 digits
+  }
+  
+  onCardNumberChange(value: string): void {
+    this.cardDetails.number = value; // Update the card number
+  }
+  
+  
+  isValidName(name: string): boolean {
+    const nameRegex = /^[a-zA-Z]+(?: [a-zA-Z]+)*$/;
+    return nameRegex.test(name);
+  }
+
+ 
+  isValidExpiry(expiry: string): boolean {
+
+    
+    // DD/MM/YYYY format: e.g., 28/12/2024
+    const expiryPatternDDMMYYYY = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+    
+    return expiryPatternDDMMYYYY.test(expiry) || expiryPatternDDMMYYYY.test(expiry);
+  }
+
+
+  isValidCvv(cvv: string): boolean {
+    const cvvRegex = /^[0-9]{3,4}$/; // Allow 3 or 4 digits
+    return cvvRegex.test(cvv);
+  }
+  
+  isFormValid(): boolean {
+    return (
+      this.isValidCardNumber(this.cardDetails.number) &&
+      this.isValidName(this.cardDetails.name) &&
+      this.isValidExpiry(this.cardDetails.expiry) &&
+      this.isValidCvv(this.cardDetails.cvv)
+    );
+  }
+
+
+ stainlesssteel = {
+  shop_name: '',
+    experience: '',
+    opening_time: '',
+    closing_time: '',
+    closing_day: '',
+    address: ''
+  };
+
 }

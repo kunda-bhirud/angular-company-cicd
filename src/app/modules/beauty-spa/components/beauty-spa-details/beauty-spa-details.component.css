@@ -70,6 +70,35 @@
   }
 }
 
+.more-photo-upload {
+  display: block;
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  bottom: 438px; /* Reduced from 10px to 20px to shift it higher */
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+
+.upload-label {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
+  margin-right: 30%;
+}
+
+.upload-label i {
+  margin-right: 5px;
+}
+
+.more-photo-upload input[type="file"] {
+  display: none;
+}
 .main {
   display: flex;
   flex-direction: column;
@@ -89,7 +118,7 @@
   margin: 0; 
   height: auto;
   position: relative;
-  margin-left: -1480px;
+  margin-left: -1100px;
 }
 
 .carousel-images {
@@ -231,6 +260,14 @@
   background-color: #0056b3;
 }
 
+.main2{
+  margin-top: 8px;
+  display: flex;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+} 
 .additional-details {
   margin-top: 20px;
   padding: 15px;
@@ -277,6 +314,8 @@
   border-radius: 5px;
   background-color: #fff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+  margin-left: 2px;
 }
 
 .payment-options {
@@ -297,16 +336,35 @@
   width: 100%;
 }
 
+.payment-option-label {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.payment-option-label img {
+  width: 25px;
+  height: 25px;
+  margin-right: 8px;
+}
+
 .option img {
   width: 60px;
   height: 50px;
 }
 .option span {
-  margin-left: 20px;
+  margin-left: 5px;
 }
 .option:hover {
   background-color: #f1f1f1;
   box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+.options {
+  display: inline-block; /* Make items align in a row */
+  margin: 10px;
+  text-align: center;
+  vertical-align: top; /* Align items to the top */
 }
 
 .payment-details {
@@ -341,8 +399,24 @@ button {
   border-radius: 5px;
   transition: background-color 0.3s ease;
 }
+
+.payment-logo {
+  width: 20px; /* Adjust the width as needed */
+  height: auto;
+  margin-right: 8px; /* Space between the logo and label text */
+  margin-top: none;
+}
+
+
 .invalid {
   border-color: red;
+}
+.text-danger {
+  display: block;
+  color: red;
+  font-size: 14px;
+  margin-top: -5px; /* Reduce the space above the span */
+  margin-bottom: 10px/* Add space below the span */
 }
 button:hover {
   background-color: #0056b3;
@@ -384,18 +458,22 @@ button:hover {
 .timing-container,
 .fees-container {
   flex: 1;
-  margin-right: 20px; 
+  margin-right: 20px;
+
 }
 .timing {
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 10px rgba(31, 31, 31, 0.1);
+  background-color: #fff;
 }
 .fees{
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   height: 125px;
+  margin-top: -18px;
+  background-color: #fff;
 }
 .timing h3,
 .fees h3 {
@@ -432,6 +510,7 @@ button:hover {
 }
 .sub-container {
   display: flex;
+  margin-top: 15px;
 }
 .container {
   max-width: 100%; 
@@ -444,11 +523,12 @@ button:hover {
 }
 .section img {
   height: 220px;
-  width: 310px;
+  width: 244px;
   object-fit: contain;
 }
 .first {
   display: flex;
+  flex: 1;
   flex-direction: row;
 }
 .subside {
@@ -530,6 +610,7 @@ button:hover {
     min-width: 95%; 
     left: 11px;
   }
+  
 }
 @media only screen and (min-width: 768px) {
 .action-buttons1 {
@@ -555,7 +636,7 @@ button:hover {
       margin-left: 10px;
   }
   .additional-details {
-    margin-left: 900px;
+    margin-left: 700px;
     margin-top: -200px;
   }
 
@@ -591,11 +672,11 @@ button:hover {
       flex-direction: row;
   }
   .fees-container{
-      margin-top: 20px;
+      margin-top: 17px;
   }
   .first{
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
   }
   .sections-container {
     grid-template-columns: 1fr 1fr;
@@ -821,7 +902,10 @@ button:hover {
    
     
   }
-  
+  input, select {
+    font-size: 14px; /* Slightly smaller text */
+    padding: 8px; /* Reduced padding for smaller space */
+  }
   .payment-details{
    width: 100%;
   }
@@ -835,7 +919,16 @@ button:hover {
   .section img {
     width: 277px;
   }
-  
+  .text-danger {
+    font-size: 12px;
+    margin-top: 3px; 
+    margin-bottom: 8px;
+  }
+  .options {
+    display: block; /* Stack items vertically */
+    margin: 10px auto; /* Center align items */
+    text-align: left; /* Align content to the left for better readability */
+  }
   .subside {
     display: flex;
     flex-direction: column;
@@ -846,11 +939,46 @@ button:hover {
     flex-direction: column;
     
   }
+  .fees{
+    margin-top: 10px;
+  }
+  /* .more-photo-upload {
+    display: block;
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    bottom:532px; 
+    left: 70%;
+    transform: translateX(-50%);
+  } */
+  
 }
 
 
-
-
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  }
+  .spinner {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top: 4px solid #401eba;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+  }
 
 /* .parlour-details {
   max-width: 100%;

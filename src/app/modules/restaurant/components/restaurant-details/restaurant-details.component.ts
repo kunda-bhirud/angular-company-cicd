@@ -2,13 +2,14 @@ import { Component, Input, OnInit } from '@angular/core';
 import { RestaurantService } from '../../services/restaurant.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
+import { NgModule } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { UserType,ApiResponse } from '../../restaurant-interface';
 
 @Component({
   selector: 'app-restaurant-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: './restaurant-details.component.html',
   styleUrls: ['./restaurant-details.component.css']
 })
@@ -20,6 +21,8 @@ export class RestaurantDetailsComponent implements OnInit {
   errorMessage: string = ''; // Define errorMessage as a string property
   selectedRestaurant: Readonly<UserType> | undefined = undefined; // Use Readonly to ensure object immutability
 
+  uploadedImages: string[] = [];
+  successMessage: string = '';
   /**
    * Constructor to inject services.
    * @param {ActivatedRoute} route - The activated route for accessing route parameters.
@@ -129,7 +132,145 @@ export class RestaurantDetailsComponent implements OnInit {
   toggleBookingFormVisibility() {
     this.bookingFormVisible = !this.bookingFormVisible;
   }
+  paymentMethods = [
+    { name: 'UPI', icon: 'assets/th (3).jpeg' },
+    { name: 'Credit/Debit Card', icon: 'assets/mastercard_PNG23.png' },
+    { name: 'Net Banking', icon: 'assets/8983163.png' },
+    { name: 'Cash', icon: 'https://cdn-icons-png.freepik.com/512/8992/8992633.png' },  // Add Cash
+  ];
+  
+  selectedMethod: any = null;
+  selectedMethodIndex: number | null = null;
+  cardDetails = { number: '', name: '', expiry: '', cvv: '' };
+  bank: string = '';
+  banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
+  nameTouched = false;
+  expiryTouched = false;
+  cvvTouched = false;
+  cardNumberTouched: boolean = false;
 
+selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
+upiId: string = '';
+phonePeId: string = '';
+googlePayId: string = '';
+paytmId: string = '';
+selectedCashOption: string = '';
+selectedBank: string = '';
+customBankName: string = '';
+confirmCashPayment() {
+  alert('Cash payment confirmed. Thank you!');
+}
+
+  selectMethod(method: any, index: number) {
+    this.selectedMethod = method;
+    this.selectedMethodIndex = index;
+  }
+
+  processPayment() {
+    console.log('Processing payment...');
+  }
+  
+  allowOnlyNumbers(event: KeyboardEvent): void {
+    const charCode = event.key.charCodeAt(0);
+    // Allow only numbers (char codes 48-57)
+    if (charCode < 48 || charCode > 57) {
+      event.preventDefault();
+    }
+  }
+  allowOnlyString(event: KeyboardEvent): void {
+    const char = event.key;
+  
+    // Regex to allow letters and spaces only
+    const regex = /^[a-zA-Z\s]*$/;
+  
+    if (!regex.test(char)) {
+      event.preventDefault();
+    }
+  }
+  
+  isValidCardNumber(cardNumber: string): boolean {
+    const sanitizedNumber = cardNumber.replace(/\s+/g, ''); // Remove spaces
+    return /^[0-9]{14,16}$/.test(sanitizedNumber); // Check for 14-16 digits
+  }
+  
+  onCardNumberChange(value: string): void {
+    this.cardDetails.number = value; // Update the card number
+  }
+  
+  
+  isValidName(name: string): boolean {
+    const nameRegex = /^[a-zA-Z]+(?: [a-zA-Z]+)*$/;
+    return nameRegex.test(name);
+  }
+
+ 
+  isValidExpiry(expiry: string): boolean {
+
+    
+    // DD/MM/YYYY format: e.g., 28/12/2024
+    const expiryPatternDDMMYYYY = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/;
+    
+    return expiryPatternDDMMYYYY.test(expiry) || expiryPatternDDMMYYYY.test(expiry);
+  }
+
+
+  isValidCvv(cvv: string): boolean {
+    const cvvRegex = /^[0-9]{3,4}$/; // Allow 3 or 4 digits
+    return cvvRegex.test(cvv);
+  }
+  onBankSelection() {
+    if (this.selectedBank !== 'Other') {
+      this.customBankName = ''; // Clear custom bank name if a predefined bank is selected
+    }
+  }
+  
+  isBankSelected(): boolean {
+    // Ensure either a predefined or a custom bank name is selected
+    return !!this.selectedBank && (this.selectedBank !== 'Other' || this.customBankName.trim().length > 0);
+  }
+  isFormValid(): boolean {
+    return (
+      this.isValidCardNumber(this.cardDetails.number) &&
+      this.isValidName(this.cardDetails.name) &&
+      this.isValidExpiry(this.cardDetails.expiry) &&
+      this.isValidCvv(this.cardDetails.cvv)
+    );
+  }
+ 
+  
+  onFileChange(event: Event) {
+    const input = event.target as HTMLInputElement;
+
+    if (input.files && input.files.length > 0) {
+      const files = Array.from(input.files);
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (reader.result) {
+            
+            this.uploadedImages.push(reader.result as string);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      this.successMessage = 'Files uploaded successfully!';
+    } else {
+    }
+  }
+  closePayment(): void {
+    // Logic to close or hide the payment container
+    console.log('Payment container closed');
+  }
+  
+ restaurant = {
+  restaurant_name: '',
+    experience: '',
+    opening_time: '',
+    closing_time: '',
+    closing_day: '',
+    address: ''
+  };
    /**
    * List of image URLs for carousel display.
    * @type {Array<{ url: string }>}
