@@ -11,13 +11,12 @@
 }
 
 .image-container {
-  display: flex;
+  display: block;
   justify-content: center;
   flex-wrap: nowrap;
   margin-bottom: 20px;
   position: relative;
-  margin-left: 25%;
-  margin-right: 25%;
+  
 }
 .image-container img {
     width: 50%;
@@ -171,7 +170,7 @@
   margin-top: 0;
 }
 .container {
-  display: flex;
+  display: block;
   justify-content: space-between; /* Ensures the two sections are placed on the left and right */
   flex-wrap: wrap; /* Ensures responsiveness, allowing items to wrap on smaller screens */
 }
@@ -554,13 +553,13 @@
 }
 
 
-
-
+/* Desktop images */
 .desktop-images {
   display: flex;
   gap: 10px;
   justify-content: center;
-
+  
+  
 }
 
 .desktop-images img {
@@ -572,70 +571,39 @@
   
 }
 
-/* Slideshow container */
-.slideshow-container {
-  position: relative;
-  width: 100%;
-  height: 300px;
-  overflow: hidden;
-  display: none; /* Hidden by default */
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
 
-.mySlides {
-  position: absolute; /* Stack images on top of each other */
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0; /* Start with images invisible */
-  transition: opacity 1.5s ease-in-out;
-}
-.mySlides.active {
-  opacity: 1;
-  z-index: 1; /* Bring the active image to the front */
-}
 
-.mySlides img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
-.fade {
-  animation-name: fade;
-  animation-duration: 1.5s;
-}
 
-@keyframes fade {
-  from {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 1;
-  }
-}
+/* Responsive styles for mobile view */
 @media (max-width: 768px) {
-  .more-photo-upload {
-    z-index: 999;
-  }
   .desktop-images {
     display: none; /* Hide static images in mobile view */
   }
+ 
+ 
 
-  .slideshow-container {
-    display: block; /* Show slideshow in mobile view */
-    height: 220px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    font-size: 1rem; 
+    padding: 8px;
+    
   }
-  .mySlides {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+}
+/* Hide the slideshow on larger screens */
+@media (min-width: 768px) {
+  .w3-content {
+    display: none;
+
   }
+}
+
+/* Ensure it's visible on smaller screens */
+@media (max-width: 767px) {
+  .w3-content {
+    display: block;
+    margin-right: 10px;
+  }
+ 
 }

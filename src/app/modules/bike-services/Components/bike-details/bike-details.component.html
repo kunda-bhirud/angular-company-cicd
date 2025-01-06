@@ -8,21 +8,17 @@
     <img src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180" alt="Image 4" />
     </div>
 
-  <div class="slideshow-container">
-    <div class="mySlides fade">
-      <img src="https://img.uenicdn.com/image/upload/v1503675784/category/bicycle_repairs_shutterstock_239036593_bike_repair_bicycle_shop_service_maintenance_mechanic_cycle_workshop_work.jpg" alt="Image 1"/>
-    </div>
-    <div class="mySlides fade">
-      <img src="http://www.outtherecycling.com.au/wp-content/uploads/2018/02/bike-service.jpg" alt="Image 2"/>
-    </div>
-    <div class="mySlides fade">
-      <img src="https://ebike-centres.co.uk/wp-content/uploads/2013/02/workshop.jpg" alt="Image 3" />
-    </div>
-    <div class="mySlides fade">
-      <img src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180" alt="Image 4" />
-    </div>
-  </div>
+  <!-- Slideshow for mobile view -->
+  <div class="w3-content w3-section" style="max-width:500px">
+    <img class="mySlides" src="https://img.uenicdn.com/image/upload/v1503675784/category/bicycle_repairs_shutterstock_239036593_bike_repair_bicycle_shop_service_maintenance_mechanic_cycle_workshop_work.jpg" style="width:100%">
 
+    <img class="mySlides" src="http://www.outtherecycling.com.au/wp-content/uploads/2018/02/bike-service.jpg" style="width:100%">
+
+    <img class="mySlides" src="https://ebike-centres.co.uk/wp-content/uploads/2013/02/workshop.jpg" style="width:100%">
+
+    <img class="mySlides" src="https://tse3.mm.bing.net/th?id=OIP.dA0PsS02S-eVHhsaHhIOpAHaE9&pid=Api&P=0&h=180" style="width: 100%;">
+  </div>
+  
   <div class="more-photo-upload">
     <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
     <label for="morePhotoUpload" class="upload-label">

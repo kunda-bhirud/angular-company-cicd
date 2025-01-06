@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {  ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
@@ -62,7 +62,7 @@ import { CharteredAccountantRoutingModule } from './modules/chartered-accountant
 import { CourierServiceRoutingModule } from './modules/courier-service/courier-service-routing.module';
 import { DrivingSchoolRoutingModule } from './modules/driving-school/driving-school-routing.module';
 import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
-
+import { FormsModule } from '@angular/forms'
 @NgModule({
   declarations: [
     AppComponent,
@@ -122,7 +122,8 @@ import { WeddingRoutingModule } from './modules/wedding/wedding-routing.module';
     BikeServicesRoutingModule,
     DrivingSchoolRoutingModule,
     WeddingRoutingModule,
-    SignUpComponent
+    SignUpComponent,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,7 +1,7 @@
 .container {
   max-width: 100%;
   margin: 0 auto;
-  padding: 20px;
+  padding: 10px;
   background-color: #f8f9fa;
 }
 .container h4 {
@@ -34,6 +34,7 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  justify-self: center;
 }
 .upload-label {
   display: inline-block;
@@ -59,8 +60,8 @@
       
   }
   .image-container {
-    margin-left: 5px;
-    margin-right: 5px;
+    margin-left: 1px;
+    margin-right: 1px;
   }
   .image-container {
     display: block;
@@ -185,11 +186,7 @@
   margin-bottom: 20px;
   margin-top: 0;
 }
-.container {
-  display: flex;
-  justify-content: space-between; /* Ensures the two sections are placed on the left and right */
-  flex-wrap: wrap; /* Ensures responsiveness, allowing items to wrap on smaller screens */
-}
+
 .sub {
   display: flex;
   justify-content: space-between; /* Places the sections on the left and right */
@@ -219,6 +216,12 @@
   .section {
     max-width: 100%; /* Stack sections vertically on smaller screens */
    display: flex;
+
+  }
+  .section ul {
+    margin-top: 45px;
+    margin-left: -50px;
+    display: list-item;
   }
 
 }
@@ -242,6 +245,10 @@
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   margin: 5px;
+  list-style-type: none;
+}
+.soide ul{
+  list-style-type: none;
 }
 .additional-details {
   margin-top: 20px;
@@ -454,7 +461,7 @@
 .container-details,
 .details,
 .section {
-  width: 100%;
+  width: 96;
   box-sizing: border-box;
 }
 @media only screen and (max-width: 576px) {
@@ -526,9 +533,11 @@
 
 
 @media (max-width: 768px) {
-  .image-container img {
-    width: 20%;
-  }
+  .main[_ngcontent-ng-c1762675519] {
+    margin-left: 20px;
+    margin-right: 20px;
+}
+  
   .location {
     margin-left: 35px;
   }
@@ -538,6 +547,7 @@
   .side-container {
     max-width: 100%;
     margin-top: 5px;
+  
   }
 }
 @media (max-width: 768px) {
@@ -545,22 +555,27 @@
   max-width: 100%;
   margin-bottom: 30px;
   margin-top: 5px;
+
  }
 }
 @media (max-width: 768px) {
   .additional-details {
     height: 25%;
   }
-  .additional-details h4 {
-    margin-top: -20px;
-  }
+ 
   .additional-details p {
-    margin-top: -45px;
+    margin-top: -35px;
     margin-left: 70px;
   }
   .enquiry-link {
     height: 40px;
     width: 50px;
+  }
+
+ 
+  .section li {
+    display: list-item;
+    unicode-bidi: isolate;
   }
 }
 
@@ -569,8 +584,8 @@
   display: flex;
   gap: 10px;
   justify-content: center;
-  margin-right: 30%;
-  margin-top: 1%;
+  
+  
 }
 
 .desktop-images img {
@@ -582,49 +597,251 @@
   
 }
 
-/* Slideshow container */
-.slideshow-container {
-  position: relative;
-  width: 100%;
-  height: 300px;
-  overflow: hidden;
-  display: none; /* Hidden by default */
+.payment-icon {
+  margin-right: 10px;
+  color: #000; /* Change to desired color */
+  font-size: 16px; /* Adjust icon size */
+  vertical-align: middle;
 }
 
-.mySlides {
-  display: none;
-  width: 100%;
-  height: 100%;
-}
 
-.mySlides img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
-.fade {
-  animation-name: fade;
-  animation-duration: 1.5s;
-}
-
-@keyframes fade {
-  from {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 1;
-  }
-}
 
 /* Responsive styles for mobile view */
 @media (max-width: 768px) {
   .desktop-images {
     display: none; /* Hide static images in mobile view */
   }
+ 
+ 
 
-  .slideshow-container {
-    display: block; /* Show slideshow in mobile view */
-    height: 220px;
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    font-size: 1rem; 
+    padding: 8px;
+    
+  }
+}
+/* Hide the slideshow on larger screens */
+@media (min-width: 768px) {
+  .w3-content {
+    display: none;
+
+  }
+  .payment-container2 {
+    display: none;
+  }
+}
+
+/* Ensure it's visible on smaller screens */
+@media (max-width: 767px) {
+  .w3-content {
+    display: block;
+    margin-right: 10px;
+  }
+ 
+}
+
+.payment-method-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Payment Methods */
+.payment-methods {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.payment-option {
+  text-align: center;
+  margin: 10px;
+  width: 120px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.payment-option img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+.payment-option p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.payment-option:hover {
+  transform: scale(1.1);
+}
+
+/* Payment Description */
+.payment-description {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Pay Now Button */
+.pay-now {
+  text-align: center;
+}
+
+.pay-now button {
+  background-color: orange;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.pay-now button:hover {
+  background-color: darkorange;
+}
+
+
+
+
+
+/* Hide payment-container1 content on desktop */
+@media only screen and (min-width: 769px) {
+  
+  .payment-method-container {
+    display: none;
+  }
+  .payment-container2 {
+    display: none;
+      }
+    
+}
+
+
+.payment-container2 {
+  display: flex;
+  border: 1px solid #ccc;
+  padding: 20px;
+  background-color: #fff;
+  font-family: Arial, sans-serif;
+  width: 60%;
+  margin-left: 20%;
+  margin-right: 20%;
+}
+
+.payment-mode2 {
+  width: 40%;
+  border-right: 1px solid #ccc;
+  padding-right: 20px;
+}
+
+.payment-mode2 h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.payment-options2 label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.payment-options2 input[type="radio"] {
+  margin-right: 10px;
+}
+
+.payment-options2 input[type="radio"]:disabled + label {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.debit-card-section2 {
+  width: 60%;
+  padding-left: 20px;
+}
+
+.debit-card-section2 h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.debit-card-options2 {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.debit-card-options2 label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 60px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.debit-card-options2 input[type="radio"] {
+  display: none;
+}
+
+.debit-card-options2 input[type="radio"]:checked + img {
+  border: 2px solid orange;
+  border-radius: 5px;
+}
+
+.debit-card-options2 img {
+  max-width: 60px;
+  max-height: 40px;
+}
+
+.place-order-btn2 {
+  width: 100%;
+  padding: 10px;
+  background-color: orange;
+  color: #fff;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.place-order-btn2:hover {
+  background-color: darkorange;
+}
+/* Hide payment mode section on mobile view */
+@media screen and (max-width: 768px) {
+  .payment-mode2 {
+    display: none;
+  }
+
+  .debit-card-section2 {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .payment-container2 {
+display: none;
+  }
+
+  .place-order-btn2 {
+    margin-top: 20px;
   }
 }

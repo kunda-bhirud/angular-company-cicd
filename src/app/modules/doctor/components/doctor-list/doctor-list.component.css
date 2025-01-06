@@ -69,9 +69,7 @@
   font-weight: 300;
 }
 
-.doctor-details p {
-  line-height: 1.5;
-}
+
 
 .doctor-details .icon-image {
   width: 20px;
@@ -90,9 +88,7 @@
   margin-bottom: 0.5rem;
 }
 
-.doctor-details p {
-  line-height: 1.2;
-}
+
 
 .address-details {
   margin-top: 0.8rem;  /* space in address and data 1.2 */
@@ -120,6 +116,7 @@
   font-size: 1rem;
   font-weight: 500;
   width: 25%;
+  margin-top: 20px;
 }
 
 .contact-button {
@@ -293,7 +290,7 @@
 }
 
 .doctor-details p {
-  line-height: 1;
+  line-height: 1.4;
 }
 
 /* Responsive Styles */
@@ -336,7 +333,7 @@
   .location-button i {
     font-size: 1.2rem;
   }
-  
+ 
   /* Specifically hide the text inside the buttons */
   .whatsapp-button span,
   .contact-button span,
@@ -354,9 +351,10 @@
 
 @media (max-width: 767px) {
   .row {
-    gap: 12px;
+    gap: 10x;
     margin: 0;
     padding: 0;
+    margin-right: 7px;
   }
 
   .col-md-6 {
@@ -370,25 +368,37 @@
     width: 100%;
     flex-direction: column;
     margin: 0;
-    padding: 10px;
+    padding: 5%;
+    
   }
 
   .doctorHome {
-    width: 97%;
-    padding: 0 1rem;
-  }
-
-  .doctor-details {
-    padding: 10px;
-    margin-left: 0;
-  }
-
-  .carousel-container {
     width: 100%;
-    margin: 0;
-    height: auto;
+    padding: 0 0.1em;
   }
 
+  .carousel-images
+  {
+    height: 230px;
+  
+  }
+.doctor-details h4{
+  margin-left: 35%;
+  font-size: 25px;
+  margin-top: -66%;
+}
+.doctor-name {
+  margin-left:35%;
+}
+.Education-details{
+  margin-left: 35%;
+}
+.timing-details{
+  margin-left: 35%;
+}
+.address-details{
+  margin-left: 35%;
+}
   .whatsapp-button,
   .contact-button,
   .location-button {
@@ -411,10 +421,22 @@
   .carousel-dots {
     bottom: 2.5%;
   }
+  .doctor-details .icon-image {
+   margin-top: -3px;
+
+  }
+  .carousel-slide {
+  border-radius: 7px;
+  margin-right: 10px;
+  }
 }
 
 @media (max-width: 500px) and (min-width: 400px) {
- 
+  .doctor-details h4{
+    margin-left: 35%;
+    font-size: 25px;
+    margin-top: -66%;
+  }
   .whatsapp-button,
   .contact-button,
   .location-button {
@@ -443,17 +465,7 @@
       padding: 10px;
   }
 
-  /* .contact-button {
-      margin: 5px 0;
-  }
-
-  .location-button {
-      margin: 5px 0;
-  }
-
-  .whatsapp-button {
-      margin: 5px 0;
-  } */
+ 
 }
 
 .spinner {

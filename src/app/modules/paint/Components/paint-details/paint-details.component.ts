@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import { PaintService } from '../../services/paint.service';
 import { PaintApiResponse, PaintUserType } from '../../paint-interface';
@@ -7,7 +8,7 @@ import { PaintApiResponse, PaintUserType } from '../../paint-interface';
 @Component({
   selector: 'app-paint-details',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule ],
   templateUrl: './paint-details.component.html',
   styleUrls: ['./paint-details.component.css']
 })
@@ -23,6 +24,7 @@ export class PaintDetailsComponent implements OnInit {
   successMessage: string = '';
   selectedPaint: PaintUserType | undefined = undefined;
   slideIndex = 0;
+  
   /**
    * Constructor to inject dependencies
    * @param paintService Service to manage paint data
@@ -122,7 +124,58 @@ export class PaintDetailsComponent implements OnInit {
       });
     }
   }
+  paymentMethods = [
+    { name: 'UPI', icon: 'assets/th (3).jpeg' },
+    { name: 'Credit/Debit Card', icon: 'assets/mastercard_PNG23.png' },
+    { name: 'Net Banking', icon: 'assets/8983163.png' }
+  ];
 
+  banks = ['HDFC', 'ICICI', 'SBI', 'Axis', 'Kotak'];
+  selectedMethod: any;
+  upiId: string = '';
+ 
+  bank: string = '';
+
+  selectMethod(method: any) {
+    this.selectedMethod = method;
+  }
+  cardDetails = {
+    number: '',
+    name: '',
+    expiry: '',
+    cvv: ''
+  };
+
+  // Validate card number (Example: basic Luhn Algorithm)
+  isValidCardNumber(cardNumber: string): boolean {
+    if (!cardNumber) return false;
+    // Remove all non-digit characters
+    const sanitized = cardNumber.replace(/\D/g, '');
+    let sum = 0;
+    let shouldDouble = false;
+
+    // Luhn Algorithm to check card number validity
+    for (let i = sanitized.length - 1; i >= 0; i--) {
+      let digit = parseInt(sanitized.charAt(i), 10);
+      if (shouldDouble) {
+        digit *= 2;
+        if (digit > 9) digit -= 9;
+      }
+      sum += digit;
+      shouldDouble = !shouldDouble;
+    }
+
+    return sum % 10 === 0;
+  }
+  processPayment() {
+    this.loading = true;
+    // Simulate payment process
+    setTimeout(() => {
+      this.loading = false;
+      alert('Payment Successful');
+    }, 2000);
+  }
+  
   paint = {
     shop_name: '',
     experience: '',

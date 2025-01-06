@@ -300,11 +300,12 @@
     width: 29%;
   }
 }
+
 @media (max-width: 767px) {
   .row {
     gap: 7x;
     margin: 0;
-    padding: 0;
+    padding: 0px;
   }
   .col-md-6 {
     flex-basis: 100%;
@@ -316,19 +317,20 @@
     width: 100%;
     flex-direction: column;
     margin: 0;
-    padding: 5%;
-    
+    padding: 3%;  
   }
+  
   .carousel-slide {
-    margin-top: 120px;
+    margin-top: 10px;
+    height:95%; 
   }
 
   .carousel-container {
-    height: 100%;
-    width: 40%;
-    margin-top: -47px;
-    margin-left: -10px;
-    margin-bottom: +5px;
+    height:80%;
+    width: 39%;
+    margin-top: 15px;
+    margin-left: 2px;
+    margin-bottom: 12px;
   }
 
   .goldshopHome {
@@ -337,37 +339,58 @@
   }
   .carousel-images
   {
-    height: 260px;
+    height: 200px;
   
   }
-.goldshop-details h4{
-  margin-left: 35%;
-  font-size: 19.4px;
-  margin-top: -70%;
-}
+
 .goldshop-name {
-  margin-left: 12%;
+    margin-bottom: -10px;
+    margin-left: 42%;
+    font-size: 19.4px;
+    margin-top: -60%;
 }
+
 .Education-details{
   margin-left: 39%;
+  display: flex;            /* Align items in a row */
+  align-items: center;      /* Vertically align items */
+  overflow: hidden;         /* Prevent overflow outside the container */
+  white-space: nowrap; 
 }
 .goldshop-experience
 {
   margin-left: 1%;
   font-size: 19.4px;
   margin-top: -70%;
+  
 }
 
-.timing-details{
+.timing-details {
   margin-left: 39%;
  
+}
+.goldshop-details p
+{
+  margin-left: 41%;
 }
 .closing-day
 {
   margin-left: 39%;
 }
-.address-details{
-  margin-left: 39%;
+
+.address-details {
+  margin-left: 41%;
+  display: flex;            /* Align items in a row */
+  align-items: center;      /* Vertically align items */
+  overflow: hidden;         /* Prevent overflow outside the container */
+  white-space: nowrap;      /* Keep text in a single line */
+  margin-top: 0px;
+}
+.address-details address {
+  flex: 1;                  /* Allow address to take up remaining space */
+  overflow: hidden;         /* Hide text overflow */
+  text-overflow: ellipsis;  /* Add ellipsis for truncated text */
+  white-space: nowrap;      /* Prevent text wrapping */
 }
   .whatsapp-button,
   .contact-button,

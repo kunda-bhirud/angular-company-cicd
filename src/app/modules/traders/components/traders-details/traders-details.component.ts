@@ -23,6 +23,7 @@ export class TradersDetailsComponent implements OnInit {
   successMessage: string = ''; 
   traderServices: string[] = [];
   paymentMethods: string[] = [];
+  myIndex: number = 0;
   slideIndex = 0;
 
   constructor(private tradersService: TradersService) {}
@@ -36,7 +37,7 @@ export class TradersDetailsComponent implements OnInit {
     this.getTraderDetails(1);
     this.tradersService.selectedTrader$.subscribe((trader) => {
       this.selectedTrader = trader;
-      this.showSlides();
+      this.carousel();
       const servicesString = 'ServiceA,ServiceB';
       const paymentString = 'Cash,Credit Card, Mobile Payment';
       this.traderServices = servicesString.split(',').map(s => s.trim());
@@ -44,8 +45,9 @@ export class TradersDetailsComponent implements OnInit {
 
     });
   }
-
-
+  carousel() {
+    throw new Error('Method not implemented.');
+  }
 
   showSlides() {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
@@ -62,8 +64,6 @@ export class TradersDetailsComponent implements OnInit {
     slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
     setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
   }
-
-
   toggleBookingFormVisibility()
    {
     this.bookingFormVisible = !this.bookingFormVisible;

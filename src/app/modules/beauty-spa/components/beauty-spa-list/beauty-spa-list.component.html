@@ -23,16 +23,21 @@
           <div class="qualification-timing">
             <p class="Education-details">
               <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-              <span class="electrical-experience">Experience: &nbsp;{{ beautyspa.experience }}&nbsp;</span>
+              <span class="electrical-experience"> <span> Experience:</span>    &nbsp;{{ beautyspa.experience }}&nbsp;</span>
             </p>
             <p class="timing-details">
               <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-              <span class="timing">Opens At:&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{
-                beautyspa.opening_time }}</span><br>
-              <span class="timing" style="margin-left: 30px;">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{
-                beautyspa.closing_time }}</span>
+              <span class="timing">OpensAt:&nbsp;</span>
+              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">
+                {{ beautyspa.opening_time }}
+              </span>
+              <br>
+              <img src="../../../../assets/2734822.png" alt="Clock Icon" class="icon-image" />&nbsp;
+              <span class="timing" style="margin-left: -3;" >
+                ClosesAt:&nbsp;</span>
+              <span style="color: rgb(243, 16, 16); font-size: 18px; font-weight: 500;" class="closing-time">
+                {{ beautyspa.closing_time }}
+              </span>
             </p>
             <p *ngIf="isWeekday(beautyspa.closing_day)" class="closing-day">
               <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;

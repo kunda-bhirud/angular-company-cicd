@@ -301,9 +301,10 @@
 }
 @media (max-width: 767px) {
   .row {
-    gap: 12px; /* Adjust gap to avoid overflow */
+    gap: 10px; /* Adjust gap to avoid overflow */
     margin: 0;
     padding: 0;
+    margin-right: 7px;
   }
   .col-md-6 {
     flex-basis: 100%;
@@ -315,43 +316,68 @@
     width: 100%;
     flex-direction: column;
     margin: 0; 
-    padding: 10px; 
+    padding: 5px; 
   }
   .beautyspaHome {
-    width: 97%;
-    padding: 0 1rem; 
+    width: 100%;
+    padding: 0 0.1rem; 
   }
-  .beautyspa-details {
-    padding: 10px; 
-    margin-left: 0; 
-  }
-  .carousel-container {
-    width: 100%; 
-    margin: 0; 
-    height: auto;
-  }
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    
-    padding: 8px;
-    width: 30%;
-  }
-  .whatsapp-button i,
-  .contact-button i,
-  .location-button i {
-    font-size: 1.2rem;
-  }
+  .carousel-images
+  {
+    height: 250px;
   
-  /* Specifically hide the text inside the buttons */
-  .whatsapp-button span,
-  .contact-button span,
-  .location-button span {
-    display: none; /* Hides the text */
   }
-  .carousel-dots {
-    bottom: 2.5%; 
+  .electrical-experience span {
+    display: none;
+  } 
+  .beautyspa-details h4 {
+    margin-left: 0%;
+    font-size: 25px;
+    margin-top: -100%; 
   }
+  .beautyspa-name {
+    margin-left:35%;
+  }
+  .Education-details{
+    margin-left: 35%;
+  }
+  .timing-details{
+    margin-left: 35%;
+  }
+  .address-details{
+    margin-left: 35%;
+  }
+    .whatsapp-button,
+    .contact-button,
+    .location-button {
+      
+      padding: 8px;
+      width: 30%;
+      margin-top: 30px;
+    }
+    .whatsapp-button i,
+    .contact-button i,
+    .location-button i {
+      font-size: 1.2rem;
+    }
+    
+    /* Specifically hide the text inside the buttons */
+    .whatsapp-button span,
+    .contact-button span,
+    .location-button span {
+      display: none; /* Hides the text */
+    }
+    .carousel-dots {
+      bottom: 2.5%;
+    }
+    .beautyspa-details .icon-image {
+     margin-top: -3px;
+  
+    }
+    .carousel-slide {
+    border-radius: 7px;
+    margin-right: 10px;
+    }
 }
 @media (max-width: 500px) and (min-width: 400px) {
   .whatsapp-button,

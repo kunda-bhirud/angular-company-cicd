@@ -316,16 +316,16 @@
   }
   .carousel-slide {
     margin-top: 10px;
-    height:90%; 
+    height:95%; 
 
   }
 
   .carousel-container {
     height:80%;
     width: 39%;
-    margin-top: 5px;
+    margin-top: 15px;
     margin-left: 2px;
-    margin-bottom: 3px;
+    margin-bottom: 12px;
   }
 
   .sanitaryHome {
@@ -334,7 +334,7 @@
   }
   .carousel-images
   {
-    height: 210px;
+    height: 200px;
   
   }
 

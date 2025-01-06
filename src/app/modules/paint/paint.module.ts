@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { PaintRoutingModule } from './paint-routing.module';
 import { PaintHomeComponent } from './Components/paint-home/paint-home.component';
@@ -14,7 +15,8 @@ import { PaintDetailsComponent } from './Components/paint-details/paint-details.
     PaintRoutingModule,
     PaintHomeComponent,
     PaintListComponent,
-    PaintDetailsComponent
+    PaintDetailsComponent,
+    FormsModule
   ]
 })
 export class PaintModule { }

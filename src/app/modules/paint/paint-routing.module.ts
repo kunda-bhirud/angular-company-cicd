@@ -17,7 +17,11 @@ component: PaintListComponent
 {
 path: 'paint-details', 
 component: PaintDetailsComponent
-}];
+},
+{ 
+  path: 'payment', component: PaintDetailsComponent 
+}
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
