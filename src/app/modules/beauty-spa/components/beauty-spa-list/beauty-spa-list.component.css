@@ -79,7 +79,7 @@
   line-height: 1.2; /* Adjust line height to reduce space between lines */
 }
 .address-details {
-  margin-top: 1.2rem;
+  margin-top: 0.5rem;
 }
 .closing-day {
   color: #001;
@@ -329,6 +329,7 @@
   }
   .electrical-experience span {
     display: none;
+    margin-left: 13px;
   } 
   .beautyspa-details h4 {
     margin-left: 0%;
@@ -342,6 +343,12 @@
     margin-left: 35%;
   }
   .timing-details{
+    margin-left: 35%;
+  }
+  .timing{
+    margin-left: 12%;
+  }
+  .closing-day{
     margin-left: 35%;
   }
   .address-details{
@@ -371,7 +378,7 @@
       bottom: 2.5%;
     }
     .beautyspa-details .icon-image {
-     margin-top: -3px;
+     margin-top: 1px;
   
     }
     .carousel-slide {

@@ -23,32 +23,37 @@
           <div class="qualification-timing">
             <p class="Education-details">
               <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-              <span class="electrical-experience"> <span> Experience:</span>    &nbsp;{{ beautyspa.experience }}&nbsp;</span>
+              <span class="electrical-experience"> Experience:&nbsp;{{ beautyspa.experience }}&nbsp;</span>
             </p>
             <p class="timing-details">
               <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-              <span class="timing">OpensAt:&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">
+              <span class="opening-timing">OpensAt:&nbsp;</span>
+              <span style="color: green; font-size: 14px; font-weight: 500;" class="opening-time">
                 {{ beautyspa.opening_time }}
               </span>
-              <br>
-              <img src="../../../../assets/2734822.png" alt="Clock Icon" class="icon-image" />&nbsp;
+              <!-- <br> -->
+              <!-- &nbsp; <img src="../../../../assets/2734822.png" alt="Clock Icon" class="icon-image" /> -->
               <span class="timing" style="margin-left: -3;" >
-                ClosesAt:&nbsp;</span>
+                &nbsp;&nbsp;ClosesAt:</span>
               <span style="color: rgb(243, 16, 16); font-size: 18px; font-weight: 500;" class="closing-time">
-                {{ beautyspa.closing_time }}
+                &nbsp;{{ beautyspa.closing_time }}
               </span>
             </p>
-            <p *ngIf="isWeekday(beautyspa.closing_day)" class="closing-day">
+            <!-- <p *ngIf="isWeekday(beautyspa.closing_day)" class="closing-day">
+              <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+              Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ beautyspa.closing_day }}</span>
+            </p>  this is not work -->
+            <p *ngIf="beautyspa.closing_day" class="closing-day">
               <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
               Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ beautyspa.closing_day }}</span>
             </p>
+            
           </div>
 
           <div class="address-details">
             <address>
-              <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;{{
-              beautyspa.address }}
+              <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />
+              &nbsp;{{beautyspa.address }}
             </address>
           </div>
 

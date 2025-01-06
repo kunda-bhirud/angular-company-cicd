@@ -75,9 +75,10 @@
   text-align: center;
   width: 100%;
   position: absolute;
-  bottom: 438px; /* Reduced from 10px to 20px to shift it higher */
+  bottom: 0px; /* Reduced from 10px to 20px to shift it higher */
   left: 50%;
   transform: translateX(-50%);
+  z-index: 999;
 }
 
 
