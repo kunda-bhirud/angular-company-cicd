@@ -1,5 +1,6 @@
 export interface GoldshopUserType 
 {
+    created_at: string;
     closeAll: any;
     open: any;
     type: string [];
@@ -31,7 +32,6 @@ export interface GoldshopUserType
     facilities: string[]; 
     offered_services: string[];
     mode_of_payment: string[];
-   
     
   }
   

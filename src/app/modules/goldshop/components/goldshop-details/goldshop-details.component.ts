@@ -128,29 +128,35 @@ export class GoldshopDetailsComponent implements OnInit {
       (data: { body: GoldshopUserType[] }) => {
         if (data.body && data.body.length > 0) {
           const item = data.body[0];
-
-          // Ensure offered_services and type are arrays of strings
+  
+          // Transform offered_services and type into arrays
           const updatedDetails: GoldshopUserType = {
             ...item,
             offered_services: this.ensureArray(item.offered_services),
-            type: this.ensureArray(item.type)
+            type: this.ensureArray(item.type),
+            shop_website: item.shop_website || '', // Ensure a fallback if shop_website is undefined
+            created_at: item.created_at || '' // Ensure a fallback if created_at is undefined
           };
-
-          // Instead of reassigning, use the spread operator to ensure immutability
-          this.goldshopDetails = [...this.goldshopDetails, updatedDetails]; // Using spread to ensure immutability
-
+  
+          // Update the goldshopDetails array immutably
+          this.goldshopDetails = [...this.goldshopDetails, updatedDetails];
+  
+          // Store the details in localStorage
           localStorage.setItem('goldshopDetails', JSON.stringify(this.goldshopDetails));
         } else {
+          console.warn('No goldshop details found.');
         }
         this.loading = false; // Stop loading indicator
       },
       (error) => {
         this.errorMessage = 'Error fetching goldshop details. Please try again later.';
         this.loading = false;
-        this.showErrorDialog(this.errorMessage); // Show the error dialog if there's an error
+        this.showErrorDialog(this.errorMessage); // Show the error dialog
       }
     );
   }
+  
+  
 
   /**
    * Sets the error message to display.

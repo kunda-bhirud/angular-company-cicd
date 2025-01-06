@@ -57,9 +57,154 @@
     display: none;
   }
   
+.payment-container {
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+  margin-left: 2px;
+}
+
+.payment-options {
+  
+   width: 100%;
+   margin-bottom: 20px;
+
+
+}
+
+.option {
+  margin: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  width: 100%;
+}
+
+.payment-option-label {
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.payment-option-label img {
+  width: 25px;
+  height: 25px;
+  margin-right: 8px;
+}
+
+.option img {
+  width: 60px;
+  height: 50px;
+}
+.option span {
+  margin-left: 5px;
+}
+.option:hover {
+  background-color: #f1f1f1;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+.options {
+  display: inline-block; /* Make items align in a row */
+  margin: 10px;
+  text-align: center;
+  vertical-align: top; /* Align items to the top */
+}
+
+.payment-details {
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #007bff;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+  width: 50%;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+ justify-self: center;
+ width: 40%;
+ margin-bottom: 10px;
+ padding: 10px;
+ display: block;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.payment-logo {
+  width: 20px; /* Adjust the width as needed */
+  height: auto;
+  margin-right: 8px; /* Space between the logo and label text */
+  margin-top: none;
+}
+
+
+.invalid {
+  border-color: red;
+}
+.text-danger {
+  display: block;
+  color: red;
+  font-size: 14px;
+  margin-top: -5px; /* Reduce the space above the span */
+  margin-bottom: 10px/* Add space below the span */
+}
+button:hover {
+  background-color: #0056b3;
+}
+
+
   @media (max-width: 768px) {
     .upload-label {
         padding: 8px 16px;
+    }
+    .payment-container {
+      width: 100%;
+     
+      
+    }
+    
+    .payment-details{
+     width: 100%;
+    }
+    .payment-options {
+      flex-direction: column;
+    }
+    .option {
+      
+      width: 100%;
+    }
+    .section img {
+      width: 277px;
+    }
+    .text-danger {
+      font-size: 12px;
+      margin-top: 3px; 
+      margin-bottom: 8px;
+    }
+    .options {
+      display: block; /* Stack items vertically */
+      margin: 10px auto; /* Center align items */
+      text-align: left; /* Align content to the left for better readability */
     }
   }
   
@@ -207,7 +352,7 @@
     display: flex;
     flex-direction: column; /* Ensures proper vertical alignment of content inside */
     padding: 20px;
-    min-height: 210px; /* Set a minimum height for both containers */
+    min-height: 100px; /* Set a minimum height for both containers */
     box-sizing: border-box; /* Ensures padding and borders are included in width */
 }
   .sections-container

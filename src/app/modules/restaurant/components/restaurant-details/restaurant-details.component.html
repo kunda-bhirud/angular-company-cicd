@@ -122,19 +122,252 @@
        </li>
      </ul>
    </div>
-
-    <div class="section">
+  </div>
+    <!-- <div class="section">
       <p>Mode Of Payments:</p>
       <ul>
         <li *ngFor="let payment of restaurantDetails[0]?.mode_of_payment">
           {{ payment }}
         </li>
       </ul>
-    </div>
-   </div>
+    </div> -->
+    <div class="payment-container">
+      
+      <h2 style="text-align: center; border-radius: 6px; color: #007bff;">
+        Select Payment Method
+      </h2>
+  
+      <div class="payment-options">
+        <div 
+          class="option" 
+          *ngFor="let method of paymentMethods; let i = index" 
+          (click)="selectMethod(method, i)"
+        >
+          <img [src]="method.icon" alt="{{ method.name }}" />
+          <span>{{ method.name }}</span>
+        
+          <div 
+            class="payment-details" 
+            *ngIf="selectedMethodIndex === i"
+          >
+            <h3>{{ selectedMethod.name }}</h3>
+            <ng-container [ngSwitch]="selectedMethod.name">
+              
+              <div *ngSwitchCase="'UPI'">
+                <!-- UPI Option -->
+                <div class="options">
+                  <label for="upi">
+                    <img src="https://img.icons8.com/color/512/bhim.png" alt="UPI Logo" class="payment-logo" />
+                    UPI
+                  </label>
+                  <input 
+                    type="radio" 
+                    id="upi" 
+                    name="upiMethod" 
+                    [(ngModel)]="selectedUpiMethod" 
+                    value="UPI"
+                  />
+                  
+                </div>
+              
+                <!-- PhonePe Option -->
+                <div class="options">
+                  <label for="phonePe">
+                    <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/phonepe-icon.svg" alt="PhonePe Logo" class="payment-logo" />
+                    PhonePe
+                  </label>
+                  <input 
+                    type="radio" 
+                    id="phonePe" 
+                    name="upiMethod" 
+                    [(ngModel)]="selectedUpiMethod" 
+                    value="PhonePe"
+                  />
+                  
+                </div>
+              
+                <!-- Google Pay Option -->
+                <div class="options">
+                  <label for="googlePay">
+                    <img src="https://cdn-icons-png.flaticon.com/512/6124/6124998.png" alt="Google Pay Logo" class="payment-logo" />
+                    Google Pay
+                  </label>
+                  <input 
+                    type="radio" 
+                    id="googlePay" 
+                    name="upiMethod" 
+                    [(ngModel)]="selectedUpiMethod" 
+                    value="Google Pay"
+                  />
+                 
+                </div>
+              
+                <!-- Paytm Option -->
+                <div class="options">
+                  <label for="paytm">
+                    <img src="https://m.economictimes.com/thumb/msid-107312198,width-1600,height-900,resizemode-4,imgsize-6574/paytm-etonline.jpg" alt="Paytm Logo" class="payment-logo" />
+                    Paytm
+                  </label>
+                  <input 
+                    type="radio" 
+                    id="paytm" 
+                    name="upiMethod" 
+                    [(ngModel)]="selectedUpiMethod" 
+                    value="Paytm"
+                  />
+                  
+                </div>
+              
+                <!-- UPI ID input based on selected method -->
+                <div *ngIf="selectedUpiMethod === 'UPI'">
+                  <input 
+                    type="text" 
+                    placeholder="Enter UPI ID" 
+                    [(ngModel)]="upiId" 
+                  />
+                </div>
+                <div *ngIf="selectedUpiMethod === 'PhonePe'">
+                  <input 
+                    type="text" 
+                    placeholder="Enter PhonePe ID" 
+                    [(ngModel)]="phonePeId" 
+                  />
+                </div>
+                <div *ngIf="selectedUpiMethod === 'Google Pay'">
+                  <input 
+                    type="text" 
+                    placeholder="Enter Google Pay ID" 
+                    [(ngModel)]="googlePayId" 
+                  />
+                </div>
+                <div *ngIf="selectedUpiMethod === 'Paytm'">
+                  <input 
+                    type="text" 
+                    placeholder="Enter Paytm ID" 
+                    [(ngModel)]="paytmId" 
+                  />
+                </div>
+                <button (click)="processPayment()">Pay</button>
+              </div>
+             
+              <div *ngSwitchCase="'Credit/Debit Card'">
+                <!-- Card Number -->
+                <input
+                  type="text"
+                  placeholder="Card Number"
+                  class="form-control"
+                  [ngModel]="cardDetails.number"
+                  (ngModelChange)="onCardNumberChange($event)"
+                  (blur)="cardNumberTouched = true"
+                  [class.invalid]="cardDetails.number && !isValidCardNumber(cardDetails.number) && cardNumberTouched"
+                />
+                <span
+                  *ngIf="cardDetails.number && cardNumberTouched && !isValidCardNumber(cardDetails.number)"
+                  class="text-danger"
+                >
+                  Invalid card number. It should be 14-16 digits.
+                </span>
+              
+                <!-- Cardholder Name -->
+                <input
+                  type="text"
+                  placeholder="Cardholder Name"
+                  [(ngModel)]="cardDetails.name"
+                  (blur)="nameTouched = true"
+                  [class.invalid]="nameTouched && !isValidName(cardDetails.name)"
+                />
+                <span *ngIf="nameTouched && !isValidName(cardDetails.name)" class="text-danger">
+                  Name is required and should only contain letters.
+                </span>
+              
+                <!-- Expiry Date -->
+                <input
+                  type="date"
+                  placeholder="Expiry Date (MM/YY)"
+                  [(ngModel)]="cardDetails.expiry"
+                  (blur)="expiryTouched = true"
+                  [class.invalid]="expiryTouched && !isValidExpiry(cardDetails.expiry)"
+                />
+                <span *ngIf="expiryTouched && !isValidExpiry(cardDetails.expiry)" class="text-danger">
+                  Invalid expiry date. Format should be MM/YY.
+                </span>
+              
+                <!-- CVV -->
+                <input
+                  type="text"
+                  placeholder="CVV"
+                  [(ngModel)]="cardDetails.cvv"
+                  (blur)="cvvTouched = true"
+                  [class.invalid]="cvvTouched && !isValidCvv(cardDetails.cvv)"
+                />
+                <span *ngIf="cvvTouched && !isValidCvv(cardDetails.cvv)" class="text-danger">
+                  Invalid CVV. It should be 3 digits.
+                </span>
+              
+                <!-- Pay Button -->
+                <button (click)="processPayment()" [disabled]="!isFormValid()">
+                  Pay
+                </button>
+              </div>
+              
+              
+              
+            <div *ngSwitchCase="'Net Banking'">
+              <select [(ngModel)]="selectedBank" (change)="onBankSelection()">
+                <option *ngFor="let bank of banks" [value]="bank">
+                  {{ bank }}
+                </option>
+                <option value="Other">Other</option>
+              </select>
+            
+              <div *ngIf="selectedBank === 'Other'">
+                <input 
+                  type="text" 
+                  placeholder="Enter your bank name" 
+                  [(ngModel)]="customBankName" 
+                />
+              </div>
+            
+              <button (click)="processPayment()" [disabled]="loading || !isBankSelected()">
+                {{ loading ? 'Processing...' : 'Pay' }}
+              </button>
+            </div>
+              <div *ngSwitchCase="'Cash'">
+                <div class="options">
+                  <label for="cash">
+                    <img
+                      src="https://cdn-icons-png.freepik.com/512/8992/8992633.png"
+                      alt="Cash"
+                      class="payment-logo"
+                    />
+                    Cash
+                  </label>
+                  <input
+                    type="radio"
+                    id="cash"
+                    name="cashMethod"
+                    [(ngModel)]="selectedCashOption"
+                    value="Cash"
+                  />
+                </div>
+                <div *ngIf="selectedCashOption === 'Cash'">
+                  <p>Pay cash on delivery or at the counter.</p>
+                  <button (click)="confirmCashPayment()">Confirm Payment</button>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+ 
   </div>
 </div>
 </div>
+  
+
+
+
+  
   
 
 
