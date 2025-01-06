@@ -98,7 +98,7 @@
 }
 @media (max-width: 767px) {
   .combined-search {
-    flex-direction: column;
+    flex-direction: row;
     gap: 15px;
     margin-top: -4vh;
   }
@@ -109,15 +109,46 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: box-shadow 0.3s ease;
     text-align: left;
-    width: 21rem;
-  }
-  .search-bar,
-  .location {
     width: 100%;
+    height:48px;
   }
+  .location,
+  .search-bar {
+    display: flex;
+    align-items: center; /* Ensure vertical alignment */
+  }
+
+  .search-bar {
+    position: relative; /* Set relative position for icon alignment */
+    width: 50%;
+  }
+
+  .search-bar input {
+    padding-right: 60px; /* Add padding to the right to accommodate icons */
+    flex: 1;                  /* Allow address to take up remaining space */
+    overflow: hidden;         /* Hide text overflow */
+    text-overflow: ellipsis;  /* Add ellipsis for truncated text */
+    white-space: nowrap; 
+  }
+
   .search-icons {
-    right: 10px;
+    position: absolute;
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%);
+    display: flex; /* Align icons side by side */
+    gap: -5px; /* Set gap between icons */
+    right: -15px; /* Position on the right side */
+    left: 115px;
   }
+  
+  .search-icons .icon {
+    cursor: pointer;
+  }
+  
+  .autocomplete {
+    width: 100%; /* Ensure autocomplete suggestions fit within the input field */
+  }
+
 }
 @media (min-width: 768px) and (max-width: 1024px) {
   .slideshow-slide {
@@ -127,3 +158,4 @@
     height: 35vh;
   }
 }
+

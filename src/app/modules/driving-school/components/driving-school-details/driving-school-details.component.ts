@@ -21,7 +21,8 @@ export class DrivingSchoolDetailsComponent {
   uploadedImages: string[] = [];
   successMessage: string = '';
   selectedPaint: PaintUserType | undefined = undefined;
-
+  slideIndex = 0;
+  
   /**
    * Constructor to inject dependencies
    * @param paintService Service to manage paint data
@@ -52,7 +53,25 @@ export class DrivingSchoolDetailsComponent {
     this.getPaintDetails(1);
     this.paintService.selectedPaint$.subscribe((paint) => {
       this.selectedPaint = paint;
+      this.showSlides();
     });
+  }
+
+
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
   }
 
   toggleBookingFormVisibility() {

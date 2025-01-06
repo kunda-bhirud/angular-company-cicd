@@ -115,49 +115,69 @@
   }
   
 }
+
+
+
 @media (max-width: 767px) {
   .combined-search {
     width: 100%;
-    flex-direction: row;
-    gap: 5px; 
-    position: fixed; /* Fixes the position */
-    top: 0; /* Position at the top */
-    left: 0; /* Align to the left */
-    z-index: 999; /* Ensures it's above other elements */
-    background-color: #fff; /* Set background to avoid overlap issues */
-    padding: 10px; /* Adjust padding for spacing */
+    flex-direction: row; /* Keep both elements in a row */
+    gap: 5px; /* Set gap between elements */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    background-color: #fff;
+    padding: 10px;
     padding-top: 20px;
-  
   }
+
   .location,
   .search-bar {
-    width: 90%; /* Adjust width for mobile */
-    margin: 0 auto;
+    width: 48%; /* Adjust width to fit both in a row */
+    margin: 0; /* Remove unnecessary margins */
   }
-   .location{
-    width: 90%;
-    
-    margin-bottom: 70px;
-  
-  }
-  .search-bar{
-    margin-top: 55px;
-    margin-left: -95%;
-    
-  
-  }
-  .location button {
-    width: 100%; 
-    
-  }
-  .search-icons {
-    right: 15px;
-  }
+
   .location input,
-  .search-bar input,
-  .location button,
-  .search-bar button {
-    font-size: 12px;
+  .search-bar input {
+    height: 55px;
+    width: 100%; /* Fill the container */
+    padding: 10px; /* Uniform padding for equal height */
+    font-size: 12px; /* Consistent font size */
+    box-sizing: border-box; /* Include padding in height calculation */
+    border: 1px solid #ccc; /* Consistent border style */
+    border-radius: 4px; /* Optional for rounded corners */
+  }
+
+  .location,
+  .search-bar {
+    display: flex;
+    align-items: center; /* Ensure vertical alignment */
+  }
+
+  .search-bar {
+    position: relative; /* Set relative position for icon alignment */
+  }
+
+  .search-bar input {
+    padding-right: 60px; /* Add padding to the right to accommodate icons */
+  }
+
+  .search-icons {
+    position: absolute;
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%);
+    display: flex; /* Align icons side by side */
+    gap: -5px; /* Set gap between icons */
+    right: -5px; /* Position on the right side */
+  }
+
+  .search-icons .icon {
+    cursor: pointer;
+  }
+
+  .autocomplete {
+    width: 100%; /* Ensure autocomplete suggestions fit within the input field */
   }
 }
 

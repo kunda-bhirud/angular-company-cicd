@@ -36,6 +36,7 @@
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
+    z-index: 999;
   }
   
   .upload-label {
@@ -849,20 +850,16 @@ button:hover {
   .carousel-dots {
     bottom: 2.5%; 
   }
+
 }
 
-
-
-/* Desktop images */
 .desktop-images {
   display: flex;
   gap: 10px;
   justify-content: center;
   margin-right: 30%;
-  margin-left: 33%;
-  margin-top: 1%;
+  margin-left: 30%;
 }
-
 .desktop-images img {
   width: 300px;
   height: 200px;
@@ -871,7 +868,6 @@ button:hover {
   
   
 }
-
 /* Slideshow container */
 .slideshow-container {
   position: relative;
@@ -879,25 +875,32 @@ button:hover {
   height: 300px;
   overflow: hidden;
   display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
-
 .mySlides {
-  display: none;
+  position: absolute; /* Stack images on top of each other */
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  opacity: 0; /* Start with images invisible */
+  transition: opacity 1.5s ease-in-out;
 }
-
+.mySlides.active {
+  opacity: 1;
+  z-index: 1; /* Bring the active image to the front */
+}
 .mySlides img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
 .fade {
   animation-name: fade;
   animation-duration: 1.5s;
 }
-
 @keyframes fade {
   from {
     opacity: 0.4;
@@ -906,16 +909,23 @@ button:hover {
     opacity: 1;
   }
 }
-
-/* Responsive styles for mobile view */
 @media (max-width: 768px) {
+  
   .desktop-images {
     display: none; /* Hide static images in mobile view */
   }
-
   .slideshow-container {
     display: block; /* Show slideshow in mobile view */
     height: 220px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  .mySlides {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
 }
 
@@ -926,6 +936,8 @@ button:hover {
     flex-direction: column; /* Stack elements vertically */
     gap: 1rem; /* Add space between sections */
   }
+
+
   .main
   {
     margin-left: 3px;
@@ -936,6 +948,8 @@ button:hover {
     width: 100%; /* Full width for each section */
     text-align: left; /* Align text to the left for readability */
   }
+
+  
 }
 
 

@@ -26,6 +26,7 @@
     object-fit: cover; 
     margin: 0 2.5%;
 }
+
 .more-photo-upload {
   display: block;
   text-align: center;
@@ -34,7 +35,9 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  z-index:999;
 }
+
 .upload-label {
   display: inline-block;
   padding: 10px 20px;
@@ -713,16 +716,15 @@ button:hover {
 }
 
 
-
 /* Desktop images */
 .desktop-images {
   display: flex;
   gap: 10px;
   justify-content: center;
+  margin-right: 30%;
   
   
 }
-
 .desktop-images img {
   width: 300px;
   height: 200px;
@@ -731,40 +733,66 @@ button:hover {
   
   
 }
-
-
-
-
-
-/* Responsive styles for mobile view */
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.mySlides {
+  position: absolute; /* Stack images on top of each other */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0; /* Start with images invisible */
+  transition: opacity 1.5s ease-in-out;
+}
+.mySlides.active {
+  opacity: 1;
+  z-index: 1; /* Bring the active image to the front */
+}
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @media (max-width: 768px) {
+  .more-photo-upload {
+    z-index: 999;
+  }
   .desktop-images {
     display: none; /* Hide static images in mobile view */
   }
- 
- 
 
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    font-size: 1rem; 
-    padding: 8px;
-    
+  .slideshow-container {
+    display: block; /* Show slideshow in mobile view */
+    height: 220px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   }
-}
-/* Hide the slideshow on larger screens */
-@media (min-width: 768px) {
-  .w3-content {
-    display: none;
-
+  .mySlides {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
   }
-}
-
-/* Ensure it's visible on smaller screens */
-@media (max-width: 767px) {
-  .w3-content {
-    display: block;
-    margin-right: 10px;
-  }
- 
 }

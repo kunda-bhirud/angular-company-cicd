@@ -1,25 +1,27 @@
 <div class="container">
   <div class="image-container">
+    <div class="desktop-images">
     <img src="https://www.strideedutech.com/wp-content/uploads/2023/07/iStock-1286326382.jpg" alt="Image 1">
       <img src="https://wallpapercave.com/wp/wp7041938.jpg" alt="Image 2">
       <img src="https://wallpapercave.com/wp/wp7042123.jpg" alt="Image 3">
       <img src="https://regent.ac.za/wp-content/uploads/2020/06/Chartered_Accounting-1024x691.jpg" alt="Image 4">
-      </div>
+    </div>
   </div>
 
   <div class="slideshow-container">
     <div class="mySlides fade">
-      <img src="https://thumbs.dreamstime.com/b/young-female-teacher-student-front-green-board-259551788.jpg" alt="Image 1">
+      <img src="https://www.strideedutech.com/wp-content/uploads/2023/07/iStock-1286326382.jpg" alt="Image 1">
     </div>
     <div class="mySlides fade">
-      <img src="https://img.freepik.com/premium-photo/kids-practicing-social-distancing-classroom-setting_1240525-88172.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid" alt="Image 2">
+      <img src="https://wallpapercave.com/wp/wp7041938.jpg" alt="Image 2">
     </div>
     <div class="mySlides fade">
-      <img src="https://thumbs.dreamstime.com/b/cute-pupils-reading-library-elementary-school-50495346.jpg" alt="Image 3">
+      <img src="https://wallpapercave.com/wp/wp7042123.jpg" alt="Image 3">
     </div>
     <div class="mySlides fade">
-      <img src="http://oupeltglobalblog.com/wp-content/uploads/2013/12/kids-in-classroom.jpg?w=400" alt="Image 4">
+      <img src="https://regent.ac.za/wp-content/uploads/2020/06/Chartered_Accounting-1024x691.jpg" alt="Image 4">
     </div>
+
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple>
       <label for="morePhotoUpload" class="upload-label">
@@ -78,14 +80,7 @@
   </div>
 
   <div class="container-details" *ngIf="charteredAccountantDetails.length > 0"> 
-    <div class="sub-container">
-      <div class="timing-container">
-        <div class="timing">
-          <h3>Charted Accountant</h3>
-          <p>{{ charteredAccountantDetails[0].specialization }}</p> 
-        </div>
-      </div>
-    </div>
+  
 
     <h4>Quick Information</h4>
     <div class="sections-container">

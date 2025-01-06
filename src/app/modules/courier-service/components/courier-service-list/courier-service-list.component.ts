@@ -180,22 +180,14 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
    * Opens a WhatsApp chat window with the given number.
    * @param number - The phone number to initiate chat with.
    */
-  openWhatsAppChat(number?: number) {
-    if (number) {
-      window.open(`https://wa.me/${number}`, '_blank');
-    } else {
-    }
+  openWhatsAppChat(whatsappNumber: string) {
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
+    window.open(whatsappUrl, '_blank');
   }
 
-  /**
-   * Makes a phone call to the given number.
-   * @param number - The phone number to call.
-   */
-  makePhoneCall(number: number) {
-    if (number) {
-      window.open(`tel:${number}`, '_self');
-    } else {
-    }
+  makePhoneCall(contactNumber: string) {
+    const phoneUrl = `tel:${contactNumber}`; // Update the URL
+    window.location.href = phoneUrl;
   }
 
   /**

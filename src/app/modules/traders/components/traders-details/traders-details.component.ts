@@ -25,6 +25,7 @@ export class TradersDetailsComponent implements OnInit {
   traderServices: string[] = [];
   paymentMethods: string[] = [];
   myIndex: number = 0;
+  slideIndex = 0;
 
   constructor(private tradersService: TradersService) {}
 
@@ -45,21 +46,25 @@ export class TradersDetailsComponent implements OnInit {
 
     });
   }
-
- 
-carousel(): void {
-  const slides: HTMLCollectionOf<HTMLElement> = document.getElementsByClassName('mySlides') as HTMLCollectionOf<HTMLElement>;
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = 'none';
+  carousel() {
+    throw new Error('Method not implemented.');
   }
-  this.myIndex++;
-  if (this.myIndex > slides.length) { this.myIndex = 1; }
-  slides[this.myIndex - 1].style.display = 'block';
-  setTimeout(() => this.carousel(), 2000); // Change image every 2 seconds
-}
 
-
-
+  showSlides() {
+    const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
+  
+    for (let i = 0; i < slides.length; i++) {
+      slides[i].classList.remove("active");  // Remove active class from all images
+    }
+  
+    this.slideIndex++;
+    if (this.slideIndex > slides.length) {
+      this.slideIndex = 1;  // Reset to the first image after the last one
+    }
+  
+    slides[this.slideIndex - 1].classList.add("active");  // Add active class to the current image
+    setTimeout(() => this.showSlides(), 3000);  // Change image every 3 seconds
+  }
   toggleBookingFormVisibility()
    {
     this.bookingFormVisible = !this.bookingFormVisible;

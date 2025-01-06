@@ -49,6 +49,8 @@ export class CharteredAccountantDetailsComponent implements OnInit {
     this.showSlides();
   }
 
+
+
   showSlides() {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
   

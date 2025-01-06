@@ -30,18 +30,20 @@
       
 
         <div class="qualification-timing">
-          <p class="education-details">
-            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-            <span class="carservice-experience">Established in: &nbsp;{{ carservice.year_of_establishment }}&nbsp;</span>
+          <p class="Education-details">
+            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />
+            <span class="carservices-experience">
+              year_of_establish
+              : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ carservice.year_of_establishment }}&nbsp;</span>
           </p>
         
           <p class="timing-details">
             <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-            <span class="timing">Opens At:&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ carservice.opening_time }}</span>
-            <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ carservice.closing_time }}</span>
-          </p>
+            <span class="timing">OpensAt:&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ carservice.opening_time }}</span><br>
+            <span  class="timing" style="margin-left: 25px;">&nbsp;&nbsp; ClosesAt:&nbsp;&nbsp;</span>
+            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{carservice.closing_time }}</span>
+        </p>
           <p *ngIf="isWeekday(carservice.closing_day)" class="closing-day">
             <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
             Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ carservice.closing_day }}</span>

@@ -191,6 +191,7 @@ body {
     }
     .container-step2form{
       width: 100vh;
+      margin-left: -285px;
     }
   
     .input-field,
@@ -341,3 +342,36 @@ body {
     margin-right: 0;
   }
   
+  
+
+@media (max-width: 767px) {
+  /* Mobile-specific styles */
+  .input-field,
+  .closed-day-input,
+  .opens-closes-container {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    width: 90%; /* Consistent width for mobile */
+    margin: 0 auto; /* Center-align container */
+    gap: 5px; /* Same gap between all input boxes */
+  }   
+
+  .input-field-closeat {
+    margin-bottom: -5px;
+    width: 100%; /* Full width for all inputs on mobile */
+  }
+
+  mat-form-field {
+    width: 100% !important; /* Ensure mat-form-field spans full width */
+     /* Add consistent spacing between fields */
+  }
+
+  .closed-day-input
+  {
+    margin-top: 15px;
+    margin-bottom: -5px;
+  }
+  .opens-closes-container {
+    gap: 5px; /* Add larger spacing for better clarity on mobile */
+  }
+}

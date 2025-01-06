@@ -1,4 +1,4 @@
-<div class="charteredAccountantHome" *ngIf="displayedCharteredAccountantList && displayedCharteredAccountantList.length"></div>
+<div class="chartered-accountant-Home" *ngIf="displayedCharteredAccountantList && displayedCharteredAccountantList.length"></div>
 <div class="row">
   <div class="col-md-6" *ngFor="let charteredAccountant of charteredAccountantList">
     <div class="chartered-accountant-item" (click)="navigateToCharteredAccountantDetails(charteredAccountant)">
@@ -31,7 +31,7 @@
         <div class="qualification-timing">
           <p class="Education-details">
             <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-            <span class="chartered-accountant-experience">Experience: &nbsp;{{ charteredAccountant.experience }} years&nbsp;</span>
+            <span class="chartered-accountant-experience">Experience:{{ charteredAccountant.experience }} years</span>
           </p>
 
           <p class="timing-details">

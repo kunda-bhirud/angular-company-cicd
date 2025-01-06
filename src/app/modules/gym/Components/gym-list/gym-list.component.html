@@ -30,18 +30,18 @@
     
             <div class="qualification-timing">
               <p class="Education-details">
-                <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+                <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />
                 <span class="gym-experience">
-                  year_of_establishment
-                  : &nbsp;{{ gym.year_of_establishment }}&nbsp;</span>
+                  year_of_establish
+                  : &nbsp;&nbsp;{{ gym.year_of_establishment }}&nbsp;</span>
               </p>
               <p class="timing-details">
-                <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-                <span class="timing">Opens At:&nbsp;</span>
-                <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ gym.opening_time }}</span>
-                <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-                <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ gym.closing_time }}</span>
-              </p>
+                <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />
+                <span class="timing">OpensAt:&nbsp;</span>
+                <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ gym.opening_time }}</span><br>
+                <span  class="timing" style="margin-left: 25px;"> ClosesAt:&nbsp;&nbsp;</span>
+                <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{gym.closing_time }}</span>
+            </p>
               <p *ngIf="isWeekday(gym.closing_day)" class="closing-day">
                 <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
                 Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ gym.closing_day }}</span>
