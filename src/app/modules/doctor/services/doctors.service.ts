@@ -26,7 +26,7 @@ export class DoctorsService {
     'x-api-key': 'J84A8nxPTM7KDvLl5vHuwfKFfwBN7R11G7Nlt570',
   });
 
-  private hospitalDetailsCache: { [key: number]: ApiResponse } = {};
+  private hospitalDetailsCache: Record<number, ApiResponse> = {};
 
   constructor(private http: HttpClient) { }
   

@@ -179,5 +179,16 @@
   .autocomplete {
     width: 100%; /* Ensure autocomplete suggestions fit within the input field */
   }
+  @media (max-width: 767px) {
+  .location button {
+    width: 100%;       /* match search bar width */
+    padding: 10px;     /* match input height */
+    font-size: 12px;   /* same as input on small screens */
+    height: 55px;      /* EXACT height as input */
+    box-sizing: border-box;
+  }
+}
+
+  
 }
 

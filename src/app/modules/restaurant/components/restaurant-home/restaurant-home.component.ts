@@ -12,14 +12,14 @@ import { UserType, ApiResponse } from '../../restaurant-interface';
 })
 export class RestaurantHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
-  restaurantList: ReadonlyArray<UserType> = []; // Make this immutable
-  originalRestaurantList: ReadonlyArray<UserType> = []; // Make this immutable
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  restaurantList: readonly UserType[] = []; // Make this immutable
+  originalRestaurantList: readonly UserType[] = []; // Make this immutable
+  showSearchCategory = false;
+  loading = true;
 
   /** Template reference for the error dialog component. */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
   constructor(
     private restaurantService: RestaurantService,
@@ -55,27 +55,31 @@ export class RestaurantHomeComponent implements OnInit {
    * Displays an error dialog if no data is found or an error occurs.
    */
   fetchRestaurantSpecializationFromServer() {
-    this.loading = true;
-    this.cdr.detectChanges();
-    this.restaurantService.getRestaurantSpecialization().subscribe(
-      (data: ApiResponse) => {
-        if (data.body && data.body.length > 0) {
-          this.restaurantList = data.body;
-          this.originalRestaurantList = data.body;
-          localStorage.setItem('restaurantData', JSON.stringify(this.restaurantList));
+  this.loading = true;
+
+  this.restaurantService.getRestaurantSpecialization().subscribe(
+    (data: any) => {
+      try {
+        const specializations = data.body.specializations;
+
+        if (Array.isArray(specializations)) {
+          this.restaurantList = specializations;
+          this.originalRestaurantList = specializations;
+          localStorage.setItem('restaurantData', JSON.stringify(specializations));
         } else {
-          this.showErrorDialog('No data found');
+          this.showErrorDialog('Invalid data format from backend');
         }
+      } finally {
         this.loading = false;
-        this.cdr.detectChanges();
-      },
-      (error: string) => {
-        this.showErrorDialog('Error fetching data');
-        this.loading = false;
-        this.cdr.detectChanges();
       }
-    );
-  }
+    },
+    () => {
+      this.showErrorDialog('Error fetching data from server');
+      this.loading = false;
+    }
+  );
+}
+
 
   /**
    * Filters the restaurant list based on the search term entered by the user.
@@ -120,6 +124,12 @@ export class RestaurantHomeComponent implements OnInit {
     this.errorMessage = message;
     this.dialog.open(this.errorDialog);
   }
+  /**added code for thumbnail image */
+handleImgError(event: any) {
+    if (event?.target) {
+      event.target.src = 'assets/restaurant-thumbnail.jpg';
+    }
+  }
 
   /** Closes all open error dialogs */
   closeErrorDialog() {
@@ -127,7 +137,7 @@ export class RestaurantHomeComponent implements OnInit {
   }
 
   /** Array of image paths for restaurant images displayed on the home page */
-  images: ReadonlyArray<string> = Object.freeze([
+  images: readonly string[] = Object.freeze([
     '../../../../../assets/restaurant.jpeg'
   ]);
 }

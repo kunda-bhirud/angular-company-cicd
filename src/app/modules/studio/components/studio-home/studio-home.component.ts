@@ -34,13 +34,13 @@ export class StudioHomeComponent implements OnInit {
    * Flag to control the visibility of the search category section.
    * True if a search term is entered, false otherwise.
    */
-  showSearchCategory: boolean = false; 
+  showSearchCategory = false; 
 
   /**
    * Flag to indicate whether data is still loading.
    * This flag should be set to false once data has been loaded or an error occurs.
    */
-  loading: boolean = true;
+  loading = true;
 
   /** 
    * Reference to the error dialog template.
@@ -52,7 +52,7 @@ export class StudioHomeComponent implements OnInit {
    * Variable to hold error messages to be displayed in the dialog.
    * Immutable after being set to an error message.
    */
-  errorMessage: string = "";
+  errorMessage = "";
 
   constructor(
     private studioService: StudioService, 

@@ -14,9 +14,9 @@ import { UserType,ApiResponse } from '../../sanitary-interface';
 })
 export class SanitaryDetailsComponent implements OnInit {
   sanitaryDetails: UserType[] = [];
-  bookingFormVisible: boolean = false;
-  loading: boolean = true; // Add loading variable for spinner
-  errorMessage: string = ''; // Define errorMessage as a string property
+  bookingFormVisible = false;
+  loading = true; // Add loading variable for spinner
+  errorMessage = ''; // Define errorMessage as a string property
   selectedSanitary: UserType | undefined;
   slideIndex = 0;
   uploadedImages: any;
@@ -157,22 +157,22 @@ export class SanitaryDetailsComponent implements OnInit {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
 
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

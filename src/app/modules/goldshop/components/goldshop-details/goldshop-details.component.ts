@@ -19,25 +19,25 @@ export class GoldshopDetailsComponent implements OnInit {
   pagedSections: GoldshopUserType[] = [];
 
   /** Indicates whether the booking form is visible or not */
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
 
   /** Template reference for the error dialog */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
 
   /** Holds the error message to be displayed */
-  errorMessage: string = '';
+  errorMessage = '';
 
   /** Dialog service used for displaying the error dialog */
   dialog: any; // Changed to `any` since it's not defined
 
   /** Loading state indicator */
-  loading: boolean = true;
+  loading = true;
 
   /** Holds the uploaded images URLs */
   uploadedImages: string[] = [];
 
   /** Success message to display after image upload */
-  successMessage: string = '';
+  successMessage = '';
 
   /** Holds the selected goldshop details */
   selectedGoldshop: GoldshopUserType | undefined;

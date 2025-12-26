@@ -3,267 +3,144 @@ import { SalonService } from '../../services/salon.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { CommonModule } from '@angular/common';
-import { ISalon,ISalonApiResponse } from '../../salon-interface';
+import { ISalon, ISalonApiResponse } from '../../salon-interface';
 
 @Component({
   selector: 'app-salon-list',
   templateUrl: './salon-list.component.html',
   styleUrls: ['./salon-list.component.css']
 })
-export class SalonListComponent implements OnInit {
-  
-  
-  /** List of courier services */
-  salonservicesList: ISalon[] = [];  
+export class SalonListComponent implements OnInit, OnDestroy {
 
-  /** Currently displayed list of courier services for pagination */
-  displayedSalonservicesList: ISalon[] = [];  
-
-  /** Courier service ID to keep track of the selected service */
-  salonservicesId: ISalon[] = [];  
-
-  /** State variables for animations and loading indicators */
-  isShaking: boolean = false;
+  salonservicesList: ISalon[] = [];
+  displayedSalonservicesList: ISalon[] = [];
   loading: boolean = true;
-  dataLoaded: boolean = false;
-
-  /** Subscription object to manage route changes */
-  private routeSubscription!: Subscription;
-
-  /** Pagination variables */
+  errorMessage: string = '';
   currentPage = 1;
   pageSize = 10;
   totalPages = 3;
-
-  /** Reference to error dialog template */
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<ISalonApiResponse>;
-
-  /** Error message string */
-  errorMessage: string = "";
-
-  /** Image carousel data */
-  @Input() images: { url: string }[] = [
-    { url: 'https://example.com/image1.jpg' },
-    { url: 'https://example.com/image2.jpg' },
-    { url: 'https://example.com/image3.jpg' }
-  ];
-
-  /** Current index of image carousel */
   currentIndex = 0;
-
-  /** Interval ID for auto-scroll in the carousel */
   autoScrollInterval: number | undefined;
-
-  /** Set of loaded pages to track which pages have been displayed */
   loadedPages: Set<number> = new Set();
+
+  @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private SalonService: SalonService,
+    private salonService: SalonService,
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
 
-  /**
-   * Initialization hook
-   * Starts loading courier services data and sets up auto-scroll for the image carousel.
-   */
-  ngOnInit() {
-    this.loading = true;
-    const subSpecializationId = 0;
-    this.loadCarservicesInfo(1, subSpecializationId);
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(params => {
+      const specializationId = Number(params.get('id'));
+      if (!specializationId) return;
+
+      // Check localStorage first
+      const cached = localStorage.getItem(`SalonServices_${specializationId}`);
+      if (cached) {
+        this.salonservicesList = JSON.parse(cached);
+        this.displayedSalonservicesList = this.salonservicesList.slice(0, this.pageSize);
+        this.loading = false;
+      } else {
+        // Fetch dynamically
+        this.salonService.getSalonSpecialization(specializationId).subscribe({
+          next: (response: ISalonApiResponse) => {
+            this.salonservicesList = response.body || [];
+            this.displayedSalonservicesList = this.salonservicesList.slice(0, this.pageSize);
+            this.loading = false;
+
+            // Cache data
+            localStorage.setItem(`SalonServices_${specializationId}`, JSON.stringify(this.salonservicesList));
+          },
+          error: () => {
+            this.errorMessage = 'Error loading salon data';
+            this.loading = false;
+            this.showErrorDialog(this.errorMessage);
+          }
+        });
+      }
+    });
+
     this.startAutoScroll();
   }
 
-  /**
-   * Loads courier services information from cache or server.
-   * @param specializationId - ID of the specialization.
-   * @param subSpecializationId - ID of the sub-specialization.
-   */
-  loadCarservicesInfo(specializationId: number, subSpecializationId: number) {
-    const cachedCarservices = localStorage.getItem('carservicesInfo');
-    if (cachedCarservices) {
-      this.salonservicesList = JSON.parse(cachedCarservices);
-      this.displayedSalonservicesList = this.salonservicesList.slice(0, this.pageSize);
-      this.loading = false;
-      this.dataLoaded = true;
-    } else {
-      this.SalonService.getSalonSpecialization(specializationId).subscribe(
-        (response: ISalonApiResponse) => {
-          this.salonservicesList = response.body || response;
-          this.salonservicesList = this.salonservicesList.slice(0, this.pageSize);
-          localStorage.setItem('SalonvicesInfo', JSON.stringify(this.salonservicesList));
-          this.loading = false;
-          this.dataLoaded = true;
-        },
-        (error: ISalonApiResponse) => {
-          this.errorMessage = 'Error loading carservices data';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
-      );
-    }
-  }
-
-  /**
-   * Lifecycle hook for cleanup.
-   * Clears the auto-scroll interval for the carousel.
-   */
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.clearAutoScroll();
   }
 
-  /**
-   * Starts auto-scrolling for the image carousel.
-   */
-  startAutoScroll() {
-    this.autoScrollInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000); // Change image every 3 seconds
+  startAutoScroll(): void {
+    this.autoScrollInterval = setInterval(() => this.nextImage(), 3000);
   }
 
-  /**
-   * Clears the auto-scroll interval.
-   */
-  clearAutoScroll() {
+  clearAutoScroll(): void {
     if (this.autoScrollInterval) {
       clearInterval(this.autoScrollInterval);
     }
   }
 
-  /**
-   * Navigates to a specific image in the carousel.
-   * @param index - Index of the image to navigate to.
-   */
   goToImage(index: number): void {
     this.clearAutoScroll();
     this.currentIndex = index;
     this.startAutoScroll();
   }
 
-
-  /**
-   * Advances to the next image in the carousel.
-   */
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+  nextImage(): void {
+    this.currentIndex = (this.currentIndex + 1) % this.displayedSalonservicesList.length;
   }
 
-  /**
-   * Moves to the previous image in the carousel.
-   */
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+  prevImage(): void {
+    this.currentIndex = (this.currentIndex - 1 + this.displayedSalonservicesList.length) % this.displayedSalonservicesList.length;
   }
 
-  /**
-   * Loads a specific page in the list of courier services.
-   * @param page - Page number to load.
-   */
-  loadPage(page: number) {
+  loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
-      this.loading = true;
       const startIndex = (page - 1) * this.pageSize;
       const endIndex = Math.min(page * this.pageSize, this.salonservicesList.length);
       const pageData = this.salonservicesList.slice(startIndex, endIndex);
-
       this.displayedSalonservicesList = page === 1 ? pageData : [...this.displayedSalonservicesList, ...pageData];
       this.loadedPages.add(page);
-      this.loading = false;
     }
   }
 
-  /**
-   * Opens a WhatsApp chat window with the given number.
-   * @param number - The phone number to initiate chat with.
-   */
-  openWhatsAppChat(number?: number) {
-    if (number) {
-      window.open(`https://wa.me/${number}`, '_blank');
+  openWhatsAppChat(number?: number): void {
+    if (number) window.open(`https://wa.me/${number}`, '_blank');
+  }
+
+  makePhoneCall(number?: number): void {
+    if (number) window.open(`tel:${number}`, '_self');
+  }
+
+  showErrorDialog(message: string): void {
+    if (this.errorDialog) {
+      this.dialog.open(this.errorDialog, {
+        data: { message }
+      });
     } else {
+      console.error('Error dialog template not found');
     }
   }
 
-  /**
-   * Makes a phone call to the given number.
-   * @param number - The phone number to call.
-   */
-  makePhoneCall(number: number) {
-    if (number) {
-      window.open(`tel:${number}`, '_self');
-    } else {
-    }
-  }
-
-  /**
-   * Shows an error dialog with the provided error message.
-   * @param errorMessage - The error message to display.
-   */
-  showErrorDialog(errorMessage: string) {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
-  }
-
-  /**
-   * Closes any open error dialogs.
-   */
-  closeErrorDialog() {
+  closeErrorDialog(): void {
     this.dialog.closeAll();
   }
 
-  /**
-   * Checks if the given day is a weekday.
-   * @param day - The name of the day.
-   * @returns True if the day is a weekday, false otherwise.
-   */
   isWeekday(day: string): boolean {
-    const date = new Date();
-    const dayOfWeek = date.getDay();
-    const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const today = daysOfWeek[dayOfWeek];
-    return today !== 'Sunday';
+    const weekends = ['Saturday', 'Sunday'];
+    return !weekends.includes(day);
   }
 
-  /**
-   * Navigates to the map view with the given address.
-   * @param address - The address for navigation.
-   */
-  onGetDirection(address: string) {
+  onGetDirection(address: string): void {
     this.router.navigate(['/map-view'], { queryParams: { address } });
   }
 
-  /**
-   * Triggers a shake animation on mouse hover.
-   */
-  onMouseOver() {
-    this.isShaking = true;
-  }
-
-  /**
-   * Stops the shake animation on mouse leave.
-   */
-  onMouseOut() {
-    this.isShaking = false;
-  }
-
-  /**
-   * Navigates to the details page of the selected courier service.
-   * @param courierservices - The selected courier service object.
-   */
-  navigateToCarservicesDetails(courierservices: ISalon) {
-    this.SalonService.setSelectedSalonServices(courierservices);
+  navigateToCarservicesDetails(salon: ISalon): void {
+    this.salonService.setSelectedSalonServices(salon);
     this.router.navigate(['/salon-details']);
   }
 
-  /**
-   * Truncates the given address to the specified word limit.
-   * @param address - The address to truncate.
-   * @param wordLimit - The maximum number of words allowed.
-   * @returns The truncated address.
-   */
   truncateAddress(address: string, wordLimit: number): string {
     const words = address.split(' ');
     return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : address;

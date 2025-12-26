@@ -9,8 +9,8 @@ import { DetailsDataService } from '../detailedList-component/details-list-data.
   styleUrls: ['./detailed-component.component.css'],
 })
 export class DetailedComponentComponent implements OnInit {
-  type: string = '';
-  id: string = '';
+  type = '';
+  id = '';
   detailsData: any;
 heading: any;
 

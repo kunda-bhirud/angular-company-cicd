@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { NgZone, OnInit, OnDestroy, Component } from '@angular/core';
 import * as annyang from 'annyang';
 
+
+
 @Component({
   selector: 'app-search',
   templateUrl: './search.component.html',
@@ -11,24 +13,24 @@ import * as annyang from 'annyang';
 export class SearchComponent implements OnInit, OnDestroy {
 
                 // All variables declaration
-  citySearchQuery: string = '';
-  serviceSearchQuery: string = '';
-  showCitySuggestions: boolean = false;
-  showServiceSuggestions: boolean = false;
+  citySearchQuery = '';
+  serviceSearchQuery = '';
+  showCitySuggestions = false;
+  showServiceSuggestions = false;
   cityAutocompleteSuggestions: string[] = [];
   serviceAutocompleteSuggestions: string[] = [];
 
-  placeholderIndex: number = 0;
+  placeholderIndex = 0;
   placeholderText: string = this.getPlaceholderText();
 
   locationClicked = false;
-  currentLocation: string = '';
-  apiKey: string = 'YOUR_GOOGLE_MAPS_API_KEY';
-  loading: boolean = false;
+  currentLocation = '';
+  apiKey = 'YOUR_GOOGLE_MAPS_API_KEY';
+  loading = false;
 
   annyangInstance: any;
-  isListening: boolean = false;
-
+  isListening = false;
+  
   Services: string[] = ['Restaurants', 'Doctors', 'Hospitals', 'Salons', 'Hotels', 'Pharmacies', 'Grocery Stores', 'Cinemas', 'Banks', 'Gas Stations', 'Shopping Malls'];
 
   constructor(private http: HttpClient, private router: Router, private zone: NgZone) { }
@@ -179,6 +181,7 @@ export class SearchComponent implements OnInit, OnDestroy {
         
       );
       this.showServiceSuggestions = true;
+      
     }
   }
 

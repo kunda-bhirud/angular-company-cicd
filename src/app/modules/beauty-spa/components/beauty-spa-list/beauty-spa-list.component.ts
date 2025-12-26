@@ -1,11 +1,11 @@
-import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild, TemplateRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
 import { BeautySpaService } from '../../services/beauty-spa.service';
-import { IBeautySpa, IBeautyApiResponse } from '../../beauty-spa.interface';
+import { IBeautySpa } from '../../beauty-spa.interface';
 
 @Component({
   selector: 'app-beauty-spa-list',
@@ -14,198 +14,126 @@ import { IBeautySpa, IBeautyApiResponse } from '../../beauty-spa.interface';
   templateUrl: './beauty-spa-list.component.html',
   styleUrls: ['./beauty-spa-list.component.css']
 })
-
 export class BeautySpaListComponent implements OnInit, OnDestroy {
+
   beautyspaList: IBeautySpa[] = [];
   displayedBeautyspaList: IBeautySpa[] = [];
-  beautyspaId: string | null = null;
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
-  private routeSubscription!: Subscription;
+
+  specializationId!: number;
+  loading = true;
   currentPage = 1;
-  /**Number of items to load per page */
   pageSize = 10;
-  /**Total number of pages based on data length */
-  totalPages = 2;
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
-  @Input() images: { url: string }[] = [
-    { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY0N-xFW4v8QF0zJVqer0Nm8qGLSdPNUwthQ&s' },
-    { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY0N-xFW4v8QF0zJVqer0Nm8qGLSdPNUwthQ&s' },
-    { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY0N-xFW4v8QF0zJVqer0Nm8qGLSdPNUwthQ&s' }
-  ];
+hasLoadedOnce = false;
 
-  currentIndex = 0;
-  autoSwipeInterval: number = 0;
-  loadedPages: Set<number> = new Set();
+  carouselIndexes: Record<number, number> = {};
 
+  private routeSubscription!: Subscription;
+
+  @ViewChild('errorDialog', { static: true }) errorDialog!: TemplateRef<any>;
+  errorMessage = '';
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private beautyspaService: BeautySpaService,
+    private beautySpaService: BeautySpaService,
     public dialog: MatDialog
-  ) { }
- 
-  ngOnInit() {
-    this.bootstrapComponent(); // Call the entry point function
-  }
-  
-  /**
-   * Entry point function to initialize and configure the component
-   */
-  bootstrapComponent(): void {
-    this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.beautyspaId = params.get('specializationId');
-      this.currentPage = 1;
-      this.beautyspaList = [];
-      this.loadedPages.clear();
-      if (this.beautyspaId) {
-        this.getBeautyspaCategory(parseInt(this.beautyspaId));
-      }
-    });
-  
-    this.autoSwipeInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-  
-    window.addEventListener('scroll', this.scrollHandler.bind(this));
-  }
-  
+  ) {}
+ngOnInit(): void {
+  this.routeSubscription = this.route.paramMap.subscribe(params => {
+    this.specializationId = Number(params.get('specializationId'));
 
-  getBeautyspaCategory(categoryId: number) {
-    this.loading = true;
-    const cachedCategoryId = localStorage.getItem('categoryId');
-    const cachedData = localStorage.getItem(' beautyspaList');
-    if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      this.beautyspaList = JSON.parse(cachedData);
-      this.loading = false;
-      this.dataLoaded = true;
-      this.loadPage(1);
+    // ✅ Show spinner only if data not cached
+    this.loading = !this.beautySpaService['beautyspaCache'][this.specializationId];
 
-    } else {
-      this.beautyspaService.getBeautyspaSpecialization(categoryId).subscribe(
-        (data: IBeautyApiResponse) => {
-          this.displayedBeautyspaList = data.parlour;
-
-          if (data && data.body && data.body.length > 0) {
-            this.beautyspaList = data.body;
-            localStorage.setItem('beautyspaList', JSON.stringify(this.beautyspaList));
-            localStorage.setItem('categoryId', categoryId.toString());
-            this.loading = false;
-            this.dataLoaded = true;
-            this.loadPage(1);
-          } else {
-            this.errorMessage = 'No traders found for the selected category.';
-            this.loading = false;
-            this.showErrorDialog(this.errorMessage);
-          }
-        },
-        (error: string) => {
-          this.errorMessage = 'Error fetching electrical services by category. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
-      );
-    }
-
-  }
-
-  ngOnDestroy() {
-    if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval);
-    }
-    if (this.routeSubscription) {
-      this.routeSubscription.unsubscribe();
-    }
-    window.removeEventListener('scroll', this.scrollHandler.bind(this));
-  }
-  goToImage(index: number) {
-    this.currentIndex = index;
-  }
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
-
-  loadPage(page: number) {
-    if (page <= this.totalPages && !this.loadedPages.has(page)) {
-      const startIndex = (page - 1) * this.pageSize;
-      const endIndex = Math.min(page * this.pageSize, this.beautyspaList.length);
-      const pageData = this.beautyspaList.slice(startIndex, endIndex);
-
-      if (page === 1) {
-        this.displayedBeautyspaList = pageData;
-      } else {
-        this.displayedBeautyspaList = [...this.displayedBeautyspaList, ...pageData];
-      }
-
-      this.loadedPages.add(page);
-    }
-  }
-  scrollHandler() {
-    const scrollThreshold = 100;
-    const scrollPosition = window.pageYOffset + window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-
-    if (scrollPosition + scrollThreshold >= documentHeight && !this.loading && this.currentPage < this.totalPages) {
-      this.currentPage++;
-      this.loading = true;
-      this.loadPage(this.currentPage);
-
-      setTimeout(() => {
+    this.beautySpaService.getBeautyspaSpecialization(this.specializationId)
+      .subscribe(data => {
         this.loading = false;
-      }, 1000);
+        this.beautyspaList = data;
+        this.displayedBeautyspaList = data.slice(0, this.pageSize);
+        this.initCarouselIndexes();
+      });
+  });
+}
+
+
+
+
+ getBeautyspaCategory(specializationId: number) {
+
+
+  this.beautySpaService.getBeautyspaSpecialization(specializationId).subscribe({
+    next: (data) => {
+      this.loading = false;
+
+      if (!data || data.length === 0) {
+        this.showErrorDialog('No beauty spa found for this specialization.');
+        return;
+      }
+
+      this.beautyspaList = data;
+      this.displayedBeautyspaList = data.slice(0, this.pageSize);
+      this.initCarouselIndexes();
+    },
+    error: () => {
+      this.loading = false;
+      this.showErrorDialog('Error fetching specialization data.');
     }
-  }
-  openWhatsAppChat(whatsappNumber: string) {
-    const whatsappUrl = `https://wa.me/${whatsappNumber}`; // Update the URL
-    window.open(whatsappUrl, '_blank');
-  }
+  });
+}
 
-  makePhoneCall(contactNumber: string) {
-    const phoneUrl = `tel:${contactNumber}`; // Update the URL
-    window.location.href = phoneUrl;
-  }
 
-  showErrorDialog(errorMessage: string) {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
+  initCarouselIndexes() {
+    this.displayedBeautyspaList.forEach(spa => {
+      const id = spa.id ?? Math.floor(Math.random() * 10000);
+      this.carouselIndexes[id] = 0;
     });
+  }
+
+  getSpaImages(spa: IBeautySpa): string[] {
+    return [spa.image1, spa.image2, spa.image3].filter((img): img is string => !!img);
+  }
+navigateToBeautyspaDetails(spa: IBeautySpa) {
+  if (!spa.id) return;
+
+  this.router.navigate(
+    ['/beauty-spa-details', spa.id],
+    {
+      state: { spa }   // 👈 THIS is the missing part
+    }
+  );
+}
+
+
+  showErrorDialog(message: string) {
+    this.errorMessage = message;
+    this.dialog.open(this.errorDialog);
   }
 
   closeErrorDialog() {
     this.dialog.closeAll();
   }
 
-  isWeekday(day: string): boolean {
-    const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    return weekdays.includes(day);
+  ngOnDestroy(): void {
+    if (this.routeSubscription) this.routeSubscription.unsubscribe();
   }
+  goToImage(spaId: number, index: number) {
+  this.carouselIndexes[spaId] = index;
+}
 
-  onGetDirection(address: string) {
-    this.router.navigate(['/map-view'], { queryParams: { address } });
-  }
+openWhatsAppChat(whatsappNumber: string) {
+  if (!whatsappNumber) return;
+  window.open(`https://wa.me/${whatsappNumber}`, '_blank');
+}
 
-  onMouseOver() {
-    this.isShaking = true;
-  }
+makePhoneCall(contactNumber: string) {
+  if (!contactNumber) return;
+  window.location.href = `tel:${contactNumber}`;
+}
 
-  onMouseOut() {
-    this.isShaking = false;
-  }
-
-  navigateToBeautyspaDetails(parlour: IBeautySpa) {
-    this.beautyspaService.setSelectedBeautyspa(parlour);
-    this.router.navigate(['/beauty-spa-details']);
-    this.loading = true;
-  }
-
-
-
+onGetDirection(address?: string) {
+  if (!address) return;
+  this.router.navigate(['/map-view'], { queryParams: { address } });
+}
 
 }
 

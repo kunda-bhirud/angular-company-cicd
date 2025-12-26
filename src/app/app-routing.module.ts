@@ -104,6 +104,11 @@ const routes: Routes = [
     path: 'driving-school',
     loadChildren: () => import('./modules/driving-school/driving-school.module').then(m => m.DrivingSchoolModule)
   },
+   {
+    path: 'sports',
+    loadChildren: () => import('./modules/sports/sports.module').then(m => m.SportsModule)
+  },
+
 
   {
     path: 'add-business',

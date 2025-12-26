@@ -9,11 +9,11 @@ import { Router } from '@angular/router';
 export class UserProfileComponent {
 
 
-  fullName: string = 'John Doe';
-  profilePictureUrl: string = 'path/to/profile-picture.jpg';
-  bio: string = 'Fabric Seller';
-  email: string = 'john.doe@example.com';
-  phoneNumber: string = '+1 (123) 456-7890';
+  fullName = 'John Doe';
+  profilePictureUrl = 'path/to/profile-picture.jpg';
+  bio = 'Fabric Seller';
+  email = 'john.doe@example.com';
+  phoneNumber = '+1 (123) 456-7890';
   socialMediaHandles: { name: string; url: string; iconSrc: string }[] = [
     { name: 'Twitter', url: 'https://twitter.com/example', iconSrc: './assets/twitter.png' },
     { name: 'Facebook', url: 'https://facebook.com/example', iconSrc: './assets/facebook.png' },
@@ -21,13 +21,13 @@ export class UserProfileComponent {
 
   ];
 
-  editMode: boolean = false;
-  editedFullName: string = '';
+  editMode = false;
+  editedFullName = '';
 
   constructor(private router: Router) { }
 
  
-  isSidebarOpen: boolean = true;
+  isSidebarOpen = true;
  
   toggleSidebar() {
     this.isSidebarOpen = !this.isSidebarOpen;

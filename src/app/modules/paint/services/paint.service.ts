@@ -30,7 +30,7 @@ export class PaintService {
   });
   
  
-  private paintCache: { [key: string]: PaintApiResponse } = {}; 
+  private paintCache: Record<string, PaintApiResponse> = {}; 
 
     private selectedPaintSource = new BehaviorSubject<PaintUserType | undefined>(undefined);
     selectedPaint$ = this.selectedPaintSource.asObservable();

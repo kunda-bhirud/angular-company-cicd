@@ -25,10 +25,10 @@ export class GymHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   gymList: GymUser[] = [];
   originalGymList: GymUser[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  showSearchCategory = false;
+  loading = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   images: string[] = ['../../../../../assets/Gym_stor.jpg'];
 
   /**

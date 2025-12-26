@@ -1,24 +1,47 @@
+<!-- Cover Image -->
 <div class="beautySpa-cover-image">
   <img [src]="images" alt="beautySpa-cover-image">
 </div>
-<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
 
-<div class="spalistHome" *ngIf="beautySpaList && beautySpaList.length">
-  <div *ngFor="let item of beautySpaList" class="spa-item" (click)="loadBeautySpa(item.specialization_id)">
-    <img *ngIf="item?.icon" [src]="item.icon" alt="beautySpa Icon" class="beautySpa-icon">
-    <p>{{ item.name }}</p>
+<!-- Reusable Search Component -->
+<app-search
+  [doctorsList]="[]"
+  [schoolList]="[]"
+  (searchTextChanged)="onSearchServiceEntered($event)">
+</app-search>
+
+<!-- Beauty Spa List -->
+<div class="spalistHome"
+     *ngIf="(filteredBeautySpaList.length ? filteredBeautySpaList : beautySpaList).length">
+
+  <div *ngFor="let item of (filteredBeautySpaList.length ? filteredBeautySpaList : beautySpaList)"
+       class="spa-item"
+       (click)="loadBeautySpa(item.specialization_id)">
+
+    <img
+      *ngIf="item?.icon"
+      [src]="item.icon"
+      alt="beautySpa Icon"
+      class="beautySpa-icon"
+      (error)="handleSpaImgError($event)">
+
+    <!-- KEEP HOME PAGE NAME -->
+    <p>{{ item.name || item.parlour_name }}</p>
   </div>
 </div>
 
+<!-- Loading Spinner -->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
 
-<ng-template #errorDialog>
+<!-- Error Dialog -->
+<ng-template #errorDialog let-data>
   <div class="modal">
     <div class="modal-content">
       <span class="close" (click)="closeErrorDialog()">&times;</span>
-      <p>{{ errorMessage }}</p>
+      <p>{{ data?.message }}</p>
     </div>
   </div>
 </ng-template>
+

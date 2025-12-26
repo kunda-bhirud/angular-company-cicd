@@ -18,22 +18,22 @@ import { ElectricalApiResponse, ElectricalUserType } from '../../electrical-inte
 })
 export class ElectricalListComponent implements OnInit, OnDestroy {
   /** List of electrical services fetched from API or cache */
-  electricalList: ReadonlyArray<ElectricalUserType> = [];  
+  electricalList: readonly ElectricalUserType[] = [];  
 
   /** Array to store the currently displayed electrical items */
-  displayedElectricalList: ReadonlyArray<ElectricalUserType> = []; 
+  displayedElectricalList: readonly ElectricalUserType[] = []; 
 
   /** ID for the selected electrical category */
   electricalId: any; 
 
   /** Flag to control shake animation on mouse over */
-  isShaking: boolean = false;
+  isShaking = false;
 
   /** Loading state for data fetching */
-  loading: boolean = true;
+  loading = true;
 
   /** Flag to indicate if data has been loaded */
-  dataLoaded: boolean = false;
+  dataLoaded = false;
 
   /** Subscription to observe route parameter changes */
   private routeSubscription!: Subscription; 
@@ -51,7 +51,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
   @ViewChild('errorDialog') errorDialog!: TemplateRef<ElectricalApiResponse>;
 
   /** Error message displayed in case of data fetching issues */
-  errorMessage: string = ""; 
+  errorMessage = ""; 
 
   /** Default images array for the carousel */
   @Input() images: { url: string }[] = [
@@ -67,7 +67,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
   autoSwipeInterval: number | undefined;
 
   /** Set to track loaded pages for pagination */
-  loadedPages: Set<number> = new Set();
+  loadedPages = new Set<number>();
 
   /** List of weekdays (assuming Sunday is a weekend) */
   private weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -115,7 +115,7 @@ export class ElectricalListComponent implements OnInit, OnDestroy {
     } else {
       this.electricalService.getElectricalBySpecialization(categoryId).subscribe(
         (data: ElectricalApiResponse) => {
-          this.electricalList = data.body as ReadonlyArray<ElectricalUserType>; 
+          this.electricalList = data.body as readonly ElectricalUserType[]; 
           localStorage.setItem('electricalList', JSON.stringify(this.electricalList));
           localStorage.setItem('categoryId', categoryId.toString());
           this.loading = false;

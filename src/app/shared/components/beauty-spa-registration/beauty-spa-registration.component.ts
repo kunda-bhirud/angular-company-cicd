@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { switchMap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -31,7 +31,7 @@ import { BeautySpaServiceService } from './service/beauty-spa-service.service';
     // any other modules you need
   ]
 })
-export class BeautySpaRegistrationComponent {
+export class BeautySpaRegistrationComponent implements OnInit {
 
 
   firstFormGroup: FormGroup;
@@ -42,7 +42,7 @@ export class BeautySpaRegistrationComponent {
   formData: any;
 
   serviceCategories: any[] = [];
-  specializationCategoryMap: { [key: string]: number } = {
+  specializationCategoryMap: Record<string, number> = {
     "Category1": 1, 
     "Category2": 2, 
   };
@@ -61,17 +61,17 @@ export class BeautySpaRegistrationComponent {
   selectedSpecializationControl = new FormControl();
   selectedModuleIndex: any[] = [];
   selectCategory: any;
-  selectedImages: { [key: number]: string } = {};
+  selectedImages: Record<number, string> = {};
 
   uploadSuccess = false;
   uploading: boolean[] = [false, false, false];
-  uploadInProgress: boolean = false; // Variable to track whether upload is in progress
+  uploadInProgress = false; // Variable to track whether upload is in progress
   imageUploadStatus: boolean[] = [false, false, false];
-  allImagesUploaded: boolean = false;
+  allImagesUploaded = false;
 
 
   days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  selectedDays: { [key: string]: boolean } = {};
+  selectedDays: Record<string, boolean> = {};
   selectedDay: string | null = null;
 
  

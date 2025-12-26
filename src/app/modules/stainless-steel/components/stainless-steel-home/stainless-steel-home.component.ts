@@ -32,16 +32,16 @@ export class StainlessSteelHomeComponent implements OnInit {
   originalStainlessSteelServicesList: readonly ISteel[] = [];
 
   /** Boolean flag for toggling search category visibility */
-  showSearchCategory: boolean = false;
+  showSearchCategory = false;
 
   /** Loading state to indicate data fetch in progress */
-  loading: boolean = true;
+  loading = true;
 
   /** Reference to error dialog template */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<ISteel>;
 
   /** Holds error message for display */
-  errorMessage: string = "";
+  errorMessage = "";
 
   constructor(
     private stainlessSteelService: StainlessSteelService,

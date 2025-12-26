@@ -11,15 +11,15 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './driving-school-details.component.html',
   styleUrl: './driving-school-details.component.css'
 })
-export class DrivingSchoolDetailsComponent {
+export class DrivingSchoolDetailsComponent implements OnInit {
   paintDetails: PaintUserType[] = [];
   pagedSections: PaintUserType[] = [];
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
-  loading: boolean = true;
+  errorMessage = '';
+  loading = true;
   uploadedImages: string[] = [];
-  successMessage: string = '';
+  successMessage = '';
   selectedPaint: PaintUserType | undefined = undefined;
   slideIndex = 0;
   
@@ -117,22 +117,22 @@ export class DrivingSchoolDetailsComponent {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
 
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

@@ -193,6 +193,9 @@ text-decoration: none;
 border-radius: 5px;
 transition: background-color 0.3s ease;
 }
+.additional-details .enquiry-link { /* added css */
+    width: 220px;
+}
 
 .enquiry-link:hover {
 background-color: #0056b3;
@@ -323,6 +326,7 @@ cursor: pointer;
 margin-top: 15px;
 transition: background-color 0.3s ease, transform 0.3s ease;
 display: inline-block;  
+max-width: 200px; 
 }
 
 .contact-button {
@@ -336,6 +340,7 @@ margin-left: 15px;
 margin-top: 15px;
 transition: background-color 0.3s ease, transform 0.3s ease;
 display: inline-block;  
+max-width: 200px; 
 }
 
 .whatsapp-button:hover {
@@ -580,6 +585,7 @@ color: red;
 .option img {
   width: 60px;
   height: 50px;
+  object-fit: contain;
 }
 .option span {
   margin-left: 5px;

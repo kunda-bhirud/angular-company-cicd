@@ -8,17 +8,17 @@ import { NotificationService } from 'src/app/shared/components/notification.serv
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent implements OnInit {
-  isSearchVisible: boolean = false;
-  isFixed: boolean = false;
-  brandConfirmationVisible: boolean =false;
-  otpvisible: boolean = false;
-  mobileNumber: string = '';
-  isLoggedIn: boolean = false;
-  isEditingNumber: boolean = false;
+  isSearchVisible = false;
+  isFixed = false;
+  brandConfirmationVisible =false;
+  otpvisible = false;
+  mobileNumber = '';
+  isLoggedIn = false;
+  isEditingNumber = false;
   http: any;
-  successPopupVisible: boolean = false;
-  isProfileOpen: boolean=false;
-  profileLogo: string = 'https://cdn-icons-png.flaticon.com/128/6997/6997662.png'; 
+  successPopupVisible = false;
+  isProfileOpen=false;
+  profileLogo = 'https://cdn-icons-png.flaticon.com/128/6997/6997662.png'; 
   isDropdownVisible: boolean | undefined;
   
   
@@ -32,11 +32,11 @@ export class HeaderComponent implements OnInit {
     closeSearch() {
       this.isSearchVisible = false;
   }
-  notificationCount: number = 0;
-  @Input() currentUrl: string = '';
+  notificationCount = 0;
+  @Input() currentUrl = '';
   toggleSidebar: any;
-  ount: number = 0;
-  fullName: string = '';
+  ount = 0;
+  fullName = '';
   constructor(private notificationService: NotificationService ,private router: Router) { }
   ngOnInit(): void {
     this.notificationService.notificationCount$.subscribe(count => {

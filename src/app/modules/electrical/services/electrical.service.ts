@@ -3,30 +3,30 @@ import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, tap } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
-import { ElectricalApiResponse,ElectricalUserType } from '../electrical-interface';
 
+import { ElectricalApiResponse,ElectricalUserType } from '../electrical-interface';
 @Injectable({
   providedIn: 'root'
 })
 export class ElectricalService {
   
-  private electriciansUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsSpecialization";
+  private electriciansUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getElectricalsSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
 
-  private electricalInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsInfo?specialization_id=1&sub_specialization_id=5";
+  private electricalInfoUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getElectricalsInfo?specialization_id=101";
   private electricalInfokey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
   
   private elctricianDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getElectricalsDetails?id=11";
   private elctricianDetailskey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
   
  
-  private electricalCache: { [key: string]: ElectricalApiResponse } = {}; // Cache for electrical details
+  private electricalCache: Record<string, ElectricalApiResponse> = {}; // Cache for electrical details
   
   constructor(private http: HttpClient) {}
  

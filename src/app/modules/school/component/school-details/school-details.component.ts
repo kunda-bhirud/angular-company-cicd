@@ -14,8 +14,8 @@ import { UserType,ApiResponse } from '../../school-interface';
 })
 export class SchoolDetailsComponent implements OnInit {
   schoolDetails: UserType[] = [];
-  bookingFormVisible: boolean = false;
-  loading: boolean = true; 
+  bookingFormVisible = false;
+  loading = true; 
   slideIndex = 0;
   selectedSchool: UserType | undefined = undefined;
 

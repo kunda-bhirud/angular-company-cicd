@@ -3,8 +3,8 @@ import { RestaurantService } from '../../services/restaurant.service';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
-
 import { UserType, ApiResponse } from '../../restaurant-interface';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-restaurant-list',
@@ -24,16 +24,14 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
   totalPages = 3;
   autoScrollInterval: number | undefined;
   loadedPages: ReadonlySet<number> = new Set();
-
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-
+ @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   constructor(
     private restaurantService: RestaurantService,
     private router: Router,
-    public dialog: MatDialog
+    public dialog: MatDialog,
+    private route: ActivatedRoute
   ) {}
-
-    /**
+  /**
    * Lifecycle hook for component destruction. Clears any active intervals.
    */
     ngOnDestroy() {
@@ -41,42 +39,47 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
         clearInterval(this.autoScrollInterval);
       }
     }
-
-   /**
+     /**
    * Lifecycle hook for component initialization.
    */
-  ngOnInit(): void {
-    this.loadRestaurants(1, 0);
-    this.startAutoScroll();
-  }
+ ngOnInit(): void {
+  this.route.paramMap.subscribe(params => {
+    const specializationId = Number(params.get('specializationId'));
+    if (specializationId) {
+      this.loadRestaurants(specializationId, 0); // subSpecializationId optional
+    }
+  });
+  this.startAutoScroll();
+}
 
-   /**
+ /**
    * Loads restaurants based on provided specialization and sub-specialization IDs.
    * @param specializationId - The ID of the specialization.
    * @param subSpecializationId - The ID of the sub-specialization.
    */
-   loadRestaurants(specializationId: number, subSpecializationId: number) {
-    const cachedRestaurant = localStorage.getItem('restaurantInfo');
-    if (cachedRestaurant) {
-      this.processRestaurantData(Object.freeze(JSON.parse(cachedRestaurant)) as ReadonlyArray<UserType>);
-    } else {
-      this.restaurantService.getRestaurantInfo(specializationId, subSpecializationId).subscribe({
-        next: (response) => this.processRestaurantData(Object.freeze(response.body || response) as ReadonlyArray<UserType>),
-        error: (error) => this.handleError(error)
-      });
-    }
-  }
+   // Remove caching or make it dynamic per specialization
+loadRestaurants(specializationId: number, subSpecializationId: number) {
+  this.loading = true;
+  this.restaurantService.getRestaurantInfo(specializationId, subSpecializationId)
+    .subscribe({
+      next: (response: ApiResponse) => this.processRestaurantData(response.body ?? []),
+      error: (err) => this.handleError(err)
+    });
+}
 
-    /**
+/**
    * Processes restaurant data and updates the displayed list.
    * @param data - Array of restaurant data to process.
    */
-    processRestaurantData(data: ReadonlyArray<UserType>) {
-      this.restaurantList = data;
-      this.displayedRestaurantList = [...this.restaurantList.slice(0, this.pageSize)]; // Immutable pattern: copy
-      this.loading = false;
-      localStorage.setItem('restaurantInfo', JSON.stringify(this.restaurantList));
-    }
+   processRestaurantData(data: ReadonlyArray<UserType>) {
+  this.restaurantList = data;
+  this.displayedRestaurantList = [...this.restaurantList.slice(0, this.pageSize)];
+  this.loading = false;
+
+  if (data.length > 0) {
+    localStorage.setItem('restaurantInfo', JSON.stringify(data));
+  }
+}
    /**
    * Handles errors by showing an error dialog.
    * @param error - Error message to display.
@@ -86,16 +89,14 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
     this.loading = false;
     this.showErrorDialog(this.errorMessage);
   }
-
-    /**
+  /**
    * Opens the error dialog with a specified message.
    * @param message - Message to display in the dialog.
    */
     showErrorDialog(message: string) {
       this.dialog.open(this.errorDialog, { data: { message } });
     }
-
-  /** Closes all open error dialogs */
+ /** Closes all open error dialogs */
   closeErrorDialog() {
     this.dialog.closeAll();
   }
@@ -108,19 +109,16 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
       this.loadPage(this.currentPage);
     }
   }
-
-  /** Starts auto-scrolling the restaurant images at a fixed interval. */
+/** Starts auto-scrolling the restaurant images at a fixed interval. */
   startAutoScroll() {
     this.autoScrollInterval = setInterval(() => this.nextImage(), 3000);
   }
 
-
-  /** Clears the auto-scrolling interval if active. */
+/** Clears the auto-scrolling interval if active. */
   clearAutoScroll() {
     if (this.autoScrollInterval) clearInterval(this.autoScrollInterval);
   }
-
-    /**
+   /**
    * Navigates to a specific image by index, pausing and restarting the auto-scroll.
    * @param index - The index of the image to navigate to.
    */
@@ -129,13 +127,10 @@ export class RestaurantListComponent implements OnInit, OnDestroy {
       this.currentIndex = index;
       this.startAutoScroll();
     }
-
-  /** Advances to the next image in the list. */
+ /** Advances to the next image in the list. */
   nextImage() {
     this.currentIndex = (this.currentIndex + 1) % 3;
-  }
-
-/**
+  }/**
    * Loads a specific page of restaurant data.
    * @param page - The page number to load.
    */  
@@ -149,17 +144,15 @@ loadPage(page: number) {
     ]; // Immutable pattern: spread operator
   }
 }
-
-   /**
+  /**
    * Navigates to the restaurant details page for the selected restaurant.
    * @param restaurant - The selected restaurant data.
    */
    navigateToRestaurantDetails(restaurant: UserType) {
     this.restaurantService.setSelectedRestaurant(Object.freeze(restaurant)); // Freeze to enforce immutability
-    this.router.navigate(['/restaurant-details']);
+    this.router.navigate(['/restaurant-details', restaurant.id]);
   }
-
-    /**
+  /**
    * Determines if a given day is a weekday.
    * @param day - The day to check.
    * @returns True if the day is a weekday, otherwise false.
@@ -168,8 +161,7 @@ loadPage(page: number) {
       const weekends = Object.freeze(['Saturday', 'Sunday']); // Freeze the array
       return !weekends.includes(day);
     }
-
-    /**
+ /**
    * Truncates an address to a specified word limit.
    * @param address - The address to truncate.
    * @param wordLimit - The maximum number of words.
@@ -180,7 +172,6 @@ loadPage(page: number) {
       return words.length > wordLimit ? words.slice(0, wordLimit).join(' ') + '...' : address;
     }
   
-
     /**
    * Opens a WhatsApp chat with the specified number.
    * @param whatsappNumber - The WhatsApp number to contact.
@@ -188,16 +179,14 @@ loadPage(page: number) {
     openWhatsAppChat(whatsappNumber: string) {
       window.open(`https://wa.me/${whatsappNumber}`, '_blank');
     }
-
-  /**
+/**
    * Initiates a phone call to the specified contact number.
    * @param contactNumber - The contact number to call.
    */
   makePhoneCall(contactNumber: string) {
     window.open(`tel:${contactNumber}`, '_self');
   }
-
-    /**
+  /**
    * Opens Google Maps to get directions to a specified address.
    * @param address - The address to navigate to.
    */
@@ -205,4 +194,4 @@ loadPage(page: number) {
     onGetDirection(address: string) {
       window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, '_blank');
     }
-}
+  }

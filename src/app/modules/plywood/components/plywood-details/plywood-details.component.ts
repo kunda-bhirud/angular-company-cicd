@@ -14,14 +14,14 @@ import { FormsModule } from '@angular/forms';
 export class PlywoodDetailsComponent implements OnInit {
   plywoodDetails: IPlywood[] = [];  
   pagedSections: IPlywood[] = []; 
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   dialog: any;
-  loading: boolean = true;
+  loading = true;
   selectedPlywood: IPlywood | undefined = undefined;
   uploadedImages: string[] = []; 
-  successMessage: string = ''; 
+  successMessage = ''; 
   slideIndex = 0;
 
   constructor(private plywoodService: plywoodService) {} 
@@ -142,22 +142,22 @@ export class PlywoodDetailsComponent implements OnInit {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
 
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

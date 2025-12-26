@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-declare var google: any;
+declare let google: any;
 
 @Component({
   selector: 'app-map-view',

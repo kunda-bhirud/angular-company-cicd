@@ -26,10 +26,10 @@ export class PaintHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   paintList: PaintUserType[] = [];
   originalPaintList: PaintUserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  showSearchCategory = false;
+  loading = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   images: string[] = [
     '../../../../../assets/AATT-What-do-painters-and-decorators-do.jpg'
   ];

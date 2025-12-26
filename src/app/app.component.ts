@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router, NavigationEnd } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,20 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'Askme';
+  showHeader = true;
+
+  constructor(private router: Router) {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+
+        // show only on home route
+        if (event.url === '/' || event.url === '/home') {
+          this.showHeader = true;
+        } else {
+          this.showHeader = false;
+        }
+
+      }
+    });
+  }
 }

@@ -28,22 +28,22 @@ export class CourierServiceHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
 
   /** List to hold fetched courier services data. Treated as immutable after initial creation. */
-  courierServicesList: ReadonlyArray<UserType> = [];  
+  courierServicesList: readonly UserType[] = [];  
 
   /** Backup list to reset filtered data. Treated as immutable after initial creation. */
-  originalCourierServicesList: ReadonlyArray<UserType> = [];  
+  originalCourierServicesList: readonly UserType[] = [];  
 
   /** Flag to control the display of search category suggestions */
-  showSearchCategory: boolean = false; 
+  showSearchCategory = false; 
   
   /** Loading state to manage data fetching */
-  loading: boolean = true; 
+  loading = true; 
 
   /** Reference to the error dialog template */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<ApiResponse>;
 
   /** Message to display in error dialog */
-  errorMessage: string = "";
+  errorMessage = "";
 
   constructor(
     private courierServicesService: CourierServicesService,
@@ -66,7 +66,7 @@ export class CourierServiceHomeComponent implements OnInit {
     this.loading = true;
     const cachedCourierServices = localStorage.getItem('courierServicesData');
     if (cachedCourierServices) {
-      const data = JSON.parse(cachedCourierServices) as ReadonlyArray<UserType>;
+      const data = JSON.parse(cachedCourierServices) as readonly UserType[];
       this.courierServicesList = data;
       this.originalCourierServicesList = data;
       this.loading = false;
@@ -86,7 +86,7 @@ export class CourierServiceHomeComponent implements OnInit {
     this.courierServicesService.getCourierServicesSpecialization().subscribe(
       (data: ApiResponse) => {
         if (data.body && data.body.length > 0) {
-          const fetchedData = data.body as ReadonlyArray<UserType>;
+          const fetchedData = data.body as readonly UserType[];
           this.courierServicesList = fetchedData;
           this.originalCourierServicesList = fetchedData;
           localStorage.setItem('courierServicesData', JSON.stringify(this.courierServicesList));
@@ -155,7 +155,7 @@ export class CourierServiceHomeComponent implements OnInit {
   }
 
   /** Array of image URLs for the courier services */
-  images: ReadonlyArray<string> = [
+  images: readonly string[] = [
     'https://media.istockphoto.com/id/1218341272/photo/delivery-man-gives-postal-package-to-a-business-customer-who-signs-electronic-signature-pod.jpg?s=612x612&w=0&k=20&c=IufM2q81HqfRbrAHjHd2kiHX8F23I-wFv41m_3Jie0Q=',
   ];
 }

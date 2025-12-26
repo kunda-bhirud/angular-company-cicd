@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NewsService } from './services/news.service';
 
 @Component({
@@ -6,7 +6,7 @@ import { NewsService } from './services/news.service';
   templateUrl: './news.component.html',
   styleUrls: ['./news.component.css']
 })
-export class NewsComponent {
+export class NewsComponent implements OnInit {
 
   // Hardcoded sample data for topNewsResult
   topNewsResult = [

@@ -9,7 +9,7 @@ import { Component, Input } from '@angular/core';
 })
 export class ChildComponent{
   @Input() image: any;
-  @Input() imageUrl: string = '';
-  @Input() name: string = '';
+  @Input() imageUrl = '';
+  @Input() name = '';
 images: any;
 }

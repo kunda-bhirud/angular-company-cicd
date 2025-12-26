@@ -15,7 +15,7 @@ interface BusinessOption {
   
 })
 export class BusinessSelectionComponent implements OnInit {
-  searchQuery: string = '';
+  searchQuery = '';
   businessOptions: BusinessOption[] = [
     { type: 'hospital', imgSrc: '../../../../assets/doctor.png', alt: 'Hospital', label: 'Hospital' },
     { type: 'restaurant', imgSrc: '../../../../assets/coffee.png', alt: 'Restaurant', label: 'Restaurant' },

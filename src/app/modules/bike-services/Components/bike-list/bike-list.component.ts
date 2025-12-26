@@ -24,15 +24,15 @@ export class BikeListComponent implements OnInit, OnDestroy {
   bikeList: IBikeUser[] = [];
   displayedBikeList: IBikeUser[] = []; 
   bikeId: string | null = null; 
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10; 
   totalPages = 2; 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image1_1.jpg' },
     { url: 'https://s3bikeservicebucket.s3.us-east-1.amazonaws.com/bike_service_info/image2_1.jpg' },
@@ -40,7 +40,7 @@ export class BikeListComponent implements OnInit, OnDestroy {
   ];
   currentIndex = 0;
   autoSwipeInterval: number | undefined;
-  loadedPages: Set<number> = new Set();
+  loadedPages = new Set<number>();
  
     /**
    * Initializes a new instance of the BikeHomeComponent.

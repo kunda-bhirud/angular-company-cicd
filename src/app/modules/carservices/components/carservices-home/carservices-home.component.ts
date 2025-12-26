@@ -14,10 +14,10 @@ export class CarservicesHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   carservicesList: UserType[] = [];
   originalCarservicesList: UserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  showSearchCategory = false;
+  loading = true; 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
    /**
    * Constructor for CarservicesHomeComponent.

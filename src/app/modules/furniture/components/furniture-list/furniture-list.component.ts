@@ -18,16 +18,16 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
   furnitureList: UserType[] = []; 
   displayedFurnitureList: UserType[] = []; 
   furnitureId: UserType | undefined; 
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10; 
   totalPages = 3; 
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
@@ -37,8 +37,8 @@ export class FurnitureListComponent implements OnInit, OnDestroy {
 
   currentIndex = 0;
   autoScrollInterval: number | undefined;
-  loadedPages: Set<number> = new Set();
-  specializationId: number = 1;
+  loadedPages = new Set<number>();
+  specializationId = 1;
 
   constructor(
     private route: ActivatedRoute,

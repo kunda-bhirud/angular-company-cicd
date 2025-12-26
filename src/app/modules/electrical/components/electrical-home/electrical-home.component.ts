@@ -24,10 +24,10 @@ export class ElectricalHomeComponent implements OnInit {
   readonly filterData = { searchTerm: '', category: '' };
 
   /** List of electricians to display (immutable) */
-  electriciansList: ReadonlyArray<ElectricalUserType> = [];  
+  electriciansList: readonly ElectricalUserType[] = [];  
 
   /** Original list of electricians for reference (immutable) */
-  originalElectriciansList: ReadonlyArray<ElectricalUserType> = [];  
+  originalElectriciansList: readonly ElectricalUserType[] = [];  
 
   /** Flag to show or hide search category dropdown */
   showSearchCategory = false;
@@ -73,41 +73,58 @@ export class ElectricalHomeComponent implements OnInit {
    * Checks local storage for cached data before fetching from server.
    */
   getElectricians() {
-    const cachedElectricians = localStorage.getItem('electriciansData');
-    if (cachedElectricians) {
-      this.electriciansList = JSON.parse(cachedElectricians) as ReadonlyArray<ElectricalUserType>;
-      this.originalElectriciansList = this.electriciansList;
-      this.loading = false;
-      this.cdr.detectChanges();
-    } else {
-      this.fetchElectriciansFromServer();
-    }
+  const cachedElectricians = localStorage.getItem('electriciansData');
+
+  if (cachedElectricians) {
+    this.electriciansList = Object.freeze(
+      JSON.parse(cachedElectricians)
+    ) as readonly ElectricalUserType[];
+
+    this.originalElectriciansList = this.electriciansList;
+    this.loading = false;
+    // ❌ detectChanges not needed here
+  } else {
+    this.fetchElectriciansFromServer();
   }
+}
+
 
   /**
    * Fetches the list of electricians from the server.
    * Updates the list and caches data if successful, otherwise shows error dialog.
    */
-  fetchElectriciansFromServer() {
-    this.loading = true;
-    this.cdr.detectChanges();
-    this.electricalService.getElectricians().subscribe(
-      data => {
-        if (data.body && data.body.length > 0) {
-          this.electriciansList = Object.freeze(data.body) as ReadonlyArray<ElectricalUserType>;
-          this.originalElectriciansList = this.electriciansList;
-          localStorage.setItem('electriciansData', JSON.stringify(this.electriciansList));
-        } else {
-          this.showErrorDialog('No data found');
-        }
-        this.loading = false;
-        this.cdr.detectChanges();
-      },
-      () => {
-        this.showErrorDialog('Error fetching data');
+fetchElectriciansFromServer() {
+  this.loading = true;
+
+  this.electricalService.getElectricians().subscribe({
+    next: (res: ElectricalApiResponse) => {
+      // ✅ res.body exists now
+      if (res?.body?.length) {
+        this.electriciansList = Object.freeze(
+          res.body
+        ) as readonly ElectricalUserType[];
+
+        this.originalElectriciansList = this.electriciansList;
+
+        localStorage.setItem(
+          'electriciansData',
+          JSON.stringify(this.electriciansList)
+        );
+      } else {
+        this.showErrorDialog('No data found');
       }
-    );
-  }
+
+      this.loading = false;
+      this.cdr.detectChanges();
+    },
+    error: () => {
+      this.loading = false;
+      this.showErrorDialog('Error fetching data');
+      this.cdr.detectChanges();
+    }
+  });
+}
+
 
   /**
    * Filters the list of electricians based on the search term.

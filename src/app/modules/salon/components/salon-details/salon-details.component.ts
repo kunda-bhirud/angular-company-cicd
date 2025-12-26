@@ -25,22 +25,22 @@ export class SalonDetailsComponent implements OnInit {
   readonly pagedSections: ISalon[] = [];
 
   /** Determines if the booking form should be visible */
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
 
   /** Reference to the error dialog template */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
 
   /** Error message to display in the error dialog */
-  errorMessage: string = '';
+  errorMessage = '';
 
   /** Determines if data is currently being loaded */
-  loading: boolean = true;
+  loading = true;
 
   /** URLs of uploaded images */
   readonly uploadedImages: string[] = [];
 
   /** Success message for any operation */
-  successMessage: string = '';
+  successMessage = '';
 
   /** Holds the currently selected salon */
   selectedSalon: Readonly<ISalon> | undefined;
@@ -53,7 +53,7 @@ export class SalonDetailsComponent implements OnInit {
   ];
 
   /** Index of the current image being displayed in the carousel */
-  currentIndex: number = 0;
+  currentIndex = 0;
 
   constructor(private route: ActivatedRoute, private SalonService: SalonService) {}
 
@@ -140,21 +140,21 @@ export class SalonDetailsComponent implements OnInit {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

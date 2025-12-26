@@ -14,8 +14,8 @@ import { UserType,ApiResponse } from '../../ca-interface';
 })
 export class CharteredAccountantDetailsComponent implements OnInit {
   charteredAccountantDetails: UserType[] = [];
-  bookingFormVisible: boolean = false;
-  loading: boolean = true; 
+  bookingFormVisible = false;
+  loading = true; 
   slideIndex = 0;
   selectedCharteredAccountant: UserType | undefined = undefined;
 

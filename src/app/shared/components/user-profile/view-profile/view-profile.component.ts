@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
 })
 export class ViewProfileComponent {
   items: string[] = ['Log Out']; 
-  selectedItem: string = '';
+  selectedItem = '';
 }

@@ -14,15 +14,15 @@ export class CharteredAccountantHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   charteredAccountantList: UserType[] = [];
   originalCharteredAccountantList: UserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  showSearchCategory = false;
+  loading = true; 
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
 
   images: string[] = [
     'https://tse3.mm.bing.net/th?id=OIP.OrZ6pBFLpoJNR-jQ-s6gogHaEK&pid=Api&P=0&h=180', 
   ];
-  errorMessage: string = '';
+  errorMessage = '';
 
   /**
    * Constructor for CharteredAccountantHomeComponent

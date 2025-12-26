@@ -24,25 +24,25 @@ export class ElectricalDetailsComponent implements OnInit {
   pagedSections: readonly ElectricalUserType[] = [];
 
   /** Boolean to toggle booking form visibility */
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
   slideIndex = 0;
   /** Reference to the error dialog template */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<ElectricalApiResponse>;
 
   /** Error message for displaying in the dialog */
-  errorMessage: string = ' ';
+  errorMessage = ' ';
 
   /** Reference for MatDialog */
   dialog!: MatDialog;
 
   /** Loading state for the component */
-  loading: boolean = true;
+  loading = true;
 
   /** Array to hold the URLs of uploaded images */
   uploadedImages: string[] = [];
 
   /** Message to display upon successful upload */
-  successMessage: string = '';
+  successMessage = '';
 
   /** Stores the selected electrical service details */
   selectedElectrical: ElectricalUserType | undefined;
@@ -166,22 +166,22 @@ export class ElectricalDetailsComponent implements OnInit {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
 
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

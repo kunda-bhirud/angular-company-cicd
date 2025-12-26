@@ -159,3 +159,76 @@
   }
 }
 
+
+@media (max-width: 767px) {
+
+  .search-bar {
+    width: 45%;
+    position: relative;
+  }
+
+  .search-icons {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 8px;     /* THIS controls right alignment */
+    
+    display: flex;
+    gap: 8px;
+    
+    /* IMPORTANT FIX: remove conflicting left property */
+    left: auto !important;
+  }
+
+  .search-icons i {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .search-bar input {
+    padding-right: 60px;
+  }
+}
+/* For very small screens — Jio Phone, 240px–320px */
+@media (max-width: 360px) {
+
+  .combined-search {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .location {
+    width: 42%;            /* slightly smaller div */
+    min-width: 90px;       /* avoid collapsing too much */
+  }
+
+  .location button,
+  .location input {
+    padding: 6px;          /* reduce padding */
+    height: 34px;          /* smaller height */
+    font-size: 10px;       /* smaller text size */
+    white-space: nowrap;   /* no wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis; /* ... if text is long */
+  }
+
+  .search-bar {
+    width: 58%;
+  }
+
+  .search-bar input {
+    padding: 6px;
+    padding-right: 46px;
+    height: 34px;
+    font-size: 10px;       /* match size */
+  }
+
+  .search-icons {
+    right: 4px;
+    gap: 8px;              /* minimal space */
+  }
+
+  .search-icons i {
+    font-size: 12px;       /* smaller icons */
+  }
+}

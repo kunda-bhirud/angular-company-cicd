@@ -14,14 +14,14 @@ import { PaintUserType } from '../../driving-interface';
   templateUrl: './driving-school-home.component.html',
   styleUrl: './driving-school-home.component.css'
 })
-export class DrivingSchoolHomeComponent {
+export class DrivingSchoolHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   paintList: PaintUserType[] = [];
   originalPaintList: PaintUserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  showSearchCategory = false;
+  loading = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   images: string[] = [
     '../../../../../assets/driving-test.1603208424.jpg'
   ];

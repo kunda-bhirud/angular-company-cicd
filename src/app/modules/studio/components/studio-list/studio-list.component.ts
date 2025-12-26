@@ -24,11 +24,11 @@ export class StudioListComponent implements OnInit, OnDestroy {
   /** Holds the studio Id list */
   studioId: UserType[] = [];
   /** Boolean flag for animation effect */
-  isShaking: boolean = false;
+  isShaking = false;
   /** Boolean flag indicating loading state */
-  loading: boolean = true;
+  loading = true;
   /** Boolean flag indicating data loaded state */
-  dataLoaded: boolean = false;
+  dataLoaded = false;
   private routeSubscription: Subscription | undefined;
 
   currentPage = 1;
@@ -37,7 +37,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
 
   /** Template reference for the error dialog */
   @ViewChild("errorDialog") errorDialog: TemplateRef<string> | undefined;
-  errorMessage: string = "";
+  errorMessage = "";
 
   /** Array of image objects to be used in carousel */
   @Input() images: { url: string }[] = [
@@ -54,8 +54,8 @@ export class StudioListComponent implements OnInit, OnDestroy {
 
   currentIndex = 0;
   autoSwipeInterval: any;
-  loadedPages: Set<number> = new Set();
-  specializationId: number = 1;
+  loadedPages = new Set<number>();
+  specializationId = 1;
 
   constructor(
     private route: ActivatedRoute,

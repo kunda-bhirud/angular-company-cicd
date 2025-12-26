@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
+import { Component, ChangeDetectorRef, TemplateRef, ViewChild, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 
@@ -7,19 +7,19 @@ import { Router } from '@angular/router';
   templateUrl: './wedding-home.component.html',
   styleUrls: ['./wedding-home.component.css']
 })
-export class WeddingHomeComponent {
+export class WeddingHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   weddingCategories: any[] = [];
   originalWeddingCategories: any[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  showSearchCategory = false;
+  loading = true;
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
 
   images: string[] = [
     'https://static.vecteezy.com/system/resources/previews/003/418/290/non_2x/wedding-marriage-ceremony-horizontal-vector.jpg',
   ];
-  errorMessage: string = '';
+  errorMessage = '';
 
   constructor(
     private router: Router,

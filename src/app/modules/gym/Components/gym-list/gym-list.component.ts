@@ -18,15 +18,15 @@ export class GymListComponent implements OnInit, OnDestroy {
   gymList: GymUser[] = [];
   displayedGymList: GymUser[] = [];
   gymId: string | null = null;
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10;
   totalPages = 2;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
@@ -34,7 +34,7 @@ export class GymListComponent implements OnInit, OnDestroy {
   ];
   currentIndex = 0;
   autoSwipeInterval: number | undefined;
-  loadedPages: Set<number> = new Set();
+  loadedPages = new Set<number>();
 
   constructor(
     private route: ActivatedRoute,

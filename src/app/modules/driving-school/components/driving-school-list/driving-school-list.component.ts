@@ -14,20 +14,20 @@ import { DrivingSchooolService } from '../../services/driving-schoool.service';
   templateUrl: './driving-school-list.component.html',
   styleUrl: './driving-school-list.component.css'
 })
-export class DrivingSchoolListComponent {
+export class DrivingSchoolListComponent implements OnInit, OnDestroy {
   paintList: PaintUserType[] = [];
   displayedPaintList: PaintUserType[] = [];
   paintId: string | null = null;
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10;
   totalPages = 2;
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
@@ -35,8 +35,8 @@ export class DrivingSchoolListComponent {
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' }
   ];
   currentIndex = 0;
-  autoSwipeInterval: number = 0;
-  loadedPages: Set<number> = new Set();
+  autoSwipeInterval = 0;
+  loadedPages = new Set<number>();
 
   constructor(
     private route: ActivatedRoute,

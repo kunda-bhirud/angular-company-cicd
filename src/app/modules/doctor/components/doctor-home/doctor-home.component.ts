@@ -14,11 +14,11 @@ export class DoctorHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   doctorsList:  UserType[] = [];
   originalDoctorsList:  UserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true; // Use this flag for showing spinner
+  showSearchCategory = false;
+  loading = true; // Use this flag for showing spinner
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
    /**
    * Constructor for the DoctorHomeComponent.

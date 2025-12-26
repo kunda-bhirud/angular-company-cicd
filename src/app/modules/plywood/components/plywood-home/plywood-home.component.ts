@@ -20,10 +20,10 @@ export class PlywoodHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   plywoodList: IPlywood[] = [];
   originalPlywoodServicesList: IPlywood[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  showSearchCategory = false;
+  loading = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   constructor(
     private plywoodService: plywoodService,
     private router: Router,

@@ -29,7 +29,7 @@ export class plywoodService {
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
   /** Cache for karpenter details */
-  private karpenterCache: { [key: string]: IPlywoodApiResponse} = {}; 
+  private karpenterCache: Record<string, IPlywoodApiResponse> = {}; 
   constructor(private http: HttpClient) {}
  
      /**

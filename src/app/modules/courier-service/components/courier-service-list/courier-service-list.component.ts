@@ -25,9 +25,9 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
   courierservicesId: UserType[] = [];  
 
   /** State variables for animations and loading indicators */
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
 
   /** Subscription object to manage route changes */
   private routeSubscription!: Subscription;
@@ -41,7 +41,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
   @ViewChild('errorDialog') errorDialog!: TemplateRef<ApiResponse>;
 
   /** Error message string */
-  errorMessage: string = '';
+  errorMessage = '';
 
   /** Image carousel data */
   @Input() images: { url: string }[] = [
@@ -57,7 +57,7 @@ export class CourierServiceListComponent implements OnInit, OnDestroy {
   autoScrollInterval: number | undefined;
 
   /** Set of loaded pages to track which pages have been displayed */
-  loadedPages: Set<number> = new Set();
+  loadedPages = new Set<number>();
 
   constructor(
     private route: ActivatedRoute,

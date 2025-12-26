@@ -17,15 +17,15 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
   goldshopList: GoldshopUserType[] = [];
   displayedGoldshopList: GoldshopUserType[] = [];
   goldshopId: string | undefined = undefined; // Correct type
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10;
   totalPages = 2;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = "";
+  errorMessage = "";
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
@@ -33,7 +33,7 @@ export class GoldshopListComponent implements OnInit, OnDestroy {
   ];
   currentIndex = 0;
   autoSwipeInterval: number | undefined;
-  loadedPages: Set<number> = new Set();
+  loadedPages = new Set<number>();
   goToImage: any;
 
   constructor(

@@ -14,8 +14,8 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class HotelDetailsComponent implements OnInit {
   hotelDetails: UserType[] = [];
-  bookingFormVisible: boolean = false;
-  loading: boolean = true;
+  bookingFormVisible = false;
+  loading = true;
   selectedHotel: UserType | undefined = undefined;
 
   constructor(

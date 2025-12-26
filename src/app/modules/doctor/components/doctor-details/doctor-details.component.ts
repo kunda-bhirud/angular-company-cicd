@@ -12,12 +12,12 @@ import { UserType,ApiResponse } from '../../doctor-interface';
 export class DoctorDetailsComponent implements OnInit{
   hospitalDetails: UserType[] = [];  
   pagedSections: UserType[] = []; 
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
   selectedDoctor: UserType | undefined;
   successMessage: string | undefined;
   uploadedImages: string[] = [];
   dialog: any;
-  myIndex: number = 0;
+  myIndex = 0;
 
   constructor(private route: ActivatedRoute, private doctorsService: DoctorsService) { }
 

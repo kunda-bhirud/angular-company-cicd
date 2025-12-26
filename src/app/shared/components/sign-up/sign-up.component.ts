@@ -10,14 +10,14 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./sign-up.component.css']
 })
 export class SignUpComponent {
-  fullName: string = '';
-  email: string = '';
-  password: string = '';
-  isLowerCase: boolean = false;
-  isUpperCase: boolean = false;
-  isNumber: boolean = false;
-  isSpecialChar: boolean = false;
-  isLengthValid: boolean = false;
+  fullName = '';
+  email = '';
+  password = '';
+  isLowerCase = false;
+  isUpperCase = false;
+  isNumber = false;
+  isSpecialChar = false;
+  isLengthValid = false;
 
   validatePassword() {
     // Check for lowercase letter

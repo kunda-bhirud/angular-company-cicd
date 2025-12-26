@@ -32,7 +32,7 @@ export class GymService {
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
-  private gymCache: { [key: string]: GymApiResponse } = {}; 
+  private gymCache: Record<string, GymApiResponse> = {}; 
   private selectedGymSource = new BehaviorSubject<GymUser | undefined >(undefined);
 
   selectedGym$ = this.selectedGymSource.asObservable();

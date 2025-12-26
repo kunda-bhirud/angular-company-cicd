@@ -21,13 +21,13 @@ export class StudioDetailsComponent implements OnInit {
    * Controls the visibility of the booking form.
    * Initially, the booking form is hidden.
    */
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
 
   /**
    * Loading indicator to show data fetching status.
    * Initially set to true until the data is loaded.
    */
-  loading: boolean = true;
+  loading = true;
 
   /**
    * Stores the currently selected studio details.

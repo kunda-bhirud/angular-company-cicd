@@ -1,22 +1,53 @@
 <div class="combined-search">
+
+  <!-- Location -->
   <div class="location">
-    <button class="current-location" *ngIf="!locationClicked" (click)="getCurrentLocation()">Current Location</button>
-    <input *ngIf="locationClicked" type="text" [(ngModel)]="currentLocation" placeholder="Current Location" [disabled]="loading">
+    <button
+      class="current-location"
+      *ngIf="!locationClicked"
+      (click)="getCurrentLocation()">
+      Current Location
+    </button>
+
+    <input
+      *ngIf="locationClicked"
+      type="text"
+      [(ngModel)]="currentLocation"
+      placeholder="Current Location"
+      [disabled]="loading">
   </div>
 
+  <!-- Search Bar -->
   <div class="search-bar">
-    <input type="text" [(ngModel)]="serviceSearchQuery" (input)="onServiceSearch()" placeholder="Search All Category">
+    <input
+      type="text"
+      [(ngModel)]="serviceSearchQuery"
+      (input)="onServiceSearch()"
+      placeholder="Search All Category">
+
     <div class="search-icons">
       <i class="fas fa-search"></i>
-      <i class="fas fa-microphone" [ngClass]="{'active': isListening}" (click)="toggleVoiceRecognition()"></i>
+      <i
+        class="fas fa-microphone"
+        [ngClass]="{ 'active': isListening }"
+        (click)="toggleVoiceRecognition()">
+      </i>
     </div>
   </div>
 
-  <div *ngFor="let doctor of filteredDoctorsList">
-    <p>{{ doctor.name }}</p>
+  <!-- Doctors Result (SAFE CHECK) -->
+  <div *ngIf="filteredDoctorsList?.length">
+    <div *ngFor="let doctor of filteredDoctorsList">
+      <p>{{ doctor?.name }}</p>
+    </div>
   </div>
 
-  <div *ngFor="let school of filteredSchoolList">
-    <p>{{ school.name }}</p>
+  <!-- Schools Result (SAFE CHECK) -->
+  <div *ngIf="filteredSchoolList?.length">
+    <div *ngFor="let school of filteredSchoolList">
+      <p>{{ school?.name }}</p>
+    </div>
   </div>
+
 </div>
+

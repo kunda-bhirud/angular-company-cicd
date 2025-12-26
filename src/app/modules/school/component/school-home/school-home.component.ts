@@ -14,15 +14,15 @@ export class SchoolHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   schoolList: UserType[] = [];
   originalSchoolList: UserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  showSearchCategory = false;
+  loading = true; 
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
 
   images: string[] = [
     '../../../../../assets/school img.jpg', 
   ];
-  errorMessage: string = '';
+  errorMessage = '';
 
    /**
    * Constructor for SchoolHomeComponent

@@ -14,11 +14,11 @@ export class FurnitureHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   furnitureList: UserType[] = [];
   originalFurnitureList:UserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  showSearchCategory = false;
+  loading = true; 
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
     /**
    * @param furnitureService Service to interact with furniture API.

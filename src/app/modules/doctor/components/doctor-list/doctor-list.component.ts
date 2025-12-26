@@ -14,9 +14,9 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   doctorsList: UserType[] = [];
   displayedDoctorsList: UserType[] = [];
   doctorId: number | undefined = undefined;
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
   private routeSubscription!: Subscription;
 
   currentPage = 1;
@@ -24,7 +24,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
   totalPages = 0; 
 
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
   @Input() images: { url: string }[] = [
     { url: 'https://img.freepik.com/premium-photo/medical-concept-indian-beautiful-female-doctor-white-coat-with-stethoscope-waist-up-medical-student-woman-hospital-worker-looking-camera-smiling-studio-blue-background_185696-621.jpg?size=338&ext=jpg' },
@@ -34,7 +34,7 @@ export class DoctorListComponent implements OnInit, OnDestroy {
 
   currentIndex = 0;
   autoSwipeInterval: any;
-  loadedPages: Set<number> = new Set();
+  loadedPages = new Set<number>();
 
   constructor(
     private route: ActivatedRoute,

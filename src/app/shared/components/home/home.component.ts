@@ -10,8 +10,8 @@ import { Subscription } from 'rxjs';
 export class HomeComponent implements OnInit, OnDestroy {
   @Output() currentUrlEmitter: EventEmitter<string> = new EventEmitter<string>();
   
-  navbartle: string = '';
-  isMobile: boolean = false;
+  navbartle = '';
+  isMobile = false;
   private mobileQuerySubscription: Subscription;
 
   constructor(private router: Router, private breakpointObserver: BreakpointObserver) {

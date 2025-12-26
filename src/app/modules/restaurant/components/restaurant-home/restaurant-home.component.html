@@ -9,12 +9,20 @@
   {{ filterData.category }}
 </div>
 <!-- Restaurant Grid Layout -->
+
 <div class="restaurantHome">
   <div *ngFor="let restaurant of restaurantList" class="restaurant-item" (click)="loadRestaurant(restaurant.specialization_id)">
-      <img *ngIf="restaurant.icon" [src]="restaurant.icon" alt="{{ restaurant.name }}">
+      
+          <img 
+  [src]="restaurant.icon || 'assets/restaurant-thumbnail.jpg'"
+  alt="{{ restaurant.name }}"
+  (error)="handleImgError($event)"
+>
+
       <p>{{ restaurant.name }}</p>
   </div>
 </div>
+
 <!-- Spinner for Loading State -->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>

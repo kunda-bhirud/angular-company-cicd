@@ -22,7 +22,7 @@ export class StainlessSteelService {
   private stainlessSteelDetailsUrl = "https://qlrthbfr6f.execute-api.us-east-1.amazonaws.com/devStage/getStainlessSteelDetails?id=";
   private stainlessSteelDetailskey = new HttpHeaders({ 'x-api-key': '2mo7kEgXzJ4IPgYVvUEzf2RXhYfUAuGh5DPOeEXc' });
 
-  private stainlessSteelCache: { [key: string]: IStainlessSteelApiResponse } = {}; // Cache for stainless steel details
+  private stainlessSteelCache: Record<string, IStainlessSteelApiResponse> = {}; // Cache for stainless steel details
 
   // Observables to manage the selected stainless steel item
   selectedSteelSource = new BehaviorSubject<ISteel | undefined>(undefined);

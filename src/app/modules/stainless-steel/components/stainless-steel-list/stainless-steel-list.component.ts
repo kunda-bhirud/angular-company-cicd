@@ -24,13 +24,13 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
    * List of stainless steel services.
    * @type {ReadonlyArray<ISteel>}
    */
-  stainlessSteelList: ReadonlyArray<ISteel> = [];
+  stainlessSteelList: readonly ISteel[] = [];
 
   /**
    * List of stainless steel services to display in pagination.
    * @type {ReadonlyArray<UserType>}
    */
-  displayedStainlessSteelList: ReadonlyArray<ISteel> = [];
+  displayedStainlessSteelList: readonly ISteel[] = [];
 
   stainlessSteelId: number | undefined;
   componentStateFlags = {
@@ -45,7 +45,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
   totalPages = 2;
 
   @ViewChild("errorDialog") errorDialog!: TemplateRef<string>;
-  errorMessage: string = "";
+  errorMessage = "";
 
   /**
    * Array of images for the carousel.
@@ -59,7 +59,7 @@ export class StainlessSteelListComponent implements OnInit, OnDestroy {
 
   currentIndex = 0;
   autoSwipeInterval: number | undefined;
-  loadedPages: Set<number> = new Set();
+  loadedPages = new Set<number>();
   steel: ISteel[] = [];
 
   constructor(

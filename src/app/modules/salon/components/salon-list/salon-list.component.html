@@ -1,147 +1,67 @@
-<!--
- * @section Courier Services List Container
- * Displays a list of courier services in a grid format. Only rendered if `displayedCarservicesList` is defined and has items.
--->
-<div class="salonHome" *ngIf="displayedSalonservicesList && displayedSalonservicesList.length"></div>
+<div class="salonHome" *ngIf="displayedSalonservicesList && displayedSalonservicesList.length">
+  <div class="row">
+    <div class="col-md-6" *ngFor="let salonservice of displayedSalonservicesList">
 
-<!--
- * @section Courier Services Items Row
- * Wraps each courier service item in a responsive row layout.
--->
-<div class="row">
-  <!--
-   * @directive *ngFor Iterates over each item in `courierservicesList`, rendering a card layout for each.
-   * @param {Object} courierservice - An individual courier service item.
-  -->
-  <div class="col-md-6" *ngFor="let salonservice of salonservicesList">
-    
-    <!--
-     * @section Courier Service Item Card
-     * Displays a single courier service with a click event to navigate to the details page.
-     * @event click Triggers the `navigateToCarservicesDetails` function, passing the selected service item.
-    -->
-    <div class="salon-item" (click)="navigateToCarservicesDetails(salonservice)">
-      
-      <!--
-       * @section Image Carousel
-       * Shows up to three images of the courier service in a carousel format.
-       * @directive *ngFor Iterates over three images in the courierservice object.
-       * @property {number} j Index of the current image.
-       * @class active Adds `active` class to highlight the currently displayed image.
-      -->
-      <div class="carousel-container">
-        <div class="carousel-images">
-          <img
-            class="carousel-slide-container"
-            *ngFor="let image of [salonservice.image1, salonservice.image2, salonservice.image3]; let j = index"
-            [src]="image"
-            [class.active]="j === currentIndex"
-            class="carousel-slide"
-            alt="{{ salonservice.salons_name }}"
-          />
-        </div>
 
-        <!--
-         * @section Carousel Dots
-         * Generates navigation dots to indicate the active image in the carousel.
-         * @event click Triggers the `goToImage` function to set the active image.
-        -->
-        <div class="carousel-dots">
-          <span
-            class="dot"
-            [class.active]="j === currentIndex"
-            *ngFor="let image of [salonservice.image1, salonservice.image2, salonservice.image3]; let j = index"
-            (click)="goToImage(j)"
-          ></span>
-        </div>
-      </div>
-
-      <!--
-       * @section Courier Service Details
-       * Displays the courier service details, including shop name, establishment year, timings, closed day, and address.
-      -->
-      <div class="salon-details">
+      <div class="salon-item" (click)="navigateToCarservicesDetails(salonservice)">
         
-        <!--
-         * @subsection Shop Name
-         * Displays the name of the courier service.
-        -->
-        <div class="salon-name">
-          <h3>{{ salonservice.salons_name }}</h3>
+        <div class="carousel-container">
+          <div class="carousel-images">
+            <img *ngFor="let image of [salonservice.image1, salonservice.image2, salonservice.image3]; let j = index"
+                 [src]="image"
+                 [class.active]="j === currentIndex"
+                 class="carousel-slide"
+                 alt="{{ salonservice.salons_name }}" />
+          </div>
+          <div class="carousel-dots">
+            <span *ngFor="let image of [salonservice.image1, salonservice.image2, salonservice.image3]; let j = index"
+                  class="dot"
+                  [class.active]="j === currentIndex"
+                  (click)="goToImage(j)"></span>
+          </div>
         </div>
-      
-        <!--
-         * @subsection Qualification and Timings
-         * Shows information such as the establishment year and opening/closing times.
-        -->
-        <div class="qualification-timing">
-          <!-- Year of Establishment -->
-          <!-- <p class="education-details">
-            <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
-            <span class="carservice-experience">Established in: &nbsp;{{ salonservice.year_of_establishment }}&nbsp;</span>
-          </p> -->
+
+        <div class="salon-details">
+          <div class="salon-name"><h3>{{ salonservice.salons_name }}</h3></div>
           
-          <!-- Operating Hours -->
-          <p class="timing-details">
-            <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
-            <span class="timing">Opens At:&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ salonservice.opening_time }}</span>
-            <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-            <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ salonservice.closing_time }}</span>
-          </p>
+          <div class="qualification-timing">
+            <p class="timing-details">
+              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />
+              <span>Opens At: <span style="color: green; font-weight: 500;">{{ salonservice.opening_time }}</span></span>
+              &nbsp;&nbsp;Closes At: <span style="color: green; font-weight: 500;">{{ salonservice.closing_time }}</span>
+            </p>
+            <p *ngIf="isWeekday(salonservice.closing_day)">
+              <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />
+              Closed On: <span style="color: red;">{{ salonservice.closing_day }}</span>
+            </p>
+          </div>
 
-          <!-- Closed Day -->
-          <p *ngIf="isWeekday(salonservice.closing_day)" class="closing-day">
-            <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
-            Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ salonservice.closing_day }}</span>
-          </p>&nbsp;
-        </div>
+          <div class="address-details">
+            <address>
+              <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />
+              {{ truncateAddress(salonservice.address, 5) }}
+            </address>
+          </div>
 
-        <!--
-         * @subsection Address Details
-         * Displays the truncated address of the courier service.
-        -->
-        <div class="address-details">
-          <address>
-            <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;
-            <span>{{ truncateAddress(salonservice.address, 5) }}</span>
-          </address>
+          <button class="whatsapp-button" (click)="openWhatsAppChat(salonservice.whatsapp_number)">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </button>
+          <button class="contact-button" (click)="makePhoneCall(salonservice.contact_number1)">
+            <i class="fa-solid fa-phone"></i> Contact
+          </button>
+          <button mat-raised-button class="location-button" (click)="onGetDirection(salonservice.address)">
+            <i class="fa-solid fa-location-dot"></i> Get Direction
+          </button>
         </div>
-  
-        <!--
-         * @section Action Buttons
-         * Provides buttons to contact the service through WhatsApp, phone, and get directions.
-         * @event click Triggers respective functions to handle WhatsApp chat, phone call, and navigation.
-        -->
-        <button class="whatsapp-button" (click)="openWhatsAppChat(salonservice.whatsapp_number)">
-          <i class="fa-brands fa-whatsapp"></i>&nbsp;<span>WhatsApp</span>
-        </button>
-        <button class="contact-button" (click)="makePhoneCall(salonservice.contact_number1)">
-          <i class="fa-solid fa-phone"></i>&nbsp; <span>Contact</span>
-        </button>
-        <button mat-raised-button class="location-button" (click)="onGetDirection(salonservice.address)">
-          <i class="fa-solid fa-location-dot"></i>&nbsp; <span>Get Direction</span>
-        </button>
       </div>
     </div>
   </div>
 </div>
 
-<!--
- * @section Loading Spinner
- * Displays a spinner overlay while data is being loaded.
- * @condition *ngIf="loading" Renders only when `loading` is true.
--->
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
 
-<!--
- * @section Error Dialog
- * Template for a modal dialog to display error messages.
- * @template #errorDialog Reference to the error dialog.
- * @event click Closes the dialog when the close button is clicked.
--->
 <ng-template #errorDialog>
   <div class="modal">
     <div class="modal-content">
@@ -150,3 +70,4 @@
     </div>
   </div>
 </ng-template>
+

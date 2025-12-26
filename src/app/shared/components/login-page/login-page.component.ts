@@ -10,9 +10,9 @@ import { FormsModule } from '@angular/forms';
 })
 export class LoginPageComponent {
 
-  email: string = '';
-  password: string = '';
-  rememberMe: boolean = false;
+  email = '';
+  password = '';
+  rememberMe = false;
 
   login(): void {
     if (this.email && this.password) {

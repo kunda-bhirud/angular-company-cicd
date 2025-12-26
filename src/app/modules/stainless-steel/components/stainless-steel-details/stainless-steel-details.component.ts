@@ -19,28 +19,28 @@ import { FormsModule } from '@angular/forms';
 })
 export class StainlessSteelDetailsComponent implements OnInit {
   /** Array to hold details of stainless steel items */
-  steelDetails: ReadonlyArray<ISteel> = [];
+  steelDetails: readonly ISteel[] = [];
 
   /** Array for paginated data of sections */
-  pagedSections: ReadonlyArray<ISteel> = [];
+  pagedSections: readonly ISteel[] = [];
 
   /** Controls visibility of booking form */
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
 
   /** Reference to error dialog template */
   @ViewChild("errorDialog") errorDialog!: TemplateRef<string>;
 
   /** Stores error messages */
-  errorMessage: string = "";
+  errorMessage = "";
 
   /** Loading indicator flag */
-  loading: boolean = true;
+  loading = true;
 
   /** Array to hold uploaded images, allowing string | ArrayBuffer | null types */
-  uploadedImages: ReadonlyArray<string | ArrayBuffer | null> = [];
+  uploadedImages: readonly (string | ArrayBuffer | null)[] = [];
 
   /** Message shown on successful photo upload */
-  successMessage: string = "";
+  successMessage = "";
 
   /** Holds selected stainless steel item details */
   selectedStainlessSteel: ISteel | undefined = undefined;
@@ -213,22 +213,22 @@ export class StainlessSteelDetailsComponent implements OnInit {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
 
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

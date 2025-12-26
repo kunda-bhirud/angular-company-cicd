@@ -29,7 +29,7 @@ export class TradersService {
   });
 
   /** Cache for traders details */
-  private tradersCache: { [key: string]: ITradApiResponse } = {}; 
+  private tradersCache: Record<string, ITradApiResponse> = {}; 
   constructor(private http: HttpClient) {}
   
   /**

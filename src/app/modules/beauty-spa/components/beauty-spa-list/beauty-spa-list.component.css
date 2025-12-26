@@ -251,178 +251,362 @@
 }
 /* Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
+
+  /* CARD — EXACT SAME AS RESTAURANT */
   .beautyspa-item {
     flex-direction: column;
     height: auto;
+    width: auto;
   }
+
+  /* CONTAINER */
   .beautyspaHome {
     width: 90%;
   }
+
+  /* COLUMN */
   .col-md-6 {
-    min-width: 48%; /* Adjust for spacing */
+    min-width: 48%;
   }
+
+  /* DETAILS */
   .beautyspa-details {
     padding-left: 1.1rem;
     margin-left: 15px;
   }
+
+  /* IMAGE */
   .carousel-container {
-    min-width: 95%; 
+    min-width: 95%;
     left: 11px;
   }
+
+  /* DOTS */
   .carousel-dots {
-    bottom: 3%;  
+    bottom: 3%;
   }
+
+  /* BUTTONS — SAME AS RESTAURANT */
   .whatsapp-button,
   .contact-button,
   .location-button {
-    
     padding: 8px;
-    width: 30%;
+    width: 29%;
+    font-size: 1rem;
   }
+
+  /* ICONS */
   .whatsapp-button i,
   .contact-button i,
   .location-button i {
     font-size: 1.2rem;
   }
-  
-  /* Specifically hide the text inside the buttons */
+
+  /* HIDE TEXT */
   .whatsapp-button span,
   .contact-button span,
   .location-button span {
-    display: none; /* Hides the text */
-  }
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    font-size: 1rem;
-    padding: 8px;
-    width: 29%;
+    display: none;
   }
 }
+
 @media (max-width: 767px) {
+
   .row {
-    gap: 10px; /* Adjust gap to avoid overflow */
+    gap: 12px;
     margin: 0;
     padding: 0;
-    margin-right: 7px;
   }
+
   .col-md-6 {
     flex-basis: 100%;
     max-width: 100%;
-    margin: 0; 
+    margin: 0;
     padding: 0;
   }
+
+  /* CARD — EXACT SAME */
   .beautyspa-item {
     width: 100%;
     flex-direction: column;
-    margin: 0; 
-    padding: 5px; 
+    margin: 0;
+    padding: 10px;
   }
+
+  /* CONTAINER — EXACT SAME */
   .beautyspaHome {
+    width: 97%;
+    padding: 0 1rem;
+  }
+
+  /* DETAILS — EXACT SAME */
+  .beautyspa-details {
+    padding: 10px;
+    margin-left: 0;
+  }
+
+  /* IMAGE — EXACT SAME */
+  .carousel-container {
     width: 100%;
-    padding: 0 0.1rem; 
+    margin: 0;
+    height: auto;
   }
-  .carousel-images
-  {
-    height: 250px;
-  
-  }
-  .electrical-experience span {
-    display: none;
-    margin-left: 13px;
-  } 
-  .beautyspa-details h4 {
-    margin-left: 0%;
-    font-size: 25px;
-    margin-top: -100%; 
-  }
-  .beautyspa-name {
-    margin-left:35%;
-  }
-  .Education-details{
-    margin-left: 35%;
-  }
-  .timing-details{
-    margin-left: 35%;
-  }
-  .timing{
-    margin-left: 12%;
-  }
-  .closing-day{
-    margin-left: 35%;
-  }
-  .address-details{
-    margin-left: 35%;
-  }
-    .whatsapp-button,
-    .contact-button,
-    .location-button {
-      
-      padding: 8px;
-      width: 30%;
-      margin-top: 30px;
-    }
-    .whatsapp-button i,
-    .contact-button i,
-    .location-button i {
-      font-size: 1.2rem;
-    }
-    
-    /* Specifically hide the text inside the buttons */
-    .whatsapp-button span,
-    .contact-button span,
-    .location-button span {
-      display: none; /* Hides the text */
-    }
-    .carousel-dots {
-      bottom: 2.5%;
-    }
-    .beautyspa-details .icon-image {
-     margin-top: 1px;
-  
-    }
-    .carousel-slide {
-    border-radius: 7px;
-    margin-right: 10px;
-    }
-}
-@media (max-width: 500px) and (min-width: 400px) {
+
+  /* BUTTONS — EXACT SAME */
   .whatsapp-button,
   .contact-button,
   .location-button {
-    
     padding: 8px;
     width: 30%;
   }
+
   .whatsapp-button i,
   .contact-button i,
   .location-button i {
     font-size: 1.2rem;
   }
-  
-  /* Specifically hide the text inside the buttons */
+
+  /* HIDE BUTTON TEXT — EXACT SAME */
   .whatsapp-button span,
   .contact-button span,
   .location-button span {
-    display: none; /* Hides the text */
+    display: none;
   }
-  .beautyspa-item {
-      padding: 15px; /* Ensure the item has adequate padding */
+}
+
+@media (max-width: 500px) and (min-width: 400px) {
+
+  /* FORCE ONE ROW */
+  .buttons-container {
+    width: 100%;
+    overflow: hidden;
   }
-  .beautyspa-details {
-      padding: 10px; /* Adjust padding to keep consistency */
+
+  /* BUTTONS — KILL TEXT COMPLETELY */
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    float: left;
+    width: 33.33%;
+    padding: 10px 0;
+    margin: 0;
+    text-align: center;
+    box-sizing: border-box;
+
+    font-size: 0 !important;   /* 🔥 kills ALL text */
+    line-height: 0 !important; /* 🔥 extra safety */
   }
-  
+
+  /* ICONS — RESTORE SIZE */
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 18px !important;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  /* BACKUP — EVEN IF SPAN EXISTS */
+  .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none !important;
+  }
 }
-.spinner {
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  border-top: 4px solid #401eba;
-  width: 50px;
-  height: 50px;
-  animation: spin 1s linear infinite;
+@media (max-width: 240px) and (min-height: 320px) {
+
+  .buttons-container {
+    display: flex;
+    flex-wrap: nowrap;   /* force one row */
+    gap: 4px;            /* spacing between buttons */
+    width: 100%;
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    /* reduce width to fit 3 buttons + 2 gaps */
+    width: calc((100% - 30px) / 3);  /* 8px = 2 * gap */
+    padding: 10px 0;
+    text-align: center;
+    box-sizing: border-box;
+
+    font-size: 0 !important;   /* hide text */
+    line-height: 0 !important;
+  }
 }
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+@media (max-width: 412px) and (min-height: 823px) {
+
+  .buttons-container {
+    display: flex;
+    flex-wrap: nowrap;   /* force one row */
+    width: 100%;
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: calc((100% - 16px) / 3); /* 16px = 2 * spacing */
+    padding: 10px 0;
+    text-align: center;
+    box-sizing: border-box;
+
+    font-size: 0 !important; 
+    line-height: 0 !important;
+  }
+
+  /* spacing between buttons */
+  .whatsapp-button {
+    margin-right: 8px;
+  }
+  .contact-button {
+    margin-right: 8px;
+  }
+  .location-button {
+    margin-right: 0; /* last button no margin */
+  }
 }
+@media (max-width: 412px) and (min-height: 732px) {
+
+  .buttons-container {
+    display: flex;
+    flex-wrap: nowrap;   /* force one row */
+    width: 100%;
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: calc((100% - 50px) / 3); /* 16px = 2 * spacing */
+    padding: 10px 0;
+    text-align: center;
+    box-sizing: border-box;
+
+    font-size: 0 !important; 
+    line-height: 0 !important;
+  }
+
+  /* spacing between buttons */
+  .whatsapp-button {
+    margin-right: 8px;
+  }
+  .contact-button {
+    margin-right: 8px;
+  }
+  .location-button {
+    margin-right: 0; /* last button no margin */
+  }
+}
+
+@media (max-width: 480px) and (min-height: 854px) {
+
+  .buttons-container {
+    display: flex;
+    flex-wrap: nowrap;   /* force one row */
+    width: 100%;
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: calc((100% - 50px) / 3); /* 16px = 2 * spacing */
+    padding: 10px 0;
+    text-align: center;
+    box-sizing: border-box;
+
+    font-size: 0 !important; 
+    line-height: 0 !important;
+  }
+
+  /* spacing between buttons */
+  .whatsapp-button {
+    margin-right: 8px;
+  }
+  .contact-button {
+    margin-right: 8px;
+  }
+  .location-button {
+    margin-right: 0; /* last button no margin */
+  }
+}
+@media (max-width: 1024px) and (min-height: 1366px) {
+
+
+.whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: calc((100% - 50px) / 3); /* 16px = 2 * spacing */
+    padding: 10px 0;
+    text-align: center;
+    box-sizing: border-box;
+
+    font-size: 0 !important; 
+    line-height: 0 !important;
+  }
+}
+
+/* 1024×600, 1024×768, 1400×900, 1400×1050 */
+@media 
+  (min-width: 1024px) and (max-width: 1400px) {
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    height: 48px !important;       /* 🔒 LOCK HEIGHT */
+    padding: 0 !important;         /* 🔒 REMOVE height differences */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 18px !important;
+    line-height: 1 !important;     /* 🔒 STOP ICON STRETCH */
+  }
+}
+@media (width: 1024px) and (min-height: 900px) and (max-height: 1049px) {
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    height: 48px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+}
+@media (width: 1024px) and (min-height: 1050px) {
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    height: 48px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+}
+
+
+

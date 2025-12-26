@@ -39,8 +39,8 @@ export class StudioService {
   /**
    * Cache for storing studio details and specialization data to reduce redundant API calls.
    */
-  private studioDetailsCache: { [key: string]: ApiResponse } = {};
-  private studioCache: { [key: number]: ApiResponse } = {};
+  private studioDetailsCache: Record<string, ApiResponse> = {};
+  private studioCache: Record<number, ApiResponse> = {};
 
   /**
    * Observable for managing selected studio data across components.

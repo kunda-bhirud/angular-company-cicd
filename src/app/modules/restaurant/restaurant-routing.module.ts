@@ -17,7 +17,7 @@ const routes: Routes = [
   { path: 'restaurant-list/:specializationId',
    component: RestaurantListComponent },
   { 
-    path: 'restaurant-details', 
+    path: 'restaurant-details/:id', 
     component: RestaurantDetailsComponent 
   }
   

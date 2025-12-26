@@ -16,12 +16,12 @@ import { GymService } from '../../services/gym.service';
 export class GymDetailsComponent implements OnInit {
   gymDetails: GymUser[] = [];
   pagedSections: GymUser[] = [];
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
-  loading: boolean = true;
+  errorMessage = '';
+  loading = true;
   uploadedImages: string[] = [];
-  successMessage: string = '';
+  successMessage = '';
   selectedGym: GymUser | undefined = undefined;
   slideIndex = 0;
 

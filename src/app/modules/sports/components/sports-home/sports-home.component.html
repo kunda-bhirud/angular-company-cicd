@@ -1,0 +1,57 @@
+<!-- Cover -->
+<div class="sports-cover-image">
+  <img [src]="images[0]" alt="sports cover" />
+</div>
+
+<!-- Search -->
+<app-search (searchTextChanged)="onSearchSportEntered($event)"></app-search>
+
+<!-- Search message -->
+<div class="search-category" *ngIf="showSearchCategory">
+  Searching for: "{{ filterData.searchTerm }}"
+</div>
+
+<h2 class="module-title"></h2>
+
+<!-- OUTDOOR SPORTS -->
+<div class="category-block" *ngIf="outdoorSports && outdoorSports.length > 0">
+  <h3 class="category-title">Outdoor Sports</h3>
+
+  <div class="sports-grid">
+    <div
+      class="sport-card"
+      *ngFor="let sport of outdoorSports"
+      (click)="goToSport(sport.id)"
+    >
+     
+      <p>{{ sport.name }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- INDOOR SPORTS -->
+<div class="category-block" *ngIf="indoorSports && indoorSports.length > 0">
+  <h3 class="category-title">Indoor Sports</h3>
+
+  <div class="sports-grid">
+    <div
+      class="sport-card"
+      *ngFor="let sport of indoorSports"
+      (click)="goToSport(sport.id)"
+    >
+     
+      <p>{{ sport.name }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- NO SPORTS FOUND -->
+<div class="no-sports" *ngIf="!loading && !outdoorSports.length && !indoorSports.length">
+  <p>No sports available.</p>
+</div>
+
+<!-- LOADING SPINNER -->
+<div class="spinner-overlay" *ngIf="loading">
+  <div class="spinner"></div>
+</div>
+

@@ -25,7 +25,7 @@ export class GoldshopService {
   private goldshopDetailskey = new HttpHeaders({
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
-  private goldshopCache: { [key: string]: any } = {}; // Cache for goldshop details
+  private goldshopCache: Record<string, any> = {}; // Cache for goldshop details
   
   constructor(private http: HttpClient) {}
  

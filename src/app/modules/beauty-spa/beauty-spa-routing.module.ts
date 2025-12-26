@@ -18,7 +18,7 @@ const routes: Routes =  [
   component: BeautySpaListComponent
 },
 {
-  path: 'beauty-spa-details',
+  path: 'beauty-spa-details/:id',
   component: BeautySpaDetailsComponent
 }];
 

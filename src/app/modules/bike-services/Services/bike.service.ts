@@ -31,7 +31,7 @@ export class BikeService {
     'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
   });
 
-  private bikeCache: { [key: string]: IApiResponse } = {};
+  private bikeCache: Record<string, IApiResponse> = {};
   private selectedBikeSource = new BehaviorSubject<IBikeUser | undefined>(undefined);
   selectedBike$ = this.selectedBikeSource.asObservable();
 

@@ -16,13 +16,13 @@ export class CourierServiceDetailsComponent implements OnInit {
   courierservicesDetails: readonly UserType[] = []; 
 
   /** Visibility toggle for booking form */
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
 
   /** Spinner visibility indicator */
-  loading: boolean = true; 
+  loading = true; 
 
   /** Error message to display on data fetch error */
-  errorMessage: string = ''; 
+  errorMessage = ''; 
 
   /** Currently selected courier service (Immutable outside this component) */
   selectedCourierServices: UserType | undefined; 
@@ -31,7 +31,7 @@ export class CourierServiceDetailsComponent implements OnInit {
    * Input property for image carousel
    * @type {{ url: string }[]}
    */
-  @Input() images: ReadonlyArray<{ url: string }> = [
+  @Input() images: readonly { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image2.jpg' },
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
@@ -40,7 +40,7 @@ export class CourierServiceDetailsComponent implements OnInit {
   /** Current index of the displayed image in the carousel */
   currentIndex = 0;
   uploadedImages: any;
-  successMessage: string='';
+  successMessage='';
 
   constructor(
     private courierservicesService: CourierServicesService
@@ -181,22 +181,22 @@ export class CourierServiceDetailsComponent implements OnInit {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
 
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

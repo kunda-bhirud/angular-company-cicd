@@ -16,14 +16,14 @@ import { FormsModule } from '@angular/forms';
 export class FurnitureDetailsComponent implements OnInit { 
   furnitureDetails: UserType[] = [];  
   pagedSections:UserType | undefined; 
-  bookingFormVisible: boolean = false;
+  bookingFormVisible = false;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<any>;
-  errorMessage: string = '';
+  errorMessage = '';
   dialog: any;
-  loading: boolean = true;
+  loading = true;
   selectedFurniture: UserType |undefined;
   uploadedImages: string[] = []; 
-  successMessage: string = ''; 
+  successMessage = ''; 
 
     /**
    * Constructor to initialize the component with dependencies.
@@ -169,22 +169,22 @@ export class FurnitureDetailsComponent implements OnInit {
   selectedMethod: any = null;
   selectedMethodIndex: number | null = null;
   cardDetails = { number: '', name: '', expiry: '', cvv: '' };
-  bank: string = '';
+  bank = '';
   banks = ['HDFC BANK', 'SBI BANK', 'KOTAK BANK'];
   nameTouched = false;
   expiryTouched = false;
   cvvTouched = false;
-  cardNumberTouched: boolean = false;
+  cardNumberTouched = false;
 
-selectedUpiMethod: string = 'UPI'; // Default UPI method is selected
-upiId: string = '';
-phonePeId: string = '';
-googlePayId: string = '';
-paytmId: string = '';
+selectedUpiMethod = 'UPI'; // Default UPI method is selected
+upiId = '';
+phonePeId = '';
+googlePayId = '';
+paytmId = '';
 
-selectedCashOption: string = '';
-selectedBank: string = '';
-customBankName: string = '';
+selectedCashOption = '';
+selectedBank = '';
+customBankName = '';
 
 confirmCashPayment() {
   alert('Cash payment confirmed. Thank you!');

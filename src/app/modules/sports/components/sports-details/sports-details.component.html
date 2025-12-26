@@ -1,0 +1,115 @@
+<div class="container">
+
+  <!-- ==== Images Section (Left) ==== -->
+  <div class="image-container">
+    <img *ngFor="let img of stadium.images" [src]="img" alt="Stadium Image">
+
+    <div class="more-photo-upload">
+      <input type="file" (change)="onFileChange($event)" id="morePhotoUpload" accept="image/*" multiple>
+      <label for="morePhotoUpload" class="upload-label">
+        <i class="fas fa-upload"></i> Upload More Photos
+      </label>
+    </div>
+  </div>
+
+  <!-- ==== Main Details Section (Right) ==== -->
+  <div class="main">
+    <img *ngIf="stadium?.images?.length" [src]="stadium.images[0]" style="width: 500px; height:300px;" alt="Main Image">
+
+    <div class="details">
+      <div>
+        <h2>{{ stadium.name }}</h2>
+        <p>Timing: {{ stadium.timing }}</p>
+        <p>Fees: {{ stadium.fees }}</p>
+        <p>Coach: {{ stadium.coach }}</p>
+      </div>
+
+      <div class="location">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Address: {{ stadium.address }}</span>
+      </div>
+
+      <!-- Buttons Row -->
+      <div class="button-container">
+        <button class="whatsapp-button" (click)="openWhatsApp(stadium.whatsapp)">
+          <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
+        </button>
+        <button class="contact-button" (click)="callPhone(stadium.phone)">
+          <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Call
+        </button>
+        <button class="location-button" (click)="openMap(stadium.map)">
+          <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Direction
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="spinner-container">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Side Section (Same as Wedding UI) -->
+  <div class="side-container" *ngIf="stadium">
+    <div class="address">
+      <h4>Address</h4>
+      <p>{{ stadium.address }}</p>
+
+      <div class="direction-mode">
+        <p>
+          <a (click)="openMap(stadium.map)">
+            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="additional-details">
+      <h4>Email</h4>
+      <p>{{ stadium.email }}</p>
+      <a href="mailto:{{ stadium.email }}" class="enquiry-link">
+        <i class="fas fa-envelope"></i> Send Enquiry by Email
+      </a>
+    </div>
+  </div>
+
+  <!-- Quick Info Section -->
+  <div class="container-details" *ngIf="stadium">
+    <div class="sub-container">
+      <div class="timing-container">
+        <div class="timing">
+          <h3>Sport Type</h3>
+          <p>{{ stadium.sportType }}</p>
+        </div>
+      </div>
+    </div>
+
+    <h4>Quick Information</h4>
+    <div class="sections-container">
+      <div class="sub">
+        <div class="section">
+          <p>Facilities:</p>
+          <ul>
+            <li *ngFor="let facility of stadium.facilities">{{ facility }}</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <p>Available Trainings:</p>
+          <ul>
+            <li *ngFor="let training of stadium.trainings">{{ training }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="soide">
+      <p>Website:</p>
+      <ul>
+        <li><a href="{{ stadium.website }}" target="_blank">{{ stadium.website }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+

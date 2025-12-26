@@ -12,10 +12,10 @@ import { UserType,ApiResponse } from '../../wedding-interface';
   templateUrl: './wedding-details.component.html',
   styleUrl: './wedding-details.component.css'
 })
-export class WeddingDetailsComponent {
+export class WeddingDetailsComponent implements OnInit {
   weddingDetails: UserType[] = [];
-  bookingFormVisible: boolean = false;
-  loading: boolean = true; 
+  bookingFormVisible = false;
+  loading = true; 
   selectedWedding: UserType | undefined = undefined;
 
   constructor(

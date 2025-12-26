@@ -26,10 +26,10 @@ export class TradersHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   tradersList: ITraders[] = [];
   originalTradersList: ITraders[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  showSearchCategory = false;
+  loading = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
   /**
    * Initializes the TradersHomeComponent with required services.

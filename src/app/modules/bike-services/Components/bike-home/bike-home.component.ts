@@ -25,10 +25,10 @@ export class BikeHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   bikeList: IBikeUser[] = [];
   originalBikeList: IBikeUser[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true;
+  showSearchCategory = false;
+  loading = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   images: string[] = [
     '../../../../../assets/web-banner.webp'
   ];

@@ -1,0 +1,53 @@
+<div class="row" *ngIf="stadiums && stadiums.length > 0">
+  <div class="col-md-6" *ngFor="let stadium of stadiums">
+
+    <div class="stadium-card" (click)="openDetails(stadium.id)">
+
+      <!-- Image Section -->
+      <div class="card-image">
+        <img [src]="stadium.images[0]" alt="{{ stadium.name }}">
+      </div>
+
+      <!-- Details Section -->
+      <div class="card-details">
+        <h4>{{ stadium.name }}</h4>
+
+        <p><i class="fa fa-user"></i> Coach: {{ stadium.coach }}</p>
+        <p><i class="fa fa-clock"></i> Timing: {{ stadium.timing }}</p>
+        <p><i class="fa fa-money-bill"></i> Fees: {{ stadium.fees }}</p>
+        <p><i class="fa fa-map-marker-alt"></i> Address: {{ stadium.address }}</p>
+
+        <!-- Buttons Row -->
+        <div class="card-buttons">
+
+          <button
+            class="whatsapp-button"
+            (click)="openWhatsApp(stadium.whatsapp); $event.stopPropagation();">
+            <i class="fa fa-whatsapp"></i> WhatsApp
+          </button>
+
+          <button
+            class="contact-button"
+            (click)="callPhone(stadium.phone); $event.stopPropagation();">
+            <i class="fa fa-phone"></i> Call
+          </button>
+
+          <button
+            class="location-button"
+            (click)="openMap(stadium.map); $event.stopPropagation();">
+            <i class="fa fa-map-marker-alt"></i> Direction
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Spinner -->
+<div *ngIf="loading" class="spinner-container">
+  <div class="spinner"></div>
+</div>
+

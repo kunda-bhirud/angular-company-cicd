@@ -14,9 +14,9 @@ import { UserType, ApiResponse } from '../../carservice-interface';
 })
 export class CarServicesDetailsComponent implements OnInit {
   carservicesDetails: UserType[] = [];
-  bookingFormVisible: boolean = false;
-  loading: boolean = true; 
-  errorMessage: string = ''; 
+  bookingFormVisible = false;
+  loading = true; 
+  errorMessage = ''; 
   selectedCarServices: UserType | undefined;
   
   @Input() images: { url: string }[] = [

@@ -18,16 +18,16 @@ export class CarservicesListComponent implements OnInit, OnDestroy {
   carservicesList: UserType[] = [];
   displayedCarservicesList: UserType[] = [];
   carservicesId: number | undefined;
-  isShaking: boolean = false;
-  loading: boolean = true;
-  dataLoaded: boolean = false;
+  isShaking = false;
+  loading = true;
+  dataLoaded = false;
 
   private routeSubscription!: Subscription;
   currentPage = 1;
   pageSize = 10; // Number of items to load per page
   totalPages = 3; // Total number of pages based on data length
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
   @Input() images: { url: string }[] = [
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
@@ -35,8 +35,8 @@ export class CarservicesListComponent implements OnInit, OnDestroy {
   ];
   currentIndex = 0;
   autoScrollInterval: number | undefined;
-  loadedPages: Set<number> = new Set();
-  specializationId: number = 1;
+  loadedPages = new Set<number>();
+  specializationId = 1;
   
   constructor(
     private route: ActivatedRoute,

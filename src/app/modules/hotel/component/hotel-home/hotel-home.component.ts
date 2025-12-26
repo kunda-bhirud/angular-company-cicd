@@ -15,12 +15,12 @@ export class HotelHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   hotelList: UserType[] = [];
   originalHotelList: UserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  showSearchCategory = false;
+  loading = true; 
   
   /** Error dialog template reference */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
   /**
    * @constructor

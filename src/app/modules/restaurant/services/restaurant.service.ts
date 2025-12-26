@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+  import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, throwError, BehaviorSubject } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { catchError, tap,map } from 'rxjs/operators';
+
 
 import { UserType,ApiResponse } from '../restaurant-interface';
 
@@ -17,9 +18,9 @@ import { UserType,ApiResponse } from '../restaurant-interface';
 export class RestaurantService {
 
  /** API endpoint URLs used in the RestaurantService to fetch various restaurant data */
-  private homeRestaurantUrl = "https://6pplp3qbpi.execute-api.us-east-1.amazonaws.com/devStage/getRestaurantSpecialization";
-  private listRestaurantDetailsUrl = "https://39tj1ybkag.execute-api.us-east-1.amazonaws.com/devStage/getRestaurantDetails?id=1";
-  private restaurantInfoUrl = "https://h5z8c2zosf.execute-api.us-east-1.amazonaws.com/devStage/getRestaurantInfo?specialization_id=3";
+  private homeRestaurantUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getRestaurantSpecialization";
+  private listRestaurantDetailsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getRestaurantDetails";
+  private restaurantInfoUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getRestaurantInfo";
 
  /**
  * HTTP headers containing API keys for authorization, used when making requests to secure endpoints.
@@ -27,9 +28,9 @@ export class RestaurantService {
  * - `listHeaders`: Header for the listRestaurantDetailsUrl endpoint
  * - `detailsHeaders`: Header for the restaurantInfoUrl endpoint
  */
-  private homeHeaders = new HttpHeaders({ 'x-api-key': 'JGTiFP8QpO1WEHEpyqYVf6y19IBLyWQ88Ytg4fVS' });
-  private listHeaders = new HttpHeaders({ 'x-api-key': 'KIRGSuGX8T3L2zOE5zZUh5beLJny6zEWaPLl2bNw' });
-  private detailsHeaders = new HttpHeaders({ 'x-api-key': 'WgtvVfsPAv7Mn8KZ7mciT2tjAihXcaue6OUbbKyo' });
+  private homeHeaders = new HttpHeaders({ 'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6' });
+  private listHeaders = new HttpHeaders({ 'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6' });
+  private detailsHeaders = new HttpHeaders({ 'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6' });
 
   constructor(private http: HttpClient) {}
 
@@ -52,16 +53,18 @@ export class RestaurantService {
    * @param restaurantId - The unique identifier of the restaurant.
    * @returns An Observable of ApiResponse containing restaurant details.
    */
-  getRestaurantDetails(restaurantId: number): Observable<ApiResponse> {
-    const params = new HttpParams().set('id', restaurantId.toString());
-    return this.http.get<ApiResponse>(this.listRestaurantDetailsUrl, { headers: this.listHeaders, params }).pipe(
-      tap(data => console.log('Restaurant details:', data)),
-      catchError(error => {
-        console.error('Error fetching restaurant details:', error);
-        return throwError(error);
-      })
-    );
-  }
+getRestaurantDetails(restaurantId: number) {
+  const url = `https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getRestaurantDetails?id=${restaurantId}`;
+
+  return this.http.get(url, { headers: this.listHeaders }).pipe(
+    tap(res => console.log("API RAW RESPONSE =>", res)),
+    catchError(err => {
+      console.log("API ERROR =>", err);
+      return throwError(() => err);
+    })
+  );
+}
+
 
   /**
    * Fetches information about a specific restaurant based on specialization and sub-specialization IDs.
@@ -69,18 +72,24 @@ export class RestaurantService {
    * @param subSpecializationId - The ID of the restaurant's sub-specialization.
    * @returns An Observable of ApiResponse containing restaurant information.
    */
-  getRestaurantInfo(specializationId: number, subSpecializationId: number): Observable<ApiResponse> {
-    const params = new HttpParams()
-      .set('specialization_id', specializationId.toString())
-      .set('sub_specialization_id', subSpecializationId.toString());
-    return this.http.get<ApiResponse>(this.restaurantInfoUrl, { headers: this.detailsHeaders, params }).pipe(
-      tap(data => console.log('Restaurant info:', data)),
-      catchError(error => {
-        console.error('Error fetching restaurant info:', error);
-        return throwError(error);
-      })
-    );
-  }
+getRestaurantInfo(specializationId: number, subSpecializationId: number) {
+  const url = `https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getRestaurantInfo?specialization_id=${specializationId}&sub_specialization_id=${subSpecializationId}`;
+  
+  const headers = new HttpHeaders({
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6'
+  });
+
+  return this.http.get<ApiResponse>(url, { headers }).pipe(
+    tap(data => console.log('Restaurant info:', data)),
+    catchError(error => {
+      console.error('Error fetching restaurant info:', error);
+      return throwError(() => error);
+    })
+  );
+}
+
+
+
 
    /** BehaviorSubject to hold the selected restaurant's data */
   private selectedRestaurantSource = new BehaviorSubject<UserType | undefined>(undefined);
@@ -95,4 +104,7 @@ export class RestaurantService {
   clearSelectedRestaurant(): void {
     this.selectedRestaurantSource.next(undefined);
   }
+  
+
+
 }

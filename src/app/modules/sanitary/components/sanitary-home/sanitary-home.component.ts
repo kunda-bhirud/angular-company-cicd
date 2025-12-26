@@ -14,12 +14,12 @@ export class SanitaryHomeComponent implements OnInit {
   filterData = { searchTerm: '', category: '' };
   sanitaryList: UserType[] = [];
   originalSanitaryList: UserType[] = [];
-  showSearchCategory: boolean = false;
-  loading: boolean = true; 
+  showSearchCategory = false;
+  loading = true; 
 
   /** Reference to the error dialog template. */
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
-  errorMessage: string = '';
+  errorMessage = '';
 
   constructor(
     private sanitaryService: SanitaryService, 

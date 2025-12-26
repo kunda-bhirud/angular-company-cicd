@@ -2,7 +2,7 @@ import { EventEmitter, Input, Output, NgZone, OnInit, OnDestroy, Component } fro
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 
-declare var annyang: any; // Declare annyang globally
+declare let annyang: any; // Declare annyang globally
 
 @Component({
   selector: 'app-search',
@@ -20,11 +20,11 @@ export class SearchComponent implements OnInit, OnDestroy {
   @Input() filteredItems!: any[];
 
   locationClicked = false;
-  currentLocation: string = '';
-  apiKey: string = 'YOUR_GOOGLE_MAPS_API_KEY'; 
-  loading: boolean = false;
-  serviceSearchQuery: string = '';
-  isListening: boolean = false;
+  currentLocation = '';
+  apiKey = 'YOUR_GOOGLE_MAPS_API_KEY'; 
+  loading = false;
+  serviceSearchQuery = '';
+  isListening = false;
 
   @Output() searchTextChanged: EventEmitter<string> = new EventEmitter<string>();
 
@@ -130,16 +130,17 @@ export class SearchComponent implements OnInit, OnDestroy {
   }
 
   // Code for filtering doctors and schools based on the search query
-  onServiceSearch() {
-    this.filteredDoctorsList = this.doctorsList.filter(doctor => 
-      doctor.name.toLowerCase().includes(this.serviceSearchQuery.toLowerCase())
-    );
-    
-    this.filteredSchoolList = this.schoolList.filter(school => 
-      school.name.toLowerCase().includes(this.serviceSearchQuery.toLowerCase())
-    );
+ onServiceSearch() {
 
-    // Emit the search query
-    this.searchTextChanged.emit(this.serviceSearchQuery);
-  }
+  this.filteredDoctorsList = (this.doctorsList ?? []).filter(doctor =>
+    doctor.name?.toLowerCase().includes(this.serviceSearchQuery.toLowerCase())
+  );
+
+  this.filteredSchoolList = (this.schoolList ?? []).filter(school =>
+    school.name?.toLowerCase().includes(this.serviceSearchQuery.toLowerCase())
+  );
+
+  this.searchTextChanged.emit(this.serviceSearchQuery);
+}
+
 }

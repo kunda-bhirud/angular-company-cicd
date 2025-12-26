@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, TemplateRef, ViewChild } from "@angular/core";
+import { ChangeDetectorRef, Component, TemplateRef, ViewChild, OnInit } from "@angular/core";
 import { SalonService } from "../../services/salon.service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { MatDialog } from "@angular/material/dialog";
@@ -13,7 +13,7 @@ import { ISalon, ISalonApiResponse } from "../../salon-interface";
   templateUrl: "./salon-home.component.html",
   styleUrls: ["./salon-home.component.css"],
 })
-export class SalonHomeComponent {
+export class SalonHomeComponent implements OnInit {
   /** Immutable array of salons displayed in the UI */
   salonList: readonly ISalon[] = [];
 
@@ -29,7 +29,7 @@ export class SalonHomeComponent {
   @ViewChild("errorDialog") errorDialog!: TemplateRef<string>;
 
   /** Error message to display in the error dialog */
-  errorMessage: string = "";
+  errorMessage = "";
 loading: undefined;
 
   constructor(
@@ -67,26 +67,42 @@ loading: undefined;
    * Fetches salon data from the server and updates the UI.
    * If an error occurs or no data is found, displays an error dialog.
    */
-  fetchSalonFromServer() {
-    this.flags.loading = true; // Show spinner while fetching from server
-    this.cdr.detectChanges();
-    this.salonService.getSalon().subscribe(
-      (data: ISalonApiResponse) => {
-        if (data.body && data.body.length > 0) {
-          this.salonList = [...data.body]; // Create a new array
-          this.originalSalonList = [...data.body]; // Create a new array
-          localStorage.setItem("salonData", JSON.stringify(this.salonList));
+ fetchSalonFromServer() {
+  this.flags.loading = true; // Show spinner
+  this.cdr.detectChanges();
+
+  this.salonService.getSalon().subscribe(
+    (data: any) => {
+      try {
+        // Access the specializations array from body
+        const specializations = data?.body?.specializations;
+
+        // Keep the same if condition as before
+        if (data.body && specializations && specializations.length > 0) {
+          this.salonList = [...specializations]; // Update UI
+          this.originalSalonList = [...specializations]; // Backup copy
+
+          // Store array in localStorage
+          localStorage.setItem("salonData", JSON.stringify(specializations));
         } else {
           this.showErrorDialog(this.getLocalizedMessage("noDataFound"));
         }
-        this.flags.loading = false; // Hide spinner after data is fetched
+      } catch (err) {
+        console.error("Error parsing salon data:", err);
+        this.showErrorDialog("Invalid data format from backend");
+      } finally {
+        this.flags.loading = false; // Hide spinner
         this.cdr.detectChanges();
-      },
-      (error) => {
-        this.showErrorDialog(this.getLocalizedMessage("errorFetchingData"));
       }
-    );
-  }
+    },
+    (error: any) => {
+      console.error("Server error:", error);
+      this.showErrorDialog(this.getLocalizedMessage("errorFetchingData"));
+      this.flags.loading = false;
+      this.cdr.detectChanges();
+    }
+  );
+}
 
   /**
    * Loads salons filtered by specialization and navigates to the salon list page.
@@ -135,7 +151,7 @@ loading: undefined;
    * @returns The localized message as a string.
    */
   private getLocalizedMessage(key: string): string {
-    const messages: { [key: string]: string } = {
+    const messages: Record<string, string> = {
       noDataFound: "No data found.",
       errorFetchingData: "Error fetching data.",
     };
