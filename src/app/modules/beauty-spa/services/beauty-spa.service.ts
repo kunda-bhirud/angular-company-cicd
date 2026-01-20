@@ -55,7 +55,7 @@ private beautyspaCache: Record<number, IBeautyApiResponse> = {};
   );
 }
 
- getBeautyspaSpecialization(specializationId: number): Observable<any[]> {
+getBeautyspaSpecialization(specializationId: number): Observable<any[]> {
   return this.http.get<any>(this.beautyspalisturl, {
     headers: this.beautyspalistkey,
     params: { specialization_id: specializationId }  // <-- FIXED
@@ -73,8 +73,7 @@ private beautyspaCache: Record<number, IBeautyApiResponse> = {};
       return of([]);
     })
   );
-}
-
+}  
 getBeautyspaDetails(id: number): Observable<IBeautyApiResponse> {
   // Ensure 'id' is only appended once
   const url = `${this.beautyspadetailsurl}?id=${encodeURIComponent(id)}`;
@@ -104,4 +103,4 @@ getBeautyspaDetails(id: number): Observable<IBeautyApiResponse> {
   clearSelectedBeautyspa() {
     this.selectedBeautyspaSubject.next(undefined);
   }
-}
+} 

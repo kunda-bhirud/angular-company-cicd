@@ -9,6 +9,7 @@ export interface IBeautySpa {
   parlour_name?: string;
   experience?: number;
   address?: string;
+   city?: string;      
   latitude?: number;
   longitude?: number;
   opening_time?: string;

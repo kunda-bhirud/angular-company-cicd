@@ -1,29 +1,39 @@
-<div class="beautyspaHome" *ngIf="displayedBeautyspaList?.length; else loadingOrEmpty">
+<div class="beautyspaHome">
+
   <div class="row">
-    <div class="col-md-6" *ngFor="let beautyspa of displayedBeautyspaList">
+   
+      <div class="col-md-6" *ngFor="let beautyspa of displayedBeautyspaList; let i = index">
+
 
       <div class="beautyspa-item" (click)="navigateToBeautyspaDetails(beautyspa)">
 
         <!-- CAROUSEL -->
-        <div class="carousel-container" *ngIf="getSpaImages(beautyspa).length > 0">
+        <div class="carousel-container">
 
-          <div class="carousel-images">
-            <img *ngFor="let image of getSpaImages(beautyspa); let j = index"
-                 [src]="image"
-                 class="carousel-slide"
-                 [class.active]="j === carouselIndexes[beautyspa.id || 0]"
-                 alt="{{ beautyspa.parlour_name || 'Beauty Spa' }}" />
-          </div>
+        <div class="carousel-images" (click)="onImageClick(i, $event)">
+  <img
+    *ngFor="let image of getSpaImages(beautyspa); let j = index"
+    [src]="image"
+    class="carousel-slide"
+    [class.active]="j === carouselIndexes[i]"
+    (error)="onImageError($event, j)"
+    alt="{{ beautyspa.parlour_name || 'Beauty Spa' }}"
+  />
+</div>
 
-          <div class="carousel-dots">
-            <span *ngFor="let image of getSpaImages(beautyspa); let j = index"
-                  class="dot"
-                  [class.active]="j === carouselIndexes[beautyspa.id || 0]"
-                  (click)="goToImage(beautyspa.id || 0, j)">
-            </span>
-          </div>
+ <div class="carousel-dots">
+<span
+  class="dot"
+  *ngFor="let img of getSpaImages(beautyspa); let j = index"
+  [class.active]="carouselIndexes[i] === j"
+  (click)="goToImage(i, j, $event)"
+></span>
+
+  
+</div>
 
         </div>
+
 
         <!-- DETAILS -->
         <div class="beautyspa-details">
@@ -32,43 +42,47 @@
 
           <div class="qualification-timing">
             <p><img src="../../../../assets/certificate2.png" class="icon-image" /> Experience: {{ beautyspa.experience }}</p>
-            <p><img src="../../../../assets/clock1.png" class="icon-image" /> Opens: 
-              <span style="color:green">{{ beautyspa.opening_time }}</span> |
-              Closes: <span style="color:red">{{ beautyspa.closing_time }}</span>
+            <p><img src="../../../../assets/clock1.png" class="icon-image" /> 
+                <span class="timing" style="color: green; margin-left: 4px;">Opens At:&nbsp;</span> 
+              <span style="color:green">{{ beautyspa.opening_time }}</span> 
+              <span class="timing" style="color: green;"> Closes At:&nbsp;</span>  <span style="color:green">{{ beautyspa.closing_time }}</span>
             </p>
             <p *ngIf="beautyspa.closing_day">
               <img src="../../../../assets/padlock.png" class="icon-image" />
-              Closed On: <span style="color:red">{{ beautyspa.closing_day }}</span>
+           <span  style="color: red;"> Closed On:&nbsp;</span> <span style="color:red">{{ beautyspa.closing_day }}</span>
             </p>
           </div>
 
           <div class="address-details">
             <address>
               <img src="../../../../assets/location 2.png" class="icon-image" />
-              {{ beautyspa.address }}
+              {{ beautyspa.address }}, {{ beautyspa.city }}
             </address>
           </div>
 
           <button class="whatsapp-button"
                   (click)="beautyspa.whatsapp_number ? openWhatsAppChat(beautyspa.whatsapp_number.toString()) : null">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            <i class="fa-brands fa-whatsapp"></i> 
+            <span class="btn-text">WhatsApp</span>
           </button>
 
           <button class="contact-button"
                   (click)="makePhoneCall(beautyspa.contact_number1?.toString() || '')">
-            <i class="fa-solid fa-phone"></i> Contact
+            <i class="fa-solid fa-phone"></i> 
+            <span class="btn-text">Contact</span>
           </button>
 
           <button mat-raised-button class="location-button"
                   (click)="onGetDirection(beautyspa.address)">
-            <i class="fa-solid fa-location-dot"></i> Get Direction
+            <i class="fa-solid fa-location-dot"></i> 
+            <span class="btn-text">Get Direction</span>
           </button>
 
         </div>
       </div>
     </div>
   </div>
-</div>
+
 
 
 <ng-template #loadingOrEmpty>
@@ -83,6 +97,16 @@
       <p>{{ data.message }}</p>
     </div>
   </div>
+  <!-- Spinner -->
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- No Data -->
+<div *ngIf="!loading && displayedBeautyspaList.length === 0">
+  <p>No beauty spa found.</p>
+</div>
+
 </ng-template>
 
 

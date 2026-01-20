@@ -1,93 +1,164 @@
-.clearfix::after {
-  content: "";
-  display: table;
-  clear: both;
+/* ================= GLOBAL ================= */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
 }
+
+p {
+  margin-bottom: 0 !important;
+}
+
+/* ================= FONT & COLOR ================= */
+.beautyspa-experience,
+.timing,
+.opening-time,
+.closing-time,
+.closing-day {
+  font-size: 16px !important;
+}
+
+.timing,
+.opening-time,
+.closing-time {
+  color: green !important;
+}
+
+.specialities-text {
+  font-size: 20px;
+}
+
+/* ================= CONTAINER ================= */
 .beautyspaHome {
-  width: 98%;
+  width: 100%;
   min-height: auto;
-  margin-top: 1rem;
-  margin-left: 0.5rem;
+  margin-top: 1cap;
   padding: 0 1rem;
+  box-sizing: border-box;
 }
+
+/* ================= GRID ================= */
 .row {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem; 
-}
-.col-md-6 {
-  flex-basis: calc(50% - 0.5rem);
-  margin: 0; 
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
   padding: 0;
 }
+
+.col-md-6 {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+/* ================= CARD (FULL WIDTH FIX 🔥) ================= */
 .beautyspa-item {
-  width: 99%;
-  height: auto; /* Changed to auto for better responsiveness */
+  width: 100%;
   display: flex;
   flex-direction: row;
   border: 1px solid #ccc;
   border-radius: 8px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  position: relative;
   background-color: white;
-  padding: 15px; 
+  padding: 2px;
   box-sizing: border-box;
-  margin: 0.3rem 1rem; 
+  margin: 1rem 0;      /* ❌ removed side margins */
 }
+
+/* ================= IMAGE ================= */
+.carousel-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  overflow: hidden;
+
+  border-radius: 8px;
+  display: flex;
+  align-items: center;   /* center the image vertically */
+  justify-content: center; /* center the image horizontally */
+}
+
+.carousel-images {
+  position: relative;
+  width: 245px;   /* match your image width */
+  height: 250px;  /* match your image height */
+}
+
+.carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 245px;   /* keep fixed */
+  height: 250px;  /* keep fixed */
+  object-fit: cover;
+  border-radius: 8px;
+  display: none;
+}
+
+.carousel-slide.active {
+  display: block;
+}
+
+/* ================= DETAILS ================= */
 .beautyspa-details {
   flex: 1;
-  padding: 16px 5px;
-  animation: fadeIn 0.5s ease;
+  padding: 16px 10px;
 }
+
 .beautyspa-details h4 {
-  font-size: 2rem; /* Adjusted for better responsiveness */
-  color: #001;
-  margin-bottom: 18px; 
+  font-size: 2rem;
+  color: #171717;
+  margin-bottom: 18px;
+  margin-top: 2px;
 }
+
 .beautyspa-name {
-  font-size: 1.5rem; /* Adjusted for better responsiveness */
+  font-size: 1.5rem;
   font-weight: 500;
   margin-top: -12px;
 }
+
 .beautyspa-details address,
-.beautyspa-details {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+.beautyspa-details p,
+.Education-details {
+  font-size: 16px;
   color: #001;
 }
-.timing {
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
-  color: #001;
-}
-.beautyspa-details p {
-  line-height: 1.5;
-}
+
 .beautyspa-details .icon-image {
-  width: 25px;
-  height: 25px;
-  margin: 2px 5px 2px 0; 
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
 }
+/* added so that the image should change when swiped with mouse */
+.carousel-images {
+  user-select: none;
+  cursor: grab;
+}
+.carousel-images:active {
+  cursor: grabbing;
+}
+/* ================= TIMING ================= */
 .qualification-timing {
-  margin-top: 1.5rem; /* Decreased margin */
-  gap: 5px; /* Decreased gap */
+  line-height: 30px;
 }
-.Education-details,
-.timing-details,
-.closing-day {
-  margin-bottom: 0.5rem; /* Decreased margin */
-}
-.beautyspa-details p {
-  line-height: 1.2; /* Adjust line height to reduce space between lines */
-}
+
 .address-details {
-  margin-top: 0.5rem;
+  margin-top: 10px;
+  margin-bottom: 3vh;
 }
+
 .closing-day {
-  color: #001;
-  font-size: 1.25rem; /* Adjusted for better responsiveness */
+   color: #001;
+  font-size: 1.25rem;
 }
+
 .closing-day:hover {
   color: greenyellow;
 }
+
+/* ================= BUTTONS — EXACT RESTAURANT SIZE ================= */
 .contact-button,
 .location-button,
 .whatsapp-button {
@@ -97,516 +168,255 @@
   border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  font-size: 1rem; /* Base font size for buttons */
+  font-size: 1rem;
   font-weight: 500;
 }
+
+/* WIDTH — SAME AS RESTAURANT */
+.whatsapp-button {
+  background-color: #3D8827;
+  width: 15%;
+}
+
 .contact-button {
   background-color: #2f70d0;
+  width: 15%;
   margin-left: 10px;
-  width: 22%;
 }
-.contact-button:hover {
-  background-color: darkblue;
-  transform: translateY(-3px);
-}
+
 .location-button {
   background-color: #164fb0;
+  width: 15%;
   margin-left: 10px;
-  width: 30%;
 }
-.location-button:hover {
-  background-color: darkblue;
-  transform: translateY(-3px);
-}
-.whatsapp-button {
-  background-color: #1ea21e;
-  width: 25%;
-}
+
+/* HOVER — SAME AS RESTAURANT */
 .whatsapp-button:hover {
   background-color: darkgreen;
   transform: translateY(-3px);
 }
-.whatsapp-number {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-.whatsapp-number img.icon {
-  width: 25px;
-  height: 25px;
-  margin-right: 10px;
-}
-@keyframes shake {
-  0% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-5px);
-  }
-  50% {
-    transform: translateX(5px);
-  }
-  75% {
-    transform: translateX(-5px);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-.spinner-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-.spinner {
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  border-top: 4px solid #401eba;
-  width: 50px;
-  height: 50px;
-  animation: spin 1s linear infinite;
+
+.contact-button:hover,
+.location-button:hover {
+  background-color: darkblue;
+  transform: translateY(-3px);
 }
 
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+/* ICON SIZE — SAME AS RESTAURANT */
+.whatsapp-button i,
+.contact-button i,
+.location-button i {
+  font-size: 1.2rem;
+  margin-right: 6px;
 }
-.error-popup {
-  position: fixed;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #f8d7da;
-  color: #721c24;
-  padding: 10px 20px;
-  border: 1px solid #f5c6cb;
-  border-radius: 4px;
-  z-index: 10000;
-}
-.error-popup button {
-  background: #f5c6cb;
-  color: #721c24;
-  border: none;
-  padding: 5px 10px;
-  cursor: pointer;
-  margin-left: 10px;
-  border-radius: 4px;
-}
-.carousel-container {
-  position: relative;
-  width: 35%;
-  overflow: hidden;
-  height: auto;
-  margin-right: 15px;
-  box-sizing: border-box;
-}
-.carousel-images {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
-}
-.carousel-slide {
-  flex: 0 0 100%;
-  width: 98%;
-  height: 98%;
-  object-fit: cover;
-}
+
+
+/* ================= DOTS ================= */
+
 .carousel-dots {
   position: absolute;
-  bottom: 8%;
+  bottom: 30px;              /* inside image bottom */
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 30;              /* above image */
+  pointer-events: auto;
 }
-.dot {
-  height: 10px;
-  width: 10px;
-  background-color: #bbb;
-  border-radius: 50%;
-  display: inline-block;
-  margin: 0 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-.dot.active {
-  background-color: #333;
-}
-.dot:hover {
-  background-color: #555;
-}
-.beautyspa-details p {
-  line-height: 1;
-}
-/* Responsive Styles */
-@media (min-width: 768px) and (max-width: 1024px) {
 
-  /* CARD — EXACT SAME AS RESTAURANT */
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.dot.active {
+  background: rgb(245, 243, 243);
+  transform: scale(1.2);
+}
+
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) and (max-width: 1024px) {
   .beautyspa-item {
     flex-direction: column;
-    height: auto;
-    width: auto;
   }
 
-  /* CONTAINER */
-  .beautyspaHome {
-    width: 90%;
-  }
-
-  /* COLUMN */
-  .col-md-6 {
-    min-width: 48%;
-  }
-
-  /* DETAILS */
-  .beautyspa-details {
-    padding-left: 1.1rem;
-    margin-left: 15px;
-  }
-
-  /* IMAGE */
   .carousel-container {
-    min-width: 95%;
-    left: 11px;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
   }
 
-  /* DOTS */
-  .carousel-dots {
-    bottom: 3%;
+  .carousel-slide {
+    width: 100%;
+    height: auto;
   }
 
-  /* BUTTONS — SAME AS RESTAURANT */
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 767px) {
+  .beautyspa-item {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .carousel-container {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .carousel-slide {
+    width: 100%;
+    height: auto;
+  }
+.carousel-dots {
+    bottom: 24%;
+  }
   .whatsapp-button,
   .contact-button,
   .location-button {
-    padding: 8px;
     width: 29%;
+    padding: 8px;
+  }
+   .carousel-container {
+    width: 100%;
+    margin: 0 auto;          /* center container */
+    justify-content: center;
+    align-items: center;
+  }
+
+  .carousel-images {
+    margin: 0 auto;          /* center image wrapper */
+  }
+
+ 
+}
+
+/* ================= LARGE SCREENS ================= */
+@media (min-width: 1920px) {
+  .whatsapp-button {
+    width: 10%;
+  }
+
+  .contact-button,
+  .location-button {
+    width: 9%;
+  }
+}
+
+
+@media (max-width: 1024px) {
+   .btn-text {
+    display: none;
+  }
+
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .carousel-container {
+    width: 95%;
+    height: 260px;
+  }
+
+  .carousel-slide {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .carousel-container {
+    width: 180px;
+    height: 180px;
+  }
+
+  .carousel-slide {
+    width: 180px;
+    height: 180px;
+  }
+}
+/* ================= JIO PHONE (240 x 320) ================= */
+@media (max-width: 240px) {
+
+  /* MAIN CARD */
+  .beautyspa-item {
+    flex-direction: column;
+    padding: 6px;
+    margin: 6px 0;
+  }
+
+  /* IMAGE CONTAINER */
+  .carousel-container {
+    width: 100%;
+    height: 160px;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .carousel-images {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto;
+  }
+
+  .carousel-slide {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+  }
+
+  /* DOTS POSITION */
+  .carousel-dots {
+    bottom: 8px;
+  }
+
+  /* DETAILS TEXT */
+  .beautyspa-details h4 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .beautyspa-name {
     font-size: 1rem;
   }
 
-  /* ICONS */
+  .beautyspa-details p,
+  .beautyspa-details address {
+    font-size: 12px;
+  }
+
+  /* BUTTON ROW FIX (SAME LINE 🔥) */
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: 32%;
+    padding: 6px 4px;
+    font-size: 11px;
+    margin: 0;
+  }
+
+  .contact-button,
+  .location-button {
+    margin-left: 2%;
+  }
+
+  /* ICON SIZE */
   .whatsapp-button i,
   .contact-button i,
   .location-button i {
-    font-size: 1.2rem;
+    font-size: 14px;
   }
 
-  /* HIDE TEXT */
-  .whatsapp-button span,
-  .contact-button span,
-  .location-button span {
+  /* HIDE BUTTON TEXT (ICON ONLY) */
+  .btn-text {
     display: none;
   }
 }
-
-@media (max-width: 767px) {
-
-  .row {
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-  }
-
-  .col-md-6 {
-    flex-basis: 100%;
-    max-width: 100%;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* CARD — EXACT SAME */
-  .beautyspa-item {
-    width: 100%;
-    flex-direction: column;
-    margin: 0;
-    padding: 10px;
-  }
-
-  /* CONTAINER — EXACT SAME */
-  .beautyspaHome {
-    width: 97%;
-    padding: 0 1rem;
-  }
-
-  /* DETAILS — EXACT SAME */
-  .beautyspa-details {
-    padding: 10px;
-    margin-left: 0;
-  }
-
-  /* IMAGE — EXACT SAME */
-  .carousel-container {
-    width: 100%;
-    margin: 0;
-    height: auto;
-  }
-
-  /* BUTTONS — EXACT SAME */
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    padding: 8px;
-    width: 30%;
-  }
-
-  .whatsapp-button i,
-  .contact-button i,
-  .location-button i {
-    font-size: 1.2rem;
-  }
-
-  /* HIDE BUTTON TEXT — EXACT SAME */
-  .whatsapp-button span,
-  .contact-button span,
-  .location-button span {
-    display: none;
-  }
-}
-
-@media (max-width: 500px) and (min-width: 400px) {
-
-  /* FORCE ONE ROW */
-  .buttons-container {
-    width: 100%;
-    overflow: hidden;
-  }
-
-  /* BUTTONS — KILL TEXT COMPLETELY */
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    float: left;
-    width: 33.33%;
-    padding: 10px 0;
-    margin: 0;
-    text-align: center;
-    box-sizing: border-box;
-
-    font-size: 0 !important;   /* 🔥 kills ALL text */
-    line-height: 0 !important; /* 🔥 extra safety */
-  }
-
-  /* ICONS — RESTORE SIZE */
-  .whatsapp-button i,
-  .contact-button i,
-  .location-button i {
-    font-size: 18px !important;
-    line-height: 1;
-    display: inline-block;
-  }
-
-  /* BACKUP — EVEN IF SPAN EXISTS */
-  .whatsapp-button span,
-  .contact-button span,
-  .location-button span {
-    display: none !important;
-  }
-}
-@media (max-width: 240px) and (min-height: 320px) {
-
-  .buttons-container {
-    display: flex;
-    flex-wrap: nowrap;   /* force one row */
-    gap: 4px;            /* spacing between buttons */
-    width: 100%;
-  }
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    /* reduce width to fit 3 buttons + 2 gaps */
-    width: calc((100% - 30px) / 3);  /* 8px = 2 * gap */
-    padding: 10px 0;
-    text-align: center;
-    box-sizing: border-box;
-
-    font-size: 0 !important;   /* hide text */
-    line-height: 0 !important;
-  }
-}
-@media (max-width: 412px) and (min-height: 823px) {
-
-  .buttons-container {
-    display: flex;
-    flex-wrap: nowrap;   /* force one row */
-    width: 100%;
-  }
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    width: calc((100% - 16px) / 3); /* 16px = 2 * spacing */
-    padding: 10px 0;
-    text-align: center;
-    box-sizing: border-box;
-
-    font-size: 0 !important; 
-    line-height: 0 !important;
-  }
-
-  /* spacing between buttons */
-  .whatsapp-button {
-    margin-right: 8px;
-  }
-  .contact-button {
-    margin-right: 8px;
-  }
-  .location-button {
-    margin-right: 0; /* last button no margin */
-  }
-}
-@media (max-width: 412px) and (min-height: 732px) {
-
-  .buttons-container {
-    display: flex;
-    flex-wrap: nowrap;   /* force one row */
-    width: 100%;
-  }
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    width: calc((100% - 50px) / 3); /* 16px = 2 * spacing */
-    padding: 10px 0;
-    text-align: center;
-    box-sizing: border-box;
-
-    font-size: 0 !important; 
-    line-height: 0 !important;
-  }
-
-  /* spacing between buttons */
-  .whatsapp-button {
-    margin-right: 8px;
-  }
-  .contact-button {
-    margin-right: 8px;
-  }
-  .location-button {
-    margin-right: 0; /* last button no margin */
-  }
-}
-
-@media (max-width: 480px) and (min-height: 854px) {
-
-  .buttons-container {
-    display: flex;
-    flex-wrap: nowrap;   /* force one row */
-    width: 100%;
-  }
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    width: calc((100% - 50px) / 3); /* 16px = 2 * spacing */
-    padding: 10px 0;
-    text-align: center;
-    box-sizing: border-box;
-
-    font-size: 0 !important; 
-    line-height: 0 !important;
-  }
-
-  /* spacing between buttons */
-  .whatsapp-button {
-    margin-right: 8px;
-  }
-  .contact-button {
-    margin-right: 8px;
-  }
-  .location-button {
-    margin-right: 0; /* last button no margin */
-  }
-}
-@media (max-width: 1024px) and (min-height: 1366px) {
-
-
-.whatsapp-button,
-  .contact-button,
-  .location-button {
-    width: calc((100% - 50px) / 3); /* 16px = 2 * spacing */
-    padding: 10px 0;
-    text-align: center;
-    box-sizing: border-box;
-
-    font-size: 0 !important; 
-    line-height: 0 !important;
-  }
-}
-
-/* 1024×600, 1024×768, 1400×900, 1400×1050 */
-@media 
-  (min-width: 1024px) and (max-width: 1400px) {
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    height: 48px !important;       /* 🔒 LOCK HEIGHT */
-    padding: 0 !important;         /* 🔒 REMOVE height differences */
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-  }
-
-  .whatsapp-button i,
-  .contact-button i,
-  .location-button i {
-    font-size: 18px !important;
-    line-height: 1 !important;     /* 🔒 STOP ICON STRETCH */
-  }
-}
-@media (width: 1024px) and (min-height: 900px) and (max-height: 1049px) {
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    height: 48px !important;
-    padding: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-  }
-
-  .whatsapp-button i,
-  .contact-button i,
-  .location-button i {
-    font-size: 18px !important;
-    line-height: 1 !important;
-  }
-}
-@media (width: 1024px) and (min-height: 1050px) {
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    height: 48px !important;
-    padding: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-  }
-
-  .whatsapp-button i,
-  .contact-button i,
-  .location-button i {
-    font-size: 18px !important;
-    line-height: 1 !important;
-  }
-}
-
-
-

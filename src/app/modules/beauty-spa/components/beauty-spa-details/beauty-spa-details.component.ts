@@ -13,10 +13,19 @@ export class BeautySpaDetailsComponent implements OnInit {
   selectedBeautyspa: IBeautySpa = {} as IBeautySpa;
   parlour: IBeautySpa[] = [];
   loading = true;
+imagesLoading = true;
 
-  // Carousel
-  currentIndex = 0;
-  carouselImages: string[] = [];
+carouselImages: string[] = [
+  'https://m.media-amazon.com/images/I/71UzFR37SfL.jpg',
+  'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600',
+  'https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg',
+  'https://www.edubrain.in/image/bridal-banner3-min.jpg'
+];
+
+currentIndex = 0;
+isDesktop = true;
+
+
 
   // Payment Section
   paymentMethods = [
@@ -56,12 +65,34 @@ export class BeautySpaDetailsComponent implements OnInit {
     private beautyspaService: BeautySpaService
   ) {}
 ngOnInit(): void {
+  this.checkScreen();
+  window.addEventListener('resize', () => this.checkScreen());
+
+  this.startCarousel();
+
   this.selectedBeautyspa = history.state?.spa ?? {} as IBeautySpa;
 
   const id = Number(this.route.snapshot.paramMap.get('id'));
+
+  this.loading = !this.selectedBeautyspa.id;
+
   this.getBeautyspaDetails(id);
 }
+startCarousel(): void {
+  setInterval(() => {
+    if (!this.isDesktop && this.carouselImages.length > 1) {
+      this.currentIndex =
+        (this.currentIndex + 1) % this.carouselImages.length;
+    }
+  }, 3000);
+}
 
+
+
+
+checkScreen(): void {
+  this.isDesktop = window.innerWidth >= 1024;
+}
 
 
    getBeautyspaDetails(id: number): void {
@@ -96,25 +127,34 @@ ngOnInit(): void {
         ? body
         : body.data ?? [];
 
-      this.carouselImages = ['image1', 'image2', 'image3', 'image4']
-        .map(key => this.selectedBeautyspa[key as keyof IBeautySpa])
-        .filter((img): img is string => !!img);
+      const apiImages = ['image1', 'image2', 'image3', 'image4']
+        .map(key => spa[key as keyof IBeautySpa])
+        .filter(
+          (img): img is string =>
+            typeof img === 'string' && img.trim().length > 0
+        );
 
-      if (!this.carouselImages.length) {
-        this.carouselImages = [
-          'https://via.placeholder.com/800x400?text=Image+1',
-          'https://via.placeholder.com/800x400?text=Image+2',
-          'https://via.placeholder.com/800x400?text=Image+3'
-        ];
+      // ✅ ONLY override if API really sent images
+      if (apiImages.length > 0) {
+        this.carouselImages = apiImages;
       }
 
+      this.imagesLoading = false;
       this.loading = false;
     },
     error: () => {
+      this.imagesLoading = false;
       this.loading = false;
     }
   });
 }
+
+hasValidCarouselImages(): boolean {
+  return !this.imagesLoading &&
+         Array.isArray(this.carouselImages) &&
+         this.carouselImages.some(img => img && img.trim().length > 0);
+}
+
 
 
   // Carousel
