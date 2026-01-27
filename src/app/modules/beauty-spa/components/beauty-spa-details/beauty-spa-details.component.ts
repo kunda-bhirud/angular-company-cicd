@@ -15,6 +15,9 @@ export class BeautySpaDetailsComponent implements OnInit {
   loading = true;
 imagesLoading = true;
 
+
+autoSlideInterval: any;
+
 carouselImages: string[] = [
   'https://m.media-amazon.com/images/I/71UzFR37SfL.jpg',
   'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600',
@@ -80,13 +83,51 @@ ngOnInit(): void {
 }
 startCarousel(): void {
   setInterval(() => {
-    if (!this.isDesktop && this.carouselImages.length > 1) {
-      this.currentIndex =
-        (this.currentIndex + 1) % this.carouselImages.length;
+    const images = this.getSpaImages(this.selectedBeautyspa);
+    if (images.length > 1) {
+      this.currentIndex = (this.currentIndex + 1) % images.length;
     }
   }, 3000);
 }
 
+onImageError(event: Event, index: number) {
+  const img = event.target as HTMLImageElement;
+
+  const fallbackImages = [
+    'assets/beautyspa1.jpg',
+    'assets/beautyspa2.jpg',
+    'assets/beautyspa3.jpg'
+  ];
+
+  img.src = fallbackImages[index] ?? fallbackImages[0];
+}
+
+
+// Show 3 images always (API images OR fallback images)
+getSpaImages(spa: IBeautySpa): string[] {
+  const images = [
+    spa.image1,
+    spa.image2,
+    spa.image3
+  ].filter((img): img is string => !!img && img.trim() !== '');
+
+  return images.length
+    ? images
+    : [
+        'assets/beautyspa1.jpg',
+        'assets/beautyspa2.jpg',
+        'assets/beautyspa3.jpg'
+      ];
+}
+onImageClick(event: MouseEvent) {
+  event.stopPropagation();
+  const images = this.getSpaImages(this.selectedBeautyspa);
+  this.currentIndex = (this.currentIndex + 1) % images.length;
+}
+goToImage(index: number, event: MouseEvent) {
+  event.stopPropagation();
+  this.currentIndex = index;
+}
 
 
 
@@ -157,10 +198,7 @@ hasValidCarouselImages(): boolean {
 
 
 
-  // Carousel
-  goToImage(index: number): void {
-    this.currentIndex = index;
-  }
+ 
 
   nextImage(): void {
     this.currentIndex = (this.currentIndex + 1) % this.carouselImages.length;
@@ -221,6 +259,15 @@ hasValidCarouselImages(): boolean {
 
   encode(value: string): string { return encodeURIComponent(value); }
 }
+
+
+
+
+
+
+
+
+
 
 
 

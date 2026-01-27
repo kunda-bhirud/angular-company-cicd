@@ -24,16 +24,38 @@
   
 
 </div>
+ <div class="top-info" *ngIf="selectedBeautyspa">
 
+  <div class="details-carousel">
+    <div class="carousel-container">
+      <div class="carousel-images">
+     <img
+  *ngFor="let image of getSpaImages(selectedBeautyspa); let j = index"
+  [src]="image"
+  class="carousel-slide"
+  [class.active]="j === currentIndex"
+  (error)="onImageError($event, j)"
+/>
 
-  
+      </div>
 
-  <div class="details" *ngIf="selectedBeautyspa">
+      <div class="carousel-dots">
+        <span
+          class="dot"
+          *ngFor="let img of getSpaImages(selectedBeautyspa); let j = index"
+          [class.active]="currentIndex === j"
+          (click)="currentIndex = j"
+        ></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="details">
     <h3>{{selectedBeautyspa?.parlour_name || 'N/A'}}</h3>
     <p>Experience: {{ selectedBeautyspa?.experience ?? 'N/A' }}</p>
-    <p>Opens at: {{ selectedBeautyspa?.opening_time || 'N/A' }}</p>
-    <p>Closes at: {{ selectedBeautyspa?.closing_time || 'N/A' }}</p>
-
+    <p style="color:green">Opens At: {{ selectedBeautyspa?.opening_time || 'N/A' }}</p>
+    <p style="color:green">Closes At: {{ selectedBeautyspa?.closing_time || 'N/A' }}</p>
+      <p style="color:red">Closed On: {{ selectedBeautyspa?.closing_day || 'N/A' }}</p>
     <div class="location">
       <i class="fa-solid fa-location-dot"></i>&nbsp;
       <span>Address:  {{ selectedBeautyspa?.address || 'N/A' }}
@@ -61,13 +83,7 @@
           <i class="fa-brands fa-whatsapp"></i>&nbsp;
         </button>
 
-        <button class="direction-button1" style="color: gray;" (click)="onGetDirection(selectedBeautyspa?.address || '')">
-          <i class="fa-solid fa-location-arrow"></i>&nbsp;
-        </button>
-
-        <button class="share-button1" style="color: gray;">
-          <i class="fa-solid fa-share-alt"></i>&nbsp;
-        </button>
+      
       </div>
 
      
@@ -129,9 +145,7 @@
 <h4 style="color: rgb(40, 129, 208); font-size: 25px; margin-top: 12px; margin-left: 8px;">Quick Information</h4>
 
 
-
-
-  <div class="first">
+<div class="first">
     <div class="section">
       <p><strong>Offered Services:</strong></p>
       <ul>
@@ -146,6 +160,8 @@
       </ul>
     </div>
   </div>
+
+
 
   <div class="subside">
 
@@ -442,6 +458,9 @@
       </div>
     </div>
   </div>
+  
+ 
+
   
  
 
