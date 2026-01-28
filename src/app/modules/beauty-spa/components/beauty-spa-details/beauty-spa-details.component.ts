@@ -31,11 +31,12 @@ isDesktop = true;
 
 
   // Payment Section
-  paymentMethods = [
-    { name: 'UPI', icon: 'assets/icons/upi.png' },
-    { name: 'Credit/Debit Card', icon: 'assets/icons/card.png' },
-    { name: 'Net Banking', icon: 'assets/icons/bank.png' },
-    { name: 'Cash', icon: 'assets/icons/cash.png' }
+
+     paymentMethods = [
+    { name: 'UPI', icon: 'assets/th (3).jpeg' },
+    { name: 'Credit/Debit Card', icon: 'assets/mastercard_PNG23.png' },
+    { name: 'Net Banking', icon: 'assets/8983163.png' },
+    { name: 'Cash', icon: 'https://cdn-icons-png.freepik.com/512/8992/8992633.png' },  // Add Cash
   ];
   selectedMethodIndex: number | null = null;
   selectedMethod: any;

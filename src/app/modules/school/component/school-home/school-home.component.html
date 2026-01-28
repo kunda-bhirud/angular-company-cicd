@@ -4,7 +4,12 @@
 </div>
 
 <!-- Search Component -->
-<app-search (searchTextChanged)="onSearchServiceEntered($event)"></app-search>
+<!-- Reusable Search Component -->
+<app-search
+  [doctorsList]="[]"
+  [schoolList]="[]"
+  (searchTextChanged)="onSearchServiceEntered($event)">
+</app-search>
 
 <!-- Display Filtered Search Category -->
 <div class="search-category" *ngIf="showSearchCategory">

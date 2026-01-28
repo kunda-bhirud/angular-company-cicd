@@ -295,7 +295,10 @@ p {
   .carousel-images {
     margin: 0 auto;          /* center image wrapper */
   }
-
+.beautyspa-details {
+  flex: 1;
+  padding: 6px 10px;
+}
  
 }
 
@@ -350,6 +353,28 @@ p {
     flex-direction: column;
     padding: 6px;
     margin: 6px 0;
+  }
+  .beautyspa-details,
+  .beautyspa-details h4,
+  .beautyspa-details p,
+  .beautyspa-details span,
+  .beautyspa-details address {
+      font-size: 12px;   /* same font size everywhere */
+      line-height: 1.4;
+  }
+.qualification-timing .timing,
+  .qualification-timing .timing + span {
+      font-size: 12px !important;
+  }
+  .beautyspa-name {
+      font-size: 13px;   /* slightly bigger for title */
+      font-weight: 600;
+  }
+
+  .icon-image {
+      width: 12px;
+      height: 12px;
+      vertical-align: middle;
   }
 
   /* IMAGE CONTAINER */
@@ -419,4 +444,41 @@ p {
   .btn-text {
     display: none;
   }
+}
+@media screen and (width: 1152px) and (height: 864px) {
+
+  .location-button .btn-text {
+    white-space: nowrap;
+  }
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    height: 48px;
+    width: 130px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+}
+@media screen and (width: 600px) and (height: 1024px) {
+
+  .carousel-container {
+    position: relative;
+    margin-bottom: 3px;
+  }
+
+  .carousel-dots {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+  .beautyspa-details {
+  flex: 1;
+  padding: 1px;
+}
+
 }

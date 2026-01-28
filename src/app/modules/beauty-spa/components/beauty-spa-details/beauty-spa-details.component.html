@@ -233,13 +233,13 @@
 >
 
         <img [src]="method.icon" alt="{{ method.name }}" />
-      
+      <span class="payment-name">{{ method.name }}</span>
       
         <div 
           class="payment-details" 
           *ngIf="selectedMethodIndex === i"
         >
-          <!-- <h3>{{ selectedMethod.name }}</h3> -->
+          <h3>{{ selectedMethod.name }}</h3>
           <ng-container [ngSwitch]="selectedMethod.name">
             
             <div *ngSwitchCase="'UPI'">

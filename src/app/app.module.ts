@@ -129,7 +129,8 @@ import { SportsRoutingModule } from './modules/sports/sports-routing.module';
     SignUpComponent,
     FormsModule,
     SportsModule,
-    SportsRoutingModule
+    SportsRoutingModule,
+    SchoolRoutingModule
    
   ],
   providers: [],
