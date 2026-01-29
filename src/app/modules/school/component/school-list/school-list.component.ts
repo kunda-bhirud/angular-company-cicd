@@ -23,6 +23,7 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   loading = true;
   dataLoaded = false;
   private routeSubscription!: Subscription;
+currentIndexes: Record<number, number> = {};
 
   currentPage = 1;
   pageSize = 10; 
@@ -31,17 +32,16 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage = '';
 
-  @Input() images: { url: string }[] = [
+ fallbackImages: { url: string }[] = [
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
-    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
+    { url: 'https://images.unsplash.com/photo-1495727034151-8fdc73e332a8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNjaG9vbHxlbnwwfHwwfHx8MA%3D%3D' },
+    { url: 'https://plus.unsplash.com/premium_photo-1681297117877-00d5ee51c156?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8c2Nob29sJTIwY2xhc3Nyb29tc3xlbnwwfHwwfHx8MA%3D%3D' }
   ];
 
-  currentIndex = 0;
+  
   autoSwipeInterval: number | undefined;
   loadedPages = new Set<number>();
-  specializationId = 1;
-  
+    
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -51,70 +51,108 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   ) {}
   
    /** Initializes the component and loads initial school data. */
-  ngOnInit(): void {
-    this.loading=true;
-   this.loadSchoolInfo(1);
+ ngOnInit(): void {
+  this.loading = true;
+
+  this.routeSubscription = this.route.paramMap.subscribe(params => {
+    const id = Number(params.get('id'));
+    if (id) {
+      this.schoolList = [];
+      this.displayedSchoolList = [];
+      this.loadedPages.clear();
+      this.currentPage = 1;
+      this.loadSchoolInfo(id);
+    }
+  });
+
+  // Auto rotate images every 3 seconds
+  this.autoSwipeInterval = window.setInterval(() => {
+    this.displayedSchoolList.forEach(school => this.nextImage(school));
+  }, 3000);
+}
+ngOnDestroy(): void {
+  if (this.autoSwipeInterval) {
+    clearInterval(this.autoSwipeInterval);
   }
+  if (this.routeSubscription) {
+    this.routeSubscription.unsubscribe();
+  }
+}
+
+
+getSchoolImages(school: UserType): string[] {
+  if (this.currentIndexes[school.id] === undefined) {
+    this.currentIndexes[school.id] = 0;
+  }
+
+  const apiImages: string[] = [school.image1, school.image2, school.image3]
+    .filter((img): img is string => typeof img === 'string' && img.length > 0);
+
+  return apiImages.length
+    ? [...apiImages] // NEW array → Angular detects change
+    : this.fallbackImages.map(img => img.url);
+}
+
+
 
     /**
    * Loads school information from the server or local storage.
    * @param specializationId - The ID of the specialization to filter the schools.
    */
-  loadSchoolInfo(specializationId: number): void {
-    const cachedSchool = localStorage.getItem('schoolInfo');
-    if (cachedSchool) {
-      // If data is available in local storage, use it and hide the spinner
-      this.schoolList = JSON.parse(cachedSchool);
-      this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); 
-      this.loading = false;
-      this.dataLoaded = true; 
-    } else {
-      // If no data in local storage, fetch from the server
-      this.schoolService.getSchoolInfo(specializationId).subscribe(
-        (response: ApiResponse) => {
-          this.schoolList = response.body || response;
-          this.displayedSchoolList = this.schoolList.slice(0, this.pageSize); 
-          localStorage.setItem('schoolInfo', JSON.stringify(this.schoolList)); 
-          this.loading = false; 
-          this.dataLoaded = true; 
-        },
-        (error) => {
-          this.errorMessage = 'Error loading school data';
-          this.loading = false; // Stop loading spinner in case of error
-          this.showErrorDialog(this.errorMessage); 
-        }
-      );
-    }
+loadSchoolInfo(specializationId: number): void {
+  const cacheKey = `schoolInfo_${specializationId}`;
+  const cachedSchool = localStorage.getItem(cacheKey);
+
+  if (cachedSchool) {
+    this.schoolList = JSON.parse(cachedSchool);
+    this.displayedSchoolList = this.schoolList.slice(0, this.pageSize);
+    this.loading = false;
+    this.dataLoaded = true;
+    return;
   }
+
+  this.schoolService.getSchoolInfo(specializationId).subscribe(
+    (response: ApiResponse) => {
+      this.schoolList = response.body || response;
+      this.displayedSchoolList = this.schoolList.slice(0, this.pageSize);
+      localStorage.setItem(cacheKey, JSON.stringify(this.schoolList));
+      this.loading = false;
+      this.dataLoaded = true;
+    },
+    () => {
+      this.loading = false;
+      this.showErrorDialog('Error loading school data');
+    }
+  );
+}
+
   
    /** Cleans up resources on component destruction. */
-  ngOnDestroy(): void {
-    if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval);
-    }
-    if (this.routeSubscription) {
-      this.routeSubscription.unsubscribe();
-    }
-    window.removeEventListener('scroll', this.scrollHandler.bind(this));
-  }
+ 
 
     /**
    * Navigates to a specific image in the list.
    * @param index - Index of the image to navigate to.
    */
-  goToImage(index: number) {
-    this.currentIndex = index;
-  }
+nextImage(school: UserType) {
+  const images = this.getSchoolImages(school);
+  this.currentIndexes[school.id] =
+    ((this.currentIndexes[school.id] ?? 0) + 1) % images.length;
+}
 
-   /** Moves to the next image in the list.*/
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
+goToImage(school: UserType, index: number) {
+  this.currentIndexes[school.id] = index;
+  this.cdr.detectChanges();
+}
 
-   /** Moves to the previous image in the list. */
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
+
+prevImage(school: UserType) {
+  const images = this.getSchoolImages(school);
+  const id = school.id;
+
+  this.currentIndexes[id] =
+    ((this.currentIndexes[id] ?? 0) - 1 + images.length) % images.length;
+}
 
     /**
    * Loads a page of school data for pagination.
@@ -223,15 +261,19 @@ export class SchoolListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
+getFallbackImage(event: Event, index: number) {
+  const target = event.target as HTMLImageElement;
+  target.src = this.fallbackImages[index % this.fallbackImages.length].url;
+}
 
    /**
    * Navigates to school details page for the selected school.
    * @param school - The selected school to navigate to.
    */
-  navigateToSchoolDetails(school: UserType): void {
-    this.schoolService.setSelectedSchool(school); // Set the selected trader in the service
-    this.router.navigate(['/school-details']); // Navigate to the trader details page
-  }
+navigateToSchoolDetails(school: UserType): void {
+  this.router.navigate(['/school-details', school.id]);
+}
+
 
 
   /**

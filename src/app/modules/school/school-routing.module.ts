@@ -14,11 +14,11 @@ const routes: Routes =  [
     component: SchoolHomeComponent 
   },
   {
-    path: 'school-list/:specializationId',
+    path: 'school-list/:id',
     component: SchoolListComponent
   },
   {
-    path: 'school-details', 
+    path: 'school-details/:id', 
     component: SchoolDetailsComponent
   }
 ];

@@ -18,8 +18,18 @@
 
 <!-- School Grid Layout -->
 <div class="schoolHome">
-  <div *ngFor="let school of schoolList" class="school-item" (click)="loadSchool(school.specialization_id)">
-    <img *ngIf="school.icon" [src]="school.icon" alt="{{ school.name }}">
+  <div *ngFor="let school of schoolList"
+       class="school-item"
+       (click)="loadSchool(school.specialization_id)">
+
+    <div class="school-thumb">
+      <img
+        [src]="school.icon"
+        alt="{{ school.name }}"
+        (error)="school.icon = 'assets/school.png'"
+      />
+    </div>
+
     <p>{{ school.name }}</p>
   </div>
 </div>

@@ -7,6 +7,7 @@ export interface UserType {
     name: string;
     icon: string;
     id: number;
+    city:string,
     school_name: string;
     year_of_establishment: number;
     address?: string;
@@ -14,6 +15,7 @@ export interface UserType {
     longitude: number;
     opening_time: string;
     closing_time: string;
+    office_timing:string,
     closing_day: string;
     contact_number1: string;
     contact_number2?: string; 

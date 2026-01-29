@@ -41,13 +41,18 @@ export class SchoolDetailsComponent implements OnInit {
    * Lifecycle hook that initializes the component by fetching school details
    * and subscribing to selected school updates.
    */
-  ngOnInit(): void {
-    const schoolId = 1;  // You can change this to fetch dynamically if needed
-    this.getSchoolDetails(schoolId);
-    this.schoolService.selectedSchool$.subscribe((school) => { 
-      this.selectedSchool = school;});
-      this.showSlides();
-  }
+ngOnInit(): void {
+  this.route.paramMap.subscribe(params => {
+    const schoolId = Number(params.get('id'));
+
+    if (schoolId) {
+      this.getSchoolDetails(schoolId);
+    }
+  });
+
+  this.showSlides();
+}
+
   showSlides() {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
   
@@ -68,19 +73,27 @@ export class SchoolDetailsComponent implements OnInit {
    * 
    * @param schoolId - The unique identifier for the school to fetch details.
    */
-  getSchoolDetails(schoolId: number){
-    this.loading = true;  // Show spinner before data load
-    this.schoolService.getSchoolDetails(schoolId).subscribe(
-      (data: ApiResponse) => {
-        this.schoolDetails = data.body || [];
-        localStorage.setItem('SchoolDetails', JSON.stringify(this.schoolDetails));  // Store data in localStorage
-        this.loading = false;  // Hide spinner after data is loaded
-      },
-      (error) => {
-        this.loading = false;  // Hide spinner on error
-      }
-    );
+ getSchoolDetails(schoolId: number) {
+  const cacheKey = `schoolDetails_${schoolId}`;
+  const cached = localStorage.getItem(cacheKey);
+
+  if (cached) {
+    this.schoolDetails = JSON.parse(cached);
+    this.loading = false;
+    return;
   }
+
+  this.loading = true;
+  this.schoolService.getSchoolDetails(schoolId).subscribe(
+    (data: ApiResponse) => {
+      this.schoolDetails = data.body || [];
+      localStorage.setItem(cacheKey, JSON.stringify(this.schoolDetails));
+      this.loading = false;
+    },
+    () => this.loading = false
+  );
+}
+
 
     /** Toggles the visibility of the booking form. */
   toggleBookingFormVisibility(){
