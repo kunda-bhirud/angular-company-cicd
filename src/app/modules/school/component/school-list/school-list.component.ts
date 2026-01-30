@@ -70,6 +70,17 @@ currentIndexes: Record<number, number> = {};
     this.displayedSchoolList.forEach(school => this.nextImage(school));
   }, 3000);
 }
+onImageClick(school: UserType, event: MouseEvent): void {
+  event.preventDefault();
+  event.stopPropagation(); // ⛔ stops parent navigation
+  this.nextImage(school);
+}
+
+onDotClick(school: UserType, index: number, event: MouseEvent): void {
+  event.stopPropagation(); // ⛔ prevent routing
+  this.goToImage(school, index);
+}
+
 ngOnDestroy(): void {
   if (this.autoSwipeInterval) {
     clearInterval(this.autoSwipeInterval);

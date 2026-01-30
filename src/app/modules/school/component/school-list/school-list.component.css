@@ -98,7 +98,7 @@ p {
 
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.5s ease-in-out;
+ 
 }
 
 .carousel-slide.active {
@@ -203,7 +203,7 @@ p {
 .contact-button i,
 .location-button i {
   font-size: 1.2rem;
-  margin-right: 6px;
+  margin-right: 2px;
 }
 
 /* ================= DOTS ================= */
@@ -240,6 +240,19 @@ p {
     width: 100%;
     height: auto;
   }
+   .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: 20%;
+    padding: 8px;
+    
+  }
+  .school-details h4 {
+  font-size: 2rem;
+  color: #171717;
+  margin-bottom: 18px;
+  margin-top: 40px;
+}
 }
 
 /* ================= MOBILE ================= */
@@ -249,10 +262,10 @@ p {
     padding: 10px;
   }
   .school-details h4 {
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   color: #171717;
   margin-bottom: 8px;
-  margin-top: 16px;
+  margin-top: 40px;
 }
   .carousel-container {
     width: 100%;
@@ -260,7 +273,7 @@ p {
   }
 
   .carousel-dots {
-    bottom: 24%;
+    bottom: 10%;
   }
   
 
@@ -274,6 +287,31 @@ p {
   .school-details {
     padding: 6px 10px;
   }
+  /* ---------- SAME FONT SIZE ---------- */
+
+
+/* ---------- ICON-ONLY BUTTONS ---------- */
+.whatsapp-button span,
+.contact-button span,
+.location-button span {
+  display: none;
+}
+
+.whatsapp-button,
+.contact-button,
+.location-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon size */
+.whatsapp-button i,
+.contact-button i,
+.location-button i {
+  font-size: 18px;
+}
+
 }
 
 /* ================= LARGE SCREENS ================= */
@@ -287,3 +325,16 @@ p {
     width: 9%;
   }
 }
+@media (max-width: 340px) {
+  .school-details h4 {
+    font-size: 1.2rem;     /* smaller text */
+    margin-top: 30px;    /* reduce spacing */
+  }
+}
+
+
+
+  
+
+
+

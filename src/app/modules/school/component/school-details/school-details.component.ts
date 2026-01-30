@@ -18,12 +18,16 @@ export class SchoolDetailsComponent implements OnInit {
   loading = true; 
   slideIndex = 0;
   selectedSchool: UserType | undefined = undefined;
-
+  currentIndexes: Record<number, number> = {};
   constructor(
     private route: ActivatedRoute,
     private schoolService: SchoolService
   ) { }
-
+fallbackImages: { url: string }[] = [
+    { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
+    { url: 'https://images.unsplash.com/photo-1495727034151-8fdc73e332a8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHNjaG9vbHxlbnwwfHwwfHx8MA%3D%3D' },
+    { url: 'https://plus.unsplash.com/premium_photo-1681297117877-00d5ee51c156?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8c2Nob29sJTIwY2xhc3Nyb29tc3xlbnwwfHwwfHx8MA%3D%3D' }
+  ];
     /**
    * Parses the services data and converts it into an array of strings.
    * 
@@ -112,8 +116,11 @@ ngOnInit(): void {
    * @param index - The index of the image to display.
    */
   goToImage(index: number) {
-    this.currentIndex = index;
-  }
+  if (!this.selectedSchool) return;
+
+  this.currentIndexes[this.selectedSchool.id] = index;
+}
+
 
    /** Advances to the next image in the carousel. */
   nextImage() {
@@ -122,5 +129,34 @@ ngOnInit(): void {
     /** Returns to the previous image in the carousel. */
   prevImage() {
     this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+  }
+  getSchoolImages(school: UserType): string[] {
+  if (this.currentIndexes[school.id] === undefined) {
+    this.currentIndexes[school.id] = 0;
+  }
+
+  const apiImages: string[] = [school.image1, school.image2, school.image3]
+    .filter((img): img is string => typeof img === 'string' && img.length > 0);
+
+  return apiImages.length
+    ? [...apiImages] // NEW array → Angular detects change
+    : this.fallbackImages.map(img => img.url);
+}
+getFallbackImage(event: Event, index: number) {
+  const target = event.target as HTMLImageElement;
+  target.src = this.fallbackImages[index % this.fallbackImages.length].url;
+}
+  openWhatsAppChat(whatsappNumber: string): void {
+    const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+    window.open(whatsappUrl, '_blank');
+  }
+
+   /**
+   * Initiates a phone call to the specified contact number.
+   * @param contactNumber - The phone number to call.
+   */
+  makePhoneCall(contactNumber: string): void {
+    const phoneUrl = `tel:${contactNumber}`;
+    window.location.href = phoneUrl;
   }
 }

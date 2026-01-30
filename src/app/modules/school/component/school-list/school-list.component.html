@@ -4,25 +4,27 @@
       <div class="school-item" (click)="navigateToSchoolDetails(school)">
         <div class="carousel-container">
           <div class="carousel-images">
-            <img
+           <img
   *ngFor="let image of getSchoolImages(school); let j = index"
   [src]="image"
   (error)="getFallbackImage($event, j)"
   [class.active]="j === currentIndexes[school.id]"
   class="carousel-slide"
   alt="{{ school.school_name }}"
+  (click)="onImageClick(school, $event)"
 />
 
 
 
 
+
           </div>
-         <div class="carousel-dots">
+<div class="carousel-dots">
   <span
+    *ngFor="let img of getSchoolImages(school); let i = index"
     class="dot"
-    *ngFor="let image of getSchoolImages(school); let j = index"
-    [class.active]="j === currentIndexes[school.id]"
-    (click)="goToImage(school, j)">
+    [class.active]="currentIndexes[school.id] === i"
+    (click)="onDotClick(school, i, $event)">
   </span>
 </div>
 
