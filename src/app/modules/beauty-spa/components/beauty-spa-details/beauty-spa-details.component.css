@@ -673,12 +673,12 @@ button:hover {
 
   .side-container .address,
   .side-container .additional-details {
-    width: 70%;
+    width: 60%;
     max-width: 70%;
     margin: 0; /* 🔥 reset bad margins */
   }
   .additional-details a {
-    width: 100%;
+    width: 60%;
     margin-top: 12px;
     padding: 12px;
 
@@ -946,9 +946,9 @@ button:hover {
     box-sizing: border-box;
   }
   .additional-details {
-    width: 50%;
-    max-width: 50%;
-    padding: 14px;
+    width: 60%;
+    max-width: 70%;
+    padding: 8px;
 
     display: flex;
     flex-direction: column;
@@ -962,7 +962,7 @@ button:hover {
   }
 
   .additional-details p {
-    font-size: 0.9rem;
+    font-size: 0.7rem;
     word-break: break-word;
     margin-left: 2px;
   }
@@ -1249,7 +1249,7 @@ button:hover {
 
   /* Email container */
   .additional-details {
-    width: 90%;
+    width: 50%;
     margin: 8px 0;
     padding: 8px;
     box-sizing: border-box;
@@ -1303,8 +1303,8 @@ button:hover {
   /* Address + Email containers */
   .side-container .address,
   .side-container .additional-details {
-    width: 100%;
-    max-width: 100%;
+    width: 70%;
+    max-width: 90%;
     margin: 0;
     padding: 6px;
     box-sizing: border-box;
@@ -1465,27 +1465,7 @@ button:hover {
     height: 200px;
   }
 }  
-/* ===========================
-   1024 × 768 (iPad / small desktops)
-   =========================== */
-@media screen and (max-width: 1024px) and (max-height: 768px) {
-  .side-container {
-    padding: 15px;
-  }
 
-  .side-container .address {
-    margin-left: 40px;
-  }
-
-  .side-container .additional-details {
-    margin-right: 40px;
-    width: 95%;
-  }
-}
-
-/* ===========================
-   1152 × 864
-   =========================== */
 @media screen and (max-width: 1152px) and (max-height: 864px) {
   .side-container {
     padding: 18px;
@@ -1501,20 +1481,4 @@ button:hover {
   }
 }
 
-/* ===========================
-   1280 × 720 (HD laptops)
-   =========================== */
-@media screen and (max-width: 1280px) and (max-height: 720px) {
-  .side-container {
-    padding: 20px;
-  }
 
-  .side-container .address {
-    margin-left: 70px;
-  }
-
-  .side-container .additional-details {
-    margin-right: 80px;
-    width: 90%;
-  }
-}

@@ -281,9 +281,11 @@ getFallbackImage(event: Event, index: number) {
    * Navigates to school details page for the selected school.
    * @param school - The selected school to navigate to.
    */
-navigateToSchoolDetails(school: UserType): void {
+navigateToSchoolDetails(school: UserType) {
+  localStorage.setItem('selectedSchool', JSON.stringify(school));
   this.router.navigate(['/school-details', school.id]);
 }
+
 
 
 

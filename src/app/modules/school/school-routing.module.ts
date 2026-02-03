@@ -21,6 +21,7 @@ const routes: Routes =  [
     path: 'school-details/:id', 
     component: SchoolDetailsComponent
   }
+  
 ];
 @NgModule({
   imports: [RouterModule.forChild(routes)],

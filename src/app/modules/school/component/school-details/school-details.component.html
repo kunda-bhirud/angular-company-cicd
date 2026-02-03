@@ -1,27 +1,18 @@
 <div class="container">
   <div class="image-container">
     <div class="desktop-images">
+
       <img
-        src="https://thumbs.dreamstime.com/b/young-female-teacher-student-front-green-board-259551788.jpg"
-        alt="Image 1"
+        *ngFor="let img of getHtmlImages(); let i = index"
+        [src]="img"
+        alt="School Image"
+        (error)="onHtmlImageError($event, i)"
       />
-      <img
-        src="https://img.freepik.com/premium-photo/kids-practicing-social-distancing-classroom-setting_1240525-88172.jpg?ga=GA1.1.1694419571.1727150374&semt=ais_hybrid"
-        alt="Image 2"
-      />
-      <img
-        src="https://thumbs.dreamstime.com/b/cute-pupils-reading-library-elementary-school-50495346.jpg"
-        alt="Image 3"
-      />
-      <img
-        src="http://oupeltglobalblog.com/wp-content/uploads/2013/12/kids-in-classroom.jpg?w=400"
-        alt="Image 4"
-      />
+
     </div>
   </div>
-
-  
-    <div class="more-photo-upload">
+</div>
+<div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple />
       <label for="morePhotoUpload" class="upload-label">
         <i class="fas fa-upload"></i> Upload More Photos
@@ -29,36 +20,70 @@
     
   </div>
 
-  <div class="main">
-    <img
-      *ngIf="selectedSchool?.image1"
-      [src]="selectedSchool?.image1"
-      style="width: 500px; height: 300px"
-      alt="school Image"
-    />
-    <div class="details">
-      <div *ngIf="selectedSchool">
-        <h2>{{ selectedSchool.school_name }}</h2>
-        <p>Experience: {{ selectedSchool.experience }}</p>
-        <p>Opens at: {{ selectedSchool.opening_time }}</p>
-        <p>Closes at: {{ selectedSchool.closing_time }}</p>
+<div class="top-info" *ngIf="selectedSchool">
+  <div class="details-carousel">
+    <div class="carousel-container">
+      <div class="carousel-images">
+        <img
+          *ngFor="let img of getSchoolImages(); let i = index"
+          [src]="img"
+          class="carousel-slide"
+          [class.active]="i === currentSlideIndex"
+          (error)="onSchoolImageError($event, i)"
+        />
       </div>
-      <div class="location">
-        <i class="fa-solid fa-location-dot"></i>
-        <span *ngIf="selectedSchool?.address"
-          >Address: {{ selectedSchool?.address }}</span
-        >
-      </div>
-      <div class="button-container">
-        <button class="whatsapp-button">
-          <i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp
-        </button>
-        <button class="contact-button">
-          <i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact
-        </button>
+
+      <!-- DOTS -->
+      <div class="carousel-dots">
+        <span
+          class="dot"
+          *ngFor="let img of getSchoolImages(); let i = index"
+          [class.active]="currentSlideIndex === i"
+          (click)="currentSlideIndex = i"
+        ></span>
       </div>
     </div>
   </div>
+
+<!-- DETAILS -->
+<div class="details" *ngIf="selectedSchool as school">
+  <h3>{{ school.school_name }}</h3>
+
+  <p>
+    Established in: {{ school.year_of_establishment }}
+  </p>
+
+  <p class="open-time">
+    Opens At: {{ school.opening_time }}
+  </p>
+
+  <p class="close-time">
+    Closes At: {{ school.closing_time }}
+  </p>
+
+  <div class="location">
+    <i class="fa-solid fa-location-dot"></i>
+    Address: {{ school.address }}
+  </div>
+
+  <div class="mobile">
+    <button
+      class="whatsapp-button"
+      (click)="openWhatsAppChat(school.whatsapp_number)"
+    >
+      <i class="fa-brands fa-whatsapp"></i>&nbsp;WhatsApp
+    </button>
+
+    <button
+      class="contact-button"
+      (click)="makePhoneCall(school.contact_number1)"
+    >
+      <i class="fa-solid fa-phone"></i>&nbsp;Contact
+    </button>
+  </div>
+</div>
+
+
 
   <div *ngIf="loading" class="spinner-container">
     <div class="spinner"></div>
@@ -146,4 +171,4 @@
       </ul>
     </div>
   </div>
-</div>
+
