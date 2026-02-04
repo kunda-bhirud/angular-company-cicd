@@ -3,7 +3,36 @@ body {
   max-width: 100%;
   overflow-x: hidden;
 }
+.more-photo-upload {
+    display: block;
+    text-align: center;
+    width: 100%;
+    position: relative;
+   margin-top: -30px;   /* pulls it up WITHOUT ghost space */
+    left: 50%;
+     transform: translateX(-50%);
+  }
+ 
 
+  
+
+  .upload-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2f70d0;
+    color: #fff;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  
+  .upload-label i {
+    margin-right: 5px;
+  }
+  
+  .more-photo-upload input[type="file"] {
+    display: none;
+  }
 .top-info {
   display: flex;
   justify-content: center;
@@ -100,35 +129,7 @@ body {
   border-radius: 5px;
 }
 
-.more-photo-upload {
-  display: block;
-  text-align: center;
-  width: 100%;
-  position: absolute;
-  bottom: 0px; /* Reduced from 10px to 20px to shift it higher */
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 999;
-}
 
-.upload-label {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #2f70d0;
-  color: #fff;
-  text-align: center;
-  cursor: pointer;
-  border-radius: 5px;
-  margin-right: 30%;
-}
-
-.upload-label i {
-  margin-right: 5px;
-}
-
-.more-photo-upload input[type="file"] {
-  display: none;
-}
 .main {
   display: flex;
   flex-direction: column;

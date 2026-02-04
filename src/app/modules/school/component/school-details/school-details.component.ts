@@ -23,6 +23,8 @@ export class SchoolDetailsComponent implements OnInit, OnDestroy {
 
   schoolImages: string[] = [];
   selectedSchool: any;
+carouselImages: string[] = [];
+currentSlideIndex = 0;
 
   currentIndexes: Record<number, number> = {};
 
@@ -54,36 +56,39 @@ export class SchoolDetailsComponent implements OnInit, OnDestroy {
 
   getHtmlImages(): string[] {
     const apiImages = this.schoolDetails.flatMap(school =>
-      [school.image1, school.image2, school.image3]
+      [school.image1, school.image2, school.image3,school.image4]
         .filter((img): img is string => typeof img === 'string' && img.length > 0)
     );
 
     return apiImages.length ? apiImages : this.htmlFallbackImages;
   }
 
-  prepareImages() {
-    if (!this.selectedSchool) {
-      this.schoolImages = this.fallbackImages.map(f => f.url);
-      return;
-    }
-
-    const imgs = [
-      this.selectedSchool.image1,
-      this.selectedSchool.image2,
-      this.selectedSchool.image3
-    ].filter((img): img is string => !!img);
-
-    this.schoolImages = imgs.length
-      ? imgs
-      : this.fallbackImages.map(f => f.url);
+ prepareImages() {
+  if (!this.selectedSchool) {
+    this.carouselImages = this.fallbackImages.map(f => f.url);
+    return;
   }
+
+  const imgs = [
+    this.selectedSchool.image1,
+    this.selectedSchool.image2,
+    this.selectedSchool.image3
+  ].filter((img): img is string => !!img);
+
+  this.carouselImages = imgs.length
+    ? imgs
+    : this.fallbackImages.map(f => f.url);
+
+  this.currentSlideIndex = 0; // ✅ reset
+}
+
 
   onHtmlImageError(event: Event, index: number) {
     const image = event.target as HTMLImageElement;
     image.src = this.htmlFallbackImages[index % this.htmlFallbackImages.length];
   }
 
-  currentSlideIndex = 0;
+ 
 
   ngOnInit() {
 
@@ -105,9 +110,10 @@ export class SchoolDetailsComponent implements OnInit, OnDestroy {
 
   // 3️⃣ carousel interval
   this.slideInterval = setInterval(() => {
-    if (!this.schoolImages.length) return;
+    if (!this.carouselImages.length) return;
+
     this.currentSlideIndex =
-      (this.currentSlideIndex + 1) % this.schoolImages.length;
+      (this.currentSlideIndex + 1) % this.carouselImages.length;
   }, 3000);
 }
 

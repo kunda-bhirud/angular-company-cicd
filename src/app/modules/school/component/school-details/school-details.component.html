@@ -24,46 +24,51 @@
   <div class="details-carousel">
     <div class="carousel-container">
       <div class="carousel-images">
-        <img
-          *ngFor="let img of getSchoolImages(); let i = index"
-          [src]="img"
-          class="carousel-slide"
-          [class.active]="i === currentSlideIndex"
-          (error)="onSchoolImageError($event, i)"
-        />
+    <img
+  *ngFor="let img of carouselImages; let i = index"
+  [src]="img"
+  class="carousel-slide"
+  [class.active]="i === currentSlideIndex"
+  (error)="onSchoolImageError($event, i)"
+/>
       </div>
 
       <!-- DOTS -->
-      <div class="carousel-dots">
-        <span
-          class="dot"
-          *ngFor="let img of getSchoolImages(); let i = index"
-          [class.active]="currentSlideIndex === i"
-          (click)="currentSlideIndex = i"
-        ></span>
-      </div>
+     <div class="carousel-dots">
+  <span
+    class="dot"
+    *ngFor="let img of carouselImages; let i = index"
+    [class.active]="currentSlideIndex === i"
+    (click)="currentSlideIndex = i"
+  ></span>
+</div>
     </div>
-  </div>
+  
 
 <!-- DETAILS -->
-<div class="details" *ngIf="selectedSchool as school">
+<div class="details" *ngIf="selectedSchool as school" style="row-gap: 1px;">
   <h3>{{ school.school_name }}</h3>
 
   <p>
     Established in: {{ school.year_of_establishment }}
   </p>
 
-  <p class="open-time">
-    Opens At: {{ school.opening_time }}
+  <p class="open-time" style="color: green;">
+    Opens At: {{ school.opening_time }}    Closes At: {{ school.closing_time }}
+   </p>
+  <p class="close-time" style="color: green;">
+    Office Time: {{ school.office_timing }}
   </p>
-
+<p class="close-time" style="color: red;">
+    Closed On: {{ school.closing_day }}
+  </p>
+  
   <p class="close-time">
-    Closes At: {{ school.closing_time }}
+    Curriculum: {{ school.curriculum }}
   </p>
-
   <div class="location">
-    <i class="fa-solid fa-location-dot"></i>
-    Address: {{ school.address }}
+    <i class="fa-solid fa-location-dot" style="color: blue; margin-right: 2px;"></i>
+               Address: {{ school.address }}, {{school.city}}
   </div>
 
   <div class="mobile">
@@ -83,6 +88,7 @@
   </div>
 </div>
 
+</div>
 
 
   <div *ngIf="loading" class="spinner-container">
@@ -93,7 +99,7 @@
     <div class="address">
       <h4>Address</h4>
       <span *ngIf="selectedSchool?.address"
-        >Address: {{ selectedSchool?.address }}</span
+        >Address: {{ selectedSchool?.address }}, {{selectedSchool?.city}}</span
       >
       <div class="direction-mode">
         <p>

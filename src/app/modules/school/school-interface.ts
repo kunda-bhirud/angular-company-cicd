@@ -23,6 +23,7 @@ export interface UserType {
     image1?: string;
     image2?: string;
     image3?: string;
+    image4?:string;
     school_service_details_id: number;
     email: string;
     offered_services: string[]; 
