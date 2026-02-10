@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
 import { UserType, ApiResponse } from '../../school-interface';
+import { HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-school-details',
@@ -19,7 +20,7 @@ export class SchoolDetailsComponent implements OnInit, OnDestroy {
   bookingFormVisible = false;
   loading = true;
   slideIndex = 0;
-  isDesktop = true;
+
 
   schoolImages: string[] = [];
   selectedSchool: any;
@@ -109,14 +110,25 @@ currentSlideIndex = 0;
   });
 
   // 3️⃣ carousel interval
-  this.slideInterval = setInterval(() => {
-    if (!this.carouselImages.length) return;
+// carousel interval
+this.slideInterval = setInterval(() => {
+  if (!this.carouselImages.length) return;
 
-    this.currentSlideIndex =
-      (this.currentSlideIndex + 1) % this.carouselImages.length;
-  }, 3000);
+  this.currentSlideIndex =
+    (this.currentSlideIndex + 1) % this.carouselImages.length;
+
+  // ⭐ add this line
+  this.currentIndex = this.currentSlideIndex;
+
+}, 3000);
+  }
+
+isDesktop = window.innerWidth >= 768;
+
+@HostListener('window:resize')
+onResize() {
+  this.isDesktop = window.innerWidth >= 768;
 }
-
 
   ngOnDestroy(): void {
     // ✅ FIX 4: clear interval to stop state mutation

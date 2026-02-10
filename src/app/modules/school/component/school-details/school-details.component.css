@@ -4,35 +4,37 @@
     padding: 0px;
     background-color: #f8f9fa;
   }
+  /* Quick info sections should grow with content */
+.sections-container,
+.sub,
+.section {
+  height: auto !important;
+  min-height: unset !important;
+}
+
+/* list behaviour */
+.section ul {
+  margin: 5px 0;
+  padding-left: 18px;
+}
+
+/* each item */
+.section li {
+  margin-bottom: 4px;
+  word-break: break-word;   /* long text safety */
+}
+
   .top-info {
      background-color: #f8f9fa; 
   }
-.additional-details {
-  flex: 0 0 40%;
-  margin-left: auto;
-  padding: 15px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+.carousel-slide {
+  display: none;
 }
 
-.additional-details h4 {
-  margin-top: 0;
-  margin-bottom: 10px;
-  font-weight: 400;
-}
-.additional-details p {
-  margin: 0;
-}
-.additional-details a {
+.carousel-slide.active {
   display: block;
-  width: 90%;
-  margin-top: 10px;
-  color: white;
-  text-decoration: none;
 }
-.additional-details a:hover {
-  text-decoration: underline;
-}
+
 .side-container {
   display: grid !important;
   grid-template-columns: 1fr 1fr !important;
@@ -43,6 +45,7 @@
 .side-container .address {
   grid-column: 1 !important;
   margin-left: 100px;
+  margin-bottom: 6%;
 }
 
 .side-container .additional-details {
@@ -96,7 +99,7 @@
 }
 
 .details > * {
-  margin: 3px;
+  margin: 2px;
 }
 
   .container h4 {
@@ -317,7 +320,7 @@
     margin-left: 15px;
   }
   .carousel-container {
-    min-width: 95%; 
+    min-width: 35%; 
     left: 11px;
   }
   .carousel-dots {
@@ -328,37 +331,37 @@
   .location-button {
     font-size: 1rem; 
     padding: 8px;
-    width: 29%;
+    width: 34%;
   }
-}
-@media (max-width: 767px) {
+ .side-container .additional-details {
   
-.main {
-  margin-top: 10px;
+  justify-self: end !important;
+  width: 90% !important;
+  margin-right: 10px;
 }
-  .slideshow-container {
-    margin-top: -10px;
-    display: block; /* Show slideshow in mobile view */
-    height: 220px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  .image-container {
+    display: flex !important;
+    justify-content: center !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
   }
-  .mySlides {
-    position: absolute;
-    top: 0;
-    left: 0;
+
+  .desktop-images {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center;
+    gap: 15px !important;
     width: 100%;
-    height: 100%;
+    flex-wrap: nowrap !important;   /* 🚀 stay in one line */
   }
-  .carousel-container {
-    width: 100%; 
-    margin: 0; 
-    height: auto;
-  }
-  .carousel-dots {
-    bottom: 2.5%; 
+
+  .desktop-images img {
+    width: 23% !important;   /* 4 per row */
+    height: 200px !important;
+    object-fit: cover !important;
   }
 }
+
 
 .details {
   margin-top: 10px;
@@ -374,7 +377,7 @@
   max-width: 96.5%;
   margin: 10px auto;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   justify-content: space-between;
   background-color: white;
   padding: 20px;
@@ -384,10 +387,7 @@
   gap: 20px; 
 }
 
-.side-container > div {
-  margin-bottom: 20px;
-  flex: 1; /* Make both address and email divs take up equal space */
-}
+
 
 .side-container h4 {
   margin-bottom: 10px;
@@ -401,6 +401,7 @@
   text-decoration: none;
   border-radius: 5px;
   transition: background-color 0.3s ease;
+  margin-top: 6px;
 }
 
 .side-container a:hover {
@@ -486,10 +487,12 @@
 }
 
 .additional-details {
+  
   margin-top: 20px;
   padding: 15px;
   border: 1px solid #ccc;
   border-radius: 8px;
+
 }
 
 .additional-details h4 {
@@ -499,15 +502,20 @@
 }
 
 .additional-details p {
-  margin: 0;
-}
 
+  margin-left: 0px;
+  font-size: 0.92rem;
+}
+.additional-details i {
+  margin-left: 0px;
+}
 .additional-details a {
   display: block;
-  width: 90%;
+
   margin-top: 10px;
   color: white;
   text-decoration: none;
+ 
 }
 
 .additional-details a:hover {
@@ -521,6 +529,8 @@
   text-decoration: none;
   border-radius: 5px;
   transition: background-color 0.3s ease;
+  margin-right: 15%;
+  
 }
 
 .enquiry-link:hover {
@@ -657,93 +667,98 @@
 .timing h3 {
   color: red;
 }
+@media (max-width: 767px) {
+  
+.main {
+  margin-top: 10px;
+}
 
-  @media (max-width: 768px) {
-    .upload-label {
-        padding: 8px 16px;
-    }
-    /* remove desktop centering & spacing */
-  .container {
-    padding: 0;
-    max-width: 100%;
+.soide a {
+  display: block;
+  width: 100%;
+  font-size: 0.85rem;
+  word-break: break-word;      /* break long links */
+  overflow-wrap: anywhere;     /* modern browsers */
+  white-space: normal;         /* allow wrapping */
+}
+
+  .carousel-container {
+    width: 100%; 
+    margin: 0; 
+    height: auto;
+    margin-top: 10px;
+    margin-left: 8px;
+    
   }
-
-  .image-container {
-    width: 100vw;
-    margin: 0;
-    padding: 0;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+  .carousel-dots {
+    bottom: 2.5%; 
   }
-
-  .desktop-images {
-    display: flex;
-    flex-wrap: nowrap;
-    width: 400vw;              /* 4 images × 100vw */
-  }
-
-  .desktop-images img {
-    width: 100vw;              /* ONLY ONE image visible */
-    height: 220px;
-    object-fit: cover;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-    margin: 0;                 /* IMPORTANT */
-    border-radius: 0;
+ 
+ .details-carousel {
+    flex-direction: column;   /* stack */
+    align-items: stretch;     /* take full width */
+    width: 100%;
   }
 
-  /* hide scrollbar */
-  .image-container::-webkit-scrollbar {
-    display: none;
+ .carousel-images {
+    
+    overflow: hidden;
+    
+    height: 200px;
+    width: 100%;
+    gap:10px;
+   
+    margin-block: 2px;
+   
+ }
+
+.carousel-slide{
+  margin-top: 10px;
+  margin-left: 8px;
+  margin-right: 38px;
+ 
+}
+  .details {
+    width: 100%;
+    margin-top: 10px;         /* space below image */
+    align-items: center;
   }
-  .image-container {
-    scrollbar-width: none;
+ .side-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 15px;
   }
+
+  .side-container .address {
+    grid-column: auto !important;
+    margin-left: 0 !important;
   }
+
+  .side-container .additional-details {
+    grid-column: auto !important;
+    justify-self: auto !important;
+    width: 100% !important;
+    margin-right: 0 !important;
+  }
+   .enquiry-link {
+    white-space: nowrap;   /* 🚀 prevents line break */
+    width: 90% !important;
+  
+  }
+
+
+  }
+  
   
   @media (max-width: 576px) {
     .upload-label {
         padding: 6px 12px;
     }
   }
-  @media (max-width: 768px) {
-    .additional-details {
-      height: 25%;
-    }
-    .additional-details h4 {
-      margin-top: -20px;
-    }
-    .additional-details p {
-      margin-top: -45px;
-      margin-left: 70px;
-    }
-    .enquiry-link {
-      height: 40px;
-      width: 50px;
-    }
-    .soide  {
-      font-size: 10.5px;
-    }
-    
-  }
-  @media only screen and (min-width: 768px) {
-    .image-container img {
-        width: 100%;
-        max-width: 335px;
-        margin-bottom: 20px;
-        border-radius: 8px;
-        display: block;
-        
-    }
-  }
+
+
   
-  
-  @media only screen and (min-width: 768px) {
-    .side-container {
-      flex-direction: row; 
-    }
-  }
+
 
   
   @media only screen and (min-width: 768px) {
@@ -797,18 +812,7 @@
   }
   
 
-@media only screen and (max-width: 768px) {
-  .timing-container,
-  .fees-container {
-    width: 100%; 
-    margin-right: 0;
-    margin-left: 0;
-  }
 
-  .sub-container {
-    flex-direction: column;
-  }
-}
 
 /* Desktop View: Place timing and fees side by side */
 @media only screen and (min-width: 768px) {
@@ -828,16 +832,7 @@
   }
 }
 
-  @media (max-width: 768px) {
-    .whatsapp-button,
-    .contact-button {
-      padding: 8px 16px;  
-    }
-    .more-photo-upload {
-      z-index: 999;
-    }
-  
-  }
+
   
   @media (max-width: 576px) {
     .whatsapp-button,
@@ -900,4 +895,45 @@
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
   }
-  
+  /* 📱 JioPhone / very small mobiles */
+/* 📱 JioPhone classic / ultra small devices */
+@media (max-width: 260px) {
+
+  .details {
+    padding: 8px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .details h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .details p {
+    margin: 3px 0;
+  }
+
+  .location {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  /* email text */
+  .additional-details p {
+    font-size: 0.55rem;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+  }
+
+  /* enquiry button */
+  .enquiry-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    padding: 8px;
+    white-space: nowrap;
+  }
+}

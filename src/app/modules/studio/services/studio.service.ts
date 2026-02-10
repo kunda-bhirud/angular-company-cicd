@@ -23,17 +23,17 @@ export class StudioService {
   /**
    * URL and headers for fetching the list of studio specializations.
    */
-  private studioUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getStudioSpecialization";
+  private studioUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getStudioSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
 
   /**
    * URL and headers for fetching studio information by specialization.
    */
-  private studioInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getStudioInfo?specialization_id=1";
+  private studioInfoUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getStudioInfo";
   private studioKey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
 
   /**
