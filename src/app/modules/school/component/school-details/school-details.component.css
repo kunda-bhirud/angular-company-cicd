@@ -937,3 +937,17 @@
     white-space: nowrap;
   }
 }
+@media screen and 
+  ((width: 600px) and (height: 1024px)) or
+  ((width: 712px) and (height: 1138px)) {
+  .additional-details a {
+    width: 30%;
+  }
+  .enquiry-link
+  {
+    width: 40%;
+  }
+  .side-container{
+    width: 20%;
+  }
+}

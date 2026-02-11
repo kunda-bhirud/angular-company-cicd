@@ -15,9 +15,9 @@ export class StudioService {
   /**
    * URL and headers for fetching studio details.
    */
-  private studioDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getStudioDetails";
+  private studioDetailsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getStudioDetails";
   private studioDetailskey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
 
   /**
@@ -70,7 +70,7 @@ export class StudioService {
    * @returns Observable of the API response containing studio information for the given specialization.
    */
   getStudioBySpecialization(specializationId: number): Observable<ApiResponse> {
-    const url = `${this.studioInfoUrl}&specialization_id=${specializationId}`;
+    const url = `${this.studioInfoUrl}?specialization_id=${specializationId}`;
     return this.http.get<ApiResponse>(url, { headers: this.studioKey }).pipe(
       tap(data => console.log('Studio by specialization:', data)),
       catchError(error => {

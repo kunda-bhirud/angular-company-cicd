@@ -12,7 +12,13 @@
   <!-- Studio Grid Layout -->
   <div class="studioHome">
     <div *ngFor="let studio of studioList" class="studio-item" (click)="loadStudio(studio.specialization_id)">
-      <img *ngIf="studio.icon" [src]="studio.icon" alt="{{ studio.name }}">
+      <img
+  *ngIf="studio.icon"
+  [src]="studio.icon"
+  alt="{{ studio.name }}"
+  (error)="onImgError($event)"
+>
+
       <p>{{ studio.name }}</p>
     </div>
   </div>

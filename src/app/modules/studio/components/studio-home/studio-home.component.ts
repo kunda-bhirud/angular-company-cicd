@@ -72,17 +72,46 @@ export class StudioHomeComponent implements OnInit {
   /**
    * Retrieves studios from the cache if available, otherwise fetches from the server.
    */
-  getStudios() {
-    const cachedStudios = localStorage.getItem("studiosData");
-    if (cachedStudios) {
-      this.studioList = JSON.parse(cachedStudios);
-      this.originalStudioList = this.studioList;
+ getStudios() {
+  this.loading = true;
+
+  this.studioService.getStudio().subscribe(
+    data => {
+      if (data.body && data.body.length > 0) {
+        this.studioList = data.body;
+        this.originalStudioList = data.body;
+
+        // update cache
+        localStorage.setItem("studiosData", JSON.stringify(this.studioList));
+      } else {
+        this.showErrorDialog("No data found");
+      }
+
       this.loading = false;
       this.cdr.detectChanges();
-    } else {
-      this.fetchStudiosFromServer();
+    },
+    error => {
+      console.error(error);
+
+      // if API fails → use cache
+      const cachedStudios = localStorage.getItem("studiosData");
+      if (cachedStudios) {
+        this.studioList = JSON.parse(cachedStudios);
+        this.originalStudioList = this.studioList;
+      } else {
+        this.showErrorDialog("Error fetching data");
+      }
+
+      this.loading = false;
+      this.cdr.detectChanges();
     }
-  }
+  );
+}
+
+onImgError(event: Event) {
+  const element = event.target as HTMLImageElement;
+  element.src = 'assets/studio.png'; // your fallback path
+}
 
   /**
    * Fetches the studios from the server using the StudioService.

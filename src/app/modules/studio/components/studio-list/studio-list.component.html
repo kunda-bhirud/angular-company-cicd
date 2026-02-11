@@ -4,31 +4,41 @@
 <!-- Row to display the list of studios -->
   <div class="row">
      <!-- Loop through each studio in the studioList array -->
-    <div class="col-md-6" *ngFor="let studio of studioList">
+   <div class="col-md-6" *ngFor="let studio of displayedStudioList">
+
       <div class="electrical-item" (click)="navigateToStudioDetails(studio)">
 
          <!-- Carousel container for images -->
-        <div class="carousel-container">
+       <div class="carousel-container" (click)="$event.stopPropagation()">
+
           <div class="carousel-images">
            
              <!-- Loop through the studio's images (image1, image2, image3) and display them -->
-            <img
-              class="carousel-slide-container"
-              *ngFor="let image of [studio.image1, studio.image2, studio.image3]; let j = index"
-              [src]="image"
-              [class.active]="j === currentIndex"
-              class="carousel-slide"
-              alt="{{ studio.studio_name }}"
-            />
+   <img
+  *ngFor="let image of [studio.image1, studio.image2, studio.image3]; let j = index"
+  [src]="image"
+  class="carousel-slide"
+  [class.active]="j === getCurrentIndex(studio.id)"
+  alt="{{ studio.studio_name }}"
+ (click)="nextImage(studio.id); $event.stopPropagation()"
+
+  (error)="onImageError($event, j)"
+/>
+
+
+
           </div>
 
           <!-- Carousel Dots: Allows the user to click on a dot to navigate images -->
           <div class="carousel-dots">
             <span
               class="dot"
-              [class.active]="j === currentIndex"
+            [class.active]="j === getCurrentIndex(studio.id)"
+
               *ngFor="let image of [studio.image1, studio.image2, studio.image3]; let j = index"
-              (click)="goToImage(j)"
+              (click)="goToImage(studio.id, j, $event)"
+
+
             ></span>
           </div>
         </div>
@@ -55,22 +65,22 @@
             <p class="timing-details">
               <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
               <span class="timing">Opens At:&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="opening-time">{{ studio.opening_time }}</span>
+              <span style="color: green; font-size: 18px;" class="opening-time">{{ studio.opening_time }}</span>
               <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
-              <span style="color: green; font-size: 18px; font-weight: 500;" class="closing-time">{{ studio.closing_time }}</span>
+              <span style="color: green; font-size: 18px;" class="closing-time">{{ studio.closing_time }}</span>
             </p>
             <p *ngIf="isWeekday(studio.closing_day)" class="closing-day">
               <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
-              Closed On:&nbsp;&nbsp;<span style="color: red; font-size: 20px;">{{ studio.closing_day }}</span>
+              <span style="color: red;">Closed On:&nbsp;</span><span style="color: red;">{{ studio.closing_day }}</span>
             </p>
             <p>
 
           
             <!-- Studio address details -->
-          <div class="address-details">
+          <div class="address-details" style="margin-top: 1px;">
             <address>
               <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />&nbsp;
-              {{ truncateAddress(studio.address, 5) }}
+              {{ truncateAddress(studio.address, 5) }}, {{studio.city}}
             </address>
           </div>
           

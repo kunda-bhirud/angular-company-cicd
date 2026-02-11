@@ -64,16 +64,18 @@
     <div class="details">
       <div *ngIf="selectedStudio">
         <h2>{{ selectedStudio.studio_name }}</h2>
+        
         <p>Experience: {{ selectedStudio.experience }}</p>
-        <p>Opens at: {{ selectedStudio.opening_time }}</p>
-        <p>Closes at: {{ selectedStudio.closing_time }}</p>
-      
+        <p style="color: green;">Opens at: {{ selectedStudio.opening_time }}
+        Closes at: {{ selectedStudio.closing_time }}
+      </p>
+       <p style="color: red;">Closed On: {{ selectedStudio.closing_day }}</p>
       </div>
 
        <!-- Location Information -->
         <div class="location">
-            <i class="fa-solid fa-location-dot"></i>
-            <span>Address: {{ selectedStudio?.address }}</span>
+            <i class="fa-solid fa-location-dot" style="color: blue;"></i>
+            <span>Address: {{ selectedStudio?.address }}, {{selectedStudio?.city}}</span>
         </div>
       
         <!-- Action Buttons for WhatsApp and Contact -->
@@ -96,10 +98,8 @@
   <div class="side-container" *ngIf="selectedStudio"> 
     <div class="address">
       <h4>Address</h4>
-      <p>Prakash Joshi's School</p> 
-      <p>A/104, Kaveri Apartment, M G Road, Goregaon West,</p>
-      <p>Mumbai - 400062 (Opposite Lane Of Shabri Restaurant)</p>
-
+    
+        <span>Address: {{ selectedStudio?.address }}, {{selectedStudio?.city}}</span>
       <!-- Link to Google Maps for Directions -->
       <div class="direction-mode">
         <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
@@ -127,7 +127,7 @@
          <!-- Courses Offered by Studio -->
         <div class="sub">
           <div class="section">
-            <p>Offered Courses:</p> 
+            <p>Offered Services:</p> 
             <ul>
               <li *ngFor="let service of parseServices(studioDetails[0].offered_services)">
                 {{ service }}

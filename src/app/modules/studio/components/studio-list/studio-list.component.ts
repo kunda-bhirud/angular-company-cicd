@@ -34,10 +34,16 @@ export class StudioListComponent implements OnInit, OnDestroy {
   currentPage = 1;
   pageSize = 10; // Number of items to load per page
   totalPages = 3; // Total number of pages based on data length
+imageIndexes: { [key: number]: number } = {};
 
   /** Template reference for the error dialog */
   @ViewChild("errorDialog") errorDialog: TemplateRef<string> | undefined;
   errorMessage = "";
+fallbackImages: string[] = [
+  'assets/studio5.jpg',
+  'assets/studio2.jpg',
+  'assets/studio3.jpg'
+];
 
   /** Array of image objects to be used in carousel */
   @Input() images: { url: string }[] = [
@@ -52,7 +58,7 @@ export class StudioListComponent implements OnInit, OnDestroy {
     },
   ];
 
-  currentIndex = 0;
+ 
   autoSwipeInterval: any;
   loadedPages = new Set<number>();
   specializationId = 1;
@@ -69,42 +75,62 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Component initialization method.
    * Loads studio information when the component initializes.
    */
-  ngOnInit() : void {
-    this.loading = true;
-    // Load studio information on component initialization
-    this.loadStudioinfo(1);
-  }
+ ngOnInit(): void {
+  this.loading = true;
+
+  this.routeSubscription = this.route.paramMap.subscribe(params => {
+    const id = Number(params.get('specialization_id'));
+    this.specializationId = id;
+
+    this.loadStudioinfo(id);
+
+    // start auto slide
+    if (this.autoSwipeInterval) {
+      clearInterval(this.autoSwipeInterval);
+    }
+
+   this.autoSwipeInterval = setInterval(() => {
+  this.displayedStudioList.forEach(studio => {
+    const current = this.getCurrentIndex(studio.id);
+    this.imageIndexes[studio.id] = (current + 1) % 3;
+  });
+
+  this.cdr.detectChanges();   // ⭐ IMPORTANT
+}, 3000);
+
+  });
+}
+
+
 
   /**
    * Loads studio data based on specialization ID.
    * @param specializationId The ID of the specialization to load studio data for.
    */
-  loadStudioinfo(specializationId: number) {
-    const cachedStudio = localStorage.getItem("studioInfo");
-    if (cachedStudio) {
-      // If data is available in local storage, use it and hide the spinner
-      this.studioList = JSON.parse(cachedStudio);
-      this.displayedStudioList = this.studioList.slice(0, this.pageSize); // Load initial data
-      this.loading = false; // Stop the spinner since the data is already available
-      this.dataLoaded = true; // Mark data as loaded
-    } else {
-      // If no data in local storage, fetch from the server
-      this.studioService.getStudioBySpecialization(specializationId).subscribe(
-        (response: ApiResponse) => {
-          this.studioList = response.body || response;
-          this.displayedStudioList = this.studioList.slice(0, this.pageSize); // Load initial data
-          localStorage.setItem("studioInfo", JSON.stringify(this.studioList)); // Store data in local storage
-          this.loading = false; // Stop loading spinner after data is fetched
-          this.dataLoaded = true; // Mark data as loaded
-        },
-        (error: ApiResponse) => {
-          this.errorMessage = "Error loading studio data.";
-          this.loading = false; // Stop loading spinner in case of error
-          this.showErrorDialog(this.errorMessage); // Show error dialog
-        }
-      );
+ loadStudioinfo(specializationId: number) {
+  this.loading = true;
+
+  this.studioService.getStudioBySpecialization(specializationId).subscribe(
+    (response: ApiResponse) => {
+      this.studioList = response.body || response;
+      this.displayedStudioList = this.studioList.slice(0, this.pageSize);
+
+      // initialize image index
+      this.studioList.forEach(studio => {
+        this.imageIndexes[studio.id] = 0;
+      });
+
+      this.loading = false;
+      this.dataLoaded = true;
+    },
+    (error) => {
+      this.errorMessage = "Error loading studio data.";
+      this.loading = false;
+      this.showErrorDialog(this.errorMessage);
     }
-  }
+  );
+}
+
 
   ngOnDestroy() {
     // Cleanup to clear intervals and subscriptions when component is destroyed
@@ -121,23 +147,40 @@ export class StudioListComponent implements OnInit, OnDestroy {
    * Updates the carousel image index.
    * @param index The index of the image to show.
    */
-  goToImage(index: number) {
-    this.currentIndex = index;
-  }
+goToImage(studioId: number, index: number, event?: Event) {
+  event?.stopPropagation();
+
+  this.imageIndexes[studioId] = index;
+
+  this.cdr.detectChanges();   // ⭐ ADD THIS
+}
+
+
+
+
+
+getCurrentIndex(studioId: number): number {
+  return this.imageIndexes[studioId] ?? 0;
+}
+
 
   /**
    * Automatically swipes to the next image.
    */
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
+  nextImage(studioId: number) {
+  const current = this.getCurrentIndex(studioId);
+  this.imageIndexes[studioId] = (current + 1) % 3;
+}
 
   /**
    * Automatically swipes to the previous image.
    */
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
+prevImage(studioId: number) {
+  const current = this.getCurrentIndex(studioId);
+  this.imageIndexes[studioId] =
+    (current - 1 + this.fallbackImages.length) % this.fallbackImages.length;
+}
+
 
   /**
    * Loads a specific page of the studio list.
@@ -161,6 +204,11 @@ export class StudioListComponent implements OnInit, OnDestroy {
       this.loading = false;
     }
   }
+onImageError(event: any, index: number) {
+  event.target.onerror = null;
+  event.target.src = this.fallbackImages[index % this.fallbackImages.length];
+}
+
 
   /**
    * Scroll handler to load more items when the user scrolls down.
