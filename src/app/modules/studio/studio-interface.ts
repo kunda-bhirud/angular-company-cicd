@@ -5,6 +5,7 @@ export interface UserType {
     icon: string;
     id: number;
     studio_name: string;
+    body:string;
     address :string;
     latitude: number;
     longitude: number;
@@ -19,7 +20,9 @@ export interface UserType {
     image2?: string;
     image3?: string;
     studio_service_details_id: number;
-    email: string;
+    studio_details_id: number;
+  advertising: string;
+  email: string;
     facilities: string;
     offered_services: string;
     event : string;

@@ -60,7 +60,7 @@ p {
   background-color: white;
   padding: 2px;
   box-sizing: border-box;
-  margin: 1rem 0;
+
 }
 
 /* ================= IMAGE ================= */
@@ -82,7 +82,7 @@ p {
 }
 
 .carousel-slide {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 0;
   width: 245px;
@@ -114,7 +114,7 @@ p {
 .electrical-details h4 {
   font-size: 2rem;
   color: #171717;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
   margin-top: 16px;
 }
 
@@ -245,7 +245,8 @@ p {
 
   .carousel-slide {
     width: 100%;
-    height: auto;
+    height: 240px;
+    margin-top: 8px;
   }
 
   .whatsapp-button,
@@ -266,23 +267,39 @@ p {
     flex-direction: column;
     padding: 10px;
   }
+.electrical-details h4{
+  font-size: 1.6rem;
 
+}
   .carousel-container {
     width: 100%;
     height: auto;
     margin: 0;
+     justify-content: center;
+  }
+/* force horizontal center */
+.carousel-images {
+  margin: 0 auto;
+}
+
+.carousel-slide {
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+
+  .carousel-dots {
+    bottom: 10%;
+  }
+.carousel-container {
+    width: 200px;
+    height: 180px;
   }
 
   .carousel-slide {
-    width: 100%;
-    height: auto;
-    
+    width: 200px;
+    height: 240px;
   }
-
-  .carousel-dots {
-    bottom: 24%;
-  }
-
   .whatsapp-button,
   .contact-button,
   .location-button {
@@ -290,10 +307,28 @@ p {
     padding: 8px;
   
   }
-
-  .electrical-details {
-    padding: 6px 10px;
+ .whatsapp-button span,
+  .contact-button span,
+  .location-button span {
+    display: none;
   }
+
+
+/* center the whole carousel */
+.carousel-container {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* keep image centered inside it */
+.carousel-slide {
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
 }
 
 /* ================= LARGE ================= */
@@ -308,15 +343,4 @@ p {
   }
 }
 
-/* ================= VERY SMALL ================= */
-@media (max-width: 480px) {
-  .carousel-container {
-    width: 180px;
-    height: 180px;
-  }
 
-  .carousel-slide {
-    width: 180px;
-    height: 180px;
-  }
-}
