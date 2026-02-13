@@ -131,6 +131,11 @@ fallbackImages: string[] = [
   );
 }
 
+viewDetails(studio: UserType) {
+ this.studioService.setSelectedStudio(studio);
+localStorage.setItem('selectedStudio', JSON.stringify(studio));
+
+}
 
   ngOnDestroy() {
     // Cleanup to clear intervals and subscriptions when component is destroyed
@@ -304,7 +309,8 @@ onGetDirection(address: string) {
  */
 navigateToStudioDetails(studio: UserType){
   this.studioService.setSelectedStudio(studio); // Set the selected studio in the service
-  this.router.navigate(['/studio-details']); // Navigate to the studio details page
+ this.router.navigate(['/studio-details', studio.id]);
+// Navigate to the studio details page
 }
 
 /**

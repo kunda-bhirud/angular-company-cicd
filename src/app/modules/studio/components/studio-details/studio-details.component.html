@@ -39,31 +39,35 @@
     <div class="carousel-container">
       <div class="carousel-images">
         <!-- Carousel Images Loop -->
-        <img
-          class="carousel-slide-container"
-          *ngFor="let image of [selectedStudio?.image1, selectedStudio?.image2, selectedStudio?.image3]; let j = index"
-          [src]="image"style="width: 500px; height:350px;"
-          [class.active]="j === currentIndex"
-          class="carousel-slide"
-          alt="{{ selectedStudio?.studio_name }}"
-        />
+<img
+  *ngFor="let image of studioImages; let j = index"
+  [src]="image"
+  [class.active]="j === currentIndex"
+  class="carousel-slide"
+  alt="{{ selectedStudio?.studio_name }}"
+  style="width: 500px; height:350px;"
+/>
+
+
+
       </div>
       
       <!-- Carousel Dots for Image Navigation -->
       <div class="carousel-dots">
-        <span
-          class="dot"
-          [class.active]="j === currentIndex"
-          *ngFor="let image of [selectedStudio?.image1,selectedStudio?.image2, selectedStudio?.image3]; let j = index"
-          (click)="goToImage(j)"
-        ></span>
+       <span
+  class="dot"
+  *ngFor="let image of studioImages; let j = index"
+  [class.active]="j === currentIndex"
+  (click)="goToImage(j)"
+></span>
+
       </div>
     </div>
 
       <!-- Studio Details Section -->
     <div class="details">
       <div *ngIf="selectedStudio">
-        <h2>{{ selectedStudio.studio_name }}</h2>
+        <h2>{{ selectedStudio?.studio_name }}</h2>
         
         <p>Experience: {{ selectedStudio.experience }}</p>
         <p style="color: green;">Opens at: {{ selectedStudio.opening_time }}

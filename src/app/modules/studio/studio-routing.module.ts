@@ -17,7 +17,7 @@ const routes: Routes = [
   component: StudioListComponent
 },
 {
-  path: 'studio-details', 
+  path: 'studio-details/:id', 
   component: StudioDetailsComponent
 }
 ];
