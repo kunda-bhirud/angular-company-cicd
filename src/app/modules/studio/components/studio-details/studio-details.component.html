@@ -36,22 +36,16 @@
   <!-- Main Content Section -->
   <div class="main">
     <!-- Carousel Container -->
-    <div class="carousel-container">
-      <div class="carousel-images">
-        <!-- Carousel Images Loop -->
-<img
-  *ngFor="let image of studioImages; let j = index"
-  [src]="image"
-  [class.active]="j === currentIndex"
-  class="carousel-slide"
-  alt="{{ selectedStudio?.studio_name }}"
-  style="width: 500px; height:350px;"
-/>
+  <div class="carousel-container" *ngIf="studioImages.length > 0">
+ 
+  <img
+    *ngFor="let image of studioImages; let i = index"
+    [src]="image"
+    [class.active]="i === currentIndex"
+    class="carousel-slide"
+  />
 
 
-
-      </div>
-      
       <!-- Carousel Dots for Image Navigation -->
       <div class="carousel-dots">
        <span

@@ -27,7 +27,7 @@
   max-width: 100%;
   height: 200px;
   object-fit: cover;
-  margin: 0 1%; 
+
 }
 /* End of Image Container Section */
 
@@ -63,49 +63,49 @@
 
 /* Start of Main Section */
 .main {
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-padding: 20px;
-border: 1px solid #ccc;
-border-radius: 8px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;   /* mobile default */
+  align-items: center;      /* center horizontally */
+  justify-content: center;
+  width: 100%;
+  margin: 30px auto;
+  text-align: center;
 }
 
-.main img {
-width: 50%; 
-height: auto; 
-max-width: 50px;
-max-height: 300px; 
-object-fit: cover; 
-}
-/* End of Main Section */
 
-/* Start of Carousel Section */
+.main > img {
+  width: 50%;
+  max-width: 245px;
+  max-height: 250px;
+  object-fit: cover;
+}
+
+
+
 .carousel-container {
-position: relative;
-width: 35%;
-overflow: hidden;
-height: auto;
-margin-right: 15px;
-box-sizing: border-box;
-}
-.carousel-slide.active { display: block; }
-.carousel-images {
-display: flex;
-align-items: center;
-justify-content: center;
-height: 100%;
-transition: transform 0.5s ease-in-out; 
+  position: relative;
+  width: 245px;
+  height: 250px;
+  margin: 20px 10px;
+  overflow: hidden;
+  border-radius: 10px;
 }
 
 .carousel-slide {
-flex: 0 0 100%;
-width: 98%;
-height: 98%;
-object-fit: cover;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
 }
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+
+
 
 .carousel-dots {
 position: absolute;
@@ -134,13 +134,13 @@ background-color: #555;
 }
 .desktop-images {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   justify-content: center;
   margin-right: 30%;
 }
 
 .desktop-images img {
-  width: 300px;
+  width: 95%;
   height: 200px;
   object-fit: cover;
   border-radius: 5px;
@@ -249,11 +249,10 @@ background-color: #555;
 }
 @media (max-width: 767px) {
 
-.carousel-container {
-  width: 100%; 
-  margin: 0; 
-  height: auto;
-}
+  .carousel-container {
+    width: 100%;
+    height: 250px;
+  }
 .carousel-dots {
   bottom: 2.5%; 
 }
@@ -456,22 +455,9 @@ position: absolute;
 left: 0;
 }
 
-/* Main container styling */
-.main {
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-padding: 20px;
-border: 1px solid #ccc;
-border-radius: 8px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
 
-.main img {
-max-width: 100%;
-height: auto;
-}
+
+
 
 /* Details and location section styling */
 .details {
@@ -587,16 +573,7 @@ color: red;
   }
 }
 
-@media only screen and (min-width: 768px) {
-  .image-container img {
-     
-      max-width: 250px;
-      margin-bottom: 20px;
-      border-radius: 8px;
-      display: block;
-      margin: 0 10px;
-  }
-}
+
 
 
 @media only screen and (min-width: 768px) {
@@ -619,10 +596,6 @@ color: red;
       margin-left: 28px;
   }
 
-  .main img {
-      max-width: 50%;
-      margin-right: 20px;
-  }
 
   .details {
       margin-top: 0;
@@ -635,10 +608,7 @@ color: red;
 }
 
 @media only screen and (min-width: 1024px) {
-  .main img {
-      max-width: 100%;
-      margin-right: 0;
-  }
+
 }
 
 .sections-container {
@@ -713,30 +683,28 @@ color: red;
 }
 
 @media only screen and (min-width: 768px) {
-  .main {
-    flex-direction: row;
-    align-items: flex-start;
-    text-align: left;
-    width: 96%;
-    margin-left: 28px;
-  }
 
-  .main img {
-    width: 45%; 
-    margin-right: 20px;
+  .main {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;   /* center whole group */
+    gap: 0px;                 /* space between image & details */
+    width: fit-content;        /* 🔥 important */
+    margin: 20px auto;         /* 🔥 center block itself */
+    text-align: left;
   }
 
   .details {
-    margin-top: 0;
-    padding: 20px;
-    flex-grow: 1; 
+    flex: none;                /* 🔥 remove stretching */
+    max-width: 400px;          /* optional clean width */
   }
+
 }
 
+
 @media only screen and (min-width: 1024px) {
-  .main img {
-    width: 40%; 
-  }
+
 }
 
 .spinner-container {
@@ -765,3 +733,4 @@ color: red;
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+

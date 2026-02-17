@@ -17,6 +17,7 @@ export class StudioDetailsComponent implements OnInit {
    */
   
   studioDetails: UserType[] = []; 
+  
   slideIndex = 0;
   /** 
    * Controls the visibility of the booking form.
@@ -31,10 +32,11 @@ private listStudioBackup: UserType | undefined;
    */
   loading = true;
 fallbackImages: string[] = [
-  'assets/studio5.jpg',
-  'assets/studio2.jpg',
-  'assets/studio3.jpg'
+  '/assets/studio5.jpg',
+  '/assets/studio2.jpg',
+  '/assets/studio3.jpg'
 ];
+
 
 studioImages: string[]=[];
   /**
@@ -103,36 +105,15 @@ if (saved) {
 
 
 currentIndex = 0;
-
-prepareImages() {
-  if (!this.selectedStudio) {
-    this.studioImages = this.fallbackImages.slice(); // always use fallback
-    return;
-  }
-
-  let images: string[] = [];
-
-  if (this.selectedStudio.image1) images.push(this.selectedStudio.image1);
-  if (this.selectedStudio.image2) images.push(this.selectedStudio.image2);
-  if (this.selectedStudio.image3) images.push(this.selectedStudio.image3);
-
-  const anyStudio = this.selectedStudio as any;
-  if (Array.isArray(anyStudio.images)) images = [...images, ...anyStudio.images];
-  if (Array.isArray(anyStudio.photos)) images = [...images, ...anyStudio.photos];
-  if (anyStudio.image) images.push(anyStudio.image);
-  if (anyStudio.thumbnail) images.push(anyStudio.thumbnail);
-  if (anyStudio.cover) images.push(anyStudio.cover);
-
-  images = images.filter(Boolean);
-  images = [...new Set(images)];
-
-  this.studioImages = images.length ? images : this.fallbackImages.slice();
-
-  // reset index to show first image
+prepareImages(): void {
+  this.studioImages = [...this.fallbackImages];
   this.currentIndex = 0;
 
-  console.log("FINAL CAROUSEL:", this.studioImages);
+  console.log('FINAL CAROUSEL:', this.studioImages);
 }
+
+
+
 
 
 
@@ -229,10 +210,7 @@ getStudioDetails(studioId: number) {
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image.jpg' }
   ];
 
-  /**
-   * Keeps track of the current image index in the gallery.
-   * The index is considered immutable after it has been updated.
-   */
+
 
 
   /**
