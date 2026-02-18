@@ -97,7 +97,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 0.4s ease-in-out;
+
 }
 
 .carousel-slide.active {
@@ -134,19 +134,18 @@ background-color: #555;
 }
 .desktop-images {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   justify-content: center;
-  margin-right: 30%;
+  width: 75%;
 }
 
 .desktop-images img {
-  width: 95%;
+  flex: 1;              /* 🔥 Makes all images equal width */
   height: 200px;
   object-fit: cover;
   border-radius: 5px;
-  
-  
 }
+
 
 /* Slideshow container */
 .slideshow-container {
@@ -160,18 +159,15 @@ background-color: #555;
 }
 
 .mySlides {
-  position: absolute; /* Stack images on top of each other */
-  top: 0;
-  left: 0;
+  position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0; /* Start with images invisible */
-  transition: opacity 1.5s ease-in-out;
+  opacity: 0;
 }
+
 .mySlides.active {
   opacity: 1;
-  z-index: 1; /* Bring the active image to the front */
+  z-index: 2;
 }
 
 .mySlides img {
@@ -232,10 +228,10 @@ background-color: #555;
   padding-left: 1.1rem;
   margin-left: 15px;
 }
-.carousel-container {
-  min-width: 95%; 
-  left: 11px;
-}
+ .carousel-container {
+    width: 240px;
+    height: 245px;
+  }
 .carousel-dots {
   bottom: 3%;  
 }
@@ -244,15 +240,49 @@ background-color: #555;
 .location-button {
   font-size: 1rem; 
   padding: 8px;
-  width: 29%;
+  width: 35%;
 }
+.main {
+    display: flex;
+    flex-direction: row;      /* side by side */
+    align-items: flex-start;  /* align top */
+    justify-content: center;  /* center block */
+    gap: 30px;                /* space between image & details */
+    width: 95%;
+    margin: 30px auto;
+    text-align: left;
+  }
+
+
+
+  .details {
+    flex: 1;                  /* take remaining space */
+    max-width: 450px;
+    margin-top: 0;
+    padding: 10px 0;
+  }
+    .side-container > div {
+    width: 80%;
+  }
+
+
 }
 @media (max-width: 767px) {
 
+.main {
+    display: flex;
+    flex-direction: column;  /* stack */
+    align-items: center;
+  }
+
   .carousel-container {
-    width: 100%;
+    width: 345px;
     height: 250px;
   }
+
+
+
+
 .carousel-dots {
   bottom: 2.5%; 
 }
@@ -287,6 +317,8 @@ gap: 20px;
 .side-container > div {
 margin-bottom: 20px;
 flex: 1; /* Make both address and email divs take up equal space */
+
+
 }
 
 .side-container h4 {
@@ -411,7 +443,7 @@ margin: 0;
 
 .additional-details a {
 display: block;
-width: 70%;
+width: 240px;
 margin-top: 10px;
 color: white;
 text-decoration: none;
@@ -565,6 +597,9 @@ color: red;
   .upload-label {
       padding: 8px 16px;
   }
+  .side-container > div {
+    width: 100%;
+  }
 }
 
 @media (max-width: 576px) {
@@ -581,11 +616,7 @@ color: red;
     flex-direction: row; 
   }
 }
-@media only screen and (min-width: 768px) {
-  .additional-details a {
-      width: 46%;
-  }
-}
+
 
 @media only screen and (min-width: 768px) {
   .main {
@@ -617,12 +648,8 @@ color: red;
   gap: 10px;
 }
 
-@media only screen and (min-width: 768px) {
-}
 
-@media only screen and (min-width: 1024px) {
-  
-}
+
 
 .sub-container {
   display: flex;
@@ -703,9 +730,7 @@ color: red;
 }
 
 
-@media only screen and (min-width: 1024px) {
 
-}
 
 .spinner-container {
   position: fixed;       

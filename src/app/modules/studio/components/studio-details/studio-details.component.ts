@@ -37,6 +37,23 @@ fallbackImages: string[] = [
   '/assets/studio3.jpg'
 ];
 
+mobileImages: string[] = [
+  'https://images.unsplash.com/photo-1651313947982-59d4049e5834?w=600&auto=format&fit=crop&q=60',
+  'https://images.unsplash.com/photo-1685029965165-c7d07c4aa03d?w=600&auto=format&fit=crop&q=60',
+  'https://images.unsplash.com/photo-1610901166936-fdf7df20da25?w=600&auto=format&fit=crop&q=60',
+  'https://images.unsplash.com/photo-1612389930565-6975454dc7cc?w=600&auto=format&fit=crop&q=60'
+];
+
+mobileIndex = 0;
+
+
+
+startMobileSlide() {
+  setInterval(() => {
+    this.mobileIndex =
+      (this.mobileIndex + 1) % this.mobileImages.length;
+  }, 3000);
+}
 
 studioImages: string[]=[];
   /**
@@ -65,6 +82,7 @@ studioImages: string[]=[];
    * Fetches studio details and subscribes to selected studio observable.
    */
 ngOnInit(): void {
+  this.startMobileSlide();
    this.studioImages = this.fallbackImages.slice();
   const id = Number(this.route.snapshot.paramMap.get('id'));
   if (!id) return;
