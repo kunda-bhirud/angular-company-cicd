@@ -770,7 +770,8 @@ color: red;
     align-items: center;
     justify-content: center;   /* center whole group */
     gap: 0px;                 /* space between image & details */
-    width: fit-content;        /* 🔥 important */
+    width: 100%;        /* 🔥 important */
+    max-width: 4000px;
     margin: 20px auto;         /* 🔥 center block itself */
     text-align: left;
   }
@@ -925,4 +926,72 @@ color: red;
     min-height: 100vh;
   }
 
+}
+
+@media (min-width: 2560px) {
+
+  .container {
+    max-width: 4500px;
+    margin: 0 auto;
+  }
+
+  /* IMAGE SECTION */
+  .desktop-images img {
+    height: 25vh;   /* proportional scaling */
+    object-fit: cover;
+  }
+
+  /* MAIN SECTION */
+  .main {
+    max-width: 1900px;
+    gap: 30px;
+  }
+
+  .carousel-container {
+    width: 420px;
+    height: 420px;
+  }
+
+  .details {
+    max-width: 850px;
+    font-size: 1.2rem;
+  }
+.address{
+  margin-left: 100px;
+  margin-top: 40px;
+}
+  /* SIDE SECTION */
+  .side-container {
+    max-width: 95%;
+    margin: 0 auto;
+    gap: 100px;
+    align-items: flex-start;
+  }
+
+  /* REMOVE FORCED HEIGHTS */
+  .side-container div,
+  .section,
+  .soide {
+    height: 200px;
+    margin-top: 0;
+  }
+
+  /* QUICK INFO */
+  .container-details {
+    max-width: 95%;
+    height: 35vh;
+  }
+
+  /* TYPOGRAPHY */
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  h4 {
+    font-size: 1.6rem; /* 2.5rem was too large */
+  }
+
+  p, li {
+    font-size: 1.15rem;
+  }
 }

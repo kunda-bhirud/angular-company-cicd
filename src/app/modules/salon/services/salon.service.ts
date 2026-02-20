@@ -16,7 +16,7 @@ export class SalonService {
     'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
   /** URL to fetch salon list by specialization */
-  private salonslisturl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSalonsInfo?";
+  private salonslisturl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSalonsInfo";
   /** HTTP headers for salon list API */
   private salonslistkey = new HttpHeaders({
     'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
