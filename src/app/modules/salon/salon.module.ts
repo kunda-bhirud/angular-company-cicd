@@ -11,6 +11,7 @@ import { SalonRoutingModule } from './salon-routing.module';
 
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { SharedModule } from '../Shared/Components/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -23,6 +24,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
     SalonRoutingModule,
     MatPaginatorModule,
     NgxPaginationModule,
+    SharedModule,
     SalonDetailsComponent
   ],
   exports:

@@ -74,9 +74,9 @@
   display: block;
   text-align: center;
   width: 100%;
-  position: absolute;
-  bottom: 0px; /* Reduced from 10px to 20px to shift it higher */
-  left: 50%;
+position: relative;
+  bottom: 20px; /* Reduced from 10px to 20px to shift it higher */
+  left: 65%;
   transform: translateX(-50%);
   z-index: 999;
 }

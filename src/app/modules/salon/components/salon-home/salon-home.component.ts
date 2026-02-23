@@ -19,6 +19,10 @@ export class SalonHomeComponent implements OnInit {
 
   /** Immutable backup of the full salon list */
   originalSalonList: readonly ISalon[] = [];
+showSearchCategory = false;
+filterData: any = {};
+
+
 
   /** Flags for UI state */
   flags = {
@@ -45,7 +49,23 @@ loading: undefined;
    */
   ngOnInit() {
     this.getSalon();
+    this.originalSalonList = [...this.salonList]; // store original list
   }
+
+  // ✅ ADD YOUR METHOD HERE (inside the class)
+onSearchSalonEntered(searchText: string) {
+  if (!searchText) {
+    this.salonList = [...this.originalSalonList];
+    return;
+  }
+
+  this.salonList = this.originalSalonList.filter(item =>
+    item.name.toLowerCase().includes(searchText.toLowerCase())
+  );
+}
+onImgError(event: any) {
+  event.target.src = 'assets/barbershop.png';
+}
 
   /**
    * Fetches salon data from local storage if available, or from the server otherwise.
@@ -108,25 +128,25 @@ loading: undefined;
    * Loads salons filtered by specialization and navigates to the salon list page.
    * @param specializationId - The ID of the specialization to filter salons by.
    */
-  loadSalon(specializationId: number) {
-    this.flags.loading = true; // Show spinner
-    this.cdr.detectChanges();
-    this.salonService.getSalonSpecialization(specializationId).subscribe(
-      (data: ISalonApiResponse) => {
-        if (data.body && data.body.length > 0) {
-          this.flags.loading = false; // Hide spinner
-          this.cdr.detectChanges();
-          this.router.navigate(["/salonlist", specializationId]); // Ensure the route is defined correctly
-        } else {
-          this.showErrorDialog(this.getLocalizedMessage("noDataFound"));
-        }
-      },
-      (error) => {
-        this.showErrorDialog(this.getLocalizedMessage("errorFetchingData"));
-      }
-    );
-  }
+ loadSalon(specializationId: number) {
+  this.flags.loading = true; // Show spinner
+  this.cdr.detectChanges();
 
+  this.salonService.getSalonSpecialization(specializationId).subscribe(
+    (data: ISalonApiResponse) => {
+      if (data.body && data.body.length > 0) {
+        this.flags.loading = false; 
+        this.cdr.detectChanges();
+        this.router.navigate(["/salonlist", specializationId]);
+      } else {
+        this.showErrorDialog(this.getLocalizedMessage("noDataFound"));
+      }
+    },
+    (error) => {
+      this.showErrorDialog(this.getLocalizedMessage("errorFetchingData"));
+    }
+  );
+}
   /**
    * Displays an error dialog with the given message.
    * @param message - The error message to display.

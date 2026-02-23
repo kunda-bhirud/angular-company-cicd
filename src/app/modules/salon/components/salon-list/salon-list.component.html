@@ -7,17 +7,19 @@
         
         <div class="carousel-container">
           <div class="carousel-images">
-            <img *ngFor="let image of [salonservice.image1, salonservice.image2, salonservice.image3]; let j = index"
-                 [src]="image"
-                 [class.active]="j === currentIndex"
-                 class="carousel-slide"
-                 alt="{{ salonservice.salons_name }}" />
+<img *ngFor="let image of getImages(salonservice); let j = index"
+     [src]="image"
+     [class.active]="j === salonservice.currentIndex"
+     class="carousel-slide"
+   (click)="onImageClick($event, salonservice)"
+     (error)="onCarouselImgError($event, j)" />
           </div>
           <div class="carousel-dots">
-            <span *ngFor="let image of [salonservice.image1, salonservice.image2, salonservice.image3]; let j = index"
-                  class="dot"
-                  [class.active]="j === currentIndex"
-                  (click)="goToImage(j)"></span>
+ <span *ngFor="let image of getImages(salonservice); let j = index"
+      class="dot"
+      [class.active]="j === salonservice.currentIndex"
+    (click)="onDotClick($event, j, salonservice)">
+</span>
           </div>
         </div>
 
@@ -25,21 +27,28 @@
           <div class="salon-name"><h3>{{ salonservice.salons_name }}</h3></div>
           
           <div class="qualification-timing">
-            <p class="timing-details">
-              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />
-              <span>Opens At: <span style="color: green; font-weight: 500;">{{ salonservice.opening_time }}</span></span>
-              &nbsp;&nbsp;Closes At: <span style="color: green; font-weight: 500;">{{ salonservice.closing_time }}</span>
+              <p class="Education-details">
+              <img src="../../../../assets/certificate2.png" alt="Certificate Icon" class="icon-image" />&nbsp;
+              <span class="electrical-experience">Experience: &nbsp;{{ salonservice.experience }}&nbsp;</span>
             </p>
-            <p *ngIf="isWeekday(salonservice.closing_day)">
-              <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />
-              Closed On: <span style="color: red;">{{ salonservice.closing_day }}</span>
+            
+            <p class="timing-details">
+              <img src="../../../../assets/clock1.png" alt="Clock Icon" class="icon-image" />&nbsp;
+              <span class="timing">Opens At:&nbsp;</span>
+              <span style="color: green; font-size: 18px;" class="opening-time">{{ salonservice.opening_time }}</span>
+              <span class="timing">&nbsp;&nbsp;Closes At:&nbsp;&nbsp;</span>
+              <span style="color: green; font-size: 18px;" class="closing-time">{{ salonservice.closing_time }}</span>
+            </p>
+           <p *ngIf="salonservice.closing_day && salonservice.closing_day !== ''" class="closing-day">
+              <img src="../../../../assets/padlock.png" alt="Padlock Icon" class="icon-image" />&nbsp;
+              <span style="color: red;">Closed On:&nbsp;</span><span style="color: red;">{{ salonservice.closing_day }}</span>
             </p>
           </div>
 
           <div class="address-details">
             <address>
               <img src="../../../../assets/location 2.png" alt="Location Icon" class="icon-image" />
-              {{ truncateAddress(salonservice.address, 5) }}
+              {{ truncateAddress(salonservice.address, 5) }}, {{salonservice.city}}
             </address>
           </div>
 

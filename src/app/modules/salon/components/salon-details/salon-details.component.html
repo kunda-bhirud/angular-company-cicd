@@ -23,11 +23,11 @@
     <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
     </div>
     </div>
-    <!-- <div class="more-photo-upload">
+    <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
         <i class="fas fa-upload"></i> Upload More Photos </label>
-      </div> -->
+      </div>
       </div>
   <div *ngIf="successMessage" class="success-message">{{ successMessage }}
   </div> 
@@ -68,7 +68,7 @@
       
           <div class="location">  
               <i class="fa-solid fa-location-dot"></i>&nbsp;
-              <span>Address: {{ selectedSalon.address }}</span>
+              <span>Address: {{ selectedSalon?.address }}</span>
           </div>
           <button class="whatsapp-button"><i class="fa-brands fa-whatsapp"></i>&nbsp;&nbsp;WhatsApp</button>
   <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
@@ -80,8 +80,7 @@
     <div class="side-container" *ngIf="getSalonDetails.length > 0">
       <div class="address">
         <h4>Address</h4>
-        <p>32 BLOCK, NEAR KEROSIN DEPOT, Bhusawal HO,</p>
-        <p>Bhusawal - 425201 (LAXMI NARAYAN NAGAR)</p>
+         <span>Address: {{ selectedSalon?.address }}, {{selectedSalon?.city}}</span>
         <div class="direction-mode">
           <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
             <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
@@ -96,26 +95,27 @@
         </a>
       </div>
     </div>
-    <div class="main2">
+    <div class="main2" >
     <div class="container">
       <div class="sub-container">
         <div class="timing-container">
           <div class="timing">
             <h3>Timing</h3>
-            <p>Another Opening Time: {{ parlour[0].another_opening_time }}</p>
-            <p> Another Closing Time: {{ parlour[0].another_closing_time }}</p>
+            <p>Another Opening Time: {{ selectedSalon?.another_opening_time }}</p>
+            <p> Another Closing Time: {{ selectedSalon?.another_closing_time }}</p>
           </div>
         </div>
         <div class="fees-container">
           
           <div class="fees">
             <h3>Price Range</h3>
-            <p>{{ parlour[0].price_range }}</p>
+            <p>{{ parlour[0]?.price_range }}</p>
           </div>
         </div>
       </div>
   <h4>Quick Information</h4>
-      <div class="parlour-details">
+
+      <div class="parlour-details" *ngIf="parlour && parlour.length > 0">
         <h2>{{parlour[0].salons_name }}</h2>
         <div class="first">
           <div class="section">

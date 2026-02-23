@@ -19,7 +19,7 @@ export class SalonListComponent implements OnInit, OnDestroy {
   currentPage = 1;
   pageSize = 10;
   totalPages = 3;
-  currentIndex = 0;
+  
   autoScrollInterval: number | undefined;
   loadedPages: Set<number> = new Set();
 
@@ -32,48 +32,51 @@ export class SalonListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
+ngOnInit(): void {
+  this.route.paramMap.subscribe(params => {
+    const specializationId = Number(params.get('specializationId'));
 
-  ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const specializationId = Number(params.get('id'));
-      if (!specializationId) return;
+    if (!specializationId) {
+      this.loading = false;
+      return;
+    }
 
-      // Check localStorage first
-      const cached = localStorage.getItem(`SalonServices_${specializationId}`);
-      if (cached) {
-        this.salonservicesList = JSON.parse(cached);
-        this.displayedSalonservicesList = this.salonservicesList.slice(0, this.pageSize);
-        this.loading = false;
-      } else {
-        // Fetch dynamically
-        this.salonService.getSalonSpecialization(specializationId).subscribe({
-          next: (response: ISalonApiResponse) => {
-            this.salonservicesList = response.body || [];
-            this.displayedSalonservicesList = this.salonservicesList.slice(0, this.pageSize);
-            this.loading = false;
+    this.loading = true;
 
-            // Cache data
-            localStorage.setItem(`SalonServices_${specializationId}`, JSON.stringify(this.salonservicesList));
-          },
-          error: () => {
-            this.errorMessage = 'Error loading salon data';
-            this.loading = false;
-            this.showErrorDialog(this.errorMessage);
-          }
-        });
-      }
-    });
+    const cached = localStorage.getItem(`SalonServices_${specializationId}`);
 
-    this.startAutoScroll();
-  }
+    if (cached) {
+      this.salonservicesList = JSON.parse(cached);
+     this.displayedSalonservicesList = this.salonservicesList
+  .slice(0, this.pageSize)
+  .map(salon => ({ ...salon, currentIndex: 0 }));
+      this.loading = false;
+    } else {
+      this.salonService.getSalonSpecialization(specializationId).subscribe({
+        next: (response) => {
+          this.salonservicesList = response.body || [];
+        this.displayedSalonservicesList = this.salonservicesList
+  .slice(0, this.pageSize)
+  .map(salon => ({ ...salon, currentIndex: 0 }));
+          localStorage.setItem(`SalonServices_${specializationId}`, JSON.stringify(this.salonservicesList));
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+          this.showErrorDialog('Error loading salon data');
+        }
+      });
+    }
+  });
+
+  this.startAutoScroll();
+}
 
   ngOnDestroy(): void {
     this.clearAutoScroll();
   }
 
-  startAutoScroll(): void {
-    this.autoScrollInterval = setInterval(() => this.nextImage(), 3000);
-  }
+
 
   clearAutoScroll(): void {
     if (this.autoScrollInterval) {
@@ -81,19 +84,27 @@ export class SalonListComponent implements OnInit, OnDestroy {
     }
   }
 
-  goToImage(index: number): void {
-    this.clearAutoScroll();
-    this.currentIndex = index;
-    this.startAutoScroll();
-  }
+ goToImage(index: number, salon: any): void {
+  salon.currentIndex = index;
+}
+startAutoScroll(): void {
+  this.autoScrollInterval = window.setInterval(() => {
+    this.displayedSalonservicesList.forEach(salon => {
+      this.nextImage(salon);
+    });
+  }, 3000);
+}
 
-  nextImage(): void {
-    this.currentIndex = (this.currentIndex + 1) % this.displayedSalonservicesList.length;
-  }
+ nextImage(salon: any): void {
+  const images = this.getImages(salon);
+  salon.currentIndex = (salon.currentIndex + 1) % images.length;
+}
 
-  prevImage(): void {
-    this.currentIndex = (this.currentIndex - 1 + this.displayedSalonservicesList.length) % this.displayedSalonservicesList.length;
-  }
+ prevImage(salon: any): void {
+  const images = this.getImages(salon);
+  salon.currentIndex =
+    (salon.currentIndex - 1 + images.length) % images.length;
+}
 
   loadPage(page: number): void {
     if (page <= this.totalPages && !this.loadedPages.has(page)) {
@@ -104,7 +115,22 @@ export class SalonListComponent implements OnInit, OnDestroy {
       this.loadedPages.add(page);
     }
   }
+  getImages(salonservice: any): string[] {
+  return [
+    salonservice.image1 || 'assets/salon1.jpeg',
+    salonservice.image2 || 'assets/salon-cal.avif',
+    salonservice.image3 || 'assets/salon.jpeg'
+  ];
+}
+onCarouselImgError(event: any, index: number) {
+  const fallbacks = [
+   'assets/salon1.jpeg',
+   'assets/salon-cal.avif',
+    'assets/salon.jpeg'
+  ];
 
+  event.target.src = fallbacks[index] || 'assets/fallback1.jpg';
+}
   openWhatsAppChat(number?: number): void {
     if (number) window.open(`https://wa.me/${number}`, '_blank');
   }
@@ -122,7 +148,15 @@ export class SalonListComponent implements OnInit, OnDestroy {
       console.error('Error dialog template not found');
     }
   }
+onImageClick(event: Event, salon: any): void {
+  event.stopPropagation();  // 🚀 prevents navigation
+  this.nextImage(salon);
+}
 
+onDotClick(event: Event, index: number, salon: any): void {
+  event.stopPropagation();  // 🚀 prevents navigation
+  this.goToImage(index, salon);
+}
   closeErrorDialog(): void {
     this.dialog.closeAll();
   }
@@ -138,7 +172,7 @@ export class SalonListComponent implements OnInit, OnDestroy {
 
   navigateToCarservicesDetails(salon: ISalon): void {
     this.salonService.setSelectedSalonServices(salon);
-    this.router.navigate(['/salon-details']);
+   this.router.navigate(['/salon-details', salon.id]);
   }
 
   truncateAddress(address: string, wordLimit: number): string {

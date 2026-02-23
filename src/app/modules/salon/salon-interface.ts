@@ -10,10 +10,12 @@ export interface ISalon {
   experience: number;
   address: string;
   latitude: number;
+   currentIndex?: number;   // 👈 ADD THIS
   longitude: number;
   opening_time: string;
   closing_time: string;
   closing_day: string;
+  city:string;
   contact_number1: number;
   contact_number2?: number; 
   whatsapp_number?: number; 

@@ -5,6 +5,10 @@
 <div class="salon-cover-image">
   <img [src]="images" alt="salon-cover-image">
 </div>
+<!-- Search Component -->
+<app-search (searchTextChanged)="onSearchSalonEntered($event)"></app-search>
+
+<!-- Display Filtered Search Category -->
 
 <!-- 
   @description Displays a list of salons. If the salon list is not empty, it loops through the list and renders each salon.
@@ -20,7 +24,12 @@
       @description Displays the salon icon if available.
       @property icon - The URL of the salon icon image.
     -->
-    <img *ngIf="item?.icon" [src]="item.icon" alt="salon Icon" class="salon-icon">
+  <img 
+  *ngIf="item?.icon"
+  [src]="item.icon"
+  alt="salon Icon"
+  class="salon-icon"
+  (error)="onImgError($event)">
     <!-- 
       @description Displays the name of the salon.
       @property name - The name of the salon.
@@ -29,20 +38,12 @@
   </div>
 </div>
 
-<!-- 
-  @description Displays a spinner overlay when data is being loaded.
-  @component LoadingSpinner
-  @condition Rendered only if the loading flag is true.
--->
+
 <div *ngIf="loading" class="spinner-overlay">
   <div class="spinner"></div>
 </div>
 
-<!-- 
-  @description Defines a reusable template for an error dialog.
-  @template ErrorDialog
-  @event closeErrorDialog - Closes the error dialog when the close button is clicked.
--->
+
 <ng-template #errorDialog>
   <div class="modal">
     <div class="modal-content">

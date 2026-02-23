@@ -67,6 +67,7 @@ export class StudioHomeComponent implements OnInit {
    */
   ngOnInit() : void {
     this.getStudios();
+    
   }
 
   /**
@@ -163,25 +164,9 @@ onImgError(event: Event) {
    * 
    * @param Specialization_id - The specialization ID to filter studios by.
    */
-  loadStudio(Specialization_id: number) {
-    this.loading = true;
-    this.cdr.detectChanges();
-    this.studioService.getStudioBySpecialization(Specialization_id).subscribe(
-      data => {
-        if (data.body && data.body.length > 0) {
-          this.loading = false;
-          this.cdr.detectChanges();
-          this.router.navigate(["/studio-list", Specialization_id]);
-        } else {
-          this.showErrorDialog("No data found");
-        }
-      },
-      error => {
-        this.showErrorDialog("Error fetching data");
-      }
-    );
-  }
-
+  loadStudio(id: number) {
+  this.router.navigate(["/studio-list", id]);
+}
   /**
    * Handles the search term entered by the user in the search input.
    * Updates the search term in the filter data and calls the filtering function.

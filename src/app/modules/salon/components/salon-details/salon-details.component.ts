@@ -58,16 +58,34 @@ export class SalonDetailsComponent implements OnInit {
   constructor(private route: ActivatedRoute, private SalonService: SalonService) {}
 
   /** Lifecycle hook: Fetches salon details and subscribes to selected salon updates */
-  ngOnInit() {
-    this.loading = true;
-    this.getSalonDetails(1);
+ngOnInit() {
+  this.loading = true;
 
-    // Observing salon service for updates
-    this.SalonService.selectedSalonServices$.subscribe((salon) => {
-      this.selectedSalon = salon;
-      this.showSlides();
+  this.route.paramMap.subscribe(params => {
+    const salonId = Number(params.get('id'));
+    if (!salonId) return;
+
+    // 1️⃣ Get data from service first
+    this.SalonService.selectedSalonServices$.subscribe(salon => {
+      if (salon && salon.id === salonId) {
+        this.selectedSalon = salon;
+        localStorage.setItem('selectedSalon', JSON.stringify(salon));
+      } else {
+        // 2️⃣ If page refreshed → get from localStorage
+        const storedSalon = localStorage.getItem('selectedSalon');
+        if (storedSalon) {
+          const parsed = JSON.parse(storedSalon);
+          if (parsed.id === salonId) {
+            this.selectedSalon = parsed;
+          }
+        }
+      }
     });
-  }
+
+    // 3️⃣ Always fetch extra API data
+    this.getSalonDetails(salonId);
+  });
+}
   showSlides() {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
   
@@ -93,25 +111,44 @@ export class SalonDetailsComponent implements OnInit {
    * @param servicesString - The JSON string of services
    * @returns Array of service strings
    */
-  parseServices(servicesString: string): string[] {
-    return JSON.parse(servicesString);
+parseServices(data: any): string[] {
+  if (!data) return [];
+  // If it's already an array, just return it
+  if (Array.isArray(data)) return data;
+  // If it's a string, try to parse it
+  try {
+    return typeof data === 'string' ? JSON.parse(data) : data;
+  } catch (e) {
+    return [];
   }
+}
 
   /**
    * Fetches salon details by ID and updates the parlour array.
    * @param SalonId - The ID of the salon to fetch
    */
-  getSalonDetails(SalonId: number) {
-    this.loading=true;
-    this.SalonService.getSalonDetails(SalonId).subscribe(
-      (data) => {
-        this.parlour = [...data.body]; // Immutable assignment
-        localStorage.setItem('ParlourDetails', JSON.stringify(this.parlour));
-      },
-      (error) => {
+getSalonDetails(salonId: number) {
+  this.SalonService.getSalonDetails(salonId).subscribe({
+    next: (response) => {
+      if (response.body && response.body.length > 0) {
+        const apiData = response.body[0];
+
+        // 1. Fill the parlour array (This fixes your HTML references)
+        this.parlour = response.body; 
+
+        // 2. Merge API data with back page data for selectedSalon
+        this.selectedSalon = {
+          ...this.selectedSalon,
+          ...apiData
+        } as ISalon;
       }
-    );
-  }
+      this.loading = false;
+    },
+    error: () => {
+      this.loading = false;
+    }
+  });
+}
 
   /**
    * Navigates to the specified image in the carousel
