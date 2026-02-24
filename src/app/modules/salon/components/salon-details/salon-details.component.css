@@ -60,7 +60,13 @@
   animation-name: fade;
   animation-duration: 1.5s;
 }
+.carousel-slide {
+  display: none; /* Hide all by default */
+}
 
+.carousel-slide.active {
+  display: block; /* Show only the active one */
+}
 @keyframes fade {
   from {
     opacity: 0.4;
@@ -106,32 +112,47 @@ position: relative;
   align-items: center;
   padding: 16px;
   font-family: Arial, sans-serif;
-  border: 1px solid #ddd;
+
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  background-color: #fff;
-  margin-top: 20px;
+  margin: 40px auto;              /* Center horizontally */
+  display: flex;
+  align-items: center;            /* Vertical alignment */
+  justify-content: center;        /* Horizontal centering */
+  gap: 40px;                      /* Space between image & details */
+  padding: 20px;
+  flex-wrap: wrap;   
+  
+  
   height: 300px;
 }
 
+.beautyspa-image {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+}
+
 .carousel-container {
-  width: 25%; 
-  margin: 0; 
-  height: auto;
+  width: 240px;
+  height: 245px;              /* Set fixed height */
   position: relative;
-  margin-left: -1100px;
+  overflow: hidden;
 }
 
 .carousel-images {
-  display: grid;
-  overflow: hidden;
-  border-radius: 8px;
-  height: 250px;
-  width: 400px;
+  width: 240px;
+  height: 245px;
 }
- 
+
 .carousel-slide {
-  transition: transform 0.5s ease;
+  width: 240px;
+  height: 245px;
+  object-fit: cover;          /* 🔥 This fixes fitting */
+  display: none;
+}
+
+.carousel-slide.active {
+  display: block;
 }
 
 .carousel-dots {
@@ -274,7 +295,7 @@ position: relative;
   padding: 15px;
   border: 1px solid #ccc;
   border-radius: 8px;
-  width: 50%;
+  width: 30%;
 }
 .additional-details h4 {
   margin-top: 0;
@@ -387,11 +408,10 @@ input, select {
 }
 
 button {
- justify-self: center;
- width: 40%;
+ 
  margin-bottom: 10px;
  padding: 10px;
- display: block;
+margin-top: 6px;
   background-color: #007bff;
   color: #fff;
   border: none;
@@ -638,7 +658,7 @@ button:hover {
   }
   .additional-details {
     margin-left: 700px;
-    margin-top: -200px;
+    margin-top: -150px;
   }
 
   .subside {

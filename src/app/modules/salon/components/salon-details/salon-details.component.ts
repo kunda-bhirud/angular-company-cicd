@@ -5,7 +5,7 @@ import { CommonModule } from '@angular/common';
 import { ISalon, ISalonApiResponse } from '../../salon-interface';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
+import { take } from 'rxjs/operators';
 @Component({
   selector: 'app-salon-details',
   standalone: true,
@@ -17,7 +17,7 @@ export class SalonDetailsComponent implements OnInit {
   /** Array to store fetched parlour details, immutable by default */
    parlour: ISalon[] = [];
    slideIndex = 0;
-
+carouselImages: string[] = [];
   /** Stores parsed details for a single parlour */
   readonly ParlourDetails: ISalon[] = [];
 
@@ -51,7 +51,11 @@ export class SalonDetailsComponent implements OnInit {
     { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY0N-xFW4v8QF0zJVqer0Nm8qGLSdPNUwthQ&s' },
     { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY0N-xFW4v8QF0zJVqer0Nm8qGLSdPNUwthQ&s' },
   ];
-
+fallbackImages: string[] = [
+  "assets/salon1.jpeg",
+  "assets/salon-cal.avif",
+  "assets/salon.jpeg"
+];
   /** Index of the current image being displayed in the carousel */
   currentIndex = 0;
 
@@ -61,30 +65,37 @@ export class SalonDetailsComponent implements OnInit {
 ngOnInit() {
   this.loading = true;
 
-  this.route.paramMap.subscribe(params => {
-    const salonId = Number(params.get('id'));
-    if (!salonId) return;
+  const salonId = Number(this.route.snapshot.paramMap.get('id'));
+  if (!salonId) return;
 
-    // 1️⃣ Get data from service first
-    this.SalonService.selectedSalonServices$.subscribe(salon => {
+  // Get selected salon once
+  this.SalonService.selectedSalonServices$
+    .pipe(take(1))
+    .subscribe(salon => {
       if (salon && salon.id === salonId) {
         this.selectedSalon = salon;
         localStorage.setItem('selectedSalon', JSON.stringify(salon));
       } else {
-        // 2️⃣ If page refreshed → get from localStorage
         const storedSalon = localStorage.getItem('selectedSalon');
         if (storedSalon) {
-          const parsed = JSON.parse(storedSalon);
-          if (parsed.id === salonId) {
-            this.selectedSalon = parsed;
-          }
+          this.selectedSalon = JSON.parse(storedSalon);
         }
       }
     });
 
-    // 3️⃣ Always fetch extra API data
-    this.getSalonDetails(salonId);
-  });
+  this.getSalonDetails(salonId);
+}
+trackByIndex(index: number): number {
+  return index;
+}
+ngAfterViewInit() {
+  setInterval(() => {
+    this.nextImage();
+  }, 3000);
+}
+onImageError(index: number) {
+  this.carouselImages[index] =
+    this.fallbackImages[index % this.fallbackImages.length];
 }
   showSlides() {
     const slides = document.getElementsByClassName("mySlides") as HTMLCollectionOf<HTMLElement>;
@@ -131,20 +142,28 @@ getSalonDetails(salonId: number) {
   this.SalonService.getSalonDetails(salonId).subscribe({
     next: (response) => {
       if (response.body && response.body.length > 0) {
+
         const apiData = response.body[0];
+        this.selectedSalon = { ...this.selectedSalon, ...apiData };
 
-        // 1. Fill the parlour array (This fixes your HTML references)
-        this.parlour = response.body; 
+        const apiImages = [
+          this.selectedSalon?.image1,
+          this.selectedSalon?.image2,
+          this.selectedSalon?.image3
+        ];
 
-        // 2. Merge API data with back page data for selectedSalon
-        this.selectedSalon = {
-          ...this.selectedSalon,
-          ...apiData
-        } as ISalon;
+        const validImages = apiImages.filter(
+          (img): img is string => !!img && img.trim() !== ''
+        );
+
+        this.carouselImages =
+          validImages.length > 0
+            ? validImages
+            : [...this.fallbackImages];
+
+        this.currentIndex = 0;
       }
-      this.loading = false;
-    },
-    error: () => {
+
       this.loading = false;
     }
   });
@@ -158,15 +177,16 @@ getSalonDetails(salonId: number) {
     this.currentIndex = index;
   }
 
-  /** Displays the next image in the carousel */
   nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
+  this.currentIndex =
+    (this.currentIndex + 1) % this.carouselImages.length;
+}
 
-  /** Displays the previous image in the carousel */
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
+prevImage() {
+  this.currentIndex =
+    (this.currentIndex - 1 + this.carouselImages.length) %
+    this.carouselImages.length;
+}
   paymentMethods = [
     { name: 'UPI', icon: 'assets/th (3).jpeg' },
     { name: 'Credit/Debit Card', icon: 'assets/mastercard_PNG23.png' },

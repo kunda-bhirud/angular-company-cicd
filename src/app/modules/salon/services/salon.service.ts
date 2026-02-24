@@ -59,14 +59,22 @@ export class SalonService {
    * @param Id - ID of the salon to fetch details for.
    * @returns Observable of ISalonApiResponse containing salon details.
    */
-  getSalonDetails(Id: number): Observable<ISalonApiResponse> {
-    return this.http.get<any>(this.salondetailsurl, { headers: this.salondetailskay }).pipe(
-      catchError(error => {
-        console.error('Error fetching salon details:', error);
-        return throwError(error);
-      })
-    );
-  }
+ getSalonDetails(id: number): Observable<ISalonApiResponse> {
+  return this.http.get<ISalonApiResponse>(
+    this.salondetailsurl,
+    {
+      headers: this.salondetailskay,
+      params: {
+        id: id.toString()
+      }
+    }
+  ).pipe(
+    catchError(error => {
+      console.error('Error fetching salon details:', error);
+      return throwError(() => error);
+    })
+  );
+}
   /**
    * Fetches a list of all salon specializations.
    * @returns Observable of ISalonApiResponse containing all salon specializations.
