@@ -203,7 +203,7 @@ p {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 6px;
+  gap: 8px;
   z-index: 30;
 }
 
@@ -269,7 +269,7 @@ p {
   .whatsapp-button,
   .contact-button,
   .location-button {
-    width: 29%;
+    width: 20%;
     padding: 8px;
   }
 
@@ -326,10 +326,66 @@ p {
 @media (min-width: 1920px) {
   .whatsapp-button {
     width: 10%;
+   
   }
 
   .contact-button,
   .location-button {
-    width: 9%;
+    width: 10%;
   }
+}
+/* ===================================== */
+/* Apply ONLY for 1152x864 Screen */
+/* ===================================== */
+@media screen 
+  and (width: 1152px) 
+  and (height: 864px) {
+
+
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: 20%;   /* same width */
+    height: 40px;   /* same height */
+    
+    
+  }
+
+}
+/* ============================= */
+/* JIOPHONE 240x320 OPTIMIZATION */
+/* ============================= */
+@media screen and (max-width: 240px) {
+
+  /* Reduce overall padding */
+  
+
+  /* Compact carousel */
+  .carousel-slide {
+    width: 160px;
+    height: 210px;   /* small height for 320px screen */
+    object-fit: cover;
+  }
+
+ 
+
+/* Make buttons small & equal */
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    flex: 1;                 /* equal width */
+   
+   width: 25%;
+    white-space: nowrap;     /* prevent wrapping */
+  }
+
+
+  /* Icon size */
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    font-size: 10px;
+  }
+
 }

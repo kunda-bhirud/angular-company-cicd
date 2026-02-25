@@ -313,7 +313,26 @@ p {
 }
 
 }
+/* ===================================== */
+/* Specific Styling for 1152px Width */
+/* ===================================== */
+@media screen and (min-width: 1100px) and (max-width: 1300px) {
 
+ 
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: 160px;      /* Equal width */
+    height: 15%;      /* Equal height */
+   
+  }
+
+  .whatsapp-button i,
+  .contact-button i,
+  .location-button i {
+    margin-right: 6px;
+  }
+}
 /* ================= LARGE SCREENS ================= */
 @media (min-width: 1920px) {
   .whatsapp-button {

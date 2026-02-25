@@ -1,5 +1,5 @@
 <div class="beautycontainer">
-  <div class="img-contenar">
+  <div class="img-container">
      <!-- Static images for desktop view -->
     <div class="desktop-images">
     <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
@@ -33,7 +33,7 @@
   </div> 
  
 <!-- Success message -->
-  <div class="main">
+  <div class="top-info">
     <div class="carousel-container">
      <div class="carousel-images">
 
@@ -45,7 +45,7 @@
   class="carousel-slide"
 />
 </div>
-</div>
+
 
 <div class="carousel-dots">
   <span
@@ -65,9 +65,9 @@
  
         <h3>{{selectedSalon.salons_name}}</h3>
         <p>Experience: {{ selectedSalon.experience }}</p>
-        <p>Opens at: {{ selectedSalon.opening_time }}</p>
-        <p>Closes at: {{ selectedSalon.closing_time }}</p>
-      
+        <p style="color: green;">Opens at: {{ selectedSalon.opening_time }}  
+        Closes at: {{ selectedSalon.closing_time }}</p>
+       <p style="color: red;">Closed On: {{ selectedSalon.closing_day }}  
           <div class="location">  
               <i class="fa-solid fa-location-dot"></i>&nbsp;
               <span>Address: {{ selectedSalon?.address }}</span>
@@ -168,7 +168,7 @@
             </ul>
           </div>
        
-        <div class="sub">
+     
           <div class="section">
             <h4>Nails</h4>
             <img src="https://www.thelist.com/img/gallery/why-you-should-think-twice-before-getting-a-shellac-manicure/intro-1627048779.jpg" 
@@ -194,7 +194,7 @@
               <li *ngFor="let massage of parseServices(selectedSalon?.massage)">{{massage }}</li>
             </ul>
           </div>
-        </div>
+      
         </div>
         <!---Mode of Payment-->
         <div class="payment-container">
