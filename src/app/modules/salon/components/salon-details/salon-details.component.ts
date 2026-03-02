@@ -58,6 +58,13 @@ fallbackImages: string[] = [
 ];
   /** Index of the current image being displayed in the carousel */
   currentIndex = 0;
+  mobileImages: string[] = [
+  'https://m.media-amazon.com/images/I/71UzFR37SfL.jpg',
+  'https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=',
+  'https://img.freepik.com/premium-vector/scissors-comb-stylist-silhouette-design-beauty-salon_261524-1708.jpg?w=360',
+  'https://salonbizsoftware.com/wp-content/uploads/2024/02/Stylists-doing-hair-at-salon-stations.jpg'
+];
+
 
   constructor(private route: ActivatedRoute, private SalonService: SalonService) {}
 

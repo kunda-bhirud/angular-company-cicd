@@ -30,8 +30,8 @@ export class HotelListComponent implements OnInit, OnDestroy {
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' },
     { url: 'https://dwgyu36up6iuz.cloudfront.net/heru80fdn/image/upload/c_fill,d_placeholder_architecturaldigest.png,fl_progressive,g_face,h_1080,q_80,w_1920/v1511988618/architecturaldigest_Most-Beautiful-Public-High-Schools-in-America.jpg?mbid=social_retweet' }
   ];
-  currentIndex = 0;
-  autoSwipeInterval: number | undefined;
+  imageIndexMap: { [key: number]: number } = {};
+ autoSwipeIntervals: { [key: number]: any } = {};
   loadedPages = new Set<number>();
   specializationId = 1;
   constructor(
@@ -41,65 +41,120 @@ export class HotelListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
+  fallbackImages: string[] = [
+  'assets/hotel1.jpg',
+  'assets/hotel2.jpg',
+  'assets/hotel3.jpg'
+];
 
   /** Initializes the component and loads initial hotel data. */
-  ngOnInit(): void {
-    this.loading = true;
-    this.loadHotelInfo(1); 
-  }
+ngOnInit(): void {
+  this.route.params.subscribe(params => {
+    const specializationId = +params['specializationId'];  // ✅ MATCHED NAME
+    console.log('Route ID:', specializationId);
+
+    if (!isNaN(specializationId)) {
+      this.loadHotelInfo(specializationId);
+    } else {
+      console.error('Invalid specializationId');
+    }
+  });
+}
   /**
    * Loads hotel information from the server or local storage.
    * @param specializationId - The ID of the specialization to filter the hotels.
    */
-  loadHotelInfo(specializationId: number) {
-    const cachedHotel = localStorage.getItem('hotelInfo');
-    if (cachedHotel) {
-      this.hotelList = JSON.parse(cachedHotel); 
-      this.displayedHotelList = this.hotelList.slice(0, this.pageSize); 
+ loadHotelInfo(specializationId: number) {
+  this.loading = true;
+
+  // Use specialization-specific cache key
+  const cacheKey = `hotelInfo_${specializationId}`;
+  const cachedHotel = localStorage.getItem(cacheKey);
+
+  if (cachedHotel) {
+    console.log('Loaded from cache');
+
+    this.hotelList = JSON.parse(cachedHotel);
+    this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
+
+    this.loading = false;
+    this.dataLoaded = true;
+    return;
+  }
+
+  // Fetch from API if no cache
+  this.hotelService.getHotelInfo(specializationId).subscribe(
+    (response: any) => {
+      console.log('API Response:', response);
+
+      // Validate response
+      if (response && response.statusCode === 200 && response.body?.length > 0) {
+        this.hotelList = response.body;
+        this.displayedHotelList = this.hotelList.slice(0, this.pageSize);
+
+        // Save to cache
+        localStorage.setItem(cacheKey, JSON.stringify(this.hotelList));
+      } else {
+        this.hotelList = [];
+        this.displayedHotelList = [];
+        this.showErrorDialog('No hotels found');
+      }
+
       this.loading = false;
       this.dataLoaded = true;
-    } else {
-      this.hotelService.getHotelInfo(specializationId).subscribe( 
-        (response: ApiResponse) => {
-          this.hotelList = response.body || response; 
-          this.displayedHotelList = this.hotelList.slice(0, this.pageSize); 
-          localStorage.setItem('hotelInfo', JSON.stringify(this.hotelList)); 
-          this.loading = false;
-          this.dataLoaded = true;
-        },
-        (error) => {
-          this.errorMessage = 'Error loading hotel data'; 
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage); 
-        }
-      );
+    },
+    (error) => {
+      console.error('API Error:', error);
+      this.hotelList = [];
+      this.displayedHotelList = [];
+      this.loading = false;
+      this.showErrorDialog('Error loading hotel data');
     }
-  }
+  );
+}
   /** Cleans up resources on component destruction. */
-  ngOnDestroy() {
-    if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval);
-    }
-    if (this.routeSubscription) {
-      this.routeSubscription.unsubscribe();
-    }
-    window.removeEventListener('scroll', this.scrollHandler.bind(this));
+ ngOnDestroy() {
+
+  // Clear all running intervals
+  Object.keys(this.autoSwipeIntervals).forEach(key => {
+    clearInterval(this.autoSwipeIntervals[+key]);
+  });
+
+  if (this.routeSubscription) {
+    this.routeSubscription.unsubscribe();
   }
+
+  window.removeEventListener('scroll', this.scrollHandler.bind(this));
+}
 
   /** Additional methods simplified with the void return type removed **/
-  goToImage(index: number) {
-    this.currentIndex = index;
-  }
+goToImage(hotelIndex: number, imageIndex: number) {
+  this.imageIndexMap[hotelIndex] = imageIndex;
+  this.cdr.detectChanges();
+}
 
+onImageError(event: any, index: number) {
+  event.target.src = this.fallbackImages[index];
+}
   /** Displays the next image in the carousel. */
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
-  }
+nextImage(hotelIndex: number) {
+  const current = this.imageIndexMap[hotelIndex] ?? 0;
+  const next = (current + 1) % 3;
 
-  /** Displays the previous image in the carousel. */
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
+  this.imageIndexMap[hotelIndex] = next;
+
+  // Force Angular to refresh the view
+  this.cdr.detectChanges();
+}
+
+prevImage(hotelIndex: number) {
+  const current = this.imageIndexMap[hotelIndex] ?? 0;
+  const prev = (current - 1 + 3) % 3;
+
+  this.imageIndexMap[hotelIndex] = prev;
+  this.cdr.detectChanges();
+}
+
   /**
    * Loads data for a specific page.
    * @param page - Page number to load.
@@ -196,10 +251,11 @@ export class HotelListComponent implements OnInit, OnDestroy {
    * Navigates to the hotel details page for the selected hotel.
    * @param hotel - Selected hotel object.
    */
-  navigateToHotelDetails(hotel: UserType) {
-    this.hotelService.setSelectedHotel(Object.freeze(hotel));
-    this.router.navigate(['/hotel-details']);
-  }
+navigateToHotelDetails(hotel: UserType) {
+  this.hotelService.setSelectedHotel(Object.freeze(hotel));
+
+  this.router.navigate(['/hotel-details', hotel.id]); 
+}
 
     /**
    * Truncates the address to a specified word limit.
@@ -229,17 +285,23 @@ export class HotelListComponent implements OnInit, OnDestroy {
    * Initializes the auto-swipe interval for images.
    * @param interval - The time interval for auto-swiping.
    */
-  startAutoSwipe(interval: number) {
-    this.autoSwipeInterval = setInterval(() => {
-      this.nextImage();
-    }, interval);
+startAutoSwipe(hotelIndex: number, interval: number) {
+
+  // Prevent duplicate intervals
+  if (this.autoSwipeIntervals[hotelIndex]) {
+    return;
   }
 
+  this.autoSwipeIntervals[hotelIndex] = setInterval(() => {
+    this.nextImage(hotelIndex);
+  }, interval);
+}
+
     /** Stops the auto-swipe functionality. */
-  stopAutoSwipe() {
-    if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval);
-      this.autoSwipeInterval = undefined;
-    }
+  stopAutoSwipe(hotelIndex: number) {
+  if (this.autoSwipeIntervals[hotelIndex]) {
+    clearInterval(this.autoSwipeIntervals[hotelIndex]);
+    delete this.autoSwipeIntervals[hotelIndex];
   }
+}
 }

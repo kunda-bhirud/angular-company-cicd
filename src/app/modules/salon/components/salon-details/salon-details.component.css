@@ -28,7 +28,7 @@
 .slideshow-container {
   position: relative;
   width: 100%;
-  height: 300px;
+  height: 200px;
   overflow: hidden;
   display: none; 
   border-radius: 8px;
@@ -43,7 +43,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0; 
-  transition: opacity 1.5s ease-in-out;
+ 
 }
 .mySlides.active {
   opacity: 1;
@@ -176,7 +176,7 @@ border-radius: 8px;
 .beautycontainer h4 {
   font-weight: 400;
   color: #007bff;
-  padding: 1px;
+
   margin-left: 6px;
 }
 
@@ -305,7 +305,7 @@ border-radius: 8px;
 .side-container .additional-details {
   grid-column: 2 !important;
   justify-self: end !important;
-  width: 90% !important;
+
   margin-right: 300px;
 }
 
@@ -525,7 +525,7 @@ button:hover {
   font-size: 1.6rem;
   color: #007bff;
   
-  margin-right: 82%;
+ 
 }
 .parlour-details .details {
   margin-top: 0px;
@@ -705,11 +705,33 @@ button:hover {
     align-items: flex-start;
     gap: 10px;
   }
+      .parlour-details h2 {
+    margin-right: 50px;          /* Remove large margin */
+    white-space: nowrap;      /* Keep text in one line */
+    overflow: hidden;         /* Hide overflow */
+    text-overflow: ellipsis;  /* Add ... if text is too long */
+    font-size: 1.5rem;        /* Optional: slightly smaller text */
+  }
+  .desktop-images {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
 
+.desktop-images img {
+  width: 150px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.carousel-slide{
+  width: 240px;
+  height:245px;
+}
   .side-container .address,
   .side-container .additional-details {
-    width: 60%;
-    max-width: 70%;
+    width: 70%;
+    max-width: 90%;
     margin: 0; /* 🔥 reset bad margins */
   }
   .additional-details a {
@@ -727,6 +749,7 @@ button:hover {
   }
   .side-container .additional-details {
     margin-right: 20px;
+    margin-left: 20px;
   }
   /* parent of the 5 cards */
   .subside {
@@ -767,7 +790,15 @@ button:hover {
     justify-content: center;
     white-space: nowrap;
   }
-  
+.top-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;   /* shrink to content */
+  margin: 0 auto;       /* center horizontally */
+}
 }
 @media only screen and (min-width: 768px) {
   .action-buttons1 {
@@ -905,28 +936,33 @@ button:hover {
   .side-container .additional-details {
     grid-column: 1 !important;
     justify-self: stretch !important;
-    width: 100% !important;
+   
   }
   .beautycontainer {
     padding: 10px;
   }
-  .desktop-images {
-    display: none;
+    .parlour-details h2 {
+    margin-right: 50px;          /* Remove large margin */
+    white-space: nowrap;      /* Keep text in one line */
+    overflow: hidden;         /* Hide overflow */
+    text-overflow: ellipsis;  /* Add ... if text is too long */
+    font-size: 1rem;        /* Optional: slightly smaller text */
   }
+ .desktop-images {
+    display: none !important;
+  }
+
+  .slideshow-container {
+    display: block !important;
+  }
+
+
+ 
  .additional-details .enquiry-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     white-space: nowrap; /* 🔑 keeps text in one row */
-  }
-  .slideshow-container {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    overflow: hidden;
-    display: block;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   }
 
   .carousel-slide-container {
@@ -982,7 +1018,7 @@ button:hover {
   }
   .additional-details {
     width: 60%;
-    max-width: 70%;
+    max-width: 80%;
     padding: 8px;
 
     display: flex;
@@ -997,7 +1033,7 @@ button:hover {
   }
 
   .additional-details p {
-    font-size: 0.7rem;
+    font-size: 1rem;
     word-break: break-word;
     margin-left: 2px;
   }
@@ -1085,9 +1121,7 @@ button:hover {
   .mobile {
     display: none;
   }
-  .desktop-images {
-    display: none;
-  }
+ 
   /* Side container safety */
   .side-container {
     max-width: 100%;
@@ -1187,7 +1221,7 @@ button:hover {
     margin-left: 10px;
   }
   .additional-details {
-    width: 40%;
+    width: 60%;
     max-width: 400px; /* 🔥 stops over-expanding on large screens */
     margin: 20px 0;
   }
@@ -1305,7 +1339,7 @@ button:hover {
 
   /* Email heading */
   .additional-details h4 {
-    font-size: 0.9rem;
+    font-size: 1rem;
     margin: 0 0 4px 0;
     text-align: left;
   }
@@ -1314,6 +1348,13 @@ button:hover {
   .additional-details p {
     font-size: 0.7rem;
     margin: 0;
+  }
+   .parlour-details h2 {
+    
+    white-space: nowrap;      /* Keep text in one line */
+    overflow: hidden;         /* Hide overflow */
+    text-overflow: ellipsis;  /* Add ... if text is too long */
+    font-size: 0.5rem;        /* Optional: slightly smaller text */
   }
 }
 @media only screen and (max-width: 320px) and (max-height: 480px) {
@@ -1335,6 +1376,8 @@ button:hover {
 
 /* 📱 JIO PHONE ONLY — 240x320 */
 @media only screen and (max-width: 240px) and (max-height: 320px) {
+
+  /* Main side container */
   .side-container {
     flex-direction: column;
     padding: 6px;
@@ -1344,8 +1387,8 @@ button:hover {
   /* Address + Email containers */
   .side-container .address,
   .side-container .additional-details {
-    width: 70%;
-    max-width: 90%;
+    width: 100%;
+    max-width: 100%;
     margin: 0;
     padding: 6px;
     box-sizing: border-box;
@@ -1353,7 +1396,7 @@ button:hover {
 
   /* Headings */
   .side-container h4 {
-    font-size: 0.75rem;
+    font-size: 1rem;
     margin-bottom: 4px;
   }
 
@@ -1383,37 +1426,56 @@ button:hover {
     font-size: 0.7rem;
   }
 
-  /* Direction button wrapper */
   .direction-mode {
     margin-top: 4px;
   }
+
+  /* ===== FIRST SECTION LAYOUT ===== */
+
   .first {
     display: flex;
-    flex-direction: row; /* 👈 same row */
+    flex-direction: column;   /* ✅ stacked vertically (better for small screen) */
     gap: 6px;
   }
 
   .first .section {
-    width: 50%; /* 👈 split equally */
+    width: 100%;
     padding: 6px;
     box-sizing: border-box;
 
-    min-height: unset; /* 🔥 override */
-    height: 100px; /* 🔥 force height */
-    max-height: 120px; /* 👈 reduced height */
-    overflow-y: auto; /* 👈 scroll if content exceeds */
+    /* 🔥 IMPORTANT FIX */
+    height: auto !important;
+    max-height: none !important;
+    min-height: unset !important;
+    overflow: visible !important;
   }
 
-  /* Smaller text so it fits */
-  .first .section p {
+  /* General section fix */
+  .section,
+  .soide {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* Text inside section */
+  .section p {
     font-size: 0.65rem;
     margin-bottom: 4px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
-  .first .section ul li {
+  .section h3,
+  .section h4 {
+    font-size: 0.8rem;
+  }
+
+  .section ul li {
     font-size: 0.6rem;
     line-height: 1.2;
   }
+
 }
 
 /* DESKTOP ONLY — FORCE 5 EQUAL WIDTH CARDS */

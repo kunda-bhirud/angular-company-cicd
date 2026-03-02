@@ -9,20 +9,16 @@
     </div>
     
     <!-- Slideshow for mobile view -->
-    <div class="slideshow-container">
-      <div class="mySlides fade">
-    <img src="https://m.media-amazon.com/images/I/71UzFR37SfL.jpg" alt="Image 1">
-    </div>
-    <div class="mySlides fade">
-    <img src="https://media.istockphoto.com/id/921797424/photo/woman-in-mask-on-face-in-spa-beauty-salon.jpg?s=612x612&w=0&k=20&c=gGSPZOjIS2wcwQyOcjANOKpRVU0KR_iEDbRACnAoIXA=" alt="Image 2">
-    </div>
-    <div class="mySlides fade">
-    <img src="https://eadn-wc03-9258777.nxedge.io/wp-content/uploads/2023/06/BANNER-OPTION-1-scaled.jpg" alt="Image 3">
-    </div>
-    <div class="mySlides fade">
-    <img src="https://www.edubrain.in/image/bridal-banner3-min.jpg" alt="Image 4">
-    </div>
-    </div>
+  <!-- Slideshow for mobile view -->
+<div class="slideshow-container">
+  <div 
+    class="mySlides"
+    *ngFor="let image of mobileImages; let i = index"
+    [class.active]="i === currentIndex"
+  >
+    <img [src]="image" alt="Slide Image">
+  </div>
+</div>
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple (change)="onFileChange($event)">
       <label for="morePhotoUpload" class="upload-label">
@@ -198,8 +194,8 @@
         </div>
         <!---Mode of Payment-->
         <div class="payment-container">
-      
-          <h2 style="text-align: center; border-radius: 6px; color: #007bff;">
+      <h2 style="  color: #007bff;margin-left: 6px;">
+         
             Select Payment Method
           </h2>
       

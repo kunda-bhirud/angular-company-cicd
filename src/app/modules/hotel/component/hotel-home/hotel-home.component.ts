@@ -123,7 +123,10 @@ export class HotelHomeComponent implements OnInit {
   loadHotel(specialization_id: number) {
     this.router.navigate(['/hotel-list', specialization_id]); 
   }
-
+  
+setDefaultImage(event: any) {
+  event.target.src = 'assets/hotel.png';
+}
   /**
    * @method showErrorDialog
    * @param message Error message to display in the dialog

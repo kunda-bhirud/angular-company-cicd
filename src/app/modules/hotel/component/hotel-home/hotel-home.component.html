@@ -13,8 +13,15 @@
 
 <!-- Hotel Grid Layout -->
 <div class="hotelHome">
-  <div *ngFor="let hotel of hotelList" class="hotel-item" (click)="loadHotel(hotel.specialization_id)">
-    <img *ngIf="hotel.icon" [src]="hotel.icon" alt="{{ hotel.name }}">
+  <div *ngFor="let hotel of hotelList" 
+       class="hotel-item" 
+       (click)="loadHotel(hotel.specialization_id)">
+
+    <img *ngIf="hotel.icon"
+         [src]="hotel.icon"
+         (error)="setDefaultImage($event)"
+         alt="{{ hotel.name }}">
+
     <p>{{ hotel.name }}</p>
   </div>
 </div>

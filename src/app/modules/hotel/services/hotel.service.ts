@@ -10,11 +10,11 @@ import { UserType, ApiResponse } from '../hotel-interface';
 })
 export class HotelService {
 
-  private hotelUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelSpecialization"; 
-  private hotelDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelDetails";  
-  private hotelApiUrl = 'https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getHotelInfo'; 
+  private hotelUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getHotelSpecialization"; 
+  private hotelDetailsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getHotelDetails";  
+  private hotelApiUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getHotelInfo"; 
   private headers = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm'  
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6'  
   });
 
   constructor(private http: HttpClient) { }
