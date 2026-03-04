@@ -470,13 +470,15 @@ color: red;
 }
 
 @media only screen and (min-width: 768px) {
+  .image-container {
+      flex-wrap: wrap;   /* allow wrapping */
+  }
+
   .image-container img {
-      width: 100%;
+      width: 23%;
       max-width: 335px;
-      margin-bottom: 20px;
       border-radius: 8px;
-      display: block;
-      margin: 0 10px;
+      margin: 0 10px 20px 10px;
   }
 }
 

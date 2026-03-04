@@ -15,7 +15,8 @@
   ]; let j = index"
   [src]="image"
   (error)="onImageError($event, j)"
- [class.active]="j === (imageIndexMap[i] ?? 0)"
+  [class.active]="j === (imageIndexMap[i] ?? 0)"
+  (click)="nextImage(i); $event.stopPropagation()"
   class="carousel-slide"
   alt="{{ hotel.hotel_name }}"
 />
@@ -24,7 +25,11 @@
           <span
   class="dot"
  [class.active]="j === (imageIndexMap[i] ?? 0)"
-  *ngFor="let image of [hotel.image1, hotel.image2, hotel.image3]; let j = index"
+  *ngFor="let image of [
+  hotel.image1 || fallbackImages[0],
+  hotel.image2 || fallbackImages[1],
+  hotel.image3 || fallbackImages[2]
+]; let j = index"
 (click)="goToImage(i, j); $event.stopPropagation()"
 ></span>
         </div>

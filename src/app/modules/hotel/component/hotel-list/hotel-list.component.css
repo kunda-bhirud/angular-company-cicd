@@ -339,3 +339,19 @@ p {
     font-size: 10px;
   }
 }
+@media screen 
+  and (width: 1152px) 
+  and (height: 864px) {
+
+
+
+  .whatsapp-button,
+  .contact-button,
+  .location-button {
+    width: 20%;   /* same width */
+    height: 40px;   /* same height */
+    
+    
+  }
+
+}

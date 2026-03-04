@@ -126,7 +126,26 @@ ngOnInit(): void {
 
   window.removeEventListener('scroll', this.scrollHandler.bind(this));
 }
+ngAfterViewInit() {
+  setTimeout(() => {
+    this.displayedHotelList.forEach((_, i) => {
+      this.startAutoSwipe(i, 3000);
+    });
+  }, 500);
+}
+onImageClick(event: MouseEvent, hotelIndex: number) {
+  const target = event.target as HTMLElement;
+  const width = target.clientWidth;
+  const clickX = event.offsetX;
 
+  if (clickX < width / 2) {
+    this.prevImage(hotelIndex);
+  } else {
+    this.nextImage(hotelIndex);
+  }
+
+  event.stopPropagation();
+}
   /** Additional methods simplified with the void return type removed **/
 goToImage(hotelIndex: number, imageIndex: number) {
   this.imageIndexMap[hotelIndex] = imageIndex;
