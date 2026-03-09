@@ -83,10 +83,12 @@ export class HotelService {
    * @param hotel - The hotel data to be selected.
    */
   setSelectedHotel(hotel: UserType): void {
-    this.selectedHotelSource.next(hotel);   
+    this.selectedHotelSource.next(hotel); 
+     sessionStorage.setItem('selectedHotel', JSON.stringify(hotel));  
   }
   /** Clears the currently selected hotel. */
-  clearSelectedHotel(): void {
-    this.selectedHotelSource.next(undefined);
-  }
+ getStoredHotel(): UserType | undefined {
+  const stored = sessionStorage.getItem('selectedHotel');
+  return stored ? JSON.parse(stored) : undefined;
+}
 }

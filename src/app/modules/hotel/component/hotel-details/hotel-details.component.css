@@ -1,3 +1,4 @@
+/* Start of Container Section */
 .container {
   max-width: 100%;
   margin: 0 auto;
@@ -10,12 +11,14 @@
   color: #007bff;
   padding: 25px 0 10px 0;
 }
+/* End of Container Section */
 
+/* Start of Image Container Section */
 .image-container {
   display: flex;
   justify-content: center;
   flex-wrap: nowrap; 
-  margin-bottom: 20px;
+  margin-bottom: 2px;
   position: relative;
 }
 
@@ -24,9 +27,11 @@
   max-width: 100%;
   height: 200px;
   object-fit: cover;
-  margin: 0 1%; 
-}
 
+}
+/* End of Image Container Section */
+
+/* Start of More Photo Upload Section */
 .more-photo-upload {
   display: block;
   text-align: center;
@@ -54,52 +59,60 @@
 .more-photo-upload input[type="file"] {
   display: none;
 }
+/* End of More Photo Upload Section */
 
+/* Start of Main Section */
 .main {
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-padding: 20px;
-border: 1px solid #ccc;
-border-radius: 8px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;   /* mobile default */
+  align-items: center;      /* center horizontally */
+  justify-content: center;
+  width: 100%;
+ 
 }
 
-.main img {
-width: 50%; 
-height: auto; 
-max-width: 50px;
-max-height: 300px; 
-object-fit: cover; 
+
+.main > img {
+  width: 50%;
+  max-width: 245px;
+  max-height: 250px;
+  object-fit: cover;
 }
+
+
+
 .carousel-container {
-position: relative;
-width: 35%;
-overflow: hidden;
-height: auto;
-margin-right: 15px;
-box-sizing: border-box;
+  position: relative;
+  width: 245px;
+  height: 250px;
+  margin: 20px 10px;
+  overflow: hidden;
+  border-radius: 10px;
 }
-.carousel-images {
-display: flex;
-align-items: center;
-justify-content: center;
-height: 100%;
-transition: transform 0.5s ease-in-out; 
-}
+
 .carousel-slide {
-flex: 0 0 100%;
-width: 98%;
-height: 98%;
-object-fit: cover;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+
 }
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+
+
+
 .carousel-dots {
 position: absolute;
 bottom: 8%;
 left: 50%;
 transform: translateX(-50%);
 }
+
 .dot {
 height: 10px;
 width: 10px;
@@ -110,32 +123,122 @@ margin: 0 5px;
 cursor: pointer;
 transition: background-color 0.3s ease;
 }
+
 .dot.active {
-background-color: #333;
-}
-.dot:hover {
-background-color: #555;
+background-color: #f1eded;
 }
 
+.dot:hover {
+background-color: #f3efef;
+}
+.desktop-images {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  width: 75%;
+}
+
+.desktop-images img {
+  flex: 1;              /* 🔥 Makes all images equal width */
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.mySlides {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.mySlides.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* End of Carousel Section */
+@media (max-width: 768px) {
+  .more-photo-upload {
+    z-index: 999;
+  }
+  .desktop-images {
+    display: none; /* Hide static images in mobile view */
+  }
+
+  .slideshow-container {
+    display: block; /* Show slideshow in mobile view */
+    height: 220px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  .mySlides {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+   .soide a {
+    display: block;               /* take full width */
+    word-break: break-word;       /* break long words */
+    overflow-wrap: anywhere;      /* modern fix */
+    white-space: normal;          /* allow wrapping */
+    font-size: 0.7rem;
+  }
+
+}
+/* Start of Responsive Styles */
 @media (min-width: 768px) and (max-width: 1024px) {
-.hotel-item {
+.school-item {
   flex-direction: column;
   height: auto;
 }
-.hotelHome {
+.schoolHome {
   width: 90%;
 }
 .col-md-6 {
   min-width: 48%; 
 }
-.hotel-details {
+.school-details {
   padding-left: 1.1rem;
   margin-left: 15px;
 }
-.carousel-container {
-  min-width: 95%; 
-  left: 11px;
-}
+ .carousel-container {
+    width: 240px;
+    height: 245px;
+  }
 .carousel-dots {
   bottom: 3%;  
 }
@@ -144,21 +247,88 @@ background-color: #555;
 .location-button {
   font-size: 1rem; 
   padding: 8px;
-  width: 29%;
+  
 }
+.direction-mode a
+   {
+    font-size: 16px;
+    
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+  }
+.main {
+    display: flex;
+    flex-direction: row;      /* side by side */
+    align-items: flex-start;  /* align top */
+    justify-content: center;  /* center block */
+    gap: 30px;                /* space between image & details */
+    width: 95%;
+    margin: 30px auto;
+    text-align: left;
+  }
+
+
+
+  .details {
+    flex: 1;                  /* take remaining space */
+    max-width: 450px;
+    margin-top: 0;
+    padding: 10px 0;
+  }
+    .side-container > div {
+    width: 40%;
+
+  height: 40%;
+
+
+  }
+.additional-details{
+  margin-left: 200px;
+  width: 50%;
+}
+.address{
+  width: 30px;
+}
+
 }
 @media (max-width: 767px) {
 
+.main {
+    display: flex;
+    flex-direction: column;  /* stack */
+    align-items: center;
+    margin-top: 0%;
+  }
+
 .carousel-container {
-  width: 100%; 
-  margin: 0; 
-  height: auto;
+  width: 320px;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
 }
+
+.carousel-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 🔥 important */
+  top: 0;
+  left: 0;
+}
+
+
+ 
+
+
 .carousel-dots {
   bottom: 2.5%; 
 }
 }
+/* End of Responsive Styles */
 
+/* Start of Additional Styles */
 .details {
 margin-top: 10px;
 }
@@ -185,7 +355,9 @@ gap: 20px;
 
 .side-container > div {
 margin-bottom: 20px;
-flex: 1; /* Make both address and email divs take up equal space */
+
+
+
 }
 
 .side-container h4 {
@@ -205,8 +377,9 @@ transition: background-color 0.3s ease;
 .side-container a:hover {
 background-color: #0056b3;
 }
+/* End of Additional Styles */
 
-/* Details Section */
+/* Start of Details Section */
 .container-details {
 max-width: 96.5%;
 margin: 10px auto;
@@ -214,7 +387,7 @@ display: flex;
 flex-direction: column;
 justify-content: space-between;
 background-color: white;
-padding: 20px;
+padding: 15px;
 box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 border-radius: 8px;
 border: 1px solid #ccc;
@@ -233,28 +406,41 @@ font-size: 24px;
 margin-bottom: 20px;
 }
 
+
 .sub {
-display: flex;
-justify-content: space-between; 
-flex-wrap: wrap; 
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: stretch;   /* 🔥 This makes equal height */
 }
 
+/* End of Details Section */
+
+/* Start of Section Layout */
 .section {
-flex: 1;
-margin-right: 20px;
-margin-bottom: 20px;
-border: 1px solid #ccc;
-border-radius: 8px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-margin: 5px;
-padding-left: 20px; 
-padding-top: 10px; 
+  flex: 1 1 300px;
+  min-width: 250px;
+  margin: 5px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 
+  display: flex;
+  flex-direction: column;
 }
+
+.section ul {
+  flex-grow: 1;   /* 🔥 fills vertical space evenly */
+  margin: 0;
+  padding-left: 10px;
+}
+
 
 .sections-container {
 width: 100%;
 }
+
 .section p {
 font-weight: bold;
 margin-bottom: 10px;
@@ -268,7 +454,9 @@ padding-left: 20px;
 .section ul li {
 padding-top: 5px;
 }
+/* End of Section Layout */
 
+/* Styles for .soide class */
 .soide {
 margin-bottom: 20px;
 margin-left: 4px;
@@ -284,13 +472,18 @@ font-weight: bold;
 padding-left: 10px;
 }
 
+/* Additional details section styling */
 .additional-details {
 margin-top: 20px;
 padding: 15px;
 border: 1px solid #ccc;
 border-radius: 8px;
+width: 26%;
+margin-right: 250px;
 }
-
+.address{
+  margin-left: 30px;
+}
 .additional-details h4 {
 margin-top: 0;
 margin-bottom: 10px;
@@ -303,7 +496,7 @@ margin: 0;
 
 .additional-details a {
 display: block;
-width: 70%;
+width: 240px;
 margin-top: 10px;
 color: white;
 text-decoration: none;
@@ -312,6 +505,8 @@ text-decoration: none;
 .additional-details a:hover {
 text-decoration: underline;
 } 
+
+/* Enquiry link button styling */
 .enquiry-link {
 display: inline-block;
 padding: 10px 20px;
@@ -326,6 +521,7 @@ transition: background-color 0.3s ease;
 background-color: #0056b3;
 }
 
+/* Section list styling */
 .section ul {
 list-style-type: none;
 padding: 0;
@@ -344,22 +540,11 @@ position: absolute;
 left: 0;
 }
 
-.main {
-display: flex;
-flex-direction: column;
-align-items: center;
-text-align: center;
-padding: 20px;
-border: 1px solid #ccc;
-border-radius: 8px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
 
-.main img {
-max-width: 100%;
-height: auto;
-}
 
+
+
+/* Details and location section styling */
 .details {
 margin-top: 10px;
 }
@@ -375,6 +560,8 @@ width: 20px;
 height: auto;
 margin-right: 5px;
 }
+
+/* Timing and Fees container styling */
 .timing-container{
 flex: 1;
 margin-bottom: 1px;
@@ -415,6 +602,7 @@ margin-right: 20px;
 margin-left: 20px;
 }
 
+/* Button styling for WhatsApp and contact buttons */
 .whatsapp-button {
 background-color: #1ea21e;  
 color: white;
@@ -457,9 +645,13 @@ color: gray;
 color: red;
 }
 
+/* Responsive design for different screen sizes */
 @media (max-width: 768px) {
   .upload-label {
       padding: 8px 16px;
+  }
+  .side-container > div {
+    width: 100%;
   }
 }
 
@@ -469,18 +661,7 @@ color: red;
   }
 }
 
-@media only screen and (min-width: 768px) {
-  .image-container {
-      flex-wrap: wrap;   /* allow wrapping */
-  }
 
-  .image-container img {
-      width: 23%;
-      max-width: 335px;
-      border-radius: 8px;
-      margin: 0 10px 20px 10px;
-  }
-}
 
 
 @media only screen and (min-width: 768px) {
@@ -488,11 +669,7 @@ color: red;
     flex-direction: row; 
   }
 }
-@media only screen and (min-width: 768px) {
-  .additional-details a {
-      width: 46%;
-  }
-}
+
 
 @media only screen and (min-width: 768px) {
   .main {
@@ -503,10 +680,6 @@ color: red;
       margin-left: 28px;
   }
 
-  .main img {
-      max-width: 50%;
-      margin-right: 20px;
-  }
 
   .details {
       margin-top: 0;
@@ -519,10 +692,7 @@ color: red;
 }
 
 @media only screen and (min-width: 1024px) {
-  .main img {
-      max-width: 100%;
-      margin-right: 0;
-  }
+
 }
 
 .sections-container {
@@ -531,12 +701,8 @@ color: red;
   gap: 10px;
 }
 
-@media only screen and (min-width: 768px) {
-}
 
-@media only screen and (min-width: 1024px) {
-  
-}
+
 
 .sub-container {
   display: flex;
@@ -597,31 +763,28 @@ color: red;
 }
 
 @media only screen and (min-width: 768px) {
-  .main {
-    flex-direction: row;
-    align-items: flex-start;
-    text-align: left;
-    width: 96%;
-    margin-left: 28px;
-  }
 
-  .main img {
-    width: 45%; 
-    margin-right: 20px;
+  .main {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;   /* center whole group */
+    gap: 0px;                 /* space between image & details */
+    width: 100%;        /* 🔥 important */
+    max-width: 4000px;
+    margin: 20px auto;         /* 🔥 center block itself */
+    text-align: left;
   }
 
   .details {
-    margin-top: 0;
-    padding: 20px;
-    flex-grow: 1; 
+    flex: none;                /* 🔥 remove stretching */
+    max-width: 400px;          /* optional clean width */
   }
+
 }
 
-@media only screen and (min-width: 1024px) {
-  .main img {
-    width: 40%; 
-  }
-}
+
+
 
 .spinner-container {
   position: fixed;       
@@ -648,4 +811,187 @@ color: red;
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
+}
+@media (max-width: 260px) {
+
+  /* =========================
+     Carousel Image Small Size
+  ========================== */
+  .carousel-container {
+    width: 200px;
+    height: 160px;
+    margin: 0 auto;
+  }
+
+  .carousel-slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+
+  /* =========================
+     Side Container Buttons
+  ========================== */
+  .direction-mode a
+   {
+    font-size: 9px;
+    
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+  }
+.additional-details a {
+  width: 134px;
+  font-size: 8px;
+}
+  /* =========================
+     Offered Services & Events
+  ========================== */
+  .section {
+    flex: 1 1 100%;
+    min-width: 100%;
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  .section p {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .section ul {
+    padding-left: 12px;
+  }
+
+  .section li {
+    font-size: 11px;
+  }
+
+
+  /* =========================
+     Website Section
+  ========================== */
+  .soide a {
+    font-size: 11px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .additional-details p{
+    font-size: 0.6rem;
+  }
+
+
+}
+
+@media (min-width: 300px) and (max-width: 345px) {
+
+  /* =========================
+     Carousel - Medium Size
+  ========================== */
+  .carousel-container {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    margin-top: 2px;
+  }
+
+
+  /* =========================
+     Additional Details Buttons
+  ========================== */
+.additional-details a{
+  width:200px;
+  
+}
+.enquiry-link{
+  font-size: 0.8rem;
+}
+ .additional-details p{
+    font-size: 0.6rem;
+  }
+ 
+
+}
+
+@media (min-width: 1024px) {
+
+  html, body {
+    height: 100%;
+  }
+
+  .container {
+    min-height: 100vh;
+  }
+
+}
+
+@media (min-width: 2560px) {
+
+  .container {
+    max-width: 4500px;
+    margin: 0 auto;
+  }
+
+  /* IMAGE SECTION */
+  .desktop-images img {
+    height: 25vh;   /* proportional scaling */
+    object-fit: cover;
+  }
+
+  /* MAIN SECTION */
+  .main {
+    max-width: 1900px;
+    gap: 30px;
+  }
+
+  .carousel-container {
+    width: 420px;
+    height: 420px;
+  }
+
+  .details {
+    max-width: 850px;
+    font-size: 1.2rem;
+  }
+.address{
+  margin-left: 100px;
+  margin-top: 40px;
+}
+  /* SIDE SECTION */
+  .side-container {
+    max-width: 95%;
+    margin: 0 auto;
+    gap: 100px;
+    align-items: flex-start;
+  }
+
+  /* REMOVE FORCED HEIGHTS */
+  .side-container div,
+  .section,
+  .soide {
+    height: 200px;
+    margin-top: 0;
+  }
+
+  /* QUICK INFO */
+  .container-details {
+    max-width: 95%;
+    height: 35vh;
+  }
+
+  /* TYPOGRAPHY */
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  h4 {
+    font-size: 1.6rem; /* 2.5rem was too large */
+  }
+
+  p, li {
+    font-size: 1.15rem;
+  }
 }

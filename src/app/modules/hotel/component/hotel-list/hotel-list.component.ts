@@ -271,9 +271,8 @@ prevImage(hotelIndex: number) {
    * @param hotel - Selected hotel object.
    */
 navigateToHotelDetails(hotel: UserType) {
-  this.hotelService.setSelectedHotel(Object.freeze(hotel));
-
-  this.router.navigate(['/hotel-details', hotel.id]); 
+  this.hotelService.setSelectedHotel(hotel);
+  this.router.navigate(['/hotel-details', hotel.id]);
 }
 
     /**

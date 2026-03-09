@@ -13,6 +13,7 @@ export interface UserType {
     latitude: number;
     longitude: number;
     opening_time: string;
+  
     closing_time: string;
     closing_day?: string;
     city:string;
@@ -22,7 +23,7 @@ export interface UserType {
     image1?: string;
     image2?: string;
     image3?: string;
-    hotel_service_details_id: number;
+    hotel_details_id: number;
     email: string;
     facilities: string[];
     offered_services: string[];
@@ -30,7 +31,8 @@ export interface UserType {
     hotel_level: string;
     gmail: string;
     hotel_website: string;
-    
+    another_closing_time: string;
+   another_opening_time: string;
   }
 /**
  * @interface ApiResponse

@@ -14,19 +14,19 @@ import { IPlywood, IPlywoodApiResponse } from '../plywood-interface';
 
 export class plywoodService {
   
-  private plywoodsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getPlywoodSpecialization";
+  private plywoodsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getPlywoodSpecialization";
   private headers = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
 
-  private karpenterInfoUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getPlywoodInfo?specialization_id=1&sub_specialization_id=5";
+  private karpenterInfoUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getPlywoodInfo";
   private karpenterInfokey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
   
-  private plywoodDetailsUrl = "https://4as64sgyv7.execute-api.us-east-1.amazonaws.com/devStage/getPlywoodDetails?id=11";
+  private plywoodDetailsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getPlywoodDetails";
   private plywoodDetailskey = new HttpHeaders({
-    'x-api-key': 'YmbDRF7YsF6DZzjBweDHS8UtBaFB2IEV2AqaUmYm',
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
   /** Cache for karpenter details */
   private karpenterCache: Record<string, IPlywoodApiResponse> = {}; 

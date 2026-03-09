@@ -1,11 +1,27 @@
 <div class="container">
 
   <div class="image-container">
+    <div class="desktop-images">
     <img src="https://wallpapercave.com/wp/wp3598832.jpg" alt="Image 1">
     <img src="https://muffingroup.com/blog/wp-content/uploads/2020/10/hotel.jpg" alt="Image 2">
     <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bHV4dXJ5JTIwaG90ZWx8ZW58MHx8MHx8fDA%3D" alt="Image 3">
     <img src="https://wallpapercave.com/wp/wp3598837.jpg" alt="Image 4">
+</div>
 
+
+<!-- Slideshow for mobile view -->
+<div class="slideshow-container">
+
+  <div 
+    class="mySlides fade"
+    *ngFor="let image of mobileImages; let i = index"
+    [class.active]="i === mobileIndex"
+  >
+    <img [src]="image" alt="Studio Image">
+  </div>
+
+</div>
+    <!-- Upload More Photos Section -->
     <div class="more-photo-upload">
       <input type="file" id="morePhotoUpload" accept="image/*" multiple>
       <label for="morePhotoUpload" class="upload-label">
@@ -13,22 +29,56 @@
       </label>
     </div>
   </div>
+  
 
+ <!-- Main Content Section -->
   <div class="main">
-    <img *ngIf="selectedHotel?.image1" [src]="selectedHotel?.image1" style="width: 500px; height:300px;" alt="hotel Image">
-         
-    <div class="details">
-      <div *ngIf="selectedHotel">
-        <h2>{{ selectedHotel.hotel_name }}</h2>
-        <p>Established in: {{ selectedHotel.year_of_establishment}}</p>
-        <p style="color: green;">Opens at: {{ selectedHotel.opening_time }}
-        Closes at: {{ selectedHotel.closing_time }}</p>
-        <p style="color: red;">Closed On:{{selectedHotel.closing_day}}</p>
+   <div class="carousel-container" *ngIf="hotelImages.length > 0">
+ 
+  <img
+    *ngFor="let image of hotelImages; let i = index"
+    [src]="image"
+    [class.active]="i === currentIndex"
+    class="carousel-slide"
+  />
+
+
+      <!-- Carousel Dots for Image Navigation -->
+      <div class="carousel-dots">
+       <span
+  class="dot"
+  *ngFor="let image of hotelImages; let j = index"
+  [class.active]="j === currentIndex"
+  (click)="goToImage(j)"
+></span>
+
       </div>
-        <div class="location">
-            <i class="fa-solid fa-location-dot"></i>
-            <span *ngIf="selectedHotel?.address">Address: {{ selectedHotel?.address }},{{selectedHotel?.city}}</span>
-        </div>
+    </div>
+
+         
+    <div class="details" *ngIf="selectedHotel">
+
+  <h2>{{ selectedHotel.hotel_name }}</h2>
+
+  <p>Established in: {{ selectedHotel.year_of_establishment }}</p>
+
+  <p style="color: green;">
+    Opens at: {{ selectedHotel.opening_time }}
+    Closes at: {{ selectedHotel.closing_time }}
+  </p>
+
+  <p style="color: red;">
+    Closed On: {{ selectedHotel.closing_day }}
+  </p>
+
+  <div class="location">
+   
+    <span>
+      Address: {{ selectedHotel.address }}, {{ selectedHotel.city }}
+    </span>
+  </div>
+
+
       
             <div class="button-container">
                <button class="whatsapp-button">
@@ -44,10 +94,10 @@
     <div class="spinner"></div>
   </div>
 
- <div class="side-container" *ngIf="hotelDetails && hotelDetails.length">
+ <div class="side-container" *ngIf="selectedHotel">
     <div class="address">
       <h4>Address</h4>
-       <span *ngIf="selectedHotel?.address">Address: {{ selectedHotel?.address }},{{selectedHotel?.city}}</span>
+       <span>Address: {{ selectedHotel?.address }}, {{selectedHotel?.city}}</span>
       <div class="direction-mode">
         <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
           <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;Get Directions</a></p>
@@ -56,19 +106,21 @@
 
     <div class="additional-details">
       <h4>Email</h4>
-      <p>{{ hotelDetails[0].email }}</p> 
-      <a href="mailto:{{ hotelDetails[0].gmail }}" class="enquiry-link">
+      <p>{{ selectedHotel?.email }}</p> 
+      <a href="mailto:{{ selectedHotel?.email }}" class="enquiry-link">
         <i class="fas fa-envelope"></i> Send Enquiry by Email
       </a>
     </div>
   </div>
 
-  <div class="container-details" *ngIf="hotelDetails.length > 0"> 
+  <div class="container-details" *ngIf="selectedHotel"> 
       <div class="sub-container">
+        
         <div class="timing-container">
           <div class="timing">
-            <h3>Hotel Level</h3>
-            <p>{{ hotelDetails[0].hotel_level }}</p> 
+            <h3>Timing</h3>
+            <p>Another Opening Time: {{ selectedHotel?.another_opening_time }}</p>
+            <p> Another Closing Time: {{ selectedHotel?.another_closing_time }}</p>
           </div>
         </div>
       </div>
@@ -78,8 +130,8 @@
         <div class="sub">
           <div class="section">
             <p>Offered Services:</p> 
-            <ul *ngIf="hotelDetails[0]?.offered_services">
-              <li *ngFor="let service of parseServices(hotelDetails[0]?.offered_services || '')">
+            <ul>
+             <li *ngFor="let service of parseServices(selectedHotel?.offered_services)">
                 {{ service }}
               </li>
             </ul>            
@@ -88,7 +140,7 @@
           <div class="section">
             <p>Facilities:</p>
             <ul>
-              <li *ngFor="let facility of parseServices(hotelDetails[0]?.facilities)">
+            <li *ngFor="let facility of parseServices(selectedHotel?.facilities)">
                 {{ facility }}
               </li>
             </ul>
@@ -99,10 +151,10 @@
       <div class="soide">
         <p>Website:</p>
         <ul>
-          <li><a href="{{ hotelDetails[0].hotel_website }}" target="_blank">
-            {{ hotelDetails[0].hotel_website }}
+         <li><a [href]="selectedHotel?.hotel_website" target="_blank">
+            {{ selectedHotel?.hotel_website }}
           </a></li>
         </ul>
       </div>
-  </div>
+  
 </div>
