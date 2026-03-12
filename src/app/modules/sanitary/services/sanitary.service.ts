@@ -12,21 +12,21 @@ import { UserType,ApiResponse } from '../sanitary-interface';
 export class SanitaryService {
 
   // API endpoint URLs
-  private homeSanitaryUrl = "https://l6wlnfrune.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareSpecialization";
-  private listSanitaryDetailsUrl = "https://xf9p9k06b3.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareDetails?id=2";
-  private sanitaryInfoUrl = "https://2yu4qi48ah.execute-api.us-east-1.amazonaws.com/devStage/getSanitarywareInfo?specialization_id=1&sub_specialization_id=7";
+  private homeSanitaryUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitarywareSpecialization";
+  private listSanitaryDetailsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitarywareDetails";
+  private sanitaryInfoUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitarywareInfo";
   
   // HTTP headers for different API calls
   private homeHeaders = new HttpHeaders({
-    'x-api-key': 'Gf7xnOMPEZKsJRfPI1W4aiChSYL7s1s89QcVOf4d' // Header for home sanitary API
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6' // Header for home sanitary API
   });
 
   private listHeaders = new HttpHeaders({
-    'x-api-key': 'rde5nBK8Rs3elhGbS1DIQ6flfRYVRnFi1G1CSLyu'// Header for listing sanitary details API
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6'// Header for listing sanitary details API
   });
 
   private detailsHeaders = new HttpHeaders({
-    'x-api-key': 'qs8IoVasmvnk4VJObFa10ZCe6T8Lv36JVGMiH630'// Header for sanitary info API
+    'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6'// Header for sanitary info API
   });
 
   constructor(private http: HttpClient) { }

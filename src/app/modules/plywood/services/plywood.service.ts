@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, of, throwError } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { catchError, tap,map } from 'rxjs/operators';
 import { BehaviorSubject } from 'rxjs';
 
 import { IPlywood, IPlywoodApiResponse } from '../plywood-interface';
@@ -47,16 +47,36 @@ export class plywoodService {
   }
 
   /**  Method to fetch karpenter information by specialization and subspecialization IDs*/
-  getPlywoodBySpecialization(specialization_id: number): Observable<IPlywoodApiResponse> {
-    const url = `${this.karpenterInfoUrl}${specialization_id}`;
-    return this.http.get<IPlywoodApiResponse>(url, { headers: this.karpenterInfokey }).pipe(
-      tap(data => console.log('Karpenter by specialization:', data)), // Log the response
-      catchError(error => {
-        console.error('Error fetching karpenter by specialization:', error);
-        return throwError(error);
-      })
-    );
-  }
+getPlywoodBySpecialization(specialization_id: number): Observable<IPlywoodApiResponse> {
+
+  const url = `${this.karpenterInfoUrl}?specialization_id=${specialization_id}`;
+
+  return this.http.get<any>(url, { headers: this.karpenterInfokey }).pipe(
+
+    map(response => {
+
+      let body = response?.body ?? response;
+
+      // AWS Lambda sometimes returns stringified JSON
+      if (typeof body === 'string') {
+        body = JSON.parse(body);
+      }
+
+      return {
+        statusCode: response?.statusCode || 200,
+        body: body
+      } as IPlywoodApiResponse;
+
+    }),
+
+    tap(data => console.log('Plywood by specialization:', data)),
+
+    catchError(error => {
+      console.error('Error fetching plywood by specialization:', error);
+      return throwError(() => error);
+    })
+  );
+}
   
   /**  Method to fetch plywood details by ID */
   getPlywoodDetails(plywoodDetailsId: number): Observable<IPlywoodApiResponse> {

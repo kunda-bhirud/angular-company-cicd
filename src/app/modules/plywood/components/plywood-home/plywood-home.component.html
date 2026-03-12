@@ -7,14 +7,20 @@
 <div class="search-category" *ngIf="showSearchCategory">
     {{ filterData.category }}
 </div>
-
 <div class="plywoodHome">
-    <div *ngFor="let plywood of plywoodList" class="plywood-item" (click)="loadPlywood(plywood.specialization_id)">
-        <img *ngIf="plywood.icon" [src]="plywood.icon" alt="{{ plywood.name }}">
-        <p>{{ plywood.name }}</p>
-    </div>
-</div>
+  <div *ngFor="let plywood of plywoodList"
+       class="plywood-item"
+       (click)="loadPlywood(plywood.specialization_id)">
 
+    <img
+      [src]="plywood.icon || 'assets/sheets.png'"
+      (error)="onImageError($event)"
+      alt="{{ plywood.name }}">
+
+    <p>{{ plywood.name }}</p>
+
+  </div>
+</div>
 <div *ngIf="loading" class="spinner-overlay">
     <div class="spinner"></div>
 </div>

@@ -2,8 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Component, OnInit, ChangeDetectorRef, TemplateRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
-
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { IPlywood } from '../../plywood-interface';
 import { SharedModule } from "../../../Shared/Components/shared/shared.module";
 import { plywoodService } from '../../services/plywood.service';
@@ -11,7 +11,7 @@ import { plywoodService } from '../../services/plywood.service';
 @Component({
   selector: 'app-plywood-home',
   standalone: true,
-  imports: [CommonModule,
+  imports: [CommonModule,MatDialogModule,
     ReactiveFormsModule, SharedModule],
   templateUrl: './plywood-home.component.html',
   styleUrls: ['./plywood-home.component.css'] // Fix here
@@ -24,12 +24,14 @@ export class PlywoodHomeComponent implements OnInit {
   loading = true;
   @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
   errorMessage = '';
+
   constructor(
-    private plywoodService: plywoodService,
-    private router: Router,
-    private cdr: ChangeDetectorRef,
-    public dialog: MatDialog
-  ) { }
+  private plywoodService: plywoodService,
+  private router: Router,
+  private route: ActivatedRoute,
+  private cdr: ChangeDetectorRef,
+  public dialog: MatDialog
+) {}
   ngOnInit() {
     this.getPlywoodServices();
   }
@@ -77,37 +79,51 @@ export class PlywoodHomeComponent implements OnInit {
     }
     this.cdr.detectChanges();
   }
-  loadPlywood(Specialization_id: number)
-   {
-    this.loading = true;
-    this.cdr.detectChanges();
-    this.plywoodService.getPlywoodBySpecialization(Specialization_id).subscribe(
-      data => {
-        if (data.body && data.body.length > 0) {
-          this.loading = false; 
-          this.cdr.detectChanges();
-          this.router.navigate(['/plywood-list', Specialization_id]);
-        } else {
-          this.showErrorDialog('No data found');
-        }
-      },
-      error => {
-        this.showErrorDialog('Error fetching data');
-      }
-    );
-  }
 
+loadPlywood(specializationId: number) {
+  this.loading = true; // show loader
+  this.cdr.detectChanges();
+
+  this.plywoodService.getPlywoodBySpecialization(specializationId).subscribe(
+    (data: any) => {
+
+      let responseBody = data.body;
+
+      // Handle AWS Lambda string response
+      if (typeof responseBody === 'string') {
+        responseBody = JSON.parse(responseBody);
+      }
+
+      if (responseBody && responseBody.length > 0) {
+
+        this.loading = false;
+        this.cdr.detectChanges();
+
+        // navigate to list page
+        this.router.navigate(['/plywood/plywood-list', specializationId]);
+
+      } else {
+        this.showErrorDialog('No plywood services found');
+      }
+    },
+    (error) => {
+      console.error('API Error:', error);
+      this.showErrorDialog('Error fetching plywood data');
+    }
+  );
+}
+onImageError(event: any) {
+  event.target.src = 'assets/sheets.png';
+}
   onSearchServiceEntered(searchValue: string) {
     this.filterData.searchTerm = searchValue.toLowerCase();
     this.filterPlywoodServices();
   }
 
-  showErrorDialog(message: string) {
-    this.loading = false;
-    this.cdr.detectChanges();
-    this.errorMessage = message;
-    this.dialog.open(this.errorDialog);
-  }
+ showErrorDialog(errorMessage: string) {
+  this.errorMessage = errorMessage;
+  this.dialog.open(this.errorDialog);
+}
   closeErrorDialog() {
     this.dialog.closeAll();
   }

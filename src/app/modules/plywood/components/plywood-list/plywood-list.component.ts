@@ -1,7 +1,7 @@
 import { Component, Input, OnInit, OnDestroy, ViewChild, TemplateRef, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 
 import { plywoodService } from '../../services/plywood.service';
@@ -10,7 +10,7 @@ import { IPlywood, IPlywoodApiResponse } from '../../plywood-interface';
 @Component({
   selector: 'app-plywood-list', 
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule,MatDialogModule],
   templateUrl: './plywood-list.component.html', 
   styleUrls: ['./plywood-list.component.css'], 
 })
@@ -28,7 +28,7 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
   pageSize = 10;
   /** Total number of pages based on data length */
   totalPages = 2; 
-  @ViewChild('errorDialog') errorDialog!: TemplateRef<string>;
+ @ViewChild('errorDialog', { static: false }) errorDialog!: TemplateRef<any>;
   errorMessage = '';
   @Input() images: { url: string }[] = [
     { url: 'https://s3.amazonaws.com/s3hardwareinfo/image1.jpg' },
@@ -46,91 +46,109 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     public dialog: MatDialog
   ) {}
+fallbackImages = [
+  'assets/plywood1.jpg',
+  'assets/plywood2.jpg',
+  'assets/plywood3.jpg'
+];
 
-  ngOnInit()
-  {
-    this.routeSubscription = this.route.paramMap.subscribe((params) => {
-      this.plywoodId = params.get('specialization_id');
+onImageError(event: any, index: number) {
+  event.target.src = this.fallbackImages[index];
+}
+ ngOnInit() {
+  this.routeSubscription = this.route.paramMap.subscribe(params => {
+    const id = params.get('specialization_id');
+
+    if (id) {
+      this.plywoodId = id;
       this.currentPage = 1;
       this.plywoodList = [];
+      this.displayedPlywoodList = [];
       this.loadedPages.clear();
-      if (this.plywoodId) {
-        this.getPlywoodCategory(parseInt(this.plywoodId));
+
+      this.getPlywoodCategory(Number(id));
+    }
+  });
+
+  this.autoSwipeInterval = setInterval(() => {
+    this.nextImage();
+  }, 3000);
+}
+
+getPlywoodCategory(categoryId: number) {
+  this.loading = true;
+
+  this.plywoodService.getPlywoodBySpecialization(categoryId).subscribe({
+    next: (data: any) => {
+
+      let responseBody = data.body;
+
+      // Handle AWS Lambda string body
+      if (typeof responseBody === 'string') {
+        responseBody = JSON.parse(responseBody);
       }
-    });
-    this.autoSwipeInterval = setInterval(() => {
-      this.nextImage();
-    }, 3000);
-  }
 
-  getPlywoodCategory(categoryId: number)
-   {
-    this.loading = true;
-    const cachedCategoryId = localStorage.getItem('categoryId');
-    const cachedData = localStorage.getItem('plywoodList');
-    if (cachedCategoryId && cachedData && parseInt(cachedCategoryId) === categoryId) {
-      this.plywoodList = JSON.parse(cachedData);
+      if (responseBody && responseBody.length > 0) {
+
+        this.plywoodList = responseBody;
+        this.totalPages = Math.ceil(this.plywoodList.length / this.pageSize);
+        this.loadPage(1);
+
+      } else {
+        this.showErrorDialog('No plywood services found.');
+      }
+
       this.loading = false;
-      this.dataLoaded = true;
-      this.loadPage(1);
-    } else {
-      this.plywoodService.getPlywoodBySpecialization(categoryId).subscribe(
-        (data: IPlywoodApiResponse) => {
-          this.plywoodList = data.body;
-          localStorage.setItem('plywoodList', JSON.stringify(this.plywoodList));
-          localStorage.setItem('categoryId', categoryId.toString());
-          this.loading = false;
-          this.dataLoaded = true;
-          this.loadPage(1);
-        },
-        (error: string) => {
-          this.errorMessage = 'Error fetching plywood services by category. Please try again later.';
-          this.loading = false;
-          this.showErrorDialog(this.errorMessage);
-        }
-      );
+    },
+
+    error: (error) => {
+      console.error('API Error:', error);
+      this.loading = false;
+      this.showErrorDialog('Server error. Please try again later.');
     }
+  });
+}
+
+ ngOnDestroy() {
+
+  if (this.autoSwipeInterval) {
+    clearInterval(this.autoSwipeInterval);
   }
 
-  ngOnDestroy()
-   {
-    if (this.autoSwipeInterval) {
-      clearInterval(this.autoSwipeInterval);
-    }
-    if (this.routeSubscription) {
-      this.routeSubscription.unsubscribe();
-    }
-    window.removeEventListener('scroll', this.scrollHandler.bind(this));
+  if (this.routeSubscription) {
+    this.routeSubscription.unsubscribe();
   }
+}
 
   goToImage(index: number) {
     this.currentIndex = index;
   }
 
-  nextImage() {
-    this.currentIndex = (this.currentIndex + 1) % this.images.length;
+ nextImage() {
+  this.currentIndex = (this.currentIndex + 1) % 3;
+}
+
+prevImage() {
+  this.currentIndex = (this.currentIndex - 1 + 3) % 3;
+}
+
+loadPage(page: number) {
+
+  if (page > this.totalPages || this.loadedPages.has(page)) return;
+
+  const startIndex = (page - 1) * this.pageSize;
+  const endIndex = startIndex + this.pageSize;
+
+  const pageData = this.plywoodList.slice(startIndex, endIndex);
+
+  if (page === 1) {
+    this.displayedPlywoodList = pageData;
+  } else {
+    this.displayedPlywoodList = [...this.displayedPlywoodList, ...pageData];
   }
 
-  prevImage() {
-    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
-  }
-
-  loadPage(page: number)
-   {
-    if (page <= this.totalPages && !this.loadedPages.has(page)) {
-      const startIndex = (page - 1) * this.pageSize;
-      const endIndex = Math.min(page * this.pageSize, this.plywoodList.length);
-      const pageData = this.plywoodList.slice(startIndex, endIndex);
-
-      if (page === 1) {
-        this.displayedPlywoodList = pageData;
-      } else {
-        this.displayedPlywoodList = [...this.displayedPlywoodList, ...pageData];
-      }
-
-      this.loadedPages.add(page);
-    }
-  }
+  this.loadedPages.add(page);
+}
 
   scrollHandler()
    {
@@ -161,12 +179,13 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
     window.location.href = phoneUrl;
   }
 
-  showErrorDialog(errorMessage: string)
-   {
-    this.dialog.open(this.errorDialog, {
-      data: { message: errorMessage },
-    });
+showErrorDialog(message: string) {
+  this.errorMessage = message;
+
+  if (this.errorDialog) {
+    this.dialog.open(this.errorDialog);
   }
+}
 
   closeErrorDialog()
    {
@@ -193,15 +212,12 @@ export class PlywoodListComponent implements OnInit, OnDestroy {
   onMouseOut() {
     this.isShaking = false;
   }
+navigateToPlywoodDetails(plywood: IPlywood) {
 
-  navigateToPlywoodDetails(plywood: IPlywood)
-   {
-    /**Set the selected Plywood in the service */
-    this.plywoodService.setSelectedPlywood(plywood); 
-    /**Navigate to the Plywood details page */
-    this.router.navigate(['/plywood-details']); 
-   this.loading = true;
-  }
+  this.plywoodService.setSelectedPlywood(plywood);
+
+  this.router.navigate(['/plywood-details', plywood.id]);
+}
  
  
 }

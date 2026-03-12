@@ -16,6 +16,7 @@ export interface IPlywood {
     latitude: number;
     longitude: number;
     opening_time: string;
+    city:string;
     closing_time: string;
     closing_day: string;
     contact_number1: number;
