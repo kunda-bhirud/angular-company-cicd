@@ -36,26 +36,47 @@
     </div>
     <div *ngIf="successMessage" class="success-message">{{ successMessage }}
     </div>
+    
     <div class="main">
       
-     
+    
+<div class="carousel-container">
+      <div class="carousel-images">
+    <img
+  *ngFor="let img of carouselImages; let i = index"
+  [src]="img"
+  class="carousel-slide"
+  [class.active]="i === currentSlideIndex"
+  (error)="onPlywoodImageError($event, i)"
+/>
+      </div>
 
+      <!-- DOTS -->
+     <div class="carousel-dots">
+  <span
+    class="dot"
+    *ngFor="let img of carouselImages; let i = index"
+    [class.active]="currentSlideIndex === i"
+    (click)="currentSlideIndex = i"
+  ></span>
+</div>
+    </div>
 
       <div class="details">
         <div *ngIf="selectedPlywood">
           <h3>{{ selectedPlywood.shop_name }}</h3>
           <p>Experience: {{ selectedPlywood.experience }}</p>
-          <p>Opens at:<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">
+          <p style="color: green;">Opens At:<span style="color: green;" class="opening-time">
               {{ selectedPlywood.opening_time }}
             </span></p>
           
-          <p>Closes at:<span style="color: green; font-size: 16px; font-weight: 500;" class="opening-time">{{ selectedPlywood.closing_time }}
+          <p style="color:green">Closes At:<span style="color: green;" class="opening-time">{{ selectedPlywood.closing_time }}
             </span></p>
-          <p>Closed on : <span style="color: red; font-size: 16px;">{{ selectedPlywood.closing_day }}</span></p>
+          <p style="color: red;"> Closed On : <span style="color: red;">{{ selectedPlywood.closing_day }}</span></p>
           <!-- Add more fields as needed -->
           <div class="location">
-            <i class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
-            <span>Address: {{ selectedPlywood.address }}</span>
+            <i style="color: #007bff;" class="fa-solid fa-location-dot"></i>&nbsp;&nbsp;
+            <span>Address: {{ selectedPlywood.address }} ,{{selectedPlywood.city}}</span>
           </div>
         </div>
       
@@ -65,9 +86,12 @@
            <button class="contact-button"><i class="fa-solid fa-phone"></i>&nbsp;&nbsp;Contact</button>
       </div>
       </div>
-    <div class="side-container" *ngIf="plywoodDetails.length > 0">
+<div class="side-container" *ngIf="plywoodDetails">
       <div class="address">
         <h4>Address</h4>
+         
+            
+            <span> {{ selectedPlywood?.address }} ,{{selectedPlywood?.city}}</span>
         
         <div class="direction-mode">
           <p><a href="https://www.google.com/maps/dir/?api=1&destination=A%2F104%2C+Kaveri+Apartment%2C+M+G+Road%2C+Goregaon+West%2C+Mumbai+-+400062" target="_blank">
@@ -77,21 +101,20 @@
     
       <div class="additional-details">
         <h4>Email</h4>
-        <p>{{ plywoodDetails[0].gmail }}</p>
-        <a href="mailto:{{ plywoodDetails[0].gmail }}" class="enquiry-link">
+        <p>{{ plywoodDetails[0]?.gmail }}</p>
+        <a href="mailto:{{ plywoodDetails[0]?.gmail }}" class="enquiry-link">
           <i class="fas fa-envelope"></i>&nbsp;Send Enquiry by Email
         </a>
       </div>
     </div>
-    
-    <div class="container-details" *ngIf="plywoodDetails.length > 0">
+   <div class="container-details">
       <div class="Details">
         <div class="sub-container">
           <div class="timing-container">
             <div class="timing">
               <h3>Timing</h3>
-              <p>Opening Time: {{ plywoodDetails[0].another_opening_time }}</p>
-              <p>Closing Time: {{ plywoodDetails[0].another_closing_time }}</p>
+              <p>Opening Time: {{ selectedPlywood?.another_opening_time }}</p>
+              <p>Closing Time: {{ selectedPlywood?.another_closing_time }}</p>
             </div>
           </div>
     
@@ -105,7 +128,7 @@
             <div class="section">
               <p>Offered Services:</p>
               <ul>
-                <li *ngFor="let service of(plywoodDetails[0]?.offered_services)">{{ service }}</li>
+                <li *ngFor="let service of plywoodDetails[0]?.offered_services">{{ service }}</li>
               </ul>
             </div>
           </div>

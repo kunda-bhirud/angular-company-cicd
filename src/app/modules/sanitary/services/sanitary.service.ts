@@ -12,9 +12,9 @@ import { UserType,ApiResponse } from '../sanitary-interface';
 export class SanitaryService {
 
   // API endpoint URLs
-  private homeSanitaryUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitarywareSpecialization";
-  private listSanitaryDetailsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitarywareDetails";
-  private sanitaryInfoUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitarywareInfo";
+  private homeSanitaryUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitarySpecialization";
+  private listSanitaryDetailsUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitaryDetails";
+  private sanitaryInfoUrl = "https://er9u0t1ftg.execute-api.ap-south-1.amazonaws.com/devStage/getSanitaryInfo";
   
   // HTTP headers for different API calls
   private homeHeaders = new HttpHeaders({

@@ -216,7 +216,9 @@ navigateToPlywoodDetails(plywood: IPlywood) {
 
   this.plywoodService.setSelectedPlywood(plywood);
 
-  this.router.navigate(['/plywood-details', plywood.id]);
+  this.router.navigate(['/plywood-details', plywood.id], {
+    state: { plywood }
+  });
 }
  
  

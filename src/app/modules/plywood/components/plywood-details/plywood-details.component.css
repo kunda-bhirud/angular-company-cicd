@@ -47,6 +47,13 @@
     cursor: pointer;
     border-radius: 5px;
   }
+  .main img {
+  width: 100%;
+  max-width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+}
   
   .upload-label i {
     margin-right: 5px;
@@ -101,7 +108,7 @@
   }
   
   .side-container {
-    max-width: 100%;
+    max-width: 96.5%;
     margin: 10px auto;
     display: flex;
     flex-direction: column;
@@ -313,6 +320,7 @@
     padding: 15px;
     border: 1px solid #ccc;
     border-radius: 8px;
+    width: 30%;
   }
   
   .additional-details h4 {
@@ -384,16 +392,13 @@
     align-items: center;
     text-align: center;
     padding: 20px;
-    border: 1px solid #ccc;
+    
     border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+   
   
   }
   
-  .main img {
-    max-width: 180%;
-    height: auto;
-  }
+  
   
   .details {
     margin-top: 6px;
@@ -439,10 +444,7 @@
       
     }
   
-    .main img {
-        max-width: 50%;
-        margin-right: 20px;
-    }
+   
   
     .details {
         margin-top: 0;
@@ -454,12 +456,7 @@
     }
   }
   
-  @media only screen and (min-width: 1024px) {
-    .main img {
-        max-width: 100%;
-        margin-right: 0;
-    }
-  }
+
   
   .sections-container {
     display: grid;
@@ -510,9 +507,9 @@
   
   .timing-container {
     background-color: #f9f9f9;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    
     border-radius: 8px;
-    border: 1px solid #ccc;
+   
   }
   
   
@@ -539,13 +536,7 @@
     }
   }
   
-  .side-container,
-  .container-details,
-  .details,
-  .section {
-    width: 100%;
-    box-sizing: border-box;
-  }
+ 
   
   @media only screen and (max-width: 576px) {
     .side-container,
@@ -632,15 +623,9 @@
       align-items: center;
        text-align: center;
       padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-   .main img {
-    max-width:20%; 
-    height: auto;
     
-  }
+      }
+   
    .details { 
     margin-top: 10px;
    }
@@ -650,27 +635,23 @@
        align-items: center; }
 /* Adjustments for larger screens */
  @media only screen and (min-width: 768px) {
-   .main{ flex-direction: row; align-items: flex-start; text-align: left; width: 96%; margin-left: 28px; } 
-   .main img { 
-    width: 45%; /* Set the image width for larger screens */ 
-    
-  } 
+   .main {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;   /* 🔥 center content inside */
+  width: 100%;          /* 🔥 full width */
+  max-width: 900px;     /* 🔥 limit size */
+  margin: 20px auto;         /* 🔥 center the whole block */
+  text-align: left;
+  
+}
   .details 
   { margin-top: 0; padding: 20px; flex-grow: 1; /* Allows the details section to grow */ } }
-   @media only screen and (min-width: 1024px) { 
-    .main img { 
-    width: 40%; /* Adjust further for large screens */ } }
-  .main {
-    flex: 2;
-    display: flex;
-    
-  }
+ 
+ 
   
-  .main img {
-    width:150px;
-    height: auto;
-    border-radius: 3px;
-}
+
 .spinner-overlay {
   position: fixed;
   top: 0;
@@ -721,31 +702,35 @@
 
 .carousel-container {
   position: relative;
-  width: 35%;
+  width: 240px;
+ 
+  height: 245px;
+  
+  margin: 30px;
   overflow: hidden;
-  height: auto;
-  margin-right: 15px;
-  box-sizing: border-box;
-}
-
-.carousel-images {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  transition: transform 0.5s ease-in-out; /* Smooth sliding transition */
+  border-radius: 8px;
 }
 
 .carousel-slide {
-  flex: 0 0 100%;
-  width: 98%;
-  height: 98%;
-  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 🔥 KEY FIX */
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
 }
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+
 
 .carousel-dots {
   position: absolute;
-  bottom: 8%;
+  bottom: 15%;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -826,12 +811,12 @@
   
 
   .carousel-container {
-    width: 100%; 
-    margin: 0; 
-    height: auto;
+    width: 100%;
+    height: 220px;   /* 🔥 FIX: MUST HAVE HEIGHT */
+    margin: 0 auto;
   }
   .carousel-dots {
-    bottom: 2.5%; 
+    bottom: 8%; 
   }
 }
 @media (max-width: 768px) {
@@ -865,7 +850,7 @@
   background-color: #fff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   width: 100%; /* Adjust the width as needed */
-  max-width: 1380px; /* Optional: Set a maximum width for larger screens */
+  
 }
 
 .payment-options {
@@ -936,11 +921,11 @@ input, select {
 }
 
 button {
-justify-self: center;
-width: 40%;
+
+
 margin-bottom: 10px;
 padding: 10px;
-display: block;
+
  background-color: #007bff;
  color: #fff;
  border: none;

@@ -29,7 +29,7 @@ export class plywoodService {
     'x-api-key': 'jxK1bKBOYQLD4ZZn9B6i1mQl20BGhvQ3TBippZq6',
   });
   /** Cache for karpenter details */
-  private karpenterCache: Record<string, IPlywoodApiResponse> = {}; 
+  private  karpenterCache: Record<number, IPlywoodApiResponse> = {};
   constructor(private http: HttpClient) {}
  
      /**
@@ -79,37 +79,66 @@ getPlywoodBySpecialization(specialization_id: number): Observable<IPlywoodApiRes
 }
   
   /**  Method to fetch plywood details by ID */
-  getPlywoodDetails(plywoodDetailsId: number): Observable<IPlywoodApiResponse> {
-    /** Check if the details are already cached */
-    if (this.karpenterCache[plywoodDetailsId]) {
-      return of(this.karpenterCache[plywoodDetailsId]);
-    }
 
-    /**Form the URL with the plywoodDetailsId */
-    const url = `${this.plywoodDetailsUrl}?id=${plywoodDetailsId}`; // Use query parameter
-    return this.http.get<IPlywoodApiResponse>(url, { headers: this.plywoodDetailskey }).pipe(
-      tap(data => {
-        this.karpenterCache[plywoodDetailsId] = data; // Cache the data
-      }),
-      catchError(error => {
-        console.error('Error fetching plywood details:', error);
-        return throwError(error);
-      })
-    );
+
+
+getPlywoodDetails(id: number): Observable<IPlywoodApiResponse> {
+
+  if (this.karpenterCache[id]) {
+    return of(this.karpenterCache[id]);
   }
+
+  const url = `${this.plywoodDetailsUrl}?id=${id}`;
+
+  return this.http.get<any>(url, { headers: this.plywoodDetailskey }).pipe(
+
+    map(response => {
+
+      let body;
+
+      // ✅ Handle BOTH formats
+      if (Array.isArray(response)) {
+        body = response;
+      } else {
+        body = response?.body ?? response;
+      }
+
+      // ✅ Handle stringified JSON
+      if (typeof body === 'string') {
+        body = JSON.parse(body);
+      }
+
+      const finalResponse: IPlywoodApiResponse = {
+        statusCode: response?.statusCode || 200,
+        body: body
+      };
+
+      return finalResponse;
+    }),
+
+    tap((data: IPlywoodApiResponse) => {
+      console.log("✅ Normalized API DATA:", data);
+      this.karpenterCache[id] = data;
+    }),
+
+    catchError((error) => {
+      console.error('Error fetching plywood details:', error);
+      return throwError(() => error);
+    })
+  );
+}
  /**Other methods and HTTP logic as you've already implemented
 ?** BehaviorSubject to hold the selected plywood's data */
-private selectedPlywoodSource = new BehaviorSubject<IPlywood | undefined>(undefined);
+private selectedPlywoodSource = new BehaviorSubject<IPlywood | null>(null);
 selectedPlywood$ = this.selectedPlywoodSource.asObservable();
 
-/**Method to update the selected plywood */
-setSelectedPlywood(plywood: IPlywood): void {
+setSelectedPlywood(plywood: IPlywood) {
   this.selectedPlywoodSource.next(plywood);
 }
 
 /**Method to clear the selected plywood */
 clearSelectedPlywood(): void {
-  this.selectedPlywoodSource.next(undefined);
+  this.selectedPlywoodSource.next(null); // ✅ correct
 }
 
 }
