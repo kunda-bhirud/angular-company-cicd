@@ -1,725 +1,103 @@
-.plycontainer {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f8f9fa;
-  }
-  
-  .plycontainer h4 {
-    font-weight: 400;
-    color: #007bff;
-    padding: 25px 0 10px 0;
-  }
-  
-  .plyimage-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-    position: relative;
-    
-  }
-  
-  .plyimage-container img {
-    width: 40%;
-    max-width: 100%;
-    height: 200px; /* Set your desired height */
-    object-fit: cover; /* This will maintain aspect ratio and crop if necessary */
-    margin: 0 2.5%;
-}
-  
-  .more-photo-upload {
-    display: block;
-    text-align: center;
-    width: 100%;
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  
-  .upload-label {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #2f70d0;
-    color: #fff;
-    text-align: center;
-    cursor: pointer;
-    border-radius: 5px;
-  }
-  .main img {
-  width: 100%;
-  max-width: 300px;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 5px;
-}
-  
-  .upload-label i {
-    margin-right: 5px;
-  }
-  
-  .more-photo-upload input[type="file"] {
-    display: none;
-  }
-  
-  @media (max-width: 768px) {
-    .upload-label {
-        padding: 8px 16px;
-    }
-    .payment-container {
-      width: 100%;
-     
-      
-    }
-    
-    .payment-details{
-     width: 100%;
-    }
-    .payment-options {
-      flex-direction: column;
-    }
-    .option {
-      
-      width: 100%;
-    }
-    .text-danger {
-      font-size: 12px;
-      margin-top: 3px; 
-      margin-bottom: 8px;
-    }
-  }
-  
-  @media (max-width: 576px) {
-    .upload-label {
-        padding: 6px 12px;
-    }
-  }
-  
-  @media only screen and (min-width: 768px) {
-    .plyimage-container img {
-        width: 100%;
-        max-width: 335px;
-        margin-bottom: 20px;
-        border-radius: 8px;
-        display: block;
-        margin: 0 10px;
-    }
-  }
-  
-  .side-container {
-    max-width: 96.5%;
-    margin: 10px auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: white;
-    padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    margin-left: 20px;
-
-  }
-  
-  .side-container > div {
-    margin-bottom: 20px;
-  }
-  
-  .side-container h4 {
-    margin-bottom: 10px;
-  }
-  
-  .side-container a {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #2f70d0;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-  }
- 
-  .side-container a:hover {
-    background-color: rgb(3, 3, 75);
-    transform: translateY(-3px);
-  }
-  
-  
-  .side-container .address {
-    margin-bottom: 10px; /* Added margin to separate the address and directions */
-  }
-  
-  .side-container .direction-mode {
-    display: flex;
-    justify-content: left;
-  }
-  
-  .side-container .direction-mode a {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #2f70d0;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .side-container .direction-mode a:hover {
-    background-color: #0056b3;
-  }
-  .desktop-images {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-right: 30%;
-  }
-  
-  .desktop-images img {
-    width: 300px;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 5px;
-    
-    
-  }
-  
-  /* Slideshow container */
-  .slideshow-container {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    overflow: hidden;
-    display: none; /* Hidden by default */
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  }
-  
-  .mySlides {
-    position: absolute; /* Stack images on top of each other */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0; /* Start with images invisible */
-    transition: opacity 1.5s ease-in-out;
-  }
-  .mySlides.active {
-    opacity: 1;
-    z-index: 1; /* Bring the active image to the front */
-  }
-  
-  .mySlides img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  
-  .fade {
-    animation-name: fade;
-    animation-duration: 1.5s;
-  }
-  
-  @keyframes fade {
-    from {
-      opacity: 0.4;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  /* For larger screens, keep address and direction mode in a column */
-  @media only screen and (min-width: 768px) {
-    .side-container {
-      flex-direction: column; /* Keep the elements stacked */
-      align-items: flex-start;
-    }
-    
-    .address,
-    .direction-mode {
-      width: 100%;
-    }
-    .sections-container {
-      grid-template-columns: 1fr 1fr;
-  }
-
-  }
-  
-  
-  /* Details Section */
-  .container-details {
-    max-width: 96.5%;
-    margin: 10px auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background-color: white;
-    padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    margin-left: 20px;
-    
-  }
-  
-  
-    .Details h2 {
-    font-size: 24px;
-    margin-bottom: 20px;
-  }
-  .Details p{
-   margin-bottom: -0.5rem;
-  }
-  
-  .main-container {
-    display: flex;
-    justify-content: space-between; /* Distribute space between containers */
-    align-items: stretch; /* Ensures both containers have the same height */
-    width: 100%; /* Full width of the parent container */
-    gap: 10px; /* Add space between the containers */
-  }
-
-  .section, .soide {
-    flex: 1; /* Ensures equal width for both divs */
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    margin: 5px; /* Adds space around each container */
-    gap: 5px;
-    display: flex;
-    flex-direction: column; /* Ensures proper vertical alignment of content inside */
-    padding: 20px;
-    min-height: 220px; /* Set a minimum height for both containers */
-    box-sizing: border-box; /* Ensures padding and borders are included in width */
-}
-  .sections-container
-  {
-    flex:1;
-    flex-direction: column; /* Ensures proper vertical alignment of content inside */
-    justify-content: space-between;
-   }
-.section p, .soide p {
-    font-weight: bold;
-    margin-bottom: 10px;
-}
- .soide ul {
-    list-style-type: disc;
-    padding-left: 10px;
-}
-
-.section ul li, .soide ul li {
-    padding-top: 5px;
-    
-}
-
-  
-  
-  .additional-details {
-    margin-top: 20px;
-    padding: 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    width: 30%;
-  }
-  
-  .additional-details h4 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-weight: 400;
-  }
-  
-  .additional-details p {
-    margin: 0;
-  }
-  
-  .additional-details a {
-    display: block;
-    width: 70%;
-    margin-top: 10px;
-    color: white;
-    text-decoration: none;
-  }
-  
-  .additional-details a:hover {
-    text-decoration: underline;
-  }
-  
-  
-  
-  @media only screen and (min-width: 768px) {
-    .additional-details a {
-        width: 46%;
-    }
-  }
-  
-  .enquiry-link {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #007bff;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .enquiry-link:hover {
-    background-color: #0056b3;
-  }
-  
-  .section ul {
-    list-style-type: none;
-    padding: 0;
-  }
-  
-  .section ul li {
-    padding-left: 20px;
-    position: relative;
-  }
-  
-  .section ul li:before {
-    content: "\2713";
-    color: green;
-    font-size: 1.2em;
-    position: absolute;
-    left: 0;
-    
-  }
-  
-  .main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 20px;
-    
-    border-radius: 8px;
-   
-  
-  }
-  
-  
-  
-  .details {
-    margin-top: 6px;
-  font-size: 1.2rem; /* Adjusted for better responsiveness */
-    color: #001;
-    margin-left: -20px;
-}
-
-.details p{
-  font-size: 1rem; /* Adjusted for better responsiveness */
-    color: #001;
-    margin-bottom: 2px;
-}
-.details h6{
-  margin-bottom: -8px;
-
-}
-.location span{
-  font-size: 1rem; /* Adjusted for better responsiveness */
-    color: #001;
-    margin-bottom: 2px;
-}
-  .location {
-    margin-top: 5px;
-  display: flex;
-  align-items: center;
-  font-size: 1rem; /* Adjusted for better responsiveness */
-  color: #001;
-  }
-  
-  .location img {
-    width: 20px;
-    height: auto;
-    margin-right: 5px;
-  }
-  
-  @media only screen and (min-width: 768px) {
-    .main {
-        flex-direction: row;
-        align-items: flex-start;
-        text-align: left;
-        width: 100%;
-      
-    }
-  
-   
-  
-    .details {
-        margin-top: 0;
-        padding: 20px;
-    }
-  
-    .location {
-        margin-top: 10px;
-    }
-  }
-  
-
-  
-  .sections-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  
-
-.sub-container {
-  display: flex;
-  flex-direction: column;
-}
-
-@media only screen and (min-width: 768px) {
-  .sub-container {
-      flex-direction: row;
-  }
-}
-
-.timing-container {
-  flex: 1;
-  margin-bottom: 20px;
-  margin-left: 10px;
-}
-  
-.timing {
+/* Start of Container Section */
+.container {
+  max-width: 100%;
+  margin: 0 auto;
   padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  background-color: white;
-  border: 1px solid #ccc;
+  background-color: #f8f9fa;
   
 }
-  
-  .timing h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-  }
-  
-  .timing p {
-    margin: 5px 0;
-    line-height: 1.4;
-  }
-  
-  .timing p:last-child {
-    margin-bottom: 0;
-  }
-  
-  .timing-container {
-    background-color: #f9f9f9;
-    
-    border-radius: 8px;
-   
-  }
-  
-  
-  
-  .timing p {
-    color: gray;
-  }
-  
-  .timing h3 {
-    color: red;
-  }
-  
-  .fees p {
-    color: gray;
-  }
-  
-  .fees h3 {
-    color: green;
-  }
-  
-  @media only screen and (min-width: 1024px) {
-    .timing-container {
-        margin-right: 20px;
-    }
-  }
-  
- 
-  
-  @media only screen and (max-width: 576px) {
-    .side-container,
-    .container-details,
-    .details,
-    .section {
-        padding: 10px;
-        margin: 0;
-    }
-    
-    .section {
-        width: 100%;
-        margin: 6px;
-    }
-  }
-  
-  .direction-mode p {
-    text-align: center;
-    margin-top: 0;
-    margin-bottom: 1rem;
-  }
-  
-  @media only screen and (min-width: 768px) {
-    .side-container {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-    
-  
-    .address,
-    .direction-mode,
-    .additional-details {
-        flex: 1;
-    }
-  
-    .address {
-        margin-right: 10px;
-    }
-  
-    .direction-mode,
-    .additional-details {
-        margin-left: 10px;
-    }
-  }
-  
-  .whatsapp-button {
-    background-color: #1ea21e;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-top: 15px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .contact-button {
-    background-color: #2f70d0;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    margin-left: 15px;
-    margin-top: 15px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .whatsapp-button:hover {
-    background-color: darkgreen;
-    transform: translateY(-3px);
-  }
-  
-  .contact-button:hover {
-    background-color: darkblue;
-    transform: translateY(-3px);
-  }
-  
-  /* Main section to display primary details */
-  /* General container */ 
-  .main { 
-    flex:2; 
-     flex-direction: column;
-      align-items: center;
-       text-align: center;
-      padding: 20px;
-    
-      }
-   
-   .details { 
-    margin-top: 10px;
-   }
-    .location {
-       margin-top: 5px; 
-       display: flex;
-       align-items: center; }
-/* Adjustments for larger screens */
- @media only screen and (min-width: 768px) {
-   .main {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: center;   /* 🔥 center content inside */
-  width: 100%;          /* 🔥 full width */
-  max-width: 900px;     /* 🔥 limit size */
-  margin: 20px auto;         /* 🔥 center the whole block */
-  text-align: left;
-  
-}
-  .details 
-  { margin-top: 0; padding: 20px; flex-grow: 1; /* Allows the details section to grow */ } }
- 
- 
-  
 
-.spinner-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+.container h4 {
+  font-weight: 400;
+  color: #007bff;
+  padding: 25px 0 10px 0;
+}
+/* End of Container Section */
+
+/* Start of Image Container Section */
+.image-container {
   display: flex;
   justify-content: center;
-  align-items: center;
-  z-index: 9999;
+  flex-wrap: nowrap; 
+  margin-bottom: 2px;
+  position: relative;
 }
 
-.spinner {
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  border-top: 4px solid #401eba;
-  width: 50px;
-  height: 50px;
-  animation: spin 1s linear infinite;
+.image-container img {
+  width: 22%; 
+  max-width: 100%;
+  height: 200px;
+  object-fit: cover;
+
+}
+/* End of Image Container Section */
+
+/* Start of More Photo Upload Section */
+.more-photo-upload {
+  display: block;
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+.upload-label {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2f70d0;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
 }
 
-/*Upload more photos*/
-
-
-.uploaded-images {
-  margin-top: 20px;
+.upload-label i {
+  margin-right: 5px;
 }
 
-.success-message {
-  color: rgb(24, 27, 24);
-  font-weight: bold;
-  align-items: center;
-  margin-top: 10px;
+.more-photo-upload input[type="file"] {
+  display: none;
 }
+/* End of More Photo Upload Section */
 
-.image-list {
+/* Start of Main Section */
+.main {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px; /* Space between images */
+  flex-direction: column;   /* mobile default */
+  align-items: center;      /* center horizontally */
+  justify-content: center;
+  width: 100%;
+ 
 }
+
+
+.main > img {
+  width: 50%;
+  max-width: 245px;
+  max-height: 250px;
+  object-fit: cover;
+}
+
 
 
 .carousel-container {
   position: relative;
-  width: 240px;
- 
-  height: 245px;
-  
-  margin: 30px;
+  width: 245px;
+  height: 250px;
+  margin: 20px 10px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .carousel-slide {
   position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;   /* 🔥 KEY FIX */
+  object-fit: cover;
   opacity: 0;
-  transition: opacity 0.5s ease-in-out;
+
 }
 
 .carousel-slide.active {
@@ -728,97 +106,90 @@
 
 
 
+
 .carousel-dots {
-  position: absolute;
-  bottom: 15%;
-  left: 50%;
-  transform: translateX(-50%);
+position: absolute;
+bottom: 8%;
+left: 50%;
+transform: translateX(-50%);
 }
 
 .dot {
-  height: 10px;
-  width: 10px;
-  background-color: #bbb;
-  border-radius: 50%;
-  display: inline-block;
-  margin: 0 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+height: 10px;
+width: 10px;
+background-color: #bbb;
+border-radius: 50%;
+display: inline-block;
+margin: 0 5px;
+cursor: pointer;
+transition: background-color 0.3s ease;
 }
 
 .dot.active {
-  background-color: #333;
+background-color: #f1eded;
 }
 
 .dot:hover {
-  background-color: #555;
+background-color: #f3efef;
 }
-/* Responsive Styles */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .traders-item {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .tradersHome {
-    width: 90%;
-  }
-
-  .col-md-6 {
-    min-width: 48%; /* Adjust for spacing */
-  }
-
-  .traders-details {
-    padding-left: 1.1rem;
-    margin-left: 15px;
-  }
-
-  .carousel-container {
-    min-width: 95%; 
-    left: 11px;
-  }
-
-  .carousel-dots {
-    bottom: 3%;  
-  }
-
-  .whatsapp-button,
-  .contact-button,
-  .location-button {
-    font-size: 1rem; /* Adjust font size */
-    padding: 8px;
-    width: 29%;
-  }
-}
-@media (max-width: 768px) {
-  .additional-details {
-    height: 25%;
-  }
-  .additional-details h4 {
-    margin-top: -20px;
-  }
-  .additional-details p {
-    margin-top: -45px;
-    margin-left: 70px;
-  }
-  .enquiry-link {
-    height: 40px;
-    width: 50px;
-  }
+.desktop-images {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  width: 75%;
 }
 
-@media (max-width: 767px) {
-  
+.desktop-images img {
+  flex: 1;              /* 🔥 Makes all images equal width */
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+}
 
-  .carousel-container {
-    width: 100%;
-    height: 220px;   /* 🔥 FIX: MUST HAVE HEIGHT */
-    margin: 0 auto;
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  display: none; /* Hidden by default */
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.mySlides {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.mySlides.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.mySlides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.4;
   }
-  .carousel-dots {
-    bottom: 8%; 
+  to {
+    opacity: 1;
   }
 }
+/* End of Carousel Section */
 @media (max-width: 768px) {
   .more-photo-upload {
     z-index: 999;
@@ -840,119 +211,890 @@
     width: 100%;
     height: 100%;
   }
+   .soide a {
+    display: block;               /* take full width */
+    word-break: break-word;       /* break long words */
+    overflow-wrap: anywhere;      /* modern fix */
+    white-space: normal;          /* allow wrapping */
+    font-size: 0.7rem;
+  }
+
+}
+/* Start of Responsive Styles */
+@media (min-width: 768px) and (max-width: 1024px) {
+.school-item {
+  flex-direction: column;
+  height: auto;
+}
+.schoolHome {
+  width: 90%;
+}
+.col-md-6 {
+  min-width: 48%; 
+}
+.school-details {
+  padding-left: 1.1rem;
+  margin-left: 15px;
+}
+ .carousel-container {
+    width: 240px;
+    height: 245px;
+  }
+.carousel-dots {
+  bottom: 3%;  
+}
+.whatsapp-button,
+.contact-button,
+.location-button {
+  font-size: 1rem; 
+  padding: 8px;
+  
+}
+.direction-mode a
+   {
+    font-size: 16px;
+    
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+  }
+.main {
+    display: flex;
+    flex-direction: row;      /* side by side */
+    align-items: flex-start;  /* align top */
+    justify-content: center;  /* center block */
+    gap: 30px;                /* space between image & details */
+    width: 95%;
+    margin: 30px auto;
+    text-align: left;
+  }
+
+
+
+  .details {
+    flex: 1;                  /* take remaining space */
+    max-width: 450px;
+    margin-top: 0;
+    padding: 10px 0;
+  }
+    .side-container > div {
+    width: 40%;
+
+  height: 40%;
+
+
+  }
+.additional-details{
+  margin-left: 200px;
+  width: 50%;
+}
+.address{
+  width: 30px;
 }
 
+}
+@media (max-width: 767px) {
+
+.main {
+    display: flex;
+    flex-direction: column;  /* stack */
+    align-items: center;
+    margin-top: 0%;
+  }
+
+.carousel-container {
+  width: 320px;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* 🔥 important */
+  top: 0;
+  left: 0;
+}
+
+
+ 
+
+
+.carousel-dots {
+  bottom: 2.5%; 
+}
+}
+/* End of Responsive Styles */
+
+/* Start of Additional Styles */
+.details {
+margin-top: 10px;
+}
+
+.location {
+margin-top: 5px;
+display: flex;
+align-items: center;
+}
+
+.side-container {
+max-width: 96.5%;
+margin: 10px auto;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+background-color: white;
+padding: 20px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+border-radius: 8px;
+border: 1px solid #ccc;
+gap: 20px; 
+}
+
+.side-container > div {
+margin-bottom: 20px;
+
+
+
+}
+
+.side-container h4 {
+margin-bottom: 10px;
+}
+
+.side-container a {
+display: inline-block;
+padding: 10px 20px;
+background-color: #2f70d0;
+color: #fff;
+text-decoration: none;
+border-radius: 5px;
+transition: background-color 0.3s ease;
+}
+
+.side-container a:hover {
+background-color: #0056b3;
+}
+/* End of Additional Styles */
+
+/* Start of Details Section */
+.container-details {
+max-width: 96.5%;
+margin: 10px auto;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+background-color: white;
+padding: 15px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+border-radius: 8px;
+border: 1px solid #ccc;
+}
+
+.Details {
+
+padding: 20px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+border-radius: 8px;
+border: 1px solid #ccc;
+}
+
+.Details h2 {
+font-size: 24px;
+margin-bottom: 20px;
+}
+
+
+.sub {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: stretch;   /* 🔥 This makes equal height */
+}
+
+/* End of Details Section */
+
+/* Start of Section Layout */
+.section {
+  flex: 1 1 300px;
+  
+  margin: 5px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+background-color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.section ul {
+  flex-grow: 1;   /* 🔥 fills vertical space evenly */
+  margin: 0;
+  padding-left: 10px;
+}
+
+
+.sections-container {
+width: 100%;
+}
+
+.section p {
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.section ul {
+list-style-type: disc;
+padding-left: 20px;
+}
+
+.section ul li {
+padding-top: 5px;
+}
+/* End of Section Layout */
+
+/* Styles for .soide class */
+.soide {
+margin-bottom: 20px;
+margin-left: 4px;
+margin-top: 10px;
+border: 1px solid #ccc;
+border-radius: 8px;
+width: 100%; 
+padding: 10px;
+box-sizing: border-box;
+}
+.soide p{
+font-weight: bold;
+padding-left: 10px;
+}
+
+/* Additional details section styling */
+.additional-details {
+margin-top: 20px;
+padding: 15px;
+border: 1px solid #ccc;
+border-radius: 8px;
+width: 26%;
+margin-right: 250px;
+}
+.address{
+  margin-left: 30px;
+}
+.additional-details h4 {
+margin-top: 0;
+margin-bottom: 10px;
+font-weight: 400;
+}
+
+.additional-details p {
+margin: 0;
+}
+
+.additional-details a {
+display: block;
+width: 240px;
+margin-top: 10px;
+color: white;
+text-decoration: none;
+}
+
+.additional-details a:hover {
+text-decoration: underline;
+} 
+
+/* Enquiry link button styling */
+.enquiry-link {
+display: inline-block;
+padding: 10px 20px;
+background-color: #007bff;
+color: #fff;
+text-decoration: none;
+border-radius: 5px;
+transition: background-color 0.3s ease;
+}
+
+.enquiry-link:hover {
+background-color: #0056b3;
+}
+
+/* Section list styling */
+.section ul {
+list-style-type: none;
+padding: 0;
+}
+
+.section ul li {
+padding-left: 20px;
+position: relative;
+}
+
+.section ul li:before {
+content: "\2713";
+color: green;
+font-size: 1.2em;
+position: absolute;
+left: 0;
+}
+
+
+
+
+
+/* Details and location section styling */
+.details {
+margin-top: 10px;
+}
+
+.location {
+margin-top: 5px;
+display: flex;
+align-items: center;
+}
+
+.location img {
+width: 20px;
+height: auto;
+margin-right: 5px;
+}
+
+/* Timing and Fees container styling */
+.timing-container{
+flex: 1;
+margin-bottom: 1px;
+margin-left: 4px;
+border: 1px solid #ccc;
+border-radius: 8px;
+}
+
+.timing,
+.fees {
+padding: 20px;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+background-color: white;
+}
+
+.timing h3,
+.fees h3 {
+font-size: 20px;
+margin-bottom: 10px;
+}
+
+.timing p,
+.fees p {
+margin: 5px 0;
+line-height: 1.4;
+}
+
+.timing p:last-child,
+.fees p:last-child {
+margin-bottom: 0;
+}
+
+.timing-container {
+margin-right: 20px;
+}
+
+.fees-container {
+margin-left: 20px;
+}
+
+/* Button styling for WhatsApp and contact buttons */
+.whatsapp-button {
+background-color: #1ea21e;  
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 5px;
+cursor: pointer;
+margin-top: 15px;
+transition: background-color 0.3s ease, transform 0.3s ease;
+display: inline-block;  
+}
+
+.contact-button {
+background-color: #2f70d0;  
+color: white;
+border: none;
+padding: 10px 20px;
+border-radius: 5px;
+cursor: pointer;
+margin-left: 15px;
+margin-top: 15px;
+transition: background-color 0.3s ease, transform 0.3s ease;
+display: inline-block;  
+}
+
+.whatsapp-button:hover {
+background-color: darkgreen;  
+transform: translateY(-3px);  
+}
+
+.contact-button:hover {
+background-color: darkblue; 
+transform: translateY(-3px);  
+}
+.timing p {
+color: gray;
+}
+
+.timing h3 {
+color: red;
+}
+
+/* Responsive design for different screen sizes */
+@media (max-width: 768px) {
+  .upload-label {
+      padding: 8px 16px;
+  }
+  .side-container > div {
+    width: 98%;
+  }
+}
+
+@media (max-width: 576px) {
+  .upload-label {
+      padding: 6px 12px;
+  }
+}
+
+
+
+
+@media only screen and (min-width: 768px) {
+  .side-container {
+    flex-direction: row; 
+  }
+}
+
+
+@media only screen and (min-width: 768px) {
+  .main {
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+      width: 96%;
+      margin-left: 28px;
+  }
+
+
+  .details {
+      margin-top: 0;
+      padding: 20px;
+  }
+
+  .location {
+      margin-top: 10px;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+
+}
+
+.sections-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+
+
+
+.sub-container {
+  display: flex;
+  flex-direction: column;
+}
+
+@media only screen and (min-width: 768px) {
+  .sub-container {
+      flex-direction: row;
+  }
+}
+
+
+@media only screen and (max-width: 768px) {
+.timing-container,
+.fees-container {
+  width: 100%; 
+  margin-right: 0;
+  margin-left: 0;
+}
+
+.sub-container {
+  flex-direction: column;
+}
+}
+
+/* Desktop View: Place timing and fees side by side */
+@media only screen and (min-width: 768px) {
+.sub-container {
+  display: flex;
+  flex-direction: row; 
+}
+
+.timing-container,
+.fees-container {
+  width: 50%; 
+  margin-right: 10px; 
+}
+
+.fees-container {
+  margin-left: 10px; 
+}
+}
+
+@media (max-width: 768px) {
+  .whatsapp-button,
+  .contact-button {
+    padding: 8px 16px;  
+  }
+}
+
+@media (max-width: 576px) {
+  .whatsapp-button,
+  .contact-button {
+    padding: 6px 12px;  
+    margin-left: 10px;    
+  }
+}
+
+@media only screen and (min-width: 768px) {
+
+  .main {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;   /* center whole group */
+    gap: 0px;                 /* space between image & details */
+    width: 100%;        /* 🔥 important */
+    max-width: 4000px;
+    margin: 20px auto;         /* 🔥 center block itself */
+    text-align: left;
+  }
+
+  .details {
+    flex: none;                /* 🔥 remove stretching */
+    max-width: 600px;          /* optional clean width */
+  }
+
+}
+
+
+
+
+.spinner-container {
+  position: fixed;       
+  top: 0;                
+  left: 0;               
+  width: 100%;           
+  height: 100%;          
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+
+.spinner {
+  border: 4px solid #f3f3f3; /* Light grey */
+  border-top: 4px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@media (max-width: 260px) {
+
+  /* =========================
+     Carousel Image Small Size
+  ========================== */
+  .carousel-container {
+    width: 200px;
+    height: 160px;
+    margin: 0 auto;
+  }
+
+  .carousel-slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+
+  /* =========================
+     Side Container Buttons
+  ========================== */
+  .direction-mode a
+   {
+    font-size: 9px;
+    
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    
+  }
+.additional-details a {
+  width: 134px;
+  font-size: 8px;
+}
+  /* =========================
+     Offered Services & Events
+  ========================== */
+  .section {
+    flex: 1 1 100%;
+    min-width: 100%;
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  .section p {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .section ul {
+    padding-left: 12px;
+  }
+
+  .section li {
+    font-size: 11px;
+  }
+
+
+  /* =========================
+     Website Section
+  ========================== */
+  .soide a {
+    font-size: 11px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .additional-details p{
+    font-size: 0.6rem;
+  }
+
+
+}
+
+@media (min-width: 300px) and (max-width: 345px) {
+
+  /* =========================
+     Carousel - Medium Size
+  ========================== */
+  .carousel-container {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    margin-top: 2px;
+  }
+
+
+  /* =========================
+     Additional Details Buttons
+  ========================== */
+.additional-details a{
+  width:200px;
+  
+}
+.enquiry-link{
+  font-size: 0.8rem;
+}
+ .additional-details p{
+    font-size: 0.6rem;
+  }
+ 
+
+}
+
+@media (min-width: 1024px) {
+
+  html, body {
+    height: 100%;
+  }
+
+  .container {
+    min-height: 100vh;
+  }
+
+}
+
+@media (min-width: 2560px) {
+
+  .container {
+    max-width: 4500px;
+    margin: 0 auto;
+  }
+
+  /* IMAGE SECTION */
+  .desktop-images img {
+    height: 25vh;   /* proportional scaling */
+    object-fit: cover;
+  }
+
+  /* MAIN SECTION */
+  .main {
+    max-width: 1900px;
+    gap: 30px;
+  }
+
+  .carousel-container {
+    width: 420px;
+    height: 420px;
+  }
+
+  .details {
+    max-width: 850px;
+    font-size: 1.2rem;
+  }
+.address{
+  margin-left: 100px;
+  margin-top: 40px;
+}
+  /* SIDE SECTION */
+  .side-container {
+    max-width: 95%;
+    margin: 0 auto;
+    gap: 100px;
+    align-items: flex-start;
+  }
+
+  /* REMOVE FORCED HEIGHTS */
+  .side-container div,
+  .section,
+  .soide {
+    height: 200px;
+    margin-top: 0;
+  }
+
+  /* QUICK INFO */
+  .container-details {
+    max-width: 95%;
+   
+  }
+
+  /* TYPOGRAPHY */
+  h2 {
+    font-size: 2.4rem;
+  }
+
+  h4 {
+    font-size: 1.6rem; /* 2.5rem was too large */
+  }
+
+  p, li {
+    font-size: 1.15rem;
+  }
+}
 .payment-container {
   margin: auto;
   padding: 20px;
   border: 1px solid #ccc;
-  border-radius: 5px;
   background-color: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  width: 100%; /* Adjust the width as needed */
-  
+  border-radius: 8px;
 }
 
 .payment-options {
-  
   width: 100%;
-  margin-bottom: 20px;
-
-
 }
 
 .option {
- margin: 10px;
- padding: 10px;
- border: 1px solid #ccc;
- border-radius: 6px;
- transition: all 0.3s ease-in-out;
- cursor: pointer;
- width: 100%;
-}
-
-.payment-option-label {
- display: flex;
- align-items: center;
- margin-right: 10px;
- cursor: pointer;
-}
-
-.payment-option-label img {
- width: 25px;
- height: 25px;
- margin-right: 8px;
-}
-
-.option img {
- width: 60px;
- height: 50px;
-}
-.option span {
- margin-left: 5px;
-}
-.option:hover {
- background-color: #f1f1f1;
- box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-}
-.options {
- display: inline-block; /* Make items align in a row */
- margin: 10px;
- text-align: center;
- vertical-align: top; /* Align items to the top */
+  width: 100%;
+  display: block;
 }
 
 .payment-details {
- margin-top: 20px;
- padding: 10px;
- border: 1px solid #007bff;
- border-radius: 5px;
- background-color: #f9f9f9;
- width: 50%;
+  width: 50%;   /* 👈 desktop half-width */
+}
+.option {
+  margin: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-input, select {
- display: block;
- width: 100%;
- margin-bottom: 10px;
- padding: 10px;
- border: 1px solid #ccc;
- border-radius: 5px;
+.option img {
+  width: 60px;
+  height: 50px;
 }
 
-button {
-
-
-margin-bottom: 10px;
-padding: 10px;
-
- background-color: #007bff;
- color: #fff;
- border: none;
- cursor: pointer;
- border: 1px solid #ccc;
- border-radius: 5px;
- transition: background-color 0.3s ease;
-}
-
-.payment-logo {
- width: 20px; /* Adjust the width as needed */
- height: auto;
- margin-right: 8px; /* Space between the logo and label text */
- margin-top: none;
+.option span {
+  margin-left: 5px;
 }
 
 
-.invalid {
- border-color: red;
+.options {
+  display: inline-block;   /* 👈 horizontal layout */
+  margin: 10px;
+  text-align: center;
 }
-.text-danger {
- display: block;
- color: red;
- font-size: 14px;
- margin-top: -5px; /* Reduce the space above the span */
- margin-bottom: 10px/* Add space below the span */
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 10px;
 }
-button:hover {
- background-color: #0056b3;
+
+
+
+
+@media (max-width: 768px){
+  .payment-container {
+  width: 100%;
+}
+.payment-options {
+  flex-direction: column;
+}
+
+.option {
+  width: 100%;
+}
+.payment-details {
+  width: 100%;   /* 👈 mobile fix already present */
+}
+input,
+select {
+  font-size: 14px;
+  padding: 8px;
+}
+.options {
+  display: block;   /* 👈 vertical layout */
+  margin: 10px auto;
+  text-align: left;
+}
+
+}
+@media only screen and (max-width: 240px) and (max-height: 320px) {
+   .option {
+   
+    font-size: 10px;
+  }
+  .side-container > div{
+    width: 95%;
+    margin-right: 5px;
+  }
+  
+  .additional-details a {
+    width: 99%;
+  }
+}
+@media only screen and (max-width: 440px) {
+  .additional-details a{
+    width: 98%;
+  }
+  .side-container{
+    width: 95%;
+  }
 }

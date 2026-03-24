@@ -46,7 +46,9 @@ export class SanitaryHomeComponent implements OnInit {
       this.fetchSanitarySpecializationFromServer(); // Fetch from server if data is not in local storage
     }
   }
-  
+  onImageError(event: any) {
+  event.target.src = 'assets/sanitary.png'; // 👈 your fallback image
+}
     /** Fetches sanitary specialization data from the server and updates local storage */
   fetchSanitarySpecializationFromServer(){
     this.loading = true; // Ensure the spinner is running while fetching

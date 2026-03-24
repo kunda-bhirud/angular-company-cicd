@@ -13,10 +13,18 @@
 
 <!-- Sanitary Grid Layout -->
 <div class="sanitaryHome">
-    <div *ngFor="let sanitary of sanitaryList" class="sanitary-item" (click)="loadSanitary(sanitary.specialization_id)">
-        <img *ngIf="sanitary.icon" [src]="sanitary.icon" alt="{{ sanitary.name }}">
-        <p>{{ sanitary.name }}</p>
-    </div>
+  <div *ngFor="let sanitary of sanitaryList" 
+       class="sanitary-item"
+       (click)="loadSanitary(sanitary.specialization_id)">
+
+    <img 
+      *ngIf="sanitary.icon"
+      [src]="sanitary.icon"
+      (error)="onImageError($event)"
+      alt="{{ sanitary.name }}">
+
+    <p>{{ sanitary.name }}</p>
+  </div>
 </div>
 
 <!-- Spinner for Loading State -->
