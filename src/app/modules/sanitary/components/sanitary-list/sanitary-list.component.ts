@@ -48,13 +48,6 @@ export class SanitaryListComponent implements OnInit, OnDestroy {
   ) {}
   
   /** Initializes the component, loads sanitary information, and starts the image auto-scrolling. */
-  ngOnInit(): void {
-    this.loading = true; 
-    const subSpecializationId = 0; 
-    this.loadSanitaryInfo(1, subSpecializationId);
-    this.startAutoScroll();
-}
-
     /**
    * Loads sanitary information either from local storage or from the server.
    * @param specializationId - The specialization ID to filter the sanitary information.
