@@ -394,6 +394,7 @@ body, html {
     width: 98%;
     height: 98%;
     object-fit: cover;
+    display: block;
   }
   
   .carousel-slide.active {
